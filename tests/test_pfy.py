@@ -17,6 +17,11 @@ from popsm.pfy import (
     row_cell_area_ha,
     update_running_max,
     yield_to_kcal_ha,
+    run_output_dir,
+    stretch_limits,
+    viridis_items,
+    write_crop_qml,
+    write_viridis_qml,
 )
 
 
@@ -130,3 +135,64 @@ def test_plan_layers_uses_lrlm_and_reports_missing(tmp_path) -> None:
     assert plan.used[0].water_management == "LRLM"
     assert [crop.code for crop in plan.missing] == ["MZE"]
     assert plan.skipped == ["BAN"]
+
+
+def test_run_output_dir_nests_period_model_scenario_water(tmp_path) -> None:
+    out = run_output_dir(
+        tmp_path / "people_fed_yearly" / "attainable" / "calorie_optimal",
+        time_period="HP0120",
+        climate_model="AGERA5",
+        scenario="HIST",
+        water_management="LRLM",
+    )
+    assert out == (
+        tmp_path
+        / "people_fed_yearly"
+        / "attainable"
+        / "calorie_optimal"
+        / "HP0120"
+        / "AGERA5"
+        / "HIST"
+        / "LRLM"
+    )
+
+
+def test_stretch_limits_use_percentiles() -> None:
+    data = np.array([0.0, 1.0, 2.0, 3.0, 100.0], dtype=np.float32)
+    vmin, vmax = stretch_limits(data, low=0, high=80)
+    assert vmin == 0.0
+    assert vmax < 100.0
+
+
+def test_viridis_qml_uses_purple_to_yellow(tmp_path) -> None:
+    data = np.array([[0.0, 50.0, 100.0]], dtype=np.float32)
+    qml = write_viridis_qml(
+        tmp_path / "pfy_per_ha.tif",
+        data,
+        unit="people/ha/year",
+        title="People fed per hectare",
+    )
+    text = qml.read_text(encoding="utf-8")
+    assert 'type="singlebandpseudocolor"' in text
+    assert "#440154" in text
+    assert "#fde725" in text
+    assert "rampLegendSettings" in text
+    assert "people/ha/year" in text
+    assert "People fed per hectare" in text
+    assert 'styleCategories="AllStyleCategories"' in text
+    items = viridis_items(0.0, 100.0)
+    assert items[0] == (0.0, "#440154")
+    assert items[-1] == (100.0, "#fde725")
+
+
+def test_crop_qml_labels_included_crops(tmp_path) -> None:
+    crops = [
+        CropSpec("WHE", "Wheat", 377, True, 1),
+        CropSpec("ALF", "Alfalfa", 0, False, 0),
+    ]
+    qml = write_crop_qml(tmp_path / "argmax_crop.tif", crops)
+    text = qml.read_text(encoding="utf-8")
+    assert 'type="paletted"' in text
+    assert "Wheat (WHE)" in text
+    assert "Alfalfa" not in text
+    assert "No data" in text

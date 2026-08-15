@@ -3,7 +3,8 @@
 # This is not CADI's harvested-area mix: each cell keeps max_c(yield_c × kcal/kg_c).
 
 gaez_root: data/input_data/gaez
-output_dir: data/output_data/pfy_attainable
+# Run layers are appended: {output_dir}/{time_period}/{climate_model}/{scenario}/{water_management}/
+output_dir: data/output_data/people_fed_yearly/attainable/calorie_optimal
 crops: config/crops.yaml
 
 time_period: HP0120          # 2001–2020

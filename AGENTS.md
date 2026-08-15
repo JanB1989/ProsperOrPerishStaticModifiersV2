@@ -5,7 +5,7 @@ Python 3.12 project (`uv`). Package: `popsm`. Do not commit `data/` or `.venv/`.
 ## Layout
 
 - `data/input_data/gaez/` — GAEZ rasters, **keep FAO's `DATA/GAEZ-V5/...` paths**
-- `data/output_data/` — generated outputs
+- `data/output_data/people_fed_yearly/attainable/calorie_optimal/{period}/{model}/{scenario}/{water}/` — PFY rasters (QGIS loads matching `.qml` Viridis styles automatically)
 - `config/gaez.yaml` — which GAEZ layers to download (empty filter lists = all)
 - `config/pfy.yaml` — People Fed Yearly Attainable pipeline (water management, period, mask)
 - `config/crops.yaml` — Module V crop codes, CADI kcal/100g, include flags
@@ -32,3 +32,4 @@ Add new GAEZ layers in `config/gaez.yaml`, not as one-off download scripts.
 - PFY attainable is **max calorie crop per cell**, not CADI's observed harvested-area mix:
   `kcal/ha_c = yield_kg/ha_c × kcal_per_100g_c × 10`, then `c_max = argmax_c(kcal/ha_c)`
 - Default water/input layer is `LRLM` (configurable in `config/pfy.yaml`)
+- QGIS: each GeoTIFF is written with a same-name `.qml` (Viridis for PFY, paletted crops for `argmax_crop`)

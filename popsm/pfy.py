@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import math
+import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Iterable
@@ -21,6 +22,43 @@ KCAL_PER_KG_FROM_100G = 10.0
 DAYS_PER_YEAR = 365
 YCX_RELATIVE = Path("DATA/GAEZ-V5/MAPSET/RES05-YCX")
 NODATA_CROP_ID = 0
+
+# matplotlib viridis, 9 stops. Perceptually uniform and colorblind-safer than rainbow.
+VIRIDIS_STOPS: tuple[tuple[float, str], ...] = (
+    (0.0, "#440154"),
+    (0.125, "#482878"),
+    (0.25, "#3e4a89"),
+    (0.375, "#31688e"),
+    (0.5, "#26828e"),
+    (0.625, "#1f9e89"),
+    (0.75, "#35b779"),
+    (0.875, "#6ece58"),
+    (1.0, "#fde725"),
+)
+
+# ColorBrewer-like qualitative set, cycled for crop ids.
+CROP_PALETTE: tuple[tuple[int, int, int], ...] = (
+    (31, 119, 180),
+    (255, 127, 14),
+    (44, 160, 44),
+    (214, 39, 40),
+    (148, 103, 189),
+    (140, 86, 75),
+    (227, 119, 194),
+    (127, 127, 127),
+    (188, 189, 34),
+    (23, 190, 207),
+    (174, 199, 232),
+    (255, 187, 120),
+    (152, 223, 138),
+    (255, 152, 150),
+    (197, 176, 213),
+    (196, 156, 148),
+    (247, 182, 210),
+    (199, 199, 199),
+    (219, 219, 141),
+    (158, 218, 229),
+)
 
 
 @dataclass(frozen=True)
@@ -61,16 +99,30 @@ class PfyConfig:
     ) -> PfyConfig:
         raw = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
         crops_file = crops_path or resolve_path(root, raw.get("crops", "config/crops.yaml"))
+        time_period = str(raw.get("time_period", "HP0120"))
+        climate_model = str(raw.get("climate_model", "AGERA5"))
+        scenario = str(raw.get("scenario", "HIST"))
+        water_management = str(raw.get("water_management", "LRLM")).upper()
         return cls(
             gaez_root=resolve_path(root, raw.get("gaez_root", "data/input_data/gaez")),
-            output_dir=resolve_path(
-                root, raw.get("output_dir", "data/output_data/pfy_attainable")
+            output_dir=run_output_dir(
+                resolve_path(
+                    root,
+                    raw.get(
+                        "output_dir",
+                        "data/output_data/people_fed_yearly/attainable/calorie_optimal",
+                    ),
+                ),
+                time_period=time_period,
+                climate_model=climate_model,
+                scenario=scenario,
+                water_management=water_management,
             ),
             crops_path=crops_file,
-            time_period=str(raw.get("time_period", "HP0120")),
-            climate_model=str(raw.get("climate_model", "AGERA5")),
-            scenario=str(raw.get("scenario", "HIST")),
-            water_management=str(raw.get("water_management", "LRLM")).upper(),
+            time_period=time_period,
+            climate_model=climate_model,
+            scenario=scenario,
+            water_management=water_management,
             fallback_water_management=_optional_upper(
                 raw.get("fallback_water_management")
             ),
@@ -308,10 +360,48 @@ def compute_pfy(config: PfyConfig, plan: Plan) -> dict[str, Any]:
     config.output_dir.mkdir(parents=True, exist_ok=True)
     float_profile = _output_profile(profile, "float32", np.nan)
     crop_profile = _output_profile(profile, "uint16", NODATA_CROP_ID)
-    _write_raster(config.output_dir / "max_kcal_ha.tif", max_kcal, float_profile)
-    _write_raster(config.output_dir / "pfy_per_ha.tif", pfy_ha, float_profile)
-    _write_raster(config.output_dir / "pfy_cell.tif", pfy_cell, float_profile)
-    _write_raster(config.output_dir / "argmax_crop.tif", argmax, crop_profile)
+    _write_raster(
+        config.output_dir / "max_kcal_ha.tif",
+        max_kcal,
+        float_profile,
+        description="Maximum caloric yield (kcal/ha/year)",
+    )
+    _write_raster(
+        config.output_dir / "pfy_per_ha.tif",
+        pfy_ha,
+        float_profile,
+        description="People fed per hectare per year",
+    )
+    _write_raster(
+        config.output_dir / "pfy_cell.tif",
+        pfy_cell,
+        float_profile,
+        description="People fed per grid cell per year",
+    )
+    _write_raster(
+        config.output_dir / "argmax_crop.tif",
+        argmax,
+        crop_profile,
+        description="Calorie-optimal crop",
+    )
+    write_viridis_qml(
+        config.output_dir / "max_kcal_ha.tif",
+        max_kcal,
+        unit="kcal/ha/year",
+        title="Maximum caloric yield",
+    )
+    write_viridis_qml(
+        config.output_dir / "pfy_per_ha.tif",
+        pfy_ha,
+        unit="people/ha/year",
+        title="People fed per hectare",
+    )
+    write_viridis_qml(
+        config.output_dir / "pfy_cell.tif",
+        pfy_cell,
+        unit="people/cell/year",
+        title="People fed per cell",
+    )
 
     crops_json = {
         str(crop.crop_id): {
@@ -326,6 +416,7 @@ def compute_pfy(config: PfyConfig, plan: Plan) -> dict[str, Any]:
     (config.output_dir / "crops.json").write_text(
         json.dumps(crops_json, indent=2) + "\n", encoding="utf-8"
     )
+    write_crop_qml(config.output_dir / "argmax_crop.tif", config.crops)
     metadata = {
         "time_period": config.time_period,
         "climate_model": config.climate_model,
@@ -435,6 +526,208 @@ def _load_cropland_share(
     return normalize_cropland_share(dest)
 
 
+def stretch_limits(data: np.ndarray, low: float = 2.0, high: float = 98.0) -> tuple[float, float]:
+    """2–98 percentile stretch so a few extreme cells do not wash out the map."""
+    finite = np.asarray(data, dtype=np.float64)
+    finite = finite[np.isfinite(finite)]
+    if finite.size == 0:
+        return 0.0, 1.0
+    vmin, vmax = np.percentile(finite, [low, high])
+    if vmin == vmax:
+        vmax = vmin + 1.0
+    return float(vmin), float(vmax)
+
+
+def viridis_items(vmin: float, vmax: float) -> list[tuple[float, str]]:
+    span = vmax - vmin
+    return [(vmin + stop * span, color) for stop, color in VIRIDIS_STOPS]
+
+
+def write_viridis_qml(
+    tif_path: Path,
+    data: np.ndarray,
+    *,
+    unit: str = "",
+    title: str = "",
+) -> Path:
+    vmin, vmax = stretch_limits(data)
+    items = viridis_items(vmin, vmax)
+    renderer = ET.Element(
+        "rasterrenderer",
+        {
+            "type": "singlebandpseudocolor",
+            "band": "1",
+            "opacity": "1",
+            "alphaBand": "-1",
+            "nodataColor": "",
+            "classificationMin": _qml_number(vmin),
+            "classificationMax": _qml_number(vmax),
+        },
+    )
+    ET.SubElement(renderer, "rasterTransparency")
+    origin = ET.SubElement(renderer, "minMaxOrigin")
+    ET.SubElement(origin, "limits").text = "CumulativeCut"
+    ET.SubElement(origin, "extent").text = "WholeRaster"
+    ET.SubElement(origin, "statAccuracy").text = "Exact"
+    ET.SubElement(origin, "cumulativeCutLower").text = "0.02"
+    ET.SubElement(origin, "cumulativeCutUpper").text = "0.98"
+    ET.SubElement(origin, "stdDevFactor").text = "2"
+    shader = ET.SubElement(renderer, "rastershader")
+    ramp = ET.SubElement(
+        shader,
+        "colorrampshader",
+        {
+            "colorRampType": "INTERPOLATED",
+            "classificationMode": "1",
+            "clip": "0",
+            "minimumValue": _qml_number(vmin),
+            "maximumValue": _qml_number(vmax),
+            "labelPrecision": "4",
+        },
+    )
+    _append_viridis_colorramp(ramp)
+    suffix = f" {unit}" if unit else ""
+    for value, color in items:
+        ET.SubElement(
+            ramp,
+            "item",
+            {
+                "color": color,
+                "value": _qml_number(value),
+                "label": f"{_qml_number(value)}{suffix}",
+                "alpha": "255",
+            },
+        )
+    _append_ramp_legend(ramp, unit=unit, title=title)
+    qml_path = tif_path.with_suffix(".qml")
+    qml_path.write_text(_wrap_qgis_qml(renderer), encoding="utf-8")
+    return qml_path
+
+
+def write_crop_qml(tif_path: Path, crops: Iterable[CropSpec]) -> Path:
+    renderer = ET.Element(
+        "rasterrenderer",
+        {
+            "type": "paletted",
+            "band": "1",
+            "opacity": "1",
+            "alphaBand": "-1",
+            "nodataColor": "",
+        },
+    )
+    ET.SubElement(renderer, "rasterTransparency")
+    palette = ET.SubElement(renderer, "colorPalette")
+    ET.SubElement(
+        palette,
+        "paletteEntry",
+        {
+            "value": str(NODATA_CROP_ID),
+            "color": "#f7f7f7",
+            "label": "No data",
+            "alpha": "0",
+        },
+    )
+    for crop in crops:
+        if crop.crop_id == NODATA_CROP_ID:
+            continue
+        red, green, blue = CROP_PALETTE[(crop.crop_id - 1) % len(CROP_PALETTE)]
+        ET.SubElement(
+            palette,
+            "paletteEntry",
+            {
+                "value": str(crop.crop_id),
+                "color": f"#{red:02x}{green:02x}{blue:02x}",
+                "label": f"{crop.name} ({crop.code})",
+                "alpha": "255",
+            },
+        )
+    qml_path = tif_path.with_suffix(".qml")
+    qml_path.write_text(_wrap_qgis_qml(renderer), encoding="utf-8")
+    return qml_path
+
+
+def _qml_number(value: float) -> str:
+    return f"{value:.8g}"
+
+
+def _hex_rgba(color: str) -> str:
+    hex_color = color.lstrip("#")
+    red = int(hex_color[0:2], 16)
+    green = int(hex_color[2:4], 16)
+    blue = int(hex_color[4:6], 16)
+    return f"{red},{green},{blue},255"
+
+
+def _append_viridis_colorramp(parent: ET.Element) -> None:
+    ramp = ET.SubElement(parent, "colorramp", {"type": "gradient", "name": "Viridis"})
+    option = ET.SubElement(ramp, "Option", {"type": "Map"})
+    stops = ":".join(
+        f"{stop};{_hex_rgba(color)};rgb;ccw"
+        for stop, color in VIRIDIS_STOPS[1:-1]
+    )
+    ET.SubElement(option, "Option", {"type": "QString", "name": "color1", "value": _hex_rgba(VIRIDIS_STOPS[0][1])})
+    ET.SubElement(option, "Option", {"type": "QString", "name": "color2", "value": _hex_rgba(VIRIDIS_STOPS[-1][1])})
+    ET.SubElement(option, "Option", {"type": "QString", "name": "direction", "value": "ccw"})
+    ET.SubElement(option, "Option", {"type": "QString", "name": "discrete", "value": "0"})
+    ET.SubElement(option, "Option", {"type": "QString", "name": "rampType", "value": "gradient"})
+    ET.SubElement(option, "Option", {"type": "QString", "name": "spec", "value": "rgb"})
+    ET.SubElement(option, "Option", {"type": "QString", "name": "stops", "value": stops})
+
+
+def _append_ramp_legend(parent: ET.Element, *, unit: str, title: str) -> None:
+    settings = ET.SubElement(
+        parent,
+        "rampLegendSettings",
+        {
+            "minimumLabel": "",
+            "maximumLabel": "",
+            "prefix": f"{title}: " if title else "",
+            "suffix": f" {unit}" if unit else "",
+            "direction": "0",
+            "orientation": "2",
+            "useContinuousLegend": "1",
+        },
+    )
+    numeric = ET.SubElement(settings, "numericFormat", {"id": "basic"})
+    options = ET.SubElement(numeric, "Option", {"type": "Map"})
+    ET.SubElement(options, "Option", {"type": "invalid", "name": "decimal_separator"})
+    ET.SubElement(options, "Option", {"type": "int", "name": "decimals", "value": "2"})
+    ET.SubElement(options, "Option", {"type": "int", "name": "rounding_type", "value": "0"})
+    ET.SubElement(options, "Option", {"type": "bool", "name": "show_plus", "value": "false"})
+    ET.SubElement(options, "Option", {"type": "bool", "name": "show_thousand_separator", "value": "true"})
+    ET.SubElement(options, "Option", {"type": "bool", "name": "show_trailing_zeros", "value": "false"})
+    ET.SubElement(options, "Option", {"type": "invalid", "name": "thousand_separator"})
+
+
+def _wrap_qgis_qml(renderer: ET.Element) -> str:
+    qgis = ET.Element(
+        "qgis",
+        {"version": "3.34.0", "styleCategories": "AllStyleCategories"},
+    )
+    pipe = ET.SubElement(qgis, "pipe")
+    pipe.append(renderer)
+    ET.SubElement(pipe, "brightnesscontrast", {"brightness": "0", "contrast": "0", "gamma": "1"})
+    ET.SubElement(
+        pipe,
+        "huesaturation",
+        {
+            "saturation": "0",
+            "grayscaleMode": "0",
+            "invertColors": "0",
+            "colorizeOn": "0",
+            "colorizeRed": "255",
+            "colorizeGreen": "128",
+            "colorizeBlue": "128",
+            "colorizeStrength": "100",
+        },
+    )
+    ET.SubElement(pipe, "rasterresampler", {"maxOversampling": "2"})
+    ET.SubElement(pipe, "resamplingStage").text = "ResampleFilter"
+    ET.SubElement(qgis, "blendMode").text = "0"
+    xml = ET.tostring(qgis, encoding="unicode")
+    return '<!DOCTYPE qgis PUBLIC \'http://mrcc.com/qgis.dtd\' \'SYSTEM\'>\n' + xml + "\n"
+
+
 def _output_profile(src_profile: dict[str, Any], dtype: str, nodata: Any) -> dict[str, Any]:
     profile = src_profile.copy()
     profile.update(
@@ -449,15 +742,34 @@ def _output_profile(src_profile: dict[str, Any], dtype: str, nodata: Any) -> dic
     return profile
 
 
-def _write_raster(path: Path, data: np.ndarray, profile: dict[str, Any]) -> None:
+def _write_raster(
+    path: Path,
+    data: np.ndarray,
+    profile: dict[str, Any],
+    *,
+    description: str | None = None,
+) -> None:
     with rasterio.open(path, "w", **profile) as dest:
         dest.write(data, 1)
+        if description:
+            dest.set_band_description(1, description)
 
 
 def _optional_upper(value: Any) -> str | None:
     if value is None or value == "":
         return None
     return str(value).upper()
+
+
+def run_output_dir(
+    base: Path,
+    *,
+    time_period: str,
+    climate_model: str,
+    scenario: str,
+    water_management: str,
+) -> Path:
+    return base / time_period / climate_model / scenario / water_management
 
 
 def default_config_path() -> Path:
