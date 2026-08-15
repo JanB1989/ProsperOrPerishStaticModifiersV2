@@ -1,0 +1,97 @@
+# GAEZ v5 Module V (RES05) crop codes → CADI USDA kcal per 100 g dry weight.
+# include: false matches CADI noncaloric / excluded groups (cash crops, fodder, fruit).
+# Finer Module V codes share the parent Module VI group's kcal (e.g. RCW and RCD → rice).
+#
+# Source: CADI technical report Table 1 (Komander, Mayoral, Mueller 2026).
+
+crops:
+  # Cereals
+  - {code: WHE, name: Wheat, kcal_per_100g: 377, include: true}
+  - {code: RCW, name: Wetland rice, kcal_per_100g: 413, include: true}
+  - {code: RCD, name: Dryland rice, kcal_per_100g: 413, include: true}
+  - {code: MZE, name: Maize, kcal_per_100g: 407, include: true}
+  - {code: MZS, name: Maize (variant), kcal_per_100g: 407, include: true}
+  - {code: SRG, name: Sorghum, kcal_per_100g: 375, include: true}
+  - {code: PML, name: Pearl millet, kcal_per_100g: 413, include: true}
+  - {code: FML, name: Foxtail millet, kcal_per_100g: 413, include: true}
+  - {code: FIML, name: Finger millet, kcal_per_100g: 413, include: true}
+  - {code: FONIO, name: Fonio, kcal_per_100g: 413, include: true}
+  - {code: TEF, name: Tef, kcal_per_100g: 413, include: true}
+  - {code: BRL, name: Barley, kcal_per_100g: 391, include: true}
+  - {code: OAT, name: Oat, kcal_per_100g: 404, include: true}
+  - {code: RYE, name: Rye, kcal_per_100g: 404, include: true}
+  - {code: BCK, name: Buckwheat, kcal_per_100g: 404, include: true}
+  - {code: TRI, name: Triticale, kcal_per_100g: 404, include: true}
+
+  # Roots and tubers
+  - {code: WPO, name: White potato, kcal_per_100g: 363, include: true}
+  - {code: SPO, name: Sweet potato, kcal_per_100g: 363, include: true}
+  - {code: CSV, name: Cassava, kcal_per_100g: 397, include: true}
+  - {code: YAM, name: Yam, kcal_per_100g: 388, include: true}
+  - {code: TANN, name: Tannia, kcal_per_100g: 388, include: true}
+  - {code: TAROD, name: Taro (dryland), kcal_per_100g: 388, include: true}
+  - {code: TAROW, name: Taro (wetland), kcal_per_100g: 388, include: true}
+
+  # Sugar crops
+  - {code: SUB, name: Sugar beet, kcal_per_100g: 387, include: true}
+  - {code: SUC, name: Sugarcane, kcal_per_100g: 387, include: true}
+
+  # Pulses
+  - {code: PHB, name: Phaseolus bean, kcal_per_100g: 393, include: true}
+  - {code: CHK, name: Chickpea, kcal_per_100g: 393, include: true}
+  - {code: COW, name: Cowpea, kcal_per_100g: 393, include: true}
+  - {code: PEA, name: Dry pea, kcal_per_100g: 393, include: true}
+  - {code: GRM, name: Gram, kcal_per_100g: 393, include: true}
+  - {code: PIG, name: Pigeonpea, kcal_per_100g: 393, include: true}
+
+  # Oilseeds
+  - {code: SOY, name: Soybean, kcal_per_100g: 488, include: true}
+  - {code: RSD, name: Rapeseed, kcal_per_100g: 810, include: true}
+  - {code: SFL, name: Sunflower seed, kcal_per_100g: 613, include: true}
+  - {code: GRD, name: Groundnut, kcal_per_100g: 618, include: true}
+  - {code: SES, name: Sesame seed, kcal_per_100g: 601, include: true}
+  - {code: OLP, name: Oil palm fruit, kcal_per_100g: 810, include: true}
+  - {code: OLV, name: Olive, kcal_per_100g: 810, include: true}
+  - {code: FLX, name: Flax, kcal_per_100g: 810, include: true}
+  - {code: CON, name: Coconut, kcal_per_100g: 668, include: true}
+
+  # Other food crops
+  - {code: BAN, name: Banana and plantain, kcal_per_100g: 394, include: true}
+  - {code: CAB, name: Cabbage, kcal_per_100g: 365, include: true}
+  - {code: CAR, name: Carrot, kcal_per_100g: 365, include: true}
+  - {code: ONI, name: Onion, kcal_per_100g: 365, include: true}
+  - {code: OKRA, name: Okra, kcal_per_100g: 365, include: true}
+  - {code: TOM, name: Tomato, kcal_per_100g: 415, include: true}
+
+  # CADI noncaloric / excluded
+  - {code: ALF, name: Alfalfa, kcal_per_100g: 0, include: false}
+  - {code: NAP, name: Napier grass, kcal_per_100g: 0, include: false}
+  - {code: RCG, name: Reed canary grass, kcal_per_100g: 0, include: false}
+  - {code: PST, name: Pasture, kcal_per_100g: 0, include: false}
+  - {code: BSG, name: Biomass sorghum, kcal_per_100g: 0, include: false}
+  - {code: SWG, name: Switchgrass, kcal_per_100g: 0, include: false}
+  - {code: MIS, name: Miscanthus, kcal_per_100g: 0, include: false}
+  - {code: JTR, name: Jatropha, kcal_per_100g: 0, include: false}
+  - {code: EC2, name: Energy crop (EC2), kcal_per_100g: 0, include: false}
+  - {code: EC3, name: Energy crop (EC3), kcal_per_100g: 0, include: false}
+  - {code: ECN, name: Energy crop (ECN), kcal_per_100g: 0, include: false}
+  - {code: COC, name: Cocoa, kcal_per_100g: 0, include: false}
+  - {code: COF, name: Coffee, kcal_per_100g: 0, include: false}
+  - {code: TEA, name: Tea, kcal_per_100g: 0, include: false}
+  - {code: COT, name: Seed cotton, kcal_per_100g: 0, include: false}
+  - {code: TOB, name: Tobacco, kcal_per_100g: 0, include: false}
+  - {code: RUB, name: Para rubber, kcal_per_100g: 0, include: false}
+  - {code: CST, name: Castor, kcal_per_100g: 0, include: false}
+  - {code: CIT, name: Citrus, kcal_per_100g: 0, include: false}
+  - {code: CSH, name: Cashew, kcal_per_100g: 0, include: false}
+  - {code: MNG, name: Mango, kcal_per_100g: 0, include: false}
+  - {code: AVOC, name: Avocado, kcal_per_100g: 0, include: false}
+  - {code: AVOST, name: Avocado (subtype), kcal_per_100g: 0, include: false}
+  - {code: AVOTH, name: Avocado (subtype), kcal_per_100g: 0, include: false}
+  - {code: AVOTL, name: Avocado (subtype), kcal_per_100g: 0, include: false}
+  - {code: WMEL, name: Watermelon, kcal_per_100g: 0, include: false}
+  - {code: BCH, name: BCH, kcal_per_100g: 0, include: false}
+  - {code: CAM, name: CAM, kcal_per_100g: 0, include: false}
+  - {code: CRT, name: CRT, kcal_per_100g: 0, include: false}
+  - {code: MCA, name: MCA, kcal_per_100g: 0, include: false}
+  - {code: SOL, name: SOL, kcal_per_100g: 0, include: false}

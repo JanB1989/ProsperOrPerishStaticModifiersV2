@@ -6,12 +6,21 @@ readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
     "httpx>=0.28",
+    "numpy>=2",
     "pyyaml>=6",
+    "rasterio>=1.4",
     "tqdm>=4",
 ]
 
 [project.scripts]
 setup-gaez = "popsm.cli:main"
+compute-pfy = "popsm.cli:main_pfy"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
 
 [build-system]
 requires = ["hatchling"]

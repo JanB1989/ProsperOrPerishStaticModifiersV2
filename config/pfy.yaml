@@ -1,0 +1,23 @@
+# People Fed Yearly Attainable (calorie-optimal crop per cell).
+# Yields come from GAEZ v5 RES05-YCX (kg/ha on current cropland).
+# This is not CADI's harvested-area mix: each cell keeps max_c(yield_c × kcal/kg_c).
+
+gaez_root: data/input_data/gaez
+output_dir: data/output_data/pfy_attainable
+crops: config/crops.yaml
+
+time_period: HP0120          # 2001–2020
+climate_model: AGERA5
+scenario: HIST
+
+# GAEZ water × input: LRLM, HRLM, LILM, HILM.
+# Low-input rain-fed is the default; some crops have no LRLM layer and are skipped
+# unless fallback_water_management is set (e.g. HRLM).
+water_management: LRLM
+fallback_water_management: null
+
+kcal_per_person_per_day: 2000
+min_cropland_share: 0
+
+# 30 arc-second cropland share of the grid cell; resampled onto the 5' yield grid.
+cropland_raster: DATA/GAEZ-V5/MAPSET/LR-LCC/GAEZ-V5.LR-LCC.LC02.tif

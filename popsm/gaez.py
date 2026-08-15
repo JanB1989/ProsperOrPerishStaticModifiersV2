@@ -303,6 +303,35 @@ def _listing_prefix(dataset: Dataset) -> str:
     return prefix + ".".join(stem) + "."
 
 
+@dataclass(frozen=True)
+class Res05Name:
+    variable: str
+    time_period: str
+    climate_model: str
+    scenario: str
+    crop: str
+    water_management: str
+
+
+def parse_res05_filename(filename: str) -> Res05Name | None:
+    parts = Path(filename).name.split(".")
+    if not _looks_like_res05(parts):
+        return None
+    return Res05Name(
+        variable=parts[1],
+        time_period=parts[2],
+        climate_model=parts[3],
+        scenario=parts[4],
+        crop=parts[5].upper(),
+        water_management=parts[6].upper(),
+    )
+
+
+def resolve_path(repo_root: Path, value: str) -> Path:
+    path = Path(value)
+    return path if path.is_absolute() else repo_root / path
+
+
 def _looks_like_res05(parts: list[str]) -> bool:
     return len(parts) >= 8 and parts[1].startswith("RES05-")
 
@@ -320,9 +349,7 @@ def _allowed_match(actual: dict[str, str], allowed: dict[str, set[str]]) -> bool
     return True
 
 
-def _resolve_path(repo_root: Path, value: str) -> Path:
-    path = Path(value)
-    return path if path.is_absolute() else repo_root / path
+_resolve_path = resolve_path
 
 
 def _format_bytes(size: int) -> str:
