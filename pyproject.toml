@@ -15,6 +15,7 @@ dependencies = [
 [project.scripts]
 setup-gaez = "popsm.cli:main"
 compute-pfy = "popsm.cli:main_pfy"
+map-to-eu5 = "popsm.cli:main_eu5_map"
 
 [dependency-groups]
 dev = ["pytest>=8"]

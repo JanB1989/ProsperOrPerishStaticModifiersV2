@@ -1,0 +1,20 @@
+# Warp geographic rasters onto the EU5 locations.png grid for QGIS.
+# Coefficients are the Constructor land-contract cylindrical calibration:
+# lon = a + b * (x - x_mean) / x_scale
+# lat = c0 + c1*ys + c2*ys^2 + c3*ys^3,  ys = (y - y_mean) / y_scale
+
+vanilla_root: "C:\\Games\\steamapps\\common\\Europa Universalis V"
+locations_png: game/in_game/map_data/locations.png
+output_dir: data/output_data/eu5_map
+scale: 1.0
+
+transform:
+  model: separable_cylindrical_lon_linear_lat_cubic_huber_v1
+  calibration_source_sha256: 788ec8aac4a33ff9cec4bdc79fb465c28deb1f344f9cc5fad0dd6e4757dded52
+  lon_coefficients: [50.89332231474497, 56.42570990310341]
+  lat_coefficients: [21.73660253038201, -22.24162279574547, -0.7427315392085261, 0.2549860773789665]
+  x_mean: 10006.981739540774
+  x_scale: 2569.2676535359483
+  y_mean: 3634.3108362695416
+  y_scale: 1265.069335800344
+  robust_tuning_constant: 1.345

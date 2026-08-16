@@ -1,0 +1,604 @@
+from __future__ import annotations
+
+import json
+import shutil
+import xml.etree.ElementTree as ET
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any, Iterable, Literal
+
+import numpy as np
+import rasterio
+import yaml
+from rasterio.crs import CRS
+from rasterio.enums import Resampling
+from rasterio.transform import Affine, rowcol
+from rasterio.warp import transform as transform_crs
+from tqdm import tqdm
+
+from popsm.gaez import repo_root, resolve_path
+from popsm.paths import resolve_host_path
+
+CYLINDRICAL_MODEL_ID = "separable_cylindrical_lon_linear_lat_cubic_huber_v1"
+EU5_MAP_CRS = CRS.from_wkt('LOCAL_CS["EU5 map pixels",UNIT["metre",1]]')
+BASEMAP_NAME = "locations.tif"
+LAYERS_DIRNAME = "layers"
+PROJECT_NAME = "eu5_map.qgs"
+CHUNK_ROWS = 64
+INTEGER_KINDS = {"b", "i", "u"}
+
+ResamplingName = Literal["nearest", "bilinear"]
+
+
+@dataclass(frozen=True)
+class Eu5CylindricalTransform:
+    """Separable EU5 map projection: longitude from x, cubic latitude from y."""
+
+    lon_coefficients: tuple[float, float]
+    lat_coefficients: tuple[float, float, float, float]
+    x_mean: float
+    y_mean: float
+    x_scale: float
+    y_scale: float
+    calibration_source_sha256: str
+    robust_tuning_constant: float = 1.345
+
+    @property
+    def model_id(self) -> str:
+        return CYLINDRICAL_MODEL_ID
+
+    def scaled(self, scale: float) -> Eu5CylindricalTransform:
+        if scale <= 0:
+            raise ValueError(f"scale must be positive, got {scale}")
+        if scale == 1.0:
+            return self
+        return Eu5CylindricalTransform(
+            lon_coefficients=self.lon_coefficients,
+            lat_coefficients=self.lat_coefficients,
+            x_mean=self.x_mean * scale,
+            y_mean=self.y_mean * scale,
+            x_scale=self.x_scale * scale,
+            y_scale=self.y_scale * scale,
+            calibration_source_sha256=self.calibration_source_sha256,
+            robust_tuning_constant=self.robust_tuning_constant,
+        )
+
+    def lon_from_x(self, x: np.ndarray) -> np.ndarray:
+        xs = (np.asarray(x, dtype=np.float64) - self.x_mean) / self.x_scale
+        lon = self.lon_coefficients[0] + self.lon_coefficients[1] * xs
+        return ((lon + 180.0) % 360.0) - 180.0
+
+    def lat_from_y(self, y: np.ndarray) -> np.ndarray:
+        ys = (np.asarray(y, dtype=np.float64) - self.y_mean) / self.y_scale
+        lat = (
+            self.lat_coefficients[0]
+            + self.lat_coefficients[1] * ys
+            + self.lat_coefficients[2] * ys**2
+            + self.lat_coefficients[3] * ys**3
+        )
+        return np.clip(lat, -90.0, 90.0)
+
+    def predict(self, x: np.ndarray, y: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+        return self.lon_from_x(x), self.lat_from_y(y)
+
+    @classmethod
+    def from_mapping(cls, raw: dict[str, Any]) -> Eu5CylindricalTransform:
+        lon = tuple(float(value) for value in raw["lon_coefficients"])
+        lat = tuple(float(value) for value in raw["lat_coefficients"])
+        if len(lon) != 2 or len(lat) != 4:
+            raise ValueError("cylindrical transform requires 2 longitude and 4 latitude coefficients")
+        source_hash = str(raw.get("calibration_source_sha256", ""))
+        if len(source_hash) != 64:
+            raise ValueError("cylindrical transform requires a calibration source SHA-256")
+        model = str(raw.get("model", CYLINDRICAL_MODEL_ID))
+        if model != CYLINDRICAL_MODEL_ID:
+            raise ValueError(f"unsupported transform model: {model}")
+        return cls(
+            lon_coefficients=(lon[0], lon[1]),
+            lat_coefficients=(lat[0], lat[1], lat[2], lat[3]),
+            x_mean=float(raw["x_mean"]),
+            y_mean=float(raw["y_mean"]),
+            x_scale=float(raw["x_scale"]),
+            y_scale=float(raw["y_scale"]),
+            calibration_source_sha256=source_hash,
+            robust_tuning_constant=float(raw.get("robust_tuning_constant", 1.345)),
+        )
+
+
+@dataclass
+class Eu5MapConfig:
+    vanilla_root: Path
+    locations_png: Path
+    output_dir: Path
+    scale: float
+    transform: Eu5CylindricalTransform
+
+    @classmethod
+    def load(cls, path: Path, root: Path) -> Eu5MapConfig:
+        raw = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+        vanilla_root = resolve_host_path(raw["vanilla_root"], base=root)
+        locations = raw.get("locations_png", "game/in_game/map_data/locations.png")
+        locations_png = resolve_host_path(locations, base=vanilla_root)
+        return cls(
+            vanilla_root=vanilla_root,
+            locations_png=locations_png,
+            output_dir=resolve_path(root, raw.get("output_dir", "data/output_data/eu5_map")),
+            scale=float(raw.get("scale", 1.0)),
+            transform=Eu5CylindricalTransform.from_mapping(raw["transform"]),
+        )
+
+    def pixel_transform(self) -> Eu5CylindricalTransform:
+        return self.transform.scaled(self.scale)
+
+
+def default_config_path(root: Path | None = None) -> Path:
+    return (root or repo_root()) / "config" / "eu5_map.yaml"
+
+
+def map_affine(height: int) -> Affine:
+    """North-up affine: row 0 (image top) is the north edge of the map."""
+
+    return Affine(1.0, 0.0, 0.0, 0.0, -1.0, float(height))
+
+
+def write_basemap(
+    locations_png: Path,
+    output_path: Path,
+    *,
+    scale: float = 1.0,
+    force: bool = False,
+) -> Path:
+    """Copy locations.png onto the EU5 pixel CRS so QGIS can stack warped rasters."""
+
+    if output_path.exists() and not force:
+        return output_path
+    if not locations_png.exists():
+        raise FileNotFoundError(f"EU5 locations.png not found: {locations_png}")
+
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    with rasterio.open(locations_png) as src:
+        width = max(1, int(round(src.width * scale)))
+        height = max(1, int(round(src.height * scale)))
+        profile = _map_profile(
+            width=width,
+            height=height,
+            count=src.count,
+            dtype=src.dtypes[0],
+            nodata=src.nodata,
+            photometric="RGB" if src.count >= 3 else None,
+        )
+        if scale == 1.0:
+            data = src.read()
+        else:
+            data = src.read(
+                out_shape=(src.count, height, width),
+                resampling=Resampling.nearest,
+            )
+        with rasterio.open(output_path, "w", **profile) as dest:
+            dest.write(data)
+            dest.update_tags(source=str(locations_png), scale=str(scale))
+    return output_path
+
+
+def warp_raster(
+    source_path: Path,
+    output_path: Path,
+    *,
+    transform: Eu5CylindricalTransform,
+    width: int,
+    height: int,
+    resampling: ResamplingName | None = None,
+    force: bool = False,
+) -> Path:
+    """Resample a geographic raster onto the EU5 map pixel grid."""
+
+    if output_path.exists() and not force:
+        return output_path
+    if not source_path.exists():
+        raise FileNotFoundError(f"raster not found: {source_path}")
+
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    with rasterio.open(source_path) as src:
+        method = resampling or _default_resampling(src)
+        dest_dtype = np.dtype(src.dtypes[0])
+        nodata = src.nodata
+        if nodata is None and dest_dtype.kind == "f":
+            nodata = np.nan
+        dest = np.full(
+            (src.count, height, width),
+            _fill_value(nodata, dest_dtype),
+            dtype=dest_dtype,
+        )
+        lon_x = transform.lon_from_x(np.arange(width, dtype=np.float64) + 0.5)
+        lat_y = transform.lat_from_y(np.arange(height, dtype=np.float64) + 0.5)
+        for band_index in range(src.count):
+            band = src.read(band_index + 1)
+            _warp_band(
+                band,
+                dest[band_index],
+                src_transform=src.transform,
+                src_crs=src.crs,
+                lon_x=lon_x,
+                lat_y=lat_y,
+                nodata=src.nodata,
+                resampling=method,
+            )
+        profile = _map_profile(
+            width=width,
+            height=height,
+            count=src.count,
+            dtype=dest_dtype.name,
+            nodata=nodata if dest_dtype.kind != "f" or (nodata is not None and np.isfinite(nodata)) else None,
+        )
+        with rasterio.open(output_path, "w", **profile) as out:
+            out.write(dest)
+            for index in range(src.count):
+                description = src.descriptions[index]
+                if description:
+                    out.set_band_description(index + 1, description)
+            out.update_tags(
+                source=str(source_path),
+                eu5_transform=transform.model_id,
+                resampling=method,
+            )
+    qml_src = source_path.with_suffix(".qml")
+    if qml_src.exists():
+        shutil.copy2(qml_src, output_path.with_suffix(".qml"))
+    return output_path
+
+
+def write_qgis_project(
+    output_dir: Path,
+    *,
+    width: int,
+    height: int,
+    layer_paths: Iterable[Path] | None = None,
+) -> Path:
+    """Write a QGIS project that stacks the EU5 basemap and warped layers."""
+
+    basemap = output_dir / BASEMAP_NAME
+    layers_dir = output_dir / LAYERS_DIRNAME
+    if layer_paths is None:
+        layer_paths = sorted(layers_dir.glob("*.tif")) if layers_dir.is_dir() else []
+    layer_paths = [Path(path) for path in layer_paths]
+
+    qgis = ET.Element(
+        "qgis",
+        {"version": "3.34.0", "projectname": "EU5 map"},
+    )
+    ET.SubElement(qgis, "title").text = "EU5 map"
+    project_crs = ET.SubElement(qgis, "projectCrs")
+    project_crs.append(_spatialrefsys())
+
+    map_layers = ET.SubElement(qgis, "projectlayers")
+    tree = ET.SubElement(qgis, "layer-tree-group")
+    order = ET.SubElement(qgis, "layerorder")
+    canvas = ET.SubElement(qgis, "mapcanvas", {"name": "theMapCanvas"})
+    ET.SubElement(canvas, "units").text = "meters"
+    extent = ET.SubElement(canvas, "extent")
+    ET.SubElement(extent, "xmin").text = "0"
+    ET.SubElement(extent, "ymin").text = "0"
+    ET.SubElement(extent, "xmax").text = str(width)
+    ET.SubElement(extent, "ymax").text = str(height)
+
+    entries: list[tuple[str, Path]] = [(path.stem, path) for path in layer_paths]
+    if basemap.exists():
+        entries.append(("EU5 locations", basemap))
+
+    for index, (name, path) in enumerate(entries):
+        layer_id = f"{_xml_id(name)}_{index}"
+        relative = _project_relative(output_dir, path)
+        layer = ET.SubElement(
+            map_layers,
+            "maplayer",
+            {"type": "raster", "hasScaleBasedVisibilityFlag": "0"},
+        )
+        ET.SubElement(layer, "id").text = layer_id
+        ET.SubElement(layer, "datasource").text = relative
+        ET.SubElement(layer, "layername").text = name
+        srs = ET.SubElement(layer, "srs")
+        srs.append(_spatialrefsys())
+        ET.SubElement(layer, "provider").text = "gdal"
+        ET.SubElement(
+            tree,
+            "layer-tree-layer",
+            {
+                "id": layer_id,
+                "name": name,
+                "source": relative,
+                "providerKey": "gdal",
+                "checked": "Qt::Checked",
+                "expanded": "0",
+            },
+        )
+        ET.SubElement(order, "layer", {"id": layer_id})
+
+    project_path = output_dir / PROJECT_NAME
+    payload = (
+        "<!DOCTYPE qgis PUBLIC 'http://mrcc.com/qgis.dtd' 'SYSTEM'>\n"
+        + ET.tostring(qgis, encoding="unicode")
+        + "\n"
+    )
+    project_path.write_text(payload, encoding="utf-8")
+    return project_path
+
+
+def write_map_meta(
+    output_dir: Path,
+    *,
+    width: int,
+    height: int,
+    scale: float,
+    transform: Eu5CylindricalTransform,
+    locations_png: Path,
+) -> Path:
+    payload = {
+        "crs": "EU5 map pixels",
+        "width": width,
+        "height": height,
+        "scale": scale,
+        "locations_png": str(locations_png),
+        "transform_model": transform.model_id,
+        "calibration_source_sha256": transform.calibration_source_sha256,
+    }
+    path = output_dir / "map_meta.json"
+    path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    return path
+
+
+def layer_output_path(source_path: Path, output_dir: Path, *, root: Path | None = None) -> Path:
+    root = root or repo_root()
+    try:
+        relative = source_path.resolve().relative_to(root.resolve())
+        stem = "__".join(relative.with_suffix("").parts)
+    except ValueError:
+        stem = f"{source_path.parent.name}__{source_path.stem}"
+    return output_dir / LAYERS_DIRNAME / f"{stem}.tif"
+
+
+def collect_pfy_rasters(root: Path | None = None) -> list[Path]:
+    from popsm.pfy import PfyConfig, default_config_path as pfy_config_path
+
+    root = root or repo_root()
+    config_path = pfy_config_path()
+    if not config_path.exists():
+        return []
+    paths: list[Path] = []
+    for config in PfyConfig.load(config_path, root):
+        if not config.output_dir.is_dir():
+            continue
+        paths.extend(sorted(config.output_dir.glob("*.tif")))
+    return paths
+
+
+def map_size(locations_png: Path, scale: float) -> tuple[int, int]:
+    with rasterio.open(locations_png) as src:
+        width = max(1, int(round(src.width * scale)))
+        height = max(1, int(round(src.height * scale)))
+    return width, height
+
+
+def run(
+    config: Eu5MapConfig,
+    rasters: Iterable[Path],
+    *,
+    write_base: bool = True,
+    write_project: bool = True,
+    force: bool = False,
+    dry_run: bool = False,
+) -> dict[str, Any]:
+    if not config.locations_png.exists():
+        raise SystemExit(f"EU5 locations.png not found: {config.locations_png}")
+    width, height = map_size(config.locations_png, config.scale)
+    transform = config.pixel_transform()
+    config.output_dir.mkdir(parents=True, exist_ok=True)
+    basemap_path = config.output_dir / BASEMAP_NAME
+    written: list[str] = []
+    planned: list[str] = []
+
+    if write_base:
+        planned.append(str(basemap_path))
+        if not dry_run:
+            write_basemap(
+                config.locations_png,
+                basemap_path,
+                scale=config.scale,
+                force=force,
+            )
+            written.append(str(basemap_path))
+
+    for source in rasters:
+        dest = layer_output_path(source, config.output_dir)
+        planned.append(str(dest))
+        if dry_run:
+            continue
+        warp_raster(
+            source,
+            dest,
+            transform=transform,
+            width=width,
+            height=height,
+            force=force,
+        )
+        written.append(str(dest))
+
+    project_path = config.output_dir / PROJECT_NAME
+    if write_project:
+        planned.append(str(project_path))
+        if not dry_run:
+            write_map_meta(
+                config.output_dir,
+                width=width,
+                height=height,
+                scale=config.scale,
+                transform=transform,
+                locations_png=config.locations_png,
+            )
+            write_qgis_project(
+                config.output_dir,
+                width=width,
+                height=height,
+            )
+            written.append(str(project_path))
+
+    return {
+        "width": width,
+        "height": height,
+        "scale": config.scale,
+        "output_dir": str(config.output_dir),
+        "planned": planned,
+        "written": written,
+        "dry_run": dry_run,
+    }
+
+
+def _warp_band(
+    band: np.ndarray,
+    dest: np.ndarray,
+    *,
+    src_transform: Affine,
+    src_crs: CRS | None,
+    lon_x: np.ndarray,
+    lat_y: np.ndarray,
+    nodata: Any,
+    resampling: ResamplingName,
+) -> None:
+    height, width = dest.shape
+    work = band.astype(np.float64, copy=False)
+    if nodata is not None and not (isinstance(nodata, float) and np.isnan(nodata)):
+        work = np.where(band == nodata, np.nan, work)
+    for y0 in tqdm(
+        range(0, height, CHUNK_ROWS),
+        desc="warp",
+        leave=False,
+        disable=height <= CHUNK_ROWS,
+    ):
+        y1 = min(height, y0 + CHUNK_ROWS)
+        chunk_h = y1 - y0
+        lon = np.broadcast_to(lon_x, (chunk_h, width))
+        lat = np.broadcast_to(lat_y[y0:y1, None], (chunk_h, width))
+        xs = lon.reshape(-1)
+        ys = lat.reshape(-1)
+        if src_crs is not None and src_crs.to_epsg() not in {4326, None}:
+            xs, ys = transform_crs("EPSG:4326", src_crs, xs, ys)
+        rows, cols = rowcol(src_transform, xs, ys, op=lambda value: value)
+        rows = np.asarray(rows, dtype=np.float64).reshape(chunk_h, width)
+        cols = np.asarray(cols, dtype=np.float64).reshape(chunk_h, width)
+        sampled = _resample(work, rows, cols, resampling)
+        if dest.dtype.kind in INTEGER_KINDS:
+            fill = 0 if nodata is None else dest.dtype.type(nodata)
+            rounded = np.rint(sampled)
+            dest[y0:y1] = np.where(np.isfinite(sampled), rounded, fill).astype(dest.dtype)
+        else:
+            dest[y0:y1] = sampled.astype(dest.dtype, copy=False)
+
+
+def _resample(
+    band: np.ndarray,
+    rows: np.ndarray,
+    cols: np.ndarray,
+    resampling: ResamplingName,
+) -> np.ndarray:
+    height, width = band.shape
+    if resampling == "nearest":
+        rr = np.floor(rows).astype(np.int64)
+        cc = np.floor(cols).astype(np.int64)
+        valid = (rr >= 0) & (rr < height) & (cc >= 0) & (cc < width)
+        out = np.full(rows.shape, np.nan, dtype=np.float64)
+        out[valid] = band[rr[valid], cc[valid]]
+        return out
+
+    r0 = np.floor(rows - 0.5).astype(np.int64)
+    c0 = np.floor(cols - 0.5).astype(np.int64)
+    r1 = r0 + 1
+    c1 = c0 + 1
+    dr = (rows - 0.5) - r0
+    dc = (cols - 0.5) - c0
+    valid = (r0 >= 0) & (c0 >= 0) & (r1 < height) & (c1 < width)
+    out = np.full(rows.shape, np.nan, dtype=np.float64)
+    if not np.any(valid):
+        return out
+    v00 = band[r0[valid], c0[valid]]
+    v01 = band[r0[valid], c1[valid]]
+    v10 = band[r1[valid], c0[valid]]
+    v11 = band[r1[valid], c1[valid]]
+    wr = dr[valid]
+    wc = dc[valid]
+    out[valid] = (
+        v00 * (1.0 - wr) * (1.0 - wc)
+        + v01 * (1.0 - wr) * wc
+        + v10 * wr * (1.0 - wc)
+        + v11 * wr * wc
+    )
+    return out
+
+
+def _default_resampling(src: rasterio.DatasetReader) -> ResamplingName:
+    if np.dtype(src.dtypes[0]).kind in INTEGER_KINDS:
+        return "nearest"
+    return "bilinear"
+
+
+def _fill_value(nodata: Any, dtype: np.dtype) -> Any:
+    if nodata is not None:
+        try:
+            return dtype.type(nodata)
+        except (OverflowError, ValueError):
+            pass
+    if dtype.kind == "f":
+        return np.nan
+    return 0
+
+
+def _map_profile(
+    *,
+    width: int,
+    height: int,
+    count: int,
+    dtype: str | np.dtype,
+    nodata: Any,
+    photometric: str | None = None,
+) -> dict[str, Any]:
+    profile: dict[str, Any] = {
+        "driver": "GTiff",
+        "width": width,
+        "height": height,
+        "count": count,
+        "dtype": dtype,
+        "crs": EU5_MAP_CRS,
+        "transform": map_affine(height),
+        "nodata": nodata,
+        "compress": "lzw",
+        "tiled": True,
+        "blockxsize": 256,
+        "blockysize": 256,
+    }
+    if photometric:
+        profile["photometric"] = photometric
+    return profile
+
+
+def _spatialrefsys() -> ET.Element:
+    srs = ET.Element("spatialrefsys", {"nativeFormat": "Wkt"})
+    ET.SubElement(srs, "wkt").text = EU5_MAP_CRS.to_wkt()
+    ET.SubElement(srs, "proj4").text = ""
+    ET.SubElement(srs, "srsid").text = "0"
+    ET.SubElement(srs, "srid").text = "0"
+    ET.SubElement(srs, "authid").text = ""
+    ET.SubElement(srs, "description").text = "EU5 map pixels"
+    ET.SubElement(srs, "projectionacronym").text = ""
+    ET.SubElement(srs, "ellipsoidacronym").text = ""
+    ET.SubElement(srs, "geographicflag").text = "false"
+    return srs
+
+
+def _project_relative(output_dir: Path, path: Path) -> str:
+    try:
+        return "./" + path.resolve().relative_to(output_dir.resolve()).as_posix()
+    except ValueError:
+        return path.resolve().as_posix()
+
+
+def _xml_id(name: str) -> str:
+    cleaned = "".join(ch if ch.isalnum() else "_" for ch in name)
+    return cleaned.strip("_") or "layer"

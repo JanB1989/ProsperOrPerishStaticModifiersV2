@@ -1,10 +1,11 @@
-﻿from __future__ import annotations
+from __future__ import annotations
 
 import argparse
 from pathlib import Path
 
 import httpx
 
+from popsm.eu5_map import Eu5MapConfig, collect_pfy_rasters, default_config_path as eu5_map_config_path, run as run_eu5_map
 from popsm.gaez import GaezConfig, download_objects, repo_root, resolve_objects
 from popsm.pfy import PfyConfig, default_config_path, run
 
@@ -116,6 +117,105 @@ def main_pfy(argv: list[str] | None = None) -> None:
         crops_path = root / crops_path
     for config in PfyConfig.load(config_path, root, crops_path=crops_path):
         run(config, dry_run=args.dry_run)
+
+
+def build_eu5_map_parser() -> argparse.ArgumentParser:
+    return argparse.ArgumentParser(
+        prog="map-to-eu5",
+        description=(
+            "Warp geographic GeoTIFFs onto the EU5 locations.png grid and write "
+            "a QGIS project that overlays them on the game map."
+        ),
+    )
+
+
+def main_eu5_map(argv: list[str] | None = None) -> None:
+    parser = build_eu5_map_parser()
+    parser.add_argument(
+        "rasters",
+        nargs="*",
+        type=Path,
+        help="GeoTIFFs or folders of GeoTIFFs to warp onto the EU5 map",
+    )
+    parser.add_argument(
+        "--config",
+        type=Path,
+        default=None,
+        help="YAML config path (default: config/eu5_map.yaml next to pyproject.toml)",
+    )
+    parser.add_argument(
+        "--scale",
+        type=float,
+        default=None,
+        help="Downscale the map grid (1.0 = native locations.png pixels)",
+    )
+    parser.add_argument(
+        "--pfy",
+        action="store_true",
+        help="Also warp People Fed Yearly rasters from config/pfy.yaml",
+    )
+    parser.add_argument(
+        "--no-basemap",
+        action="store_true",
+        help="Skip writing the georeferenced locations.png GeoTIFF",
+    )
+    parser.add_argument(
+        "--no-project",
+        action="store_true",
+        help="Skip writing the QGIS .qgs project",
+    )
+    parser.add_argument(
+        "--force",
+        action="store_true",
+        help="Overwrite existing warped rasters and the basemap",
+    )
+    parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="List planned outputs without writing",
+    )
+    args = parser.parse_args(argv)
+
+    root = repo_root()
+    config_path = args.config or eu5_map_config_path(root)
+    if not config_path.exists():
+        raise SystemExit(f"Config not found: {config_path}")
+    config = Eu5MapConfig.load(config_path, root)
+    if args.scale is not None:
+        config.scale = args.scale
+
+    rasters: list[Path] = []
+    for item in args.rasters:
+        path = item if item.is_absolute() else root / item
+        if path.is_dir():
+            rasters.extend(sorted(path.glob("*.tif")))
+        else:
+            rasters.append(path)
+    if args.pfy:
+        rasters.extend(collect_pfy_rasters(root))
+    seen: set[Path] = set()
+    unique: list[Path] = []
+    for path in rasters:
+        resolved = path.resolve()
+        if resolved in seen:
+            continue
+        seen.add(resolved)
+        unique.append(path)
+
+    result = run_eu5_map(
+        config,
+        unique,
+        write_base=not args.no_basemap,
+        write_project=not args.no_project,
+        force=args.force,
+        dry_run=args.dry_run,
+    )
+    print(
+        f"EU5 map {result['width']}x{result['height']}  scale={result['scale']}  "
+        f"output={result['output_dir']}"
+    )
+    for path in result["planned"]:
+        print(f"  {path}")
 
 
 if __name__ == "__main__":
