@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import json
 import shutil
@@ -435,12 +435,10 @@ def collect_pfy_rasters(root: Path | None = None) -> list[Path]:
     config_path = pfy_config_path()
     if not config_path.exists():
         return []
-    paths: list[Path] = []
-    for config in PfyConfig.load(config_path, root):
-        if not config.output_dir.is_dir():
-            continue
-        paths.extend(sorted(config.output_dir.glob("*.tif")))
-    return paths
+    config = PfyConfig.load(config_path, root)
+    if not config.output_dir.is_dir():
+        return []
+    return sorted(config.output_dir.glob("*.tif"))
 
 
 def map_size(locations_png: Path, scale: float) -> tuple[int, int]:
@@ -512,10 +510,12 @@ def location_mean_from_georaster(
     transform: Eu5CylindricalTransform,
     *,
     ownable_ids: np.ndarray,
+    statistic: str = "mean",
 ) -> np.ndarray:
-    """Mean of geographic cells whose centres fall in each ownable location.
+    """Aggregate geographic cells whose centres fall in each ownable location.
 
-    Ownable locations with no samples are 0. All other PNG colors stay nodata.
+    statistic is ``mean`` or ``sum``. Ownable locations with no samples are 0.
+    All other PNG colors stay nodata.
     """
 
     if not source_path.exists():
@@ -566,9 +566,15 @@ def location_mean_from_georaster(
         return _paint_location_means(ids, ownable_ids=ownable_ids)
     unique, inverse = np.unique(loc, return_inverse=True)
     sums = np.bincount(inverse, weights=vals)
-    counts = np.bincount(inverse)
-    means = (sums / counts).astype(np.float32)
-    return _paint_location_means(ids, unique, means, ownable_ids=ownable_ids)
+    how = str(statistic).strip().lower()
+    if how == "sum":
+        values = sums.astype(np.float32)
+    elif how == "mean":
+        counts = np.bincount(inverse)
+        values = (sums / counts).astype(np.float32)
+    else:
+        raise ValueError(f"unknown location statistic {statistic!r}")
+    return _paint_location_means(ids, unique, values, ownable_ids=ownable_ids)
 
 
 def _paint_location_means(

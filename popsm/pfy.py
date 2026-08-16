@@ -17,6 +17,16 @@ from tqdm import tqdm
 
 from popsm.gaez import parse_res05_filename, repo_root, resolve_path
 
+STEP_KINDS = frozenset({"location_mean"})
+STATISTICS = frozenset({"mean", "sum"})
+PFY_POPULATION_STEM = "pfy_cell"
+PFY_RASTER_STEMS = (
+    "max_kcal_ha",
+    "pfy_per_ha",
+    PFY_POPULATION_STEM,
+    "argmax_crop",
+)
+
 EARTH_RADIUS_M = 6_371_008.8
 KCAL_PER_KG_FROM_100G = 10.0
 DAYS_PER_YEAR = 365
@@ -62,6 +72,16 @@ CROP_PALETTE: tuple[tuple[int, int, int], ...] = (
 
 
 @dataclass(frozen=True)
+class PipelineStep:
+    kind: str
+    input: str
+    output: str
+    statistic: str = "mean"
+    unit: str = ""
+    title: str = ""
+
+
+@dataclass(frozen=True)
 class CropSpec:
     code: str
     name: str
@@ -82,12 +102,13 @@ class PfyConfig:
     time_period: str
     climate_model: str
     scenario: str
-    water_management: str
+    water_management: tuple[str, ...]
     fallback_water_management: str | None
     kcal_per_person_per_day: float
     min_cropland_share: float
     cropland_raster: Path
     crops: list[CropSpec]
+    steps: tuple[PipelineStep, ...] = ()
 
     @classmethod
     def load(
@@ -96,53 +117,36 @@ class PfyConfig:
         root: Path,
         *,
         crops_path: Path | None = None,
-    ) -> list[PfyConfig]:
+    ) -> PfyConfig:
         raw = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
         crops_file = crops_path or resolve_path(root, raw.get("crops", "config/crops.yaml"))
-        time_period = str(raw.get("time_period", "HP0120"))
-        climate_model = str(raw.get("climate_model", "AGERA5"))
-        scenario = str(raw.get("scenario", "HIST"))
-        waters = water_management_list(raw.get("water_management", "LRLM"))
         gaez_root = resolve_path(root, raw.get("gaez_root", "data/input_data/gaez"))
-        output_base = resolve_path(
-            root,
-            raw.get(
-                "output_dir",
-                "data/output_data/people_fed_yearly/attainable/calorie_optimal",
+        return cls(
+            gaez_root=gaez_root,
+            output_dir=resolve_path(
+                root,
+                raw.get("output_dir", "data/output_data/people_fed_yearly"),
             ),
-        )
-        fallback = _optional_upper(raw.get("fallback_water_management"))
-        cropland = resolve_path(
-            gaez_root,
-            raw.get(
-                "cropland_raster",
-                "DATA/GAEZ-V5/MAPSET/LR-LCC/GAEZ-V5.LR-LCC.LC02.tif",
+            crops_path=crops_file,
+            time_period=str(raw.get("time_period", "HP0120")),
+            climate_model=str(raw.get("climate_model", "AGERA5")),
+            scenario=str(raw.get("scenario", "HIST")),
+            water_management=tuple(water_management_list(raw.get("water_management", "LRLM"))),
+            fallback_water_management=_optional_upper(
+                raw.get("fallback_water_management")
             ),
-        )
-        crops = load_crops(crops_file)
-        return [
-            cls(
-                gaez_root=gaez_root,
-                output_dir=run_output_dir(
-                    output_base,
-                    time_period=time_period,
-                    climate_model=climate_model,
-                    scenario=scenario,
-                    water_management=water,
+            kcal_per_person_per_day=float(raw.get("kcal_per_person_per_day", 2000)),
+            min_cropland_share=float(raw.get("min_cropland_share", 0)),
+            cropland_raster=resolve_path(
+                gaez_root,
+                raw.get(
+                    "cropland_raster",
+                    "DATA/GAEZ-V5/MAPSET/LR-LCC/GAEZ-V5.LR-LCC.LC02.tif",
                 ),
-                crops_path=crops_file,
-                time_period=time_period,
-                climate_model=climate_model,
-                scenario=scenario,
-                water_management=water,
-                fallback_water_management=fallback,
-                kcal_per_person_per_day=float(raw.get("kcal_per_person_per_day", 2000)),
-                min_cropland_share=float(raw.get("min_cropland_share", 0)),
-                cropland_raster=cropland,
-                crops=crops,
-            )
-            for water in waters
-        ]
+            ),
+            crops=load_crops(crops_file),
+            steps=load_pipeline_steps(path, raw.get("steps") or []),
+        )
 
     @property
     def included_crops(self) -> list[CropSpec]:
@@ -184,6 +188,57 @@ def water_management_list(value: Any, default: str = "LRLM") -> list[str]:
     if not waters:
         raise SystemExit("water_management must not be empty")
     return waters
+
+
+def load_pipeline_steps(path: Path, raw: Any) -> tuple[PipelineStep, ...]:
+    if not raw:
+        return ()
+    if not isinstance(raw, list):
+        raise ValueError(f"{path}: steps must be a list")
+    steps: list[PipelineStep] = []
+    for index, item in enumerate(raw):
+        if not isinstance(item, dict):
+            raise ValueError(f"{path}: steps[{index}] must be a mapping")
+        kind = _pipeline_choice(path, f"steps[{index}].kind", item.get("kind"), STEP_KINDS)
+        statistic = _pipeline_choice(
+            path,
+            f"steps[{index}].statistic",
+            item.get("statistic", "mean"),
+            STATISTICS,
+        )
+        output = str(item.get("output") or "output_modifier.tif").strip()
+        if not output:
+            raise ValueError(f"{path}: steps[{index}].output must not be empty")
+        source = str(item.get("input") or "first").strip()
+        if not source:
+            raise ValueError(f"{path}: steps[{index}].input must not be empty")
+        if source.lower() == "first":
+            source = "first"
+        else:
+            source = source.upper()
+        steps.append(
+            PipelineStep(
+                kind=kind,
+                input=source,
+                output=output,
+                statistic=statistic,
+                unit=str(item.get("unit") or "").strip(),
+                title=str(item.get("title") or "").strip(),
+            )
+        )
+    return tuple(steps)
+
+
+def _pipeline_choice(path: Path, key: str, value: Any, allowed: frozenset[str]) -> str:
+    text = str(value or "").strip().lower()
+    if text not in allowed:
+        options = ", ".join(sorted(allowed))
+        raise ValueError(f"{path}: {key} must be one of {options}, got {value!r}")
+    return text
+
+
+def water_raster_path(output_dir: Path, stem: str, water: str) -> Path:
+    return output_dir / f"{stem}_{water}.tif"
 
 
 def kcal_per_kg(kcal_per_100g: float) -> float:
@@ -320,11 +375,12 @@ def discover_ycx_rasters(gaez_root: Path) -> dict[tuple[str, str, str, str, str]
     return index
 
 
-def plan_layers(config: PfyConfig) -> Plan:
+def plan_layers(config: PfyConfig, water: str | None = None) -> Plan:
+    current = _current_water(config, water)
     index = discover_ycx_rasters(config.gaez_root)
     on_disk = {
         crop
-        for period, model, scenario, crop, water in index
+        for period, model, scenario, crop, water_code in index
         if period == config.time_period.upper()
         and model == config.climate_model.upper()
         and scenario == config.scenario.upper()
@@ -334,15 +390,16 @@ def plan_layers(config: PfyConfig) -> Plan:
     plan.skipped = sorted(code for code in on_disk if code not in known)
 
     for crop in config.included_crops:
-        path, water = _pick_raster(index, config, crop.code)
+        path, actual = _pick_raster(index, config, crop.code, current)
         if path is None:
             plan.missing.append(crop)
             continue
-        plan.used.append(ResolvedLayer(crop=crop, path=path, water_management=water))
+        plan.used.append(ResolvedLayer(crop=crop, path=path, water_management=actual))
     return plan
 
 
-def compute_pfy(config: PfyConfig, plan: Plan) -> dict[str, Any]:
+def compute_pfy(config: PfyConfig, plan: Plan, water: str | None = None) -> dict[str, Any]:
+    current = _current_water(config, water)
     if not plan.used:
         raise SystemExit(
             "No included crop rasters found. Run setup-gaez or check water_management."
@@ -389,44 +446,48 @@ def compute_pfy(config: PfyConfig, plan: Plan) -> dict[str, Any]:
     config.output_dir.mkdir(parents=True, exist_ok=True)
     float_profile = _output_profile(profile, "float32", np.nan)
     crop_profile = _output_profile(profile, "uint16", NODATA_CROP_ID)
+    paths = {
+        stem: water_raster_path(config.output_dir, stem, current)
+        for stem in PFY_RASTER_STEMS
+    }
     _write_raster(
-        config.output_dir / "max_kcal_ha.tif",
+        paths["max_kcal_ha"],
         max_kcal,
         float_profile,
         description="Maximum caloric yield (kcal/ha/year)",
     )
     _write_raster(
-        config.output_dir / "pfy_per_ha.tif",
+        paths["pfy_per_ha"],
         pfy_ha,
         float_profile,
         description="People fed per hectare per year",
     )
     _write_raster(
-        config.output_dir / "pfy_cell.tif",
+        paths[PFY_POPULATION_STEM],
         pfy_cell,
         float_profile,
         description="People fed per grid cell per year",
     )
     _write_raster(
-        config.output_dir / "argmax_crop.tif",
+        paths["argmax_crop"],
         argmax,
         crop_profile,
         description="Calorie-optimal crop",
     )
     write_viridis_qml(
-        config.output_dir / "max_kcal_ha.tif",
+        paths["max_kcal_ha"],
         max_kcal,
         unit="kcal/ha/year",
         title="Maximum caloric yield",
     )
     write_viridis_qml(
-        config.output_dir / "pfy_per_ha.tif",
+        paths["pfy_per_ha"],
         pfy_ha,
         unit="people/ha/year",
         title="People fed per hectare",
     )
     write_viridis_qml(
-        config.output_dir / "pfy_cell.tif",
+        paths[PFY_POPULATION_STEM],
         pfy_cell,
         unit="people/cell/year",
         title="People fed per cell",
@@ -445,12 +506,12 @@ def compute_pfy(config: PfyConfig, plan: Plan) -> dict[str, Any]:
     (config.output_dir / "crops.json").write_text(
         json.dumps(crops_json, indent=2) + "\n", encoding="utf-8"
     )
-    write_crop_qml(config.output_dir / "argmax_crop.tif", config.crops)
+    write_crop_qml(paths["argmax_crop"], config.crops)
     metadata = {
         "time_period": config.time_period,
         "climate_model": config.climate_model,
         "scenario": config.scenario,
-        "water_management": config.water_management,
+        "water_management": current,
         "fallback_water_management": config.fallback_water_management,
         "kcal_per_person_per_day": config.kcal_per_person_per_day,
         "days_per_year": DAYS_PER_YEAR,
@@ -468,17 +529,18 @@ def compute_pfy(config: PfyConfig, plan: Plan) -> dict[str, Any]:
         "crops_missing": [crop.code for crop in plan.missing],
         "unknown_on_disk": plan.skipped,
     }
-    (config.output_dir / "metadata.json").write_text(
+    (config.output_dir / f"metadata_{current}.json").write_text(
         json.dumps(metadata, indent=2) + "\n", encoding="utf-8"
     )
     return metadata
 
 
-def print_plan(config: PfyConfig, plan: Plan) -> None:
+def print_plan(config: PfyConfig, plan: Plan, water: str | None = None) -> None:
+    current = _current_water(config, water)
     print(
         f"{len(plan.used)} crop raster(s)  "
         f"{config.time_period}/{config.climate_model}/{config.scenario}  "
-        f"water={config.water_management}"
+        f"water={current}"
         + (
             f" fallback={config.fallback_water_management}"
             if config.fallback_water_management
@@ -488,7 +550,7 @@ def print_plan(config: PfyConfig, plan: Plan) -> None:
     for layer in plan.used:
         flag = (
             f" [{layer.water_management}]"
-            if layer.water_management != config.water_management
+            if layer.water_management != current
             else ""
         )
         print(
@@ -497,40 +559,162 @@ def print_plan(config: PfyConfig, plan: Plan) -> None:
         )
     if plan.missing:
         missing = ", ".join(crop.code for crop in plan.missing)
-        print(f"missing {config.water_management} rasters: {missing}")
+        print(f"missing {current} rasters: {missing}")
     if plan.skipped:
         print(f"on disk but not in crops.yaml: {', '.join(plan.skipped)}")
     print(f"cropland: {config.cropland_raster}")
     print(f"output:   {config.output_dir}")
+    for stem in PFY_RASTER_STEMS:
+        print(f"  {water_raster_path(config.output_dir, stem, current).name}")
 
 
-def run(config: PfyConfig, *, dry_run: bool) -> None:
-    plan = plan_layers(config)
-    print_plan(config, plan)
-    if dry_run:
-        return
-    if not config.cropland_raster.exists():
-        raise SystemExit(f"Cropland raster not found: {config.cropland_raster}")
-    compute_pfy(config, plan)
-    print(f"wrote {config.output_dir}")
+def run(
+    config: PfyConfig,
+    *,
+    dry_run: bool,
+    waters: list[str] | None = None,
+    eu5_map: Any = None,
+) -> list[Path]:
+    selected = _selected_waters(config, waters)
+    written: list[Path] = []
+    for water in selected:
+        plan = plan_layers(config, water)
+        print_plan(config, plan, water)
+        if dry_run:
+            continue
+        if not config.cropland_raster.exists():
+            raise SystemExit(f"Cropland raster not found: {config.cropland_raster}")
+        if not plan.used:
+            continue
+        compute_pfy(config, plan, water)
+        written.extend(
+            water_raster_path(config.output_dir, stem, water)
+            for stem in PFY_RASTER_STEMS
+        )
+        print(f"wrote {config.output_dir}")
+    written.extend(_run_steps(config, dry_run=dry_run, eu5_map=eu5_map))
+    return written
+
+
+def _selected_waters(config: PfyConfig, waters: list[str] | None) -> list[str]:
+    if not waters:
+        return list(config.water_management)
+    selected = water_management_list(waters)
+    allowed = set(config.water_management)
+    unknown = [water for water in selected if water not in allowed]
+    if unknown:
+        raise SystemExit(
+            f"water {', '.join(unknown)} not in {', '.join(config.water_management)}"
+        )
+    return selected
+
+
+def _current_water(config: PfyConfig, water: str | None) -> str:
+    if water:
+        return water.upper()
+    if config.water_management:
+        return config.water_management[0]
+    return "LRLM"
 
 
 def _pick_raster(
     index: dict[tuple[str, str, str, str, str], Path],
     config: PfyConfig,
     crop: str,
+    water: str,
 ) -> tuple[Path | None, str]:
     period = config.time_period.upper()
     model = config.climate_model.upper()
     scenario = config.scenario.upper()
-    waters = [config.water_management]
-    if config.fallback_water_management:
+    waters = [water]
+    if config.fallback_water_management and config.fallback_water_management != water:
         waters.append(config.fallback_water_management)
-    for water in waters:
-        path = index.get((period, model, scenario, crop, water))
+    for code in waters:
+        path = index.get((period, model, scenario, crop, code))
         if path is not None:
-            return path, water
-    return None, config.water_management
+            return path, code
+    return None, water
+
+
+def _run_steps(
+    config: PfyConfig,
+    *,
+    dry_run: bool,
+    eu5_map: Any,
+) -> list[Path]:
+    from popsm.eu5_map import (
+        Eu5MapConfig,
+        default_config_path as eu5_map_config_path,
+        location_ids,
+        location_mean_from_georaster,
+        ownable_location_colors,
+        write_map_raster,
+    )
+
+    written: list[Path] = []
+    loaded_map = eu5_map
+    for step in config.steps:
+        source = _step_input_path(config, step)
+        dest = config.output_dir / step.output
+        print(
+            f"pfy  step {step.kind}  input={source.name}  statistic={step.statistic}"
+        )
+        print(f"  output: {dest}")
+        if dry_run:
+            continue
+        if not source.exists():
+            raise SystemExit(f"step {step.kind} missing input {source}")
+        if step.kind != "location_mean":
+            raise SystemExit(f"unknown step {step.kind}")
+        if loaded_map is None:
+            root = repo_root()
+            path = eu5_map_config_path(root)
+            if not path.exists():
+                raise SystemExit(f"EU5 map config not found: {path}")
+            loaded_map = Eu5MapConfig.load(path, root)
+        if not loaded_map.locations_png.exists():
+            raise SystemExit(f"EU5 locations.png not found: {loaded_map.locations_png}")
+        if not loaded_map.labeling_baseline.exists():
+            raise SystemExit(
+                f"labeling baseline not found: {loaded_map.labeling_baseline}"
+            )
+        ids = location_ids(loaded_map.locations_png, scale=1.0)
+        ownable = ownable_location_colors(loaded_map.labeling_baseline)
+        painted = location_mean_from_georaster(
+            source,
+            ids,
+            loaded_map.transform,
+            ownable_ids=ownable,
+            statistic=step.statistic,
+        )
+        write_map_raster(
+            dest,
+            painted,
+            description=step.title or f"EU5 location {step.statistic}",
+        )
+        write_viridis_qml(
+            dest,
+            painted,
+            unit=step.unit or ("people/year" if step.statistic == "sum" else ""),
+            title=step.title or f"EU5 location {step.statistic}",
+        )
+        written.append(dest)
+        print(f"  wrote {dest}")
+    return written
+
+
+def _step_input_path(config: PfyConfig, step: PipelineStep) -> Path:
+    if step.input == "first":
+        if not config.water_management:
+            raise SystemExit("steps need water_management")
+        water = config.water_management[0]
+    else:
+        water = step.input
+        if water not in config.water_management:
+            raise SystemExit(
+                f"step input {water} is not in {', '.join(config.water_management)}"
+            )
+    return water_raster_path(config.output_dir, PFY_POPULATION_STEM, water)
 
 
 def _load_cropland_share(
@@ -788,17 +972,6 @@ def _optional_upper(value: Any) -> str | None:
     if value is None or value == "":
         return None
     return str(value).upper()
-
-
-def run_output_dir(
-    base: Path,
-    *,
-    time_period: str,
-    climate_model: str,
-    scenario: str,
-    water_management: str,
-) -> Path:
-    return base / time_period / climate_model / scenario / water_management
 
 
 def default_config_path() -> Path:

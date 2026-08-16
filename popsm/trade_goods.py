@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 from dataclasses import dataclass
 from pathlib import Path
@@ -18,9 +18,12 @@ from popsm.eu5_map import (
 )
 from popsm.gaez import repo_root, resolve_path
 from popsm.pfy import (
+    PipelineStep,
+    STATISTICS,
     default_config_path,
     discover_ycx_rasters,
     load_crops,
+    load_pipeline_steps,
     water_management_list,
     write_viridis_qml,
     _load_cropland_share,
@@ -37,8 +40,6 @@ GAEZ_CROPS_PATH = Path("config/crops.yaml")
 SOURCES = frozenset({"gaez_ycx", "gaez_suitability", "skip", "custom"})
 REDUCERS = frozenset({"max", "first"})
 MASKS = frozenset({"none", "cropland"})
-STEP_KINDS = frozenset({"location_mean"})
-STATISTICS = frozenset({"mean"})
 DEFAULT_WATERS = ("LRLM", "HRLM", "LILM", "HILM")
 
 # Vanilla EU5 farming/forestry crop RGOs (output_data/trade_goods/crops/).
@@ -69,14 +70,6 @@ VANILLA_CROP_GOODS: tuple[str, ...] = (
     "wheat",
     "wine",
 )
-
-
-@dataclass(frozen=True)
-class PipelineStep:
-    kind: str
-    input: str
-    output: str
-    statistic: str = "mean"
 
 
 @dataclass(frozen=True)
@@ -153,7 +146,7 @@ def _load_one(path: Path, root: Path) -> TradeGoodConfig:
         mask=mask,
         water_management=waters,
         fallback_water_management=_optional_upper(raw.get("fallback_water_management")),
-        steps=_load_steps(path, raw.get("steps") or []),
+        steps=load_pipeline_steps(path, raw.get("steps") or []),
     )
 
 
@@ -163,38 +156,6 @@ def _choice(path: Path, key: str, value: Any, allowed: frozenset[str]) -> str:
         options = ", ".join(sorted(allowed))
         raise ValueError(f"{path}: {key} must be one of {options}, got {value!r}")
     return text
-
-
-def _load_steps(path: Path, raw: Any) -> tuple[PipelineStep, ...]:
-    if not raw:
-        return ()
-    if not isinstance(raw, list):
-        raise ValueError(f"{path}: steps must be a list")
-    steps: list[PipelineStep] = []
-    for index, item in enumerate(raw):
-        if not isinstance(item, dict):
-            raise ValueError(f"{path}: steps[{index}] must be a mapping")
-        kind = _choice(path, f"steps[{index}].kind", item.get("kind"), STEP_KINDS)
-        statistic = _choice(
-            path,
-            f"steps[{index}].statistic",
-            item.get("statistic", "mean"),
-            STATISTICS,
-        )
-        output = str(item.get("output") or "output_modifier.tif").strip()
-        if not output:
-            raise ValueError(f"{path}: steps[{index}].output must not be empty")
-        source = str(item.get("input") or "first").strip()
-        if not source:
-            raise ValueError(f"{path}: steps[{index}].input must not be empty")
-        if source.lower() == "first":
-            source = "first"
-        else:
-            source = source.upper()
-        steps.append(
-            PipelineStep(kind=kind, input=source, output=output, statistic=statistic)
-        )
-    return tuple(steps)
 
 
 def _assert_unique_gaez_crops(configs: list[TradeGoodConfig]) -> None:
@@ -497,7 +458,16 @@ def _run_steps(
         if step.kind == "location_mean":
             if eu5_map is None:
                 eu5_map = _load_eu5_map()
-            written.append(_run_location_mean(source, dest, eu5_map, step.statistic))
+            written.append(
+                _run_location_mean(
+                    source,
+                    dest,
+                    eu5_map,
+                    step.statistic,
+                    unit=step.unit or "kg/ha",
+                    title=step.title or f"EU5 location {step.statistic}",
+                )
+            )
             print(f"  wrote {dest}")
             continue
         raise SystemExit(f"{config.eu5_good}: unknown step {step.kind}")
@@ -532,8 +502,11 @@ def _run_location_mean(
     dest: Path,
     eu5_map: Eu5MapConfig,
     statistic: str,
+    *,
+    unit: str = "kg/ha",
+    title: str = "EU5 location mean",
 ) -> Path:
-    if statistic != "mean":
+    if statistic not in STATISTICS:
         raise SystemExit(f"location_mean statistic {statistic!r} is not implemented")
     if not eu5_map.locations_png.exists():
         raise SystemExit(f"EU5 locations.png not found: {eu5_map.locations_png}")
@@ -548,16 +521,17 @@ def _run_location_mean(
         ids,
         eu5_map.transform,
         ownable_ids=ownable,
+        statistic=statistic,
     )
     write_map_raster(
         dest,
         painted,
-        description="EU5 location mean",
+        description=title,
     )
     write_viridis_qml(
         dest,
         painted,
-        unit="kg/ha",
-        title="EU5 location mean",
+        unit=unit,
+        title=title,
     )
     return dest

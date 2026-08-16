@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import argparse
 from pathlib import Path
@@ -102,6 +102,13 @@ def main_pfy(argv: list[str] | None = None) -> None:
         help="Override crops YAML path from the config",
     )
     parser.add_argument(
+        "--water",
+        action="append",
+        dest="waters",
+        metavar="CODE",
+        help="Only these GAEZ water×input codes (repeatable). Must be listed in the config.",
+    )
+    parser.add_argument(
         "--dry-run",
         action="store_true",
         help="List matching crop rasters without writing outputs",
@@ -116,8 +123,9 @@ def main_pfy(argv: list[str] | None = None) -> None:
     crops_path = args.crops
     if crops_path is not None and not crops_path.is_absolute():
         crops_path = root / crops_path
-    for config in PfyConfig.load(config_path, root, crops_path=crops_path):
-        run(config, dry_run=args.dry_run)
+    config = PfyConfig.load(config_path, root, crops_path=crops_path)
+    waters = water_management_list(args.waters) if args.waters else None
+    run(config, dry_run=args.dry_run, waters=waters)
 
 
 def build_eu5_map_parser() -> argparse.ArgumentParser:

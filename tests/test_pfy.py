@@ -1,26 +1,34 @@
 ﻿from __future__ import annotations
 
-import numpy as np
-from rasterio.transform import Affine
+from pathlib import Path
 
+import numpy as np
+import polars as pl
+import rasterio
+from rasterio.transform import Affine, from_origin
+
+from popsm.eu5_map import EU5_MAP_CRS, Eu5CylindricalTransform, Eu5MapConfig
 from popsm.gaez import parse_res05_filename, repo_root
 from popsm.pfy import (
     DAYS_PER_YEAR,
     CropSpec,
+    PipelineStep,
     PfyConfig,
     apply_cropland_mask,
+    default_config_path,
     kcal_per_kg,
     load_crops,
     normalize_cropland_share,
     pfy_from_kcal_ha,
     plan_layers,
     row_cell_area_ha,
+    run,
     update_running_max,
     yield_to_kcal_ha,
-    run_output_dir,
     stretch_limits,
     viridis_items,
     water_management_list,
+    water_raster_path,
     write_crop_qml,
     write_viridis_qml,
 )
@@ -120,7 +128,7 @@ def test_plan_layers_uses_lrlm_and_reports_missing(tmp_path) -> None:
         time_period="HP0120",
         climate_model="AGERA5",
         scenario="HIST",
-        water_management="LRLM",
+        water_management=("LRLM",),
         fallback_water_management=None,
         kcal_per_person_per_day=2000,
         min_cropland_share=0,
@@ -148,7 +156,7 @@ def test_water_management_list_accepts_string_or_list() -> None:
     assert water_management_list(None) == ["LRLM"]
 
 
-def test_pfy_config_load_expands_water_list(tmp_path) -> None:
+def test_pfy_config_load_is_flat_like_coffee(tmp_path) -> None:
     crops = tmp_path / "crops.yaml"
     crops.write_text("crops:\n  - {code: WHE, name: Wheat, kcal_per_100g: 377}\n")
     config_path = tmp_path / "pfy.yaml"
@@ -163,34 +171,38 @@ def test_pfy_config_load_expands_water_list(tmp_path) -> None:
                 "scenario: HIST",
                 "water_management: [LRLM, HILM]",
                 "cropland_raster: lc02.tif",
+                "steps:",
+                "  - kind: location_mean",
+                "    input: first",
+                "    output: population_capacity.tif",
+                "    statistic: sum",
             ]
         )
         + "\n"
     )
-    configs = PfyConfig.load(config_path, tmp_path)
-    assert [config.water_management for config in configs] == ["LRLM", "HILM"]
-    assert configs[0].output_dir.name == "LRLM"
-    assert configs[1].output_dir.name == "HILM"
+    config = PfyConfig.load(config_path, tmp_path)
+    assert config.water_management == ("LRLM", "HILM")
+    assert config.output_dir == tmp_path / "out"
+    assert len(config.steps) == 1
+    assert config.steps[0].output == "population_capacity.tif"
+    assert config.steps[0].statistic == "sum"
 
 
-def test_run_output_dir_nests_period_model_scenario_water(tmp_path) -> None:
-    out = run_output_dir(
-        tmp_path / "people_fed_yearly" / "attainable" / "calorie_optimal",
-        time_period="HP0120",
-        climate_model="AGERA5",
-        scenario="HIST",
-        water_management="LRLM",
-    )
-    assert out == (
-        tmp_path
-        / "people_fed_yearly"
-        / "attainable"
-        / "calorie_optimal"
-        / "HP0120"
-        / "AGERA5"
-        / "HIST"
-        / "LRLM"
-    )
+def test_water_raster_path_dumps_into_one_folder(tmp_path) -> None:
+    out = water_raster_path(tmp_path / "people_fed_yearly", "pfy_cell", "HILM")
+    assert out == tmp_path / "people_fed_yearly" / "pfy_cell_HILM.tif"
+
+
+def test_repo_pfy_job_uses_hilm_and_population_capacity() -> None:
+    config = PfyConfig.load(default_config_path(), repo_root())
+    assert config.water_management == ("HILM",)
+    assert config.output_dir.name == "people_fed_yearly"
+    assert len(config.steps) == 1
+    step = config.steps[0]
+    assert step.kind == "location_mean"
+    assert step.input == "first"
+    assert step.output == "population_capacity.tif"
+    assert step.statistic == "sum"
 
 
 def test_stretch_limits_use_percentiles() -> None:
@@ -232,3 +244,113 @@ def test_crop_qml_labels_included_crops(tmp_path) -> None:
     assert "Wheat (WHE)" in text
     assert "Alfalfa" not in text
     assert "No data" in text
+
+
+def _write_tif(
+    path: Path,
+    values: np.ndarray,
+    *,
+    origin: tuple[float, float] = (100.0, 50.0),
+) -> Path:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    profile = {
+        "driver": "GTiff",
+        "width": values.shape[1],
+        "height": values.shape[0],
+        "count": 1,
+        "dtype": "float32",
+        "crs": "EPSG:4326",
+        "transform": from_origin(origin[0], origin[1], 1.0, 1.0),
+        "nodata": np.nan,
+    }
+    with rasterio.open(path, "w", **profile) as dest:
+        dest.write(values.astype(np.float32), 1)
+    return path
+
+
+def test_run_dumps_flat_rasters_and_population_capacity(tmp_path: Path) -> None:
+    ycx = tmp_path / "DATA" / "GAEZ-V5" / "MAPSET" / "RES05-YCX"
+    _write_tif(
+        ycx / "GAEZ-V5.RES05-YCX.HP0120.AGERA5.HIST.WHE.HILM.tif",
+        np.full((4, 4), 1000.0, dtype=np.float32),
+    )
+    cropland = _write_tif(tmp_path / "lc02.tif", np.full((4, 4), 1.0, dtype=np.float32))
+    png = tmp_path / "locations.png"
+    rgb = np.stack(
+        [
+            np.array([[255, 0], [255, 0]], dtype=np.uint8),
+            np.array([[0, 255], [0, 255]], dtype=np.uint8),
+            np.zeros((2, 2), dtype=np.uint8),
+        ]
+    )
+    with rasterio.open(
+        png,
+        "w",
+        driver="PNG",
+        width=2,
+        height=2,
+        count=3,
+        dtype="uint8",
+    ) as dest:
+        dest.write(rgb)
+    baseline = tmp_path / "locations_with_raw_material.parquet"
+    pl.DataFrame(
+        {
+            "location_tag": ["red", "green"],
+            "location_hex": ["#ff0000", "#00ff00"],
+            "raw_material": ["wheat", "wheat"],
+        }
+    ).write_parquet(baseline)
+
+    config = PfyConfig(
+        gaez_root=tmp_path,
+        output_dir=tmp_path / "people_fed_yearly",
+        crops_path=tmp_path / "crops.yaml",
+        time_period="HP0120",
+        climate_model="AGERA5",
+        scenario="HIST",
+        water_management=("HILM",),
+        fallback_water_management=None,
+        kcal_per_person_per_day=2000,
+        min_cropland_share=0,
+        cropland_raster=cropland,
+        crops=[CropSpec("WHE", "Wheat", 377, True, 1)],
+        steps=(
+            PipelineStep(
+                kind="location_mean",
+                input="first",
+                output="population_capacity.tif",
+                statistic="sum",
+                unit="people/year",
+                title="Population capacity",
+            ),
+        ),
+    )
+    eu5 = Eu5MapConfig(
+        vanilla_root=tmp_path,
+        locations_png=png,
+        output_dir=tmp_path / "eu5",
+        scale=1.0,
+        transform=Eu5CylindricalTransform(
+            lon_coefficients=(100.0, 1.0),
+            lat_coefficients=(50.0, -1.0, 0.0, 0.0),
+            x_mean=0.0,
+            y_mean=0.0,
+            x_scale=1.0,
+            y_scale=1.0,
+            calibration_source_sha256="a" * 64,
+        ),
+        labeling_baseline=baseline,
+    )
+    written = run(config, dry_run=False, eu5_map=eu5)
+    cell = tmp_path / "people_fed_yearly" / "pfy_cell_HILM.tif"
+    capacity = tmp_path / "people_fed_yearly" / "population_capacity.tif"
+    assert cell in written
+    assert capacity in written
+    assert (tmp_path / "people_fed_yearly" / "max_kcal_ha_HILM.tif").exists()
+    with rasterio.open(capacity) as src:
+        assert src.crs == EU5_MAP_CRS
+        data = src.read(1)
+    assert np.all(np.isfinite(data))
+    assert float(np.nanmax(data)) > 0
+    assert capacity.with_suffix(".qml").exists()

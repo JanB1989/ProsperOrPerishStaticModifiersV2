@@ -1,10 +1,11 @@
 ﻿# People Fed Yearly Attainable (calorie-optimal crop per cell).
 # Yields come from GAEZ v5 RES05-YCX (kg/ha on current cropland).
 # This is not CADI's harvested-area mix: each cell keeps max_c(yield_c × kcal/kg_c).
+#
+# Trade-good jobs inherit period / model / scenario / GAEZ root from this file.
 
 gaez_root: data/input_data/gaez
-# Run layers are appended: {output_dir}/{time_period}/{climate_model}/{scenario}/{water_management}/
-output_dir: data/output_data/people_fed_yearly/attainable/calorie_optimal
+output_dir: data/output_data/people_fed_yearly
 crops: config/crops.yaml
 
 time_period: HP0120          # 2001–2020
@@ -12,13 +13,8 @@ climate_model: AGERA5
 scenario: HIST
 
 # GAEZ water × input: LRLM, HRLM, LILM, HILM (string or list).
-# Each value writes to its own folder under output_dir.
-# Some crops have no low-input layer and are skipped unless
-# fallback_water_management is set (e.g. HRLM for a LRLM run).
+# Each listed value writes {layer}_{water}.tif in output_dir.
 water_management:
-  - LRLM   # low input, rain-fed
-  - HRLM   # high input, rain-fed
-  - LILM   # low input, irrigated
   - HILM   # high input, irrigated
 fallback_water_management: null
 
@@ -27,3 +23,13 @@ min_cropland_share: 0
 
 # 30 arc-second cropland share of the grid cell; resampled onto the 5' yield grid.
 cropland_raster: DATA/GAEZ-V5/MAPSET/LR-LCC/GAEZ-V5.LR-LCC.LC02.tif
+
+# Extra maps after the PFY layer(s). input: first = first water_management.
+# location_mean maps pfy_cell (people/cell) onto ownable EU5 locations.
+steps:
+  - kind: location_mean
+    input: first
+    output: population_capacity.tif
+    statistic: sum
+    unit: people/year
+    title: Population capacity

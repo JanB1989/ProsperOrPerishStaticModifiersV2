@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 from pathlib import Path
 
@@ -406,6 +406,23 @@ def test_location_mean_from_georaster_averages_cells(tmp_path: Path) -> None:
     )
     np.testing.assert_allclose(painted[:, 0], [20.0, 20.0])
     np.testing.assert_allclose(painted[:, 1], [30.0, 30.0])
+
+
+def test_location_mean_from_georaster_sums_cells(tmp_path: Path) -> None:
+    source = tmp_path / "people.tif"
+    values = np.array([[10.0, 20.0], [30.0, 40.0]], dtype=np.float32)
+    _write_source(source, values, dtype="float32", nodata=np.nan)
+    png = tmp_path / "locations.png"
+    _write_rgb_png(png)
+    painted = location_mean_from_georaster(
+        source,
+        location_ids(png),
+        _offset_transform(),
+        ownable_ids=np.array([RED, GREEN], dtype=np.uint32),
+        statistic="sum",
+    )
+    np.testing.assert_allclose(painted[:, 0], [40.0, 40.0])
+    np.testing.assert_allclose(painted[:, 1], [60.0, 60.0])
 
 
 def test_location_mean_fills_unsampled_ownable_with_zero(tmp_path: Path) -> None:
