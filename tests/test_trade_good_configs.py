@@ -1,4 +1,4 @@
-﻿from __future__ import annotations
+from __future__ import annotations
 
 from popsm.gaez import repo_root
 from popsm.trade_goods import (
@@ -7,6 +7,7 @@ from popsm.trade_goods import (
     VANILLA_CROP_GOODS,
     assigned_gaez_crops,
     known_gaez_codes,
+    load_climate,
     load_crop_configs,
 )
 
@@ -57,3 +58,27 @@ def test_config_output_dir_matches_folder_layout() -> None:
         assert config.output_dir == expected
         assert config.category == "crops"
         assert config.path == root / CROP_CONFIG_DIR / f"{config.eu5_good}.yaml"
+
+
+def test_coffee_job_spec() -> None:
+    configs = {config.eu5_good: config for config in load_crop_configs()}
+    coffee = configs["coffee"]
+    assert coffee.source == "gaez_ycx"
+    assert coffee.reduce == "max"
+    assert coffee.mask == "none"
+    assert coffee.gaez_crops == ("COF",)
+    assert coffee.water_management == ("HILM",)
+    assert coffee.fallback_water_management is None
+    assert len(coffee.steps) == 1
+    step = coffee.steps[0]
+    assert step.kind == "location_mean"
+    assert step.input == "first"
+    assert step.output == "output_modifier.tif"
+    assert step.statistic == "mean"
+
+
+def test_climate_inherits_from_pfy() -> None:
+    climate = load_climate()
+    assert climate.time_period == "HP0120"
+    assert climate.climate_model == "AGERA5"
+    assert climate.scenario == "HIST"

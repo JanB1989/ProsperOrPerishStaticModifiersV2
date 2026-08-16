@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any, Iterable, Literal
 
 import numpy as np
+import polars as pl
 import rasterio
 import yaml
 from rasterio.crs import CRS
@@ -26,6 +27,15 @@ LAYERS_DIRNAME = "layers"
 PROJECT_NAME = "eu5_map.qgs"
 CHUNK_ROWS = 64
 INTEGER_KINDS = {"b", "i", "u"}
+DEFAULT_LABELING_BASELINE = (
+    "../ProsperOrPerishLabelingPipeline/base_data/locations_with_raw_material.parquet"
+)
+LOCATION_HEX_ALIASES = (
+    "location_hex",
+    "named_location_hex",
+    "map_color_rgb",
+    "location_color_hex",
+)
 
 ResamplingName = Literal["nearest", "bilinear"]
 
@@ -81,6 +91,33 @@ class Eu5CylindricalTransform:
     def predict(self, x: np.ndarray, y: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
         return self.lon_from_x(x), self.lat_from_y(y)
 
+    def x_from_lon(self, lon: np.ndarray, width: int) -> np.ndarray:
+        """Inverse of lon_from_x. Out-of-map longitudes become NaN."""
+
+        lon = np.asarray(lon, dtype=np.float64)
+        intercept, slope = self.lon_coefficients
+        shifted = np.stack([lon - 360.0, lon, lon + 360.0], axis=0)
+        xs = (shifted - intercept) / slope
+        x = xs * self.x_scale + self.x_mean
+        inside = (x >= 0.0) & (x < float(width))
+        pick = np.argmax(inside, axis=0)
+        chosen = np.take_along_axis(x, pick[None, :], axis=0)[0]
+        return np.where(inside.any(axis=0), chosen, np.nan)
+
+    def y_from_lat(self, lat: np.ndarray) -> np.ndarray:
+        """Inverse of lat_from_y via vectorized Newton on the cubic."""
+
+        lat = np.asarray(lat, dtype=np.float64)
+        c0, c1, c2, c3 = self.lat_coefficients
+        ys = (lat - c0) / c1
+        for _ in range(8):
+            value = c0 + c1 * ys + c2 * ys**2 + c3 * ys**3 - lat
+            deriv = c1 + 2.0 * c2 * ys + 3.0 * c3 * ys**2
+            ys = ys - np.divide(
+                value, deriv, out=np.zeros_like(value), where=np.abs(deriv) > 1e-12
+            )
+        return ys * self.y_scale + self.y_mean
+
     @classmethod
     def from_mapping(cls, raw: dict[str, Any]) -> Eu5CylindricalTransform:
         lon = tuple(float(value) for value in raw["lon_coefficients"])
@@ -112,6 +149,7 @@ class Eu5MapConfig:
     output_dir: Path
     scale: float
     transform: Eu5CylindricalTransform
+    labeling_baseline: Path
 
     @classmethod
     def load(cls, path: Path, root: Path) -> Eu5MapConfig:
@@ -119,16 +157,50 @@ class Eu5MapConfig:
         vanilla_root = resolve_host_path(raw["vanilla_root"], base=root)
         locations = raw.get("locations_png", "game/in_game/map_data/locations.png")
         locations_png = resolve_host_path(locations, base=vanilla_root)
+        baseline = raw.get("labeling_baseline", DEFAULT_LABELING_BASELINE)
         return cls(
             vanilla_root=vanilla_root,
             locations_png=locations_png,
             output_dir=resolve_path(root, raw.get("output_dir", "data/output_data/eu5_map")),
             scale=float(raw.get("scale", 1.0)),
             transform=Eu5CylindricalTransform.from_mapping(raw["transform"]),
+            labeling_baseline=resolve_path(root, baseline),
         )
 
     def pixel_transform(self) -> Eu5CylindricalTransform:
         return self.transform.scaled(self.scale)
+
+
+def hex_to_rgb_int(value: str) -> int:
+    text = str(value).strip().lower().removeprefix("#")
+    if not text or any(ch not in "0123456789abcdef" for ch in text):
+        raise ValueError(f"invalid location hex: {value}")
+    if len(text) > 6:
+        raise ValueError(f"invalid location hex: {value}")
+    return int(text.zfill(6), 16)
+
+
+def ownable_location_colors(baseline_path: Path) -> np.ndarray:
+    """Packed RGB ids for locations that have a raw_material in the v1 parquet."""
+
+    if not baseline_path.exists():
+        raise FileNotFoundError(f"labeling baseline not found: {baseline_path}")
+    frame = pl.read_parquet(baseline_path)
+    if "raw_material" not in frame.columns:
+        raise ValueError(f"{baseline_path}: missing raw_material column")
+    owned = frame.filter(
+        pl.col("raw_material").is_not_null()
+        & (pl.col("raw_material").cast(pl.Utf8).str.strip_chars() != "")
+    )
+    hex_col = next((name for name in LOCATION_HEX_ALIASES if name in owned.columns), None)
+    if hex_col is not None:
+        values = owned.get_column(hex_col).drop_nulls().unique().to_list()
+        return np.array([hex_to_rgb_int(str(value)) for value in values], dtype=np.uint32)
+    if "map_color_int" in owned.columns:
+        return owned.get_column("map_color_int").drop_nulls().unique().to_numpy().astype(np.uint32)
+    raise ValueError(
+        f"{baseline_path}: need one of {LOCATION_HEX_ALIASES} or map_color_int"
+    )
 
 
 def default_config_path(root: Path | None = None) -> Path:
@@ -376,6 +448,197 @@ def map_size(locations_png: Path, scale: float) -> tuple[int, int]:
         width = max(1, int(round(src.width * scale)))
         height = max(1, int(round(src.height * scale)))
     return width, height
+
+
+def location_ids(locations_png: Path, *, scale: float = 1.0) -> np.ndarray:
+    """Pack locations.png into a uint32 id per pixel (RGB or single-band)."""
+
+    if not locations_png.exists():
+        raise FileNotFoundError(f"EU5 locations.png not found: {locations_png}")
+    with rasterio.open(locations_png) as src:
+        width = max(1, int(round(src.width * scale)))
+        height = max(1, int(round(src.height * scale)))
+        resize = width != src.width or height != src.height
+        if src.count >= 3:
+            if resize:
+                data = src.read(
+                    out_shape=(src.count, height, width),
+                    resampling=Resampling.nearest,
+                )
+                red, green, blue = data[0], data[1], data[2]
+            else:
+                red, green, blue = src.read(1), src.read(2), src.read(3)
+            return (
+                (red.astype(np.uint32) << 16)
+                | (green.astype(np.uint32) << 8)
+                | blue.astype(np.uint32)
+            )
+        if resize:
+            band = src.read(
+                1,
+                out_shape=(height, width),
+                resampling=Resampling.nearest,
+            )
+        else:
+            band = src.read(1)
+        return band.astype(np.uint32)
+
+
+def zonal_mean(values: np.ndarray, ids: np.ndarray) -> np.ndarray:
+    """Paint each location id with the mean of finite values sampled in it.
+
+    Id 0 (typically ocean / empty) stays nodata. Locations with no finite
+    samples stay nodata. Every pixel of a location gets the same mean.
+    """
+
+    if values.shape != ids.shape:
+        raise ValueError(f"shape mismatch: values {values.shape} vs ids {ids.shape}")
+    ids_flat = np.asarray(ids).reshape(-1)
+    vals_flat = np.asarray(values, dtype=np.float64).reshape(-1)
+    unique, inverse = np.unique(ids_flat, return_inverse=True)
+    valid = np.isfinite(vals_flat) & (ids_flat != 0)
+    sums = np.bincount(inverse[valid], weights=vals_flat[valid], minlength=unique.size)
+    counts = np.bincount(inverse[valid], minlength=unique.size)
+    means = np.full(unique.size, np.nan, dtype=np.float32)
+    ok = counts > 0
+    means[ok] = (sums[ok] / counts[ok]).astype(np.float32)
+    means[unique == 0] = np.nan
+    return means[inverse].reshape(ids.shape)
+
+
+def location_mean_from_georaster(
+    source_path: Path,
+    ids: np.ndarray,
+    transform: Eu5CylindricalTransform,
+    *,
+    ownable_ids: np.ndarray,
+) -> np.ndarray:
+    """Mean of geographic cells whose centres fall in each ownable location.
+
+    Ownable locations with no samples are 0. All other PNG colors stay nodata.
+    """
+
+    if not source_path.exists():
+        raise FileNotFoundError(f"raster not found: {source_path}")
+    height, width = ids.shape
+    with rasterio.open(source_path) as src:
+        band = src.read(1)
+        affine = src.transform
+        src_crs = src.crs
+        nodata = src.nodata
+    valid = np.isfinite(band) & (band > 0)
+    if nodata is not None and np.isfinite(nodata):
+        valid &= band != nodata
+    rows, cols = np.nonzero(valid)
+    if rows.size == 0:
+        return _paint_location_means(ids, ownable_ids=ownable_ids)
+    values = band[rows, cols].astype(np.float64, copy=False)
+    lons = affine.a * (cols + 0.5) + affine.b * (rows + 0.5) + affine.c
+    lats = affine.d * (cols + 0.5) + affine.e * (rows + 0.5) + affine.f
+    if src_crs is not None and src_crs.to_epsg() not in {4326, None}:
+        lons, lats = transform_crs(src_crs, "EPSG:4326", lons, lats)
+        lons = np.asarray(lons, dtype=np.float64)
+        lats = np.asarray(lats, dtype=np.float64)
+    map_x = transform.x_from_lon(lons, width)
+    map_y = transform.y_from_lat(lats)
+    finite = np.isfinite(map_x) & np.isfinite(map_y)
+    pix_c = np.zeros(map_x.shape, dtype=np.int64)
+    pix_r = np.zeros(map_y.shape, dtype=np.int64)
+    pix_c[finite] = np.floor(map_x[finite]).astype(np.int64)
+    pix_r[finite] = np.floor(map_y[finite]).astype(np.int64)
+    inside = (
+        finite
+        & (pix_c >= 0)
+        & (pix_c < width)
+        & (pix_r >= 0)
+        & (pix_r < height)
+    )
+    loc = ids[pix_r[inside], pix_c[inside]]
+    vals = values[inside]
+    ownable_mask = np.zeros(int(ids.max()) + 1, dtype=bool)
+    allowed = np.asarray(ownable_ids, dtype=np.uint32)
+    allowed = allowed[(allowed > 0) & (allowed <= ids.max())]
+    ownable_mask[allowed] = True
+    keep = ownable_mask[loc]
+    loc = loc[keep]
+    vals = vals[keep]
+    if loc.size == 0:
+        return _paint_location_means(ids, ownable_ids=ownable_ids)
+    unique, inverse = np.unique(loc, return_inverse=True)
+    sums = np.bincount(inverse, weights=vals)
+    counts = np.bincount(inverse)
+    means = (sums / counts).astype(np.float32)
+    return _paint_location_means(ids, unique, means, ownable_ids=ownable_ids)
+
+
+def _paint_location_means(
+    ids: np.ndarray,
+    unique: np.ndarray | None = None,
+    means: np.ndarray | None = None,
+    *,
+    ownable_ids: np.ndarray,
+) -> np.ndarray:
+    lookup = np.full(int(np.asarray(ids).max()) + 1, np.nan, dtype=np.float32)
+    allowed = np.asarray(ownable_ids, dtype=np.uint32)
+    allowed = allowed[(allowed > 0) & (allowed <= ids.max())]
+    lookup[allowed] = 0.0
+    if unique is not None and means is not None:
+        lookup[unique] = means
+    return lookup[ids]
+
+
+def warp_array(
+    source_path: Path,
+    *,
+    transform: Eu5CylindricalTransform,
+    width: int,
+    height: int,
+    resampling: ResamplingName | None = None,
+) -> np.ndarray:
+    """Warp band 1 of a geographic raster onto the EU5 map grid (float32)."""
+
+    if not source_path.exists():
+        raise FileNotFoundError(f"raster not found: {source_path}")
+    with rasterio.open(source_path) as src:
+        method = resampling or _default_resampling(src)
+        dest = np.full((height, width), np.nan, dtype=np.float32)
+        lon_x = transform.lon_from_x(np.arange(width, dtype=np.float64) + 0.5)
+        lat_y = transform.lat_from_y(np.arange(height, dtype=np.float64) + 0.5)
+        _warp_band(
+            src.read(1),
+            dest,
+            src_transform=src.transform,
+            src_crs=src.crs,
+            lon_x=lon_x,
+            lat_y=lat_y,
+            nodata=src.nodata,
+            resampling=method,
+        )
+        return dest
+
+
+def write_map_raster(
+    path: Path,
+    data: np.ndarray,
+    *,
+    description: str | None = None,
+) -> Path:
+    """Write a single-band float raster in the EU5 map pixel CRS."""
+
+    height, width = data.shape
+    path.parent.mkdir(parents=True, exist_ok=True)
+    profile = _map_profile(
+        width=width,
+        height=height,
+        count=1,
+        dtype="float32",
+        nodata=np.nan,
+    )
+    with rasterio.open(path, "w", **profile) as dest:
+        dest.write(np.asarray(data, dtype=np.float32), 1)
+        if description:
+            dest.set_band_description(1, description)
+    return path
 
 
 def run(

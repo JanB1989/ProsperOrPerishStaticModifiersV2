@@ -5,6 +5,8 @@
 
 vanilla_root: "C:\\Games\\steamapps\\common\\Europa Universalis V"
 locations_png: game/in_game/map_data/locations.png
+# Ownable EU5 locations (hex → tag, has raw_material). Same baseline v1 uses.
+labeling_baseline: ../ProsperOrPerishLabelingPipeline/base_data/locations_with_raw_material.parquet
 output_dir: data/output_data/eu5_map
 scale: 1.0
 

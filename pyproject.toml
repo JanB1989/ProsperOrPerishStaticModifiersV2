@@ -7,6 +7,7 @@ requires-python = ">=3.12"
 dependencies = [
     "httpx>=0.28",
     "numpy>=2",
+    "polars>=1",
     "pyyaml>=6",
     "rasterio>=1.4",
     "tqdm>=4",
@@ -15,6 +16,7 @@ dependencies = [
 [project.scripts]
 setup-gaez = "popsm.cli:main"
 compute-pfy = "popsm.cli:main_pfy"
+compute-trade-good = "popsm.cli:main_trade_good"
 map-to-eu5 = "popsm.cli:main_eu5_map"
 
 [dependency-groups]

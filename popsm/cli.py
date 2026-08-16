@@ -7,7 +7,8 @@ import httpx
 
 from popsm.eu5_map import Eu5MapConfig, collect_pfy_rasters, default_config_path as eu5_map_config_path, run as run_eu5_map
 from popsm.gaez import GaezConfig, download_objects, repo_root, resolve_objects
-from popsm.pfy import PfyConfig, default_config_path, run
+from popsm.pfy import PfyConfig, default_config_path, run, water_management_list
+from popsm.trade_goods import load_climate, load_crop_config, run as run_trade_good
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -216,6 +217,45 @@ def main_eu5_map(argv: list[str] | None = None) -> None:
     )
     for path in result["planned"]:
         print(f"  {path}")
+
+
+def build_trade_good_parser() -> argparse.ArgumentParser:
+    return argparse.ArgumentParser(
+        prog="compute-trade-good",
+        description=(
+            "Build per-good attainable-yield GeoTIFFs from GAEZ RES05-YCX "
+            "using config/trade_goods/crops/{good}.yaml."
+        ),
+    )
+
+
+def main_trade_good(argv: list[str] | None = None) -> None:
+    parser = build_trade_good_parser()
+    parser.add_argument(
+        "goods",
+        nargs="+",
+        help="EU5 trade good names from config/trade_goods/crops/",
+    )
+    parser.add_argument(
+        "--water",
+        action="append",
+        dest="waters",
+        metavar="CODE",
+        help="Only these GAEZ water×input codes (repeatable). Must be listed on the good.",
+    )
+    parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="List matching crop rasters without writing outputs",
+    )
+    args = parser.parse_args(argv)
+
+    root = repo_root()
+    climate = load_climate(root)
+    configs = [load_crop_config(name, root) for name in args.goods]
+    waters = water_management_list(args.waters) if args.waters else None
+    for config in configs:
+        run_trade_good(config, climate, dry_run=args.dry_run, waters=waters)
 
 
 if __name__ == "__main__":
