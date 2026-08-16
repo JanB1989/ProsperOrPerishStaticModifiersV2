@@ -1,0 +1,134 @@
+code: TAROW
+name: Taro (wetland)
+scientific_name: Colocasia esculenta (wetland)
+existed_in_1337: true
+allowed_regions:
+- europe
+- north_africa
+- west_africa
+- central_africa
+- east_africa
+- near_east
+- south_asia
+- east_asia
+- southeast_asia
+- oceania
+region_verdicts:
+  europe:
+    present: true
+    confidence: medium
+    reason: Twelfth-century Sevillian agronomy (Ibn al-Awwam) describes qulqas grown
+      for food in stagnant, nutrient-rich waters in al-Andalus; wetland cultivation
+      on the Mediterranean fringe (Iberia, and likely Sicily/Cyprus) continued into
+      the 14th century, not in temperate Europe.
+  north_africa:
+    present: true
+    confidence: high
+    reason: Desiccated corms at Quseir al-Qadim (AD 1050–1170) and Nile-Delta texts
+      (al-Maqrizi; planted with sugarcane) show qulqas as a local flooded-irrigated
+      food crop well before 1337; Cyrenaica also supplied edible arum/taro in antiquity.
+  west_africa:
+    present: true
+    confidence: medium
+    reason: Ibn Battuta and other 14th-century Arabic notices treat taro as already
+      established in West Africa (too early for a Portuguese introduction); traditional
+      Guinean/Ghanaian production is hydromorphic or flooded valley cultivation, not
+      Xanthosoma.
+  central_africa:
+    present: true
+    confidence: medium
+    reason: Colocasia cocoyam is the pre-Columbian forest-zone aroid of the Congo
+      basin, part of the banana–taro–yam vegeculture package attested toward Cameroon
+      by the Iron Age and grown in marshy/hydromorphic niches; Xanthosoma replacement
+      is post-1492.
+  east_africa:
+    present: true
+    confidence: high
+    reason: Austronesian settlers brought saonjo taro to Madagascar in the first millennium
+      CE (wet and swidden systems); al-Masudi (10th c.) records kalari as a Zanj staple
+      on the Swahili coast, compared with Egyptian/Syrian colocasia.
+  southern_africa:
+    present: false
+    confidence: high
+    reason: No medieval wetland-taro food cultivation is attested on the South African/Zambezian
+      plateau; surviving RSA cultivars genetically match later Asian introductions,
+      not a 14th-century crop.
+  near_east:
+    present: true
+    confidence: high
+    reason: Medieval Arabic authors treat qulqas as food in Syria, Yemen, and the
+      Levant (Abd al-Latif saw it in Damascus; al-Dimashqi); it is an Islamic-period
+      irrigated wetland root, distinct from native Arum.
+  central_asia:
+    present: false
+    confidence: high
+    reason: A tropical wetland aroid with no archaeobotanical or textual record as
+      a food crop in the arid/cold Central Asian interior.
+  south_asia:
+    present: true
+    confidence: high
+    reason: Domesticated in the wetlands of northeast India–Bengal (and possibly independently
+      elsewhere); flooded and paddy-margin taro was an ancient South Asian food crop
+      long before 1337.
+  east_asia:
+    present: true
+    confidence: high
+    reason: Chinese sources distinguish water taro (shui yu) from dryland taro by
+      about 2,000 years ago, and taro reached China by ~2200 BP; Ryukyu paddy taimo
+      continues the same flooded tradition in Japan.
+  southeast_asia:
+    present: true
+    confidence: high
+    reason: Core Old World domestication and pondfield/swamp cultivation region (Mainland
+      and Island SE Asia); irrigated taro systems, including rice-alternating paddies,
+      long predate 1337.
+  oceania:
+    present: true
+    confidence: high
+    reason: Austronesian irrigated and swamp taro (Colocasia, not Cyrtosperma or Xanthosoma)
+      is a Pacific staple from Lapita onward; Hawaiian loʻi pondfields are in place
+      by the late 13th–early 14th century.
+  north_america:
+    present: false
+    confidence: high
+    reason: Old World crop; no pre-1492 cultivation; later SE-US naturalization is
+      post-Columbian and not food production in 1337.
+  mesoamerica:
+    present: false
+    confidence: high
+    reason: No pre-1492 Colocasia; New World wetland aroids are Xanthosoma (tannia),
+      introduced the other way after contact.
+  caribbean:
+    present: false
+    confidence: high
+    reason: Colocasia reaches the West Indies only in colonial times (Spanish/African
+      introductions); 1337 Caribbean cocoyams would be Xanthosoma if any aroid.
+  andes:
+    present: false
+    confidence: high
+    reason: No pre-1492 Old World taro in Peru/Ecuador/Bolivia/Chile.
+  tropical_south_america:
+    present: false
+    confidence: high
+    reason: No pre-1492 Colocasia in Brazil, the Guianas, Venezuela, or Colombia;
+      wetland starch there was native crops, not taro.
+  southern_cone:
+    present: false
+    confidence: high
+    reason: Climate and Columbian Exchange both exclude wetland taro as a 1337 food
+      crop in Argentina, Uruguay, and Paraguay.
+notes: TAROW is flooded/paddy Colocasia esculenta, an Old World/Pacific crop domesticated
+  in Indo-Pacific wetlands and carried east by Austronesians and west via India–Arabia
+  to the Nile, Levant, Iberia, and tropical Africa well before 1337. Do not confuse
+  with New World Xanthosoma (tannia) or with purely rainfed upland taro (TAROD), though
+  many African systems are hydromorphic rather than Hawaiian-style loʻi. Americas
+  remain false absent a cited pre-1492 exception.
+sources:
+- 'Grimaldi IM, Muthukumaran S, Tozzi C, et al. (2018) Literary evidence for taro
+  in the ancient Mediterranean: A chronology of names and uses in a multilingual world.
+  PLoS ONE 13(6): e0198333.'
+- 'Chaïr H, Traore RE, Duval MF, et al. (2016) Genetic diversification and dispersal
+  of taro (Colocasia esculenta (L.) Schott). PLoS ONE 11(6): e0157712.'
+- 'Spriggs M, Matthews PJ, Robarts B (eds.) (2012) Irrigated Taro in the Indo-Pacific:
+  Multiple Perspectives. Senri Ethnological Studies 78. Osaka: National Museum of
+  Ethnology.'

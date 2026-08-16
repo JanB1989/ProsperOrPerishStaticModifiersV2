@@ -1,0 +1,116 @@
+code: YAM
+name: Yam
+scientific_name: 'Dioscorea spp. (Old World tropical food yams: African D. rotundata/cayenensis
+  and Asian D. alata; GAEZ white/greater/yellow yam LUTs. Not D. trifida, not Ipomoea
+  batatas, not temperate D. polystachya)'
+existed_in_1337: true
+allowed_regions:
+- west_africa
+- central_africa
+- east_africa
+- south_asia
+- east_asia
+- southeast_asia
+- oceania
+region_verdicts:
+  europe:
+    present: false
+    confidence: high
+    reason: Tropical Old World yams were not a medieval European food crop; temperate
+      Chinese yam is outside GAEZ YAM LUTs and was not grown in Europe by 1337.
+  north_africa:
+    present: false
+    confidence: high
+    reason: Maghreb/Nile agriculture was cereal–pulse–date based; no evidence of cultivated
+      Guinea or greater yam as food.
+  west_africa:
+    present: true
+    confidence: high
+    reason: D. rotundata/cayenensis were domesticated in the Niger basin and were
+      the staple of the West African yam belt (Côte d’Ivoire–Nigeria) millennia before
+      1337; D. alata is not required for this verdict.
+  central_africa:
+    present: true
+    confidence: high
+    reason: The yam belt includes Cameroon; Bantu Guinea-complex farmers carried cultivated
+      D. rotundata/cayenensis into the northern Congo Basin long before 1337.
+  east_africa:
+    present: true
+    confidence: high
+    reason: Austronesian settlers brought cultivated D. alata to Madagascar in the
+      first millennium CE; African yams were also grown in Uganda and southwest Ethiopia
+      (Horn).
+  southern_africa:
+    present: false
+    confidence: high
+    reason: Precolonial farming here was millet/sorghum-based; GAEZ tropical yams
+      were not a cultivated staple (wild Dioscorea gathering is not this crop).
+  near_east:
+    present: false
+    confidence: high
+    reason: Humid-tropical Dioscorea food yams were not cultivated in the medieval
+      Near East.
+  central_asia:
+    present: false
+    confidence: high
+    reason: Arid/temperate Central Asia had no cultivation of GAEZ tropical yams.
+  south_asia:
+    present: true
+    confidence: high
+    reason: D. alata was an ancient Assam–Burma/India cultigen and a long-standing
+      food crop in India and Sri Lanka by 1337.
+  east_asia:
+    present: true
+    confidence: medium
+    reason: Greater yam (D. alata) was a food crop in southern China, Taiwan, and
+      the Ryukyus; temperate Chinese yam (D. polystachya) is excluded from the GAEZ
+      taxon.
+  southeast_asia:
+    present: true
+    confidence: high
+    reason: Mainland Southeast Asia and Island Southeast Asia/New Guinea are independent
+      D. alata domestication centres; it was a staple vegeculture crop well before
+      1337.
+  oceania:
+    present: true
+    confidence: high
+    reason: Lapita and later Polynesian voyagers cultivated D. alata across Melanesia
+      and Polynesia (including Māori uhi); New Guinea vegeculture is millennia older.
+  north_america:
+    present: false
+    confidence: high
+    reason: No pre-1492 Old World yam; sweet potato is Ipomoea, not Dioscorea.
+  mesoamerica:
+    present: false
+    confidence: high
+    reason: No pre-1492 Old World yam; GAEZ YAM excludes New World D. trifida.
+  caribbean:
+    present: false
+    confidence: high
+    reason: D. alata/rotundata arrived with the 16th–17th-century slave trade; D.
+      trifida is not the GAEZ taxon.
+  andes:
+    present: false
+    confidence: high
+    reason: No pre-1492 Old World yam in the Andes.
+  tropical_south_america:
+    present: false
+    confidence: high
+    reason: Pre-Columbian D. trifida is a New World species outside GAEZ Old World
+      YAM; African/Asian yams are post-1492.
+  southern_cone:
+    present: false
+    confidence: high
+    reason: No pre-1492 Old World yam cultivation.
+notes: GAEZ YAM is modelled as tropical Old World yams (white D. rotundata, greater
+  D. alata, yellow D. cayenensis), not sweet potato and not cush-cush (D. trifida).
+  By 1337 these were staple food crops in the West–Central African yam belt, in East
+  Africa/Madagascar, and across South/Southeast Asia and the Pacific, with D. alata
+  also in southern East Asia. Old World yams reached the Americas only after 1492.
+sources:
+- Scarcelli N. et al. (2019). Yam genomics supports West Africa as a major cradle
+  of crop domestication. Science Advances 5:eaaw1947.
+- Sharif B.M. et al. (2020). Genome-wide genotyping elucidates the geographical diversification
+  and dispersal of Dioscorea alata. Annals of Botany 126:1029–1038.
+- 'FAO/IIASA GAEZ crop definitions: White/Greater/Yellow yam LUTs = Dioscorea spp.
+  (tropical yams), distinct from sweet potato and cocoyam.'

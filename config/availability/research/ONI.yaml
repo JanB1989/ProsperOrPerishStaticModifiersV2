@@ -1,0 +1,121 @@
+code: ONI
+name: Onion
+scientific_name: Allium cepa
+existed_in_1337: true
+allowed_regions:
+- europe
+- north_africa
+- west_africa
+- near_east
+- central_asia
+- south_asia
+region_verdicts:
+  europe:
+    present: true
+    confidence: high
+    reason: Romans grew A. cepa in cepinae and carried it north of the Alps; it was
+      a medieval European staple (cultivar lists from the 9th c.) and reached Russia
+      in the 12th–13th c.
+  north_africa:
+    present: true
+    confidence: high
+    reason: Egypt cultivated bulb onion by the Old Kingdom (tomb carvings ~2700 BC);
+      Maghreb horticulture inherited the Roman–Islamic garden package of which onion
+      was a standard food crop.
+  west_africa:
+    present: true
+    confidence: high
+    reason: Medieval Arabic sources record onion cultivation in the western Sudan
+      by 1145; long-selected Sahelian landraces (e.g. Violet de Galmi, Red Kano) match
+      a pre-1337 Islamic trans-Saharan introduction.
+  central_africa:
+    present: false
+    confidence: medium
+    reason: No dated pre-1337 cultivation in the Congo basin; modern shallot gardens
+      on the Congo River are undated and treated as later spread.
+  east_africa:
+    present: false
+    confidence: medium
+    reason: No dated 1337 record for the Horn or Swahili interior; Ethiopia’s traditional
+      shallot is West Asian but undated, and common onion arrived only in the late
+      20th c.
+  southern_africa:
+    present: false
+    confidence: high
+    reason: A. cepa arrived with European settlement (Dutch Cape and later); it was
+      not a precolonial food crop.
+  near_east:
+    present: true
+    confidence: high
+    reason: Primary SW Asian gene centre; Sumerian texts ~2500 BC, biblical Exodus,
+      and Greco-Roman gardens all treat onion as a cultivated food.
+  central_asia:
+    present: true
+    confidence: high
+    reason: Domestication centre (Turkmenistan–Afghanistan–Iran); closest wild relatives
+      A. vavilovii and A. asarense still occur there, and the crop remained in cultivation
+      through the medieval period.
+  south_asia:
+    present: true
+    confidence: high
+    reason: Indian writings from the 6th c. BC name palandu/sukanda; archaeobotanical
+      A. cepa occurs in the Gangetic plains, and it was a staple flavouring by 1337.
+  east_asia:
+    present: false
+    confidence: high
+    reason: Europeans introduced A. cepa only in the 19th c. (Japan 1871); 1337 East
+      Asian alliums were other species, especially A. fistulosum, A. tuberosum and
+      A. chinense.
+  southeast_asia:
+    present: false
+    confidence: medium
+    reason: Introduction to the equatorial tropics is untraced; shallot’s first reliable
+      records are 12th-c. France and it is thought to have spread from Europe, so
+      1337 cultivation is unproven.
+  oceania:
+    present: false
+    confidence: high
+    reason: Absent until European colonization of Australia/NZ and post-contact Pacific
+      gardens; not a pre-1337 Oceanian crop.
+  north_america:
+    present: false
+    confidence: high
+    reason: Columbian Exchange crop; colonists planted A. cepa from the 17th c., while
+      Indigenous alliums (A. canadense, A. tricoccum) are different species.
+  mesoamerica:
+    present: false
+    confidence: high
+    reason: No pre-1492 A. cepa; Spanish colonial introduction after the Columbian
+      Exchange.
+  caribbean:
+    present: false
+    confidence: high
+    reason: Columbus’s crew planted onion in Hispaniola in 1494; none before the Columbian
+      Exchange.
+  andes:
+    present: false
+    confidence: high
+    reason: Spanish colonial introduction after 1492; not an Andean domesticate.
+  tropical_south_america:
+    present: false
+    confidence: high
+    reason: Portuguese/Spanish post-1492 introduction; absent in 1337.
+  southern_cone:
+    present: false
+    confidence: high
+    reason: Post-Columbian European introduction; not cultivated in 1337.
+notes: 'Allium cepa is an Old World bulb crop domesticated in Central/SW Asia and
+  eaten for millennia in Egypt, Mesopotamia, India, and medieval Europe; Arabic sources
+  already place it in Sahelian West Africa by 1145. It is not American: Columbus planted
+  it in the Caribbean in 1494. East Asia’s 1337 onions were other Allium species;
+  common onion reached China/Japan only in the 17th–19th centuries. Shallot (A. cepa
+  Aggregatum) counts as the same taxon but lacks dated 1337 records outside the Old
+  World core, so Horn, Congo, and Southeast Asia stay false where evidence is only
+  traditional or modern.'
+sources:
+- 'Fritsch RM, Friesen N. 2002. Evolution, domestication and taxonomy. In: Rabinowitch
+  HD, Currah L (eds), Allium Crop Science: Recent Advances. CABI.'
+- 'Grubben GJH, Denton OA (eds). 2004. Plant Resources of Tropical Africa 2. Vegetables:
+  Allium cepa. PROTA.'
+- 'Lewicki T. 1974. West African Food in the Middle Ages: According to Arabic Sources.
+  Cambridge University Press.'

@@ -1,0 +1,116 @@
+code: CAB
+name: Cabbage
+scientific_name: Brassica oleracea
+existed_in_1337: true
+allowed_regions:
+- europe
+- north_africa
+- near_east
+region_verdicts:
+  europe:
+    present: true
+    confidence: high
+    reason: 'Medieval staple: coleworts/kales from Roman and Carolingian gardens;
+      heading cabbage in 14th-c. England (Lambeth seed 1322; Forme of Cury) and Brno’s
+      cabbage market from 1325; Kievan Rus kapusta/shchi by the 11th c.'
+  north_africa:
+    present: true
+    confidence: high
+    reason: Roman Egypt already ate cole crops; Andalusi-Maghreb agronomy (Ibn Bassāl;
+      Ibn al-Awwām) treats garden cabbage as food, and Moroccan archaeobotany records
+      Brassica from antiquity through the medieval Maghreb.
+  west_africa:
+    present: false
+    confidence: high
+    reason: No precolonial cultivation of B. oleracea; headed cabbage reached tropical
+      Africa only with early-modern/colonial gardens.
+  central_africa:
+    present: false
+    confidence: high
+    reason: Humid equatorial zone outside the medieval cole-crop range; commercial
+      cabbage here is a modern highland/colonial introduction.
+  east_africa:
+    present: false
+    confidence: high
+    reason: Horn ‘kale’ is Ethiopian mustard (B. carinata), a different species; headed
+      B. oleracea is a post-16th-c. highland market crop (Kenya/Uganda/Ethiopia).
+  southern_africa:
+    present: false
+    confidence: high
+    reason: No indigenous or medieval cultivation; Cape and later colonial kitchen
+      gardens introduced cabbage after 1500.
+  near_east:
+    present: true
+    confidence: high
+    reason: Mediterranean domestication/dispersal; Greek, Roman and Islamic kitchen
+      gardens grew cole crops; medieval karanb (Syrian, Mosul, Khuzestan types) is
+      treated as garden food in Islamic materia medica and filāḥa.
+  central_asia:
+    present: false
+    confidence: medium
+    reason: Local brassicas were mainly B. rapa (turnip/oilseed); Silk Road ‘western
+      cabbage’ claims are unconfirmed as B. oleracea food gardens in the Stans by
+      1337.
+  south_asia:
+    present: false
+    confidence: high
+    reason: Indigenous cabbages/mustards are B. rapa and B. juncea; headed B. oleracea
+      arrived with the Portuguese after 1498, not by 1337.
+  east_asia:
+    present: false
+    confidence: medium
+    reason: Napa/bok choy are B. rapa. Heading cabbage reached China in the 16th c.;
+      Chinese kale (var. alboglabra) is only a tentative Tang-era claim without archaeology,
+      so scored false.
+  southeast_asia:
+    present: false
+    confidence: high
+    reason: No secure 1337 cultivation of B. oleracea; headed cabbage is a later highland/colonial
+      crop, and native ‘cabbages’ are other Brassica species.
+  oceania:
+    present: false
+    confidence: high
+    reason: Absent until European settlement; cabbage seed arrived with the First
+      Fleet in 1788 (Norfolk Island).
+  north_america:
+    present: false
+    confidence: high
+    reason: Old World Columbian-Exchange crop; Jacques Cartier planted it in Canada
+      in 1541–42, with colonial gardens later.
+  mesoamerica:
+    present: false
+    confidence: high
+    reason: No pre-1492 B. oleracea; Spanish post-conquest introductions only.
+  caribbean:
+    present: false
+    confidence: high
+    reason: No pre-Columbian cabbage; European garden vegetable after 1492.
+  andes:
+    present: false
+    confidence: high
+    reason: Andean gardens in 1337 grew native crops (potato, quinoa, etc.); cabbage
+      is a Spanish colonial introduction.
+  tropical_south_america:
+    present: false
+    confidence: high
+    reason: No pre-1492 B. oleracea in Brazil, Venezuela, the Guianas or Colombia.
+  southern_cone:
+    present: false
+    confidence: high
+    reason: Argentina, Uruguay and Paraguay received cabbage only with post-1492 Iberian
+      colonization.
+notes: Brassica oleracea is an Old World Mediterranean cole crop. Leafy coleworts
+  were a European peasant staple by the High Middle Ages, and heading cabbage is documented
+  in 14th-century Europe; Islamic filāḥa and karanb texts put garden cabbage in North
+  Africa and the Near East by 1337. Worldwide spread of headed cabbage is early modern
+  (from the 16th century). Do not confuse with East Asian B. rapa (napa/bok choy)
+  or Ethiopian B. carinata. Americas, Oceania, sub-Saharan Africa, South/Southeast
+  Asia, and (on present evidence) Central and East Asia are post-1337 introductions.
+sources:
+- Mabry ME, Turner-Hissong SD, Gallagher EY, et al. 2021. The Evolutionary History
+  of Wild, Domesticated, and Feral Brassica oleracea (Brassicaceae). Mol Biol Evol
+  38:4419–4434. https://doi.org/10.1093/molbev/msab183
+- Grubben GJH. Brassica oleracea L. (headed cabbage). PROTA/Pl@ntUse; Maggioni L.
+  2015. Domestication of Brassica oleracea L. (PhD, SLU).
+- Cabbage. Wikipedia (medieval Europe; Portuguese India; Cartier 1541–42; First Fleet
+  1788); Ibn Bassāl, Dīwān al-filāḥa, ch. 14 (garden cabbage/cauliflower).

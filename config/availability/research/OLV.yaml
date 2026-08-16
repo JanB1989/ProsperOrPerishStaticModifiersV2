@@ -1,0 +1,118 @@
+code: OLV
+name: Olive
+scientific_name: Olea europaea
+existed_in_1337: true
+allowed_regions:
+- europe
+- north_africa
+- near_east
+region_verdicts:
+  europe:
+    present: true
+    confidence: high
+    reason: Staple Mediterranean food/oil crop by 1337 across Iberia, southern France,
+      Italy, the Balkans and Greece; millennia of oleiculture, not a late medieval
+      introduction.
+  north_africa:
+    present: true
+    confidence: high
+    reason: Maghreb and Egypt grew olives for fruit and oil; 14th-c. Ifrīqiya (Djerba,
+      Gabès, Sfax) exported oil to Genoa and Venice; archaeobotany at Aghmat (Morocco)
+      shows 13th–14th-c. groves and oil use.
+  west_africa:
+    present: false
+    confidence: high
+    reason: No medieval cultivation of the Mediterranean food olive; Saharan wild
+      subsp. laperrinei is not a documented 1337 food crop.
+  central_africa:
+    present: false
+    confidence: high
+    reason: Humid tropics outside the crop’s range; only wild African olive (subsp.
+      cuspidata) occurs, used for wood/medicine, not orchard food oil.
+  east_africa:
+    present: false
+    confidence: high
+    reason: Horn and East African Olea is wild subsp. cuspidata (weira/olienhout);
+      fruits do not yield commercial olive oil and were not a cultivated food crop
+      by 1337. Ethiopian table-olive industry is modern.
+  southern_africa:
+    present: false
+    confidence: high
+    reason: Indigenous wild olive only; first Cape plantings of cultivated Olea europaea
+      recorded 1661, with a food industry only in the 20th century.
+  near_east:
+    present: true
+    confidence: high
+    reason: Domestication heartland (southern Levant) with continuous Bronze Age–medieval
+      oleiculture; Mamluk Palestine and Anatolia/Syria produced table olives and oil
+      as diet staples around 1337.
+  central_asia:
+    present: false
+    confidence: high
+    reason: Medieval Silk Road orchards yield grapes, stone fruit and Elaeagnus (Russian
+      olive), not Olea europaea; Uzbekistan listed among 21st-century new growers.
+      Uncertain pockets scored false.
+  south_asia:
+    present: false
+    confidence: high
+    reason: No traditional cultivated food olive; Himalayan wild subsp. cuspidata
+      is not Mediterranean oleiculture. Commercial plantings in Rajasthan began 2008.
+  east_asia:
+    present: false
+    confidence: high
+    reason: Not a medieval Chinese food crop. Cultivated olives introduced experimentally
+      from France in the 19th century and at scale from Albania in 1964.
+  southeast_asia:
+    present: false
+    confidence: high
+    reason: Humid tropical climates unsuitable; no premodern cultivation of Olea europaea
+      as food.
+  oceania:
+    present: false
+    confidence: high
+    reason: Absent until European settlement; first Australian introductions c. 1800,
+      commercial oil later in the 19th century.
+  north_america:
+    present: false
+    confidence: high
+    reason: Old World crop; California mission olives from 1769, via Mexico, long
+      after 1492.
+  mesoamerica:
+    present: false
+    confidence: high
+    reason: Spanish missionaries planted Seville stock in Mexico only after the conquest
+      (often cited c. 1531); none before 1492.
+  caribbean:
+    present: false
+    confidence: high
+    reason: No pre-Columbian olives; post-1492 Spanish trials failed in humid tropics
+      and never became a 1337 food crop.
+  andes:
+    present: false
+    confidence: high
+    reason: Introduced from Spain to Peru and Chile c. 1560 (Ribera/Azapa); colonial,
+      not pre-1492.
+  tropical_south_america:
+    present: false
+    confidence: high
+    reason: No pre-Columbian Olea; Portuguese Brazil plantings are far later (often
+      cited c. 1800).
+  southern_cone:
+    present: false
+    confidence: high
+    reason: Argentina/Uruguay/Paraguay received olives via Spanish colonial expansion
+      after 1492, not by 1337.
+notes: The cultivated olive (Olea europaea subsp. europaea) was already a core Mediterranean
+  food and oil tree by 1337, from Iberia and Italy through Greece to the Levant and
+  across Maghrebi–Egyptian North Africa. Wild African and Asian subspecies (especially
+  cuspidata) range into the Horn, southern Africa, Arabia and southwest China but
+  were not orchard food olives. Spanish colonists carried the crop to the Americas
+  only after 1492 (Mexico c.1531, Peru/Chile 1560, California 1769); Australia c.1800,
+  the Cape 1661, China 1964, and India 2008.
+sources:
+- 'Besnard G, Terral J-F, Cornille A. 2018. On the origins and domestication of the
+  olive: a review and perspectives. Ann Bot 121:385–403. https://doi.org/10.1093/aob/mcx145'
+- Barazani O, Waitz Y, Tugendhaft Y, et al. 2023. The history of olive cultivation
+  in the southern Levant. Front Plant Sci 14:1131557. https://doi.org/10.3389/fpls.2023.1131557
+- Valérian D. 1997. Produits agricoles et commerce maritime en Ifrīqiya aux XIIe–XVe
+  siècles. Médiévales 33:89–101; Grubben GJH, Denton OA (eds). Olea europaea (PROTA).

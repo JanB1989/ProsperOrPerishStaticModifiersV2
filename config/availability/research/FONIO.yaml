@@ -1,0 +1,104 @@
+code: FONIO
+name: Fonio
+scientific_name: Digitaria exilis / Digitaria iburua
+existed_in_1337: true
+allowed_regions:
+- west_africa
+region_verdicts:
+  europe:
+    present: false
+    confidence: high
+    reason: West African endemic millet; no medieval cultivation of D. exilis/iburua
+      (European Digitaria cereal use is a different species).
+  north_africa:
+    present: false
+    confidence: high
+    reason: Ibn Battuta recorded fonio as food in Mali c. 1352–54, not in the Maghreb;
+      no North African cultivation.
+  west_africa:
+    present: true
+    confidence: high
+    reason: Domesticated in Nigeria by the mid-1st millennium AD; westward spread
+      by ~AD 1000; Sadia (Mali) archaeobotany through the 13th century; Ibn Battuta
+      describes fonio couscous in Mali c. 1352–54.
+  central_africa:
+    present: false
+    confidence: low
+    reason: Traditional range ends at Lake Chad; FAO production is West African; no
+      1337-dated evidence in Cameroon/Chad/Congo (uncertain eastern fringe).
+  east_africa:
+    present: false
+    confidence: high
+    reason: East of Lake Chad fonio is replaced by finger millet; wild Digitaria in
+      the Horn/East Africa is not cultivated fonio.
+  southern_africa:
+    present: false
+    confidence: high
+    reason: West African endemic; no historical or archaeobotanical food-crop record
+      in southern Africa.
+  near_east:
+    present: false
+    confidence: high
+    reason: West African endemic; no Near Eastern cultivation record.
+  central_asia:
+    present: false
+    confidence: high
+    reason: West African endemic; no Central Asian cultivation record.
+  south_asia:
+    present: false
+    confidence: high
+    reason: Assam raishan (D. cruciata) is a different species; D. exilis/iburua was
+      not grown in South Asia.
+  east_asia:
+    present: false
+    confidence: high
+    reason: West African endemic; no East Asian cultivation record.
+  southeast_asia:
+    present: false
+    confidence: high
+    reason: Vietnamese raishan (D. cruciata) is not fonio; no D. exilis/iburua cultivation.
+  oceania:
+    present: false
+    confidence: high
+    reason: West African endemic; no pre-modern Oceanian cultivation.
+  north_america:
+    present: false
+    confidence: high
+    reason: Old World crop; not in the Americas until after 1492.
+  mesoamerica:
+    present: false
+    confidence: high
+    reason: Old World crop; no pre-1492 Mesoamerican exception.
+  caribbean:
+    present: false
+    confidence: high
+    reason: Introduced to Hispaniola in the 15th century (after 1337); persisted mainly
+      as a weed, with food use recent.
+  andes:
+    present: false
+    confidence: high
+    reason: Old World crop; no pre-1492 Andean exception.
+  tropical_south_america:
+    present: false
+    confidence: high
+    reason: Old World crop; no pre-1492 exception.
+  southern_cone:
+    present: false
+    confidence: high
+    reason: Old World crop; no pre-1492 exception.
+notes: White and black fonio are indigenous West African millets (D. exilis/D. iburua),
+  domesticated in the Nigerian/Niger-basin sphere and cultivated as food across the
+  West African savanna by the late first millennium AD. Archaeobotany at Sadia (Mali)
+  and Ibn Battuta’s mid-14th-century Mali account place food use firmly around 1337.
+  The traditional range runs from Senegal/Cape Verde to Lake Chad and does not extend
+  as a food crop into East Africa, Eurasia, or the pre-Columbian Americas; Caribbean
+  funde is a post-1492 introduction.
+sources:
+- Kaczmarek T, Cubry P, Champion L, et al. 2025. Independent domestication and cultivation
+  histories of two West African indigenous fonio millet crops. Nature Communications.
+  https://www.nature.com/articles/s41467-025-59454-2
+- 'Champion L, Fuller DQ, Ozainne S, Huysecom É, Mayor A. 2021. Agricultural diversification
+  in West Africa: an archaeobotanical study of the site of Sadia (Dogon Country, Mali).
+  Archaeological and Anthropological Sciences.'
+- 'National Research Council. 1996. Lost Crops of Africa: Volume I: Grains (Fonio).
+  National Academies Press. https://www.nationalacademies.org/read/2305/chapter/6'

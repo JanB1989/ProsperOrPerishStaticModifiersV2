@@ -1,0 +1,112 @@
+code: FIML
+name: Finger millet
+scientific_name: Eleusine coracana
+existed_in_1337: true
+allowed_regions:
+- central_africa
+- east_africa
+- southern_africa
+- south_asia
+region_verdicts:
+  europe:
+    present: false
+    confidence: high
+    reason: African/Indian Old World cereal never adopted as a medieval European food
+      crop.
+  north_africa:
+    present: false
+    confidence: high
+    reason: Not a Maghreb or Egyptian cereal; modern 'southern Sudan' records refer
+      to the South Sudan/east-African highland zone.
+  west_africa:
+    present: false
+    confidence: medium
+    reason: PROTA records little importance; Iron Age West Africa is pearl millet/sorghum;
+      Sahel occurrences are modern and minor.
+  central_africa:
+    present: true
+    confidence: medium
+    reason: 'Traditional food cereal of the eastern DRC highlands (Lost Crops: recently
+      still predominant in Zaire); Great Lakes package with Late Iron Age finger millet
+      in adjacent Rwanda by ~1000 cal BP.'
+  east_africa:
+    present: true
+    confidence: high
+    reason: East African highland domesticate (Ethiopia–Uganda); Aksumite grains;
+      Kakapel, Kenya, cultivates it by 1050 cal BP; still a Horn/Great Lakes food
+      cereal in 1337.
+  southern_africa:
+    present: true
+    confidence: high
+    reason: Spread with Iron Age farming and reached South Africa ~800 years ago;
+      Mutamba (13th-c. northern South Africa) includes Eleusine coracana in the food-crop
+      package.
+  near_east:
+    present: false
+    confidence: low
+    reason: Only modern limited cultivation in Yemen/Oman; Red Sea route to India
+      is not evidence of 1337 Arabian food cropping.
+  central_asia:
+    present: false
+    confidence: high
+    reason: Outside the historical cultivated range; no archaeobotanical or medieval
+      food-crop record.
+  south_asia:
+    present: true
+    confidence: high
+    reason: Secondary center; in India millennia before 1337 (ragi); medieval South
+      Indian staple; traditional kurakkan in Sri Lanka and kodo in Nepal.
+  east_asia:
+    present: false
+    confidence: low
+    reason: Hill cultivation in southern China/Taiwan is undated; a possible Ming
+      maritime introduction to Guangdong is after 1337.
+  southeast_asia:
+    present: false
+    confidence: low
+    reason: Only a single cf. grain at Iron Age Phu Khao Thong (trade port); PROSEA
+      small-scale modern use; Malay experimental sowing 1917–19; 1337 food cropping
+      uncertain.
+  oceania:
+    present: false
+    confidence: high
+    reason: Guam appears only in modern lists and is likely colonial; no pre-1337
+      Pacific or Australian food cultivation.
+  north_america:
+    present: false
+    confidence: high
+    reason: Old World cereal; no pre-1492 American cultivation.
+  mesoamerica:
+    present: false
+    confidence: high
+    reason: Old World cereal; no pre-1492 American cultivation.
+  caribbean:
+    present: false
+    confidence: high
+    reason: Old World cereal; no pre-1492 American cultivation.
+  andes:
+    present: false
+    confidence: high
+    reason: Old World cereal; no pre-1492 American cultivation.
+  tropical_south_america:
+    present: false
+    confidence: high
+    reason: Old World cereal; no pre-1492 American cultivation.
+  southern_cone:
+    present: false
+    confidence: high
+    reason: Old World cereal; no pre-1492 American cultivation.
+notes: Eleusine coracana is an East African highland domesticate that was a food cereal
+  in the Horn, Great Lakes, and eastern Congo highlands by the later Iron Age, had
+  reached northern South Africa by the 13th century, and was long established as ragi/kurakkan/kodo
+  in India, Sri Lanka, and Nepal. It is an Old World crop with no pre-1492 American
+  presence; West Africa, North Africa, Europe, the Near East, Central and East Asia,
+  Southeast Asia, and Oceania lack secure 1337 food-crop evidence.
+sources:
+- de Wet, J.M.J. 2006. Eleusine coracana (L.) Gaertn. In Brink, M. and Belay, G. (eds),
+  PROTA. Wageningen. https://plantuse.plantnet.org/en/Eleusine_coracana_(PROTA)
+- 'Fuller, D.Q. 2014. Finger Millet: Origins and Development. In Smith, C. (ed.),
+  Encyclopedia of Global Archaeology. Springer.'
+- 'Goldstein, S.T. et al. 2024. Early agriculture and crop transitions at Kakapel
+  Rockshelter in the Lake Victoria region of eastern Africa. Proc. R. Soc. B 291:
+  20232747.'

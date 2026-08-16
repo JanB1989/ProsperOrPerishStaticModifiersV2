@@ -1,0 +1,112 @@
+code: TEF
+name: Tef
+scientific_name: Eragrostis tef
+existed_in_1337: true
+allowed_regions:
+- east_africa
+- near_east
+region_verdicts:
+  europe:
+    present: false
+    confidence: high
+    reason: Ethiopian highland cereal never established as a European food crop by
+      1337; later botanic-garden and niche plantings are post-medieval.
+  north_africa:
+    present: false
+    confidence: high
+    reason: A 19th-c. Egyptian-tomb identification is now treated as wild Eragrostis
+      aegyptiaca; no medieval Maghreb or Nile food cultivation is attested.
+  west_africa:
+    present: false
+    confidence: high
+    reason: Domestication and historic grain use are confined to the Horn; no Sahel
+      or Guinean archaeobotany or medieval texts record tef as food.
+  central_africa:
+    present: false
+    confidence: high
+    reason: Grain cultivation stayed in the Ethiopian–Eritrean highlands; Congo-basin
+      introductions are modern forage or experiment, not 1337 food.
+  east_africa:
+    present: true
+    confidence: high
+    reason: 'Horn staple: Pre-Aksumite to Post-Aksumite archaeobotany (Mai Chiot,
+      Aksum, Ona Nagast) and continuous highland food use through medieval Ethiopia/Eritrea,
+      which this region includes.'
+  southern_africa:
+    present: false
+    confidence: high
+    reason: South African and Malawian plantings are colonial or 20th-c. forage/food
+      trials (e.g. 1916 introductions), not pre-1337 cultivation.
+  near_east:
+    present: true
+    confidence: medium
+    reason: Pottery impressions at Hajar bin Humeid and genetically distinct Yemeni
+      landraces show an early Red Sea transfer; late-13th-c. Rasulid agronomy (al-Ashraf)
+      lists tef among Yemeni cereals, covering ~1337.
+  central_asia:
+    present: false
+    confidence: low
+    reason: Afghan germplasm clustering with tef is as likely mislabelled or feral
+      Eragrostis as historic food cultivation; no 14th-c. Central Asian cereal record.
+  south_asia:
+    present: false
+    confidence: high
+    reason: No Harappan or later Indian archaeobotany of tef; Kew distributed Abyssinian
+      seed to India only in 1886–87.
+  east_asia:
+    present: false
+    confidence: high
+    reason: No historical grain cultivation east of the Horn/Arabia; East Asian tef
+      is a modern specialty crop.
+  southeast_asia:
+    present: false
+    confidence: high
+    reason: Outside the documented Old World range; no medieval Mainland or Island
+      Southeast Asian food use.
+  oceania:
+    present: false
+    confidence: high
+    reason: Australian forage and later grain plantings follow 19th–20th-c. colonial
+      introduction, not 1337 cultivation.
+  north_america:
+    present: false
+    confidence: high
+    reason: Old World cereal; US grain and forage plantings are 20th-c. (Eragrostis
+      spp. from the 1930s), after 1492.
+  mesoamerica:
+    present: false
+    confidence: high
+    reason: No pre-1492 exception; Mexican plantings are modern introductions after
+      the Columbian Exchange.
+  caribbean:
+    present: false
+    confidence: high
+    reason: Absent from the pre-Columbian Caribbean crop inventory; no cited exception.
+  andes:
+    present: false
+    confidence: high
+    reason: Andean trials (Peru, Ecuador, Bolivia) are modern; tef was not a pre-1492
+      Andean food crop.
+  tropical_south_america:
+    present: false
+    confidence: high
+    reason: No pre-1492 Amazonian or northern South American cultivation of this Ethiopian
+      cereal.
+  southern_cone:
+    present: false
+    confidence: high
+    reason: Argentine and neighboring plantings are 20th-c.; not present as food in
+      1337.
+notes: Eragrostis tef is an Ethiopian-highland domesticate (wild progenitor E. pilosa)
+  used as food by the 1st millennium BCE and firmly established in Aksumite–Post-Aksumite
+  systems; by 1337 it remained a Horn staple and a minor Rasulid Yemeni cereal (tahf),
+  but had not spread as grain to India, Egypt, the rest of Africa, or the Americas.
+sources:
+- D'Andrea, A. C. 2008. T'ef (Eragrostis tef) in Ancient Agricultural Systems of Highland
+  Ethiopia. Economic Botany 62(4):547-566.
+- Mekonnen, D. Z., Gomes, A. I., Machado, R. S. R., and Oliveira, H. R. 2025. The
+  genomics of t'ef and finger millet domestication and spread. Philosophical Transactions
+  of the Royal Society B 380:20240196.
+- Varisco, D. M. 2006. The State of Agriculture in Late 13th Century Rasulid Yemen.
+  Convegno Storia e Cultura dello Yemen in età Islamica (Roma 2003). Accademia Nazionale
+  dei Lincei, 161-174.

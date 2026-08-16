@@ -1,0 +1,109 @@
+code: SUB
+name: Sugar beet
+scientific_name: Beta vulgaris (sugar beet)
+existed_in_1337: false
+allowed_regions: []
+region_verdicts:
+  europe:
+    present: false
+    confidence: high
+    reason: Leaf beet/chard (Beta vulgaris) was grown in medieval Europe, but GAEZ
+      SUB is the sugar-beet sucrose crop selected from white Silesian fodder beet
+      after Marggraf (1747) and Achard (factory 1801); that cultivar group did not
+      exist in 1337.
+  north_africa:
+    present: false
+    confidence: high
+    reason: Sugar beet as a sucrose crop was bred in late-18th/19th-c. Europe; Maghreb
+      leaf-beet use is not the GAEZ SUB crop and did not exist in 1337.
+  west_africa:
+    present: false
+    confidence: high
+    reason: The sugar-beet crop did not exist until late-18th/19th-c. European breeding;
+      no West African cultivation in 1337.
+  central_africa:
+    present: false
+    confidence: high
+    reason: The sugar-beet crop did not exist until late-18th/19th-c. European breeding;
+      no Central African cultivation in 1337.
+  east_africa:
+    present: false
+    confidence: high
+    reason: The sugar-beet crop did not exist until late-18th/19th-c. European breeding;
+      no East African or Horn cultivation in 1337.
+  southern_africa:
+    present: false
+    confidence: high
+    reason: The sugar-beet crop did not exist until late-18th/19th-c. European breeding;
+      no Southern African cultivation in 1337.
+  near_east:
+    present: false
+    confidence: high
+    reason: Near Eastern beet history is leaf/root vegetable use; GAEZ SUB sucrose
+      beet was first selected in Silesia c. 1786–1801 and did not exist in 1337.
+  central_asia:
+    present: false
+    confidence: high
+    reason: The sugar-beet crop did not exist until late-18th/19th-c. European breeding;
+      no Central Asian cultivation in 1337.
+  south_asia:
+    present: false
+    confidence: high
+    reason: The sugar-beet crop did not exist until late-18th/19th-c. European breeding;
+      no South Asian cultivation in 1337.
+  east_asia:
+    present: false
+    confidence: high
+    reason: The sugar-beet crop did not exist until late-18th/19th-c. European breeding;
+      no East Asian cultivation in 1337.
+  southeast_asia:
+    present: false
+    confidence: high
+    reason: The sugar-beet crop did not exist until late-18th/19th-c. European breeding;
+      no Southeast Asian cultivation in 1337.
+  oceania:
+    present: false
+    confidence: high
+    reason: The sugar-beet crop did not exist until late-18th/19th-c. European breeding;
+      no Oceanian cultivation in 1337.
+  north_america:
+    present: false
+    confidence: high
+    reason: Sugar beet was invented in Europe after 1747; failed U.S. trials began
+      only in 1836 and the first successful factory was Alvarado, California (1870).
+  mesoamerica:
+    present: false
+    confidence: high
+    reason: The sugar-beet crop did not exist until late-18th/19th-c. Europe; no Mesoamerican
+      cultivation in 1337.
+  caribbean:
+    present: false
+    confidence: high
+    reason: The sugar-beet crop did not exist until late-18th/19th-c. Europe; no Caribbean
+      cultivation in 1337.
+  andes:
+    present: false
+    confidence: high
+    reason: The sugar-beet crop did not exist until late-18th/19th-c. Europe; no Andean
+      cultivation in 1337.
+  tropical_south_america:
+    present: false
+    confidence: high
+    reason: The sugar-beet crop did not exist until late-18th/19th-c. Europe; no tropical
+      South American cultivation in 1337.
+  southern_cone:
+    present: false
+    confidence: high
+    reason: The sugar-beet crop did not exist until late-18th/19th-c. Europe; Chilean
+      plantings by German settlers are 19th-century, not 1337.
+notes: GAEZ SUB is sugar beet (Beta vulgaris) as a temperate sucrose crop, not leaf
+  chard or table beet. Leafy beets were eaten from antiquity in the Mediterranean,
+  but the sugar-beet cultivar group was selected from white fodder beet in Silesia
+  after Marggraf isolated beet sucrose in 1747 and Achard opened the first factory
+  in 1801. It therefore did not exist anywhere in 1337; later 19th-c. plantings in
+  Europe, North America, and Chile are irrelevant to 1337 availability.
+sources:
+- Dohm JC et al. 2014. The genome of the recently domesticated crop plant sugar beet
+  (Beta vulgaris). Nature 505:546–549. https://www.nature.com/articles/nature12817
+- Wikipedia. Sugar beet. https://en.wikipedia.org/wiki/Sugar_beet
+- FAO/IIASA GAEZ. Sugar beet (Beta vulgaris L.) listed among sugar crops. https://www.fao.org/fileadmin/user_upload/gaez/docs/Definitions_EN.pdf

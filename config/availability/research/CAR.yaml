@@ -1,0 +1,115 @@
+code: CAR
+name: Carrot
+scientific_name: Daucus carota
+existed_in_1337: true
+allowed_regions:
+- europe
+- north_africa
+- near_east
+- central_asia
+- south_asia
+- east_asia
+region_verdicts:
+  europe:
+    present: true
+    confidence: high
+    reason: Purple/yellow garden carrots were in Iberia by the 12th c. (Ibn al-Awwam)
+      and Italy by the 13th; France, Germany and the Low Countries by the 14th; processed
+      roots at 14th-c. Kraków. Orange types are later.
+  north_africa:
+    present: true
+    confidence: high
+    reason: Eastern food carrots reached the Maghreb and Egypt by the 11th–12th c.
+      on the Islamic route into Spain; winter-sown swollen roots, not only wild Queen
+      Anne's lace.
+  west_africa:
+    present: false
+    confidence: high
+    reason: No medieval cultivation as food; a temperate Old World garden crop that
+      reached West Africa only in the colonial era.
+  central_africa:
+    present: false
+    confidence: high
+    reason: No pre-modern food cultivation in the Congo basin; later colonial/mission
+      gardens only.
+  east_africa:
+    present: false
+    confidence: medium
+    reason: Wild Daucus occurs in Ethiopian/Eritrean highlands, but there is no evidence
+      of cultivated food carrot by 1337; Horn farming used other staples.
+  southern_africa:
+    present: false
+    confidence: high
+    reason: No precolonial cultivation; introduced after European settlement.
+  near_east:
+    present: true
+    confidence: high
+    reason: 10th-c. Nabatean Agriculture (Iraq) treats the root as food (even a bread
+      substitute); Syria 11th c.; Anatolia (Simeon Seth) and northern Arabia in the
+      same Islamic package.
+  central_asia:
+    present: true
+    confidence: high
+    reason: Vavilov’s basic centre of Asiatic cultivated carrots (the five ‘stans’/Turkestan);
+      eastern landraces in Tajikistan and Uzbekistan; Persianate Transoxiana shared
+      the 10th-c. food crop.
+  south_asia:
+    present: true
+    confidence: high
+    reason: UN Southern Asia includes Afghanistan and Iran, the 10th-c. domestication/food-crop
+      core (Rashid-al-Din, d. 1318, on gazar husbandry). India is poorly attested
+      before the 15th c., but the region as a whole was cultivating it.
+  east_asia:
+    present: true
+    confidence: high
+    reason: Introduced to China in the Yuan (1260–1368); 1337 falls in that dynasty
+      (Li Shizhen/Laufer). Japan only 16th–17th c., which does not negate China.
+  southeast_asia:
+    present: false
+    confidence: high
+    reason: Spread accounts list China, India and Japan in the 14th–17th c.; no evidence
+      of cultivated food carrot in mainland or island SE Asia by 1337.
+  oceania:
+    present: false
+    confidence: high
+    reason: No precolonial cultivation in Australia, New Zealand or the Pacific; a
+      European colonial introduction.
+  north_america:
+    present: false
+    confidence: high
+    reason: Old World crop; English colonists brought it in the 17th c., after 1492.
+  mesoamerica:
+    present: false
+    confidence: high
+    reason: Absent until the Columbian Exchange; no pre-1492 cultivation in Mexico
+      or Central America.
+  caribbean:
+    present: false
+    confidence: high
+    reason: Post-1492 European introduction only.
+  andes:
+    present: false
+    confidence: high
+    reason: No pre-Columbian Daucus food crop in Peru, Ecuador, Bolivia or Chile.
+  tropical_south_america:
+    present: false
+    confidence: high
+    reason: No pre-1492 cultivation in Brazil, Venezuela, the Guianas or Colombia.
+  southern_cone:
+    present: false
+    confidence: high
+    reason: No pre-Columbian cultivation in Argentina, Uruguay or Paraguay.
+notes: The medieval food carrot was the eastern purple/yellow (anthocyanin) type domesticated
+  by about the 10th century on the Afghan–Iranian plateau, then carried west through
+  the Islamic world to North Africa and Spain (12th c.) and continental Europe by
+  the 14th, and east to Yuan China; the familiar orange Dutch carrot is a 16th–17th-c.
+  selection and does not affect 1337 presence. Wild carrot seed/leaf use in Greco-Roman
+  medicine is not swollen-root food cultivation. India is weakly documented before
+  the 15th c., but Afghanistan and Iran sit in south_asia. Not in the Americas until
+  after 1492.
+sources:
+- 'Banga, O. 1957. Origin of the European cultivated carrot. Euphytica 6: 54–63.'
+- 'Stolarczyk, J. and Janick, J. 2011. Carrot: History and iconography. Chronica Horticulturae
+  51(2): 13–18.'
+- Alam, H. 1990. Carrot. Encyclopaedia Iranica; Laufer, B. 1919. Sino-Iranica (Yuan
+  China).

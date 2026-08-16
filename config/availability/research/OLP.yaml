@@ -1,0 +1,120 @@
+code: OLP
+name: Oil palm fruit
+scientific_name: Elaeis guineensis
+existed_in_1337: true
+allowed_regions:
+- west_africa
+- central_africa
+region_verdicts:
+  europe:
+    present: false
+    confidence: high
+    reason: Tropical Guinean rainforest palm; medieval Europe imported no oil-palm
+      fruit and did not cultivate it. Nineteenth-century palm-oil trade is not 1337
+      cultivation.
+  north_africa:
+    present: false
+    confidence: high
+    reason: Abydos tomb fat (c. 3000 BCE) is disputed and, if palm oil, would be long-distance
+      trade, not Maghreb or Nile cultivation. Climate is unsuitable for E. guineensis
+      groves.
+  west_africa:
+    present: true
+    confidence: high
+    reason: Native rainforest belt (Senegal/Gambia to the Bight of Biafra). Kintampo
+      Ghana shows oil-palm arboriculture by 3600–3200 BP; Portuguese visitors in 1455–1508
+      found tall food groves and palm products already in village use.
+  central_africa:
+    present: true
+    confidence: high
+    reason: Indigenous from Cameroon through Gabon, Congo, and DR Congo to northern
+      Angola. Semi-wild groves supplied edible mesocarp oil, kernels, wine, and soup
+      for millennia; early-1500s Portuguese accounts already record groves to Angola.
+  east_africa:
+    present: false
+    confidence: medium
+    reason: Outside the native Guinea–Congo belt. Isolated groves at Lakes Kivu/Tanganyika,
+      the Swahili coast, and Madagascar are later or undated introductions (often
+      linked to Arab/Congo movement; Tanzania often 19th c.). Uncertain 1337 food
+      cultivation → false. Horn is not oil-palm country.
+  southern_africa:
+    present: false
+    confidence: high
+    reason: Core range ends in equatorial forest; UN southern Africa is too dry. Isolated
+      southern-Angola groves belong with Middle/central Africa. No attested 1337 food
+      cultivation in RSA–Namibia–Botswana or the Zambezian plateau as a regional crop.
+  near_east:
+    present: false
+    confidence: high
+    reason: Not a Southwest Asian crop; no medieval Levantine or Arabian cultivation
+      of African oil palm.
+  central_asia:
+    present: false
+    confidence: high
+    reason: Temperate interior Asia cannot support this equatorial palm; no historical
+      food cultivation.
+  south_asia:
+    present: false
+    confidence: high
+    reason: Coconut, not E. guineensis, was the medieval Indian Ocean oil palm. Indian
+      and Sri Lankan African oil palm are modern introductions.
+  east_asia:
+    present: false
+    confidence: high
+    reason: No medieval Chinese or Japanese cultivation; later Hainan and similar
+      plantings are twentieth-century.
+  southeast_asia:
+    present: false
+    confidence: high
+    reason: Four Bogor seedlings in 1848 founded the industry; Sumatra plantations
+      from 1911 and Malaya from 1917. Absent in 1337.
+  oceania:
+    present: false
+    confidence: high
+    reason: Papua New Guinea and Pacific plantings are twentieth-century; not a pre-modern
+      Australian or Polynesian food crop.
+  north_america:
+    present: false
+    confidence: high
+    reason: E. guineensis reached the New World only after 1492; not a pre-Columbian
+      North American food crop.
+  mesoamerica:
+    present: false
+    confidence: high
+    reason: Native American oil palm is Elaeis oleifera, not GAEZ OLP. E. guineensis
+      arrived with the slave trade; commercial Mesoamerican plantings are twentieth-century.
+  caribbean:
+    present: false
+    confidence: high
+    reason: Post-Columbian introduction (Jacquin’s type from Martinique). No pre-1492
+      E. guineensis food cultivation.
+  andes:
+    present: false
+    confidence: high
+    reason: Andean/Pacific-slope palms of this use are E. oleifera or later African
+      introductions (Ecuador etc.). E. guineensis not cultivated there by 1337.
+  tropical_south_america:
+    present: false
+    confidence: high
+    reason: Bahia dendê groves derive from the 16th–18th-c. slave trade. Amazonian
+      oil palm is E. oleifera. Do not allow Americas for E. guineensis.
+  southern_cone:
+    present: false
+    confidence: high
+    reason: 'Climate and Columbian Exchange: no 1337 African oil palm in Argentina,
+      Uruguay, or Paraguay.'
+notes: GAEZ OLP is African oil palm (Elaeis guineensis), native to the West and western-Central
+  African rainforest from Guinea to northern Angola and used there as food (red mesocarp
+  oil, kernels, palm wine, fruit soup) via managed semi-wild groves long before 1337.
+  Portuguese accounts of the 1450s–1500s describe already-mature groves, consistent
+  with centuries of prior use. It is not the American oil palm Elaeis oleifera. E.
+  guineensis reached Brazil and the Caribbean only with the Atlantic slave trade after
+  1492 and Southeast Asia only from Bogor in 1848; East African and Malagasy groves
+  are isolated and undated for 1337, so they are scored absent.
+sources:
+- Poku, K. 2002. Small-scale palm oil processing in Africa. FAO Agricultural Services
+  Bulletin 148. https://www.fao.org/4/y4355e/y4355e03.htm
+- S.C. D’Andrea, A.L. Logan, and D.J. Watson. 2006. Oil palm, arboriculture, and changing
+  subsistence practices during Kintampo times (3600–3200 BP, Ghana). Quaternary International
+  151.
+- PROTA. Elaeis guineensis Jacq. Plant Resources of Tropical Africa. https://plantuse.plantnet.org/en/Elaeis_guineensis_(PROTA)

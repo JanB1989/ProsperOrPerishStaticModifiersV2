@@ -1,0 +1,117 @@
+code: PML
+name: Pearl millet
+scientific_name: Pennisetum glaucum / Cenchrus americanus
+existed_in_1337: true
+allowed_regions:
+- north_africa
+- west_africa
+- central_africa
+- east_africa
+- southern_africa
+- south_asia
+region_verdicts:
+  europe:
+    present: false
+    confidence: high
+    reason: Medieval European millets were broomcorn and foxtail; pearl millet was
+      not a European food crop, and historic Russian millet is proso.
+  north_africa:
+    present: true
+    confidence: high
+    reason: Domesticated pearl millet is present in eastern Sudan by ca. 1900 BCE
+      and remained a Sahelian staple there through the medieval period.
+  west_africa:
+    present: true
+    confidence: high
+    reason: Pearl millet was domesticated in the western Sahel of Mali by 2500-2000
+      BCE and was the principal cereal of the West African Sahel by 1337.
+  central_africa:
+    present: true
+    confidence: high
+    reason: By the second millennium BCE cultivation had spread across the Sahel into
+      Chad and northern Cameroon, remaining a staple of Central Africa's dry northern
+      belt.
+  east_africa:
+    present: true
+    confidence: high
+    reason: Pearl millet reached eastern Sudan and the Horn corridor before 1700 BCE
+      en route to India and was a dryland staple from Somalia through East African
+      savannas.
+  southern_africa:
+    present: true
+    confidence: high
+    reason: Early Iron Age farmers brought pearl millet into southern Africa in the
+      first millennium CE; Mapungubwe (c. 1075-1220) cultivated it as food shortly
+      before 1337.
+  near_east:
+    present: false
+    confidence: low
+    reason: The crop reached India via the Red Sea/Arabian corridor, but uncontroversial
+      1337 food-crop cultivation in the Levant, Mesopotamia, Anatolia, or Arabia is
+      not documented.
+  central_asia:
+    present: false
+    confidence: high
+    reason: Historic Central Asian millets were broomcorn (Panicum miliaceum); pearl
+      millet is not a traditional crop of this region.
+  south_asia:
+    present: true
+    confidence: high
+    reason: Archaeobotany places pearl millet in northwestern India by ca. 1700 BCE,
+      and it was a major medieval dryland food grain (bajra) of the subcontinent.
+  east_asia:
+    present: false
+    confidence: medium
+    reason: China's traditional millets are foxtail and broomcorn; pearl millet is
+      not documented as a premodern East Asian food crop.
+  southeast_asia:
+    present: false
+    confidence: medium
+    reason: No uncontroversial evidence places pearl millet as a cultivated food crop
+      in mainland or island Southeast Asia by 1337.
+  oceania:
+    present: false
+    confidence: high
+    reason: Pearl millet is an Old World Sahelian cereal with no pre-colonial cultivation
+      in Australia, New Zealand, or the Pacific.
+  north_america:
+    present: false
+    confidence: high
+    reason: Old World crop; pearl millet reached the Americas only after 1492.
+  mesoamerica:
+    present: false
+    confidence: high
+    reason: Old World crop; no pre-1492 cultivation in Mexico or Central America.
+  caribbean:
+    present: false
+    confidence: high
+    reason: Old World crop; no pre-1492 Caribbean cultivation.
+  andes:
+    present: false
+    confidence: high
+    reason: Old World crop; no pre-1492 Andean cultivation.
+  tropical_south_america:
+    present: false
+    confidence: high
+    reason: Old World crop; no pre-1492 cultivation in Brazil, the Guianas, or northern
+      South America.
+  southern_cone:
+    present: false
+    confidence: high
+    reason: Old World crop; no pre-1492 cultivation in Argentina, Uruguay, or Paraguay.
+notes: Pearl millet was domesticated in the West African Sahel by the mid-third millennium
+  BCE, was widespread across Sahelian Africa by 1500 BCE, and was established in India
+  by the mid-second millennium BCE. By 1337 it was a food staple of dry West, Central,
+  East, and southern Africa, Sudanese North Africa, and South Asia. It was absent
+  from Europe, temperate and eastern Asia, Southeast Asia, Oceania, and the Americas
+  until after the Columbian Exchange.
+sources:
+- Manning K, Pelling R, Higham T, Schwenniger JL, Fuller DQ. 2011. 4500-year-old domesticated
+  pearl millet (Pennisetum glaucum) from the Tilemsi Valley, Mali. Journal of Archaeological
+  Science 38(2):312-322.
+- Winchell F, Brass M, Manzo A, Beldados A, Perna V, Murphy C, Stevens C, Fuller DQ.
+  2018. On the Origins and Dissemination of Domesticated Sorghum and Pearl Millet
+  across Africa and into India. African Archaeological Review 35:483-505.
+- Varshney RK, Shi C, Thudi M, et al. 2017. Pearl millet genome sequence provides
+  a resource to improve agronomic traits in arid environments. Nature Biotechnology
+  35:969-976.

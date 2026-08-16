@@ -1,0 +1,120 @@
+code: FML
+name: Foxtail millet
+scientific_name: Setaria italica
+existed_in_1337: true
+allowed_regions:
+- europe
+- north_africa
+- near_east
+- central_asia
+- south_asia
+- east_asia
+- southeast_asia
+region_verdicts:
+  europe:
+    present: true
+    confidence: high
+    reason: S. italica is an Early Medieval north Italian food cereal, Iberian texts
+      distinguish panis from broomcorn millet, and Lucca still held millet stocks
+      into the mid-14th century.
+  north_africa:
+    present: true
+    confidence: medium
+    reason: Fuller and Edwards identified domesticated S. italica in medieval Nubian
+      cereal-processing remains at Nauri, a site with Late Christian occupation covering
+      c. 1200-1500.
+  west_africa:
+    present: false
+    confidence: medium
+    reason: West African food millets were pearl millet, sorghum, and fonio, with
+      no medieval evidence that East Asian S. italica was cultivated there as food.
+  central_africa:
+    present: false
+    confidence: medium
+    reason: Foxtail millet is absent from the documented central African food-crop
+      package around 1337.
+  east_africa:
+    present: false
+    confidence: medium
+    reason: Horn and East African cereals were teff, finger millet, sorghum, and pearl
+      millet, with no secure medieval S. italica food-crop record.
+  southern_africa:
+    present: false
+    confidence: high
+    reason: Southern African names for foxtail millet are colonial, and it was not
+      a pre-colonial food crop there.
+  near_east:
+    present: true
+    confidence: medium
+    reason: Macrobotanical evidence treats S. italica as a minor Near Eastern crop
+      from the first millennium BCE, including Iron Age Anatolia, and race moharia
+      remained a southwestern Asian cereal.
+  central_asia:
+    present: true
+    confidence: high
+    reason: Bronze Age Inner Asian finds and Qarakhanid Paykend assemblages include
+      cultivated S. italica, and race maxima is a traditional Central Asian food cereal.
+  south_asia:
+    present: true
+    confidence: high
+    reason: Secure S. italica is present from the late Harappan period and remained
+      a named food grain (kangni, thinai) in medieval India.
+  east_asia:
+    present: true
+    confidence: high
+    reason: This northern Chinese domesticate was still a Yuan-period northern grain
+      and a medieval Japanese (awa) and Korean (jo) dry-field food crop.
+  southeast_asia:
+    present: true
+    confidence: high
+    reason: It is archaeologically present from Neolithic Thailand and Vietnam and
+      historically a dry-upland food crop, including a northern Philippine staple
+      before sweet potato.
+  oceania:
+    present: false
+    confidence: medium
+    reason: Millet terms were not retained in Proto-Oceanic, and Australia, New Zealand,
+      and the Pacific islands had no S. italica agriculture by 1337.
+  north_america:
+    present: false
+    confidence: high
+    reason: This Old World cereal had no pre-1492 American cultivation and was introduced
+      to the United States in 1849.
+  mesoamerica:
+    present: false
+    confidence: high
+    reason: There is no pre-Columbian S. italica; native American Setaria used as
+      food are different species.
+  caribbean:
+    present: false
+    confidence: high
+    reason: An Old World cereal, it was absent from the pre-1492 Caribbean and arrived
+      only after the Columbian Exchange.
+  andes:
+    present: false
+    confidence: high
+    reason: There is no pre-1492 Andean cultivation of this East Asian cereal.
+  tropical_south_america:
+    present: false
+    confidence: high
+    reason: There is no pre-Columbian record of S. italica in Brazil, the Guianas,
+      or lowland Colombia.
+  southern_cone:
+    present: false
+    confidence: high
+    reason: There is no pre-1492 cultivation in Argentina, Uruguay, or Paraguay.
+notes: Setaria italica was domesticated in northern China and had spread as an Old
+  World summer cereal across East, Southeast, South, and Central Asia, into the Near
+  East and Europe, well before 1337; Fuller also reports it among medieval Nubian
+  cereals. It was not part of indigenous American agriculture and reached the New
+  World only after 1492. African records outside Nubia are lacking, and Pacific Austronesian
+  farmers dropped millet before colonizing Remote Oceania.
+sources:
+- 'Stevens CJ, Murphy C, Roberts R, Lucas L, Silva F, Fuller DQ. 2016. Between China
+  and South Asia: A Middle Asian corridor of crop dispersal and agricultural innovation
+  in the Bronze Age. The Holocene 26(10): 1541-1555.'
+- 'Fuller DQ, Edwards DN. 2001. Medieval plant economy in Middle Nubia: preliminary
+  archaeobotanical evidence from Nauri. Sudan & Nubia 5: 97-103.'
+- 'de Wet JMJ, Oestry-Stidd LL, Cubero JI. 1979. Origins and evolution of foxtail
+  millets (Setaria italica). Journal d''agriculture traditionnelle et de botanique
+  appliquee 26: 53-64.'

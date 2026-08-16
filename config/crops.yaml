@@ -1,4 +1,4 @@
-﻿# GAEZ v5 Module V (RES05) crop codes → CADI USDA kcal per 100 g dry weight.
+# GAEZ v5 Module V (RES05) crop codes → CADI USDA kcal per 100 g dry weight.
 # include: false matches CADI noncaloric / excluded groups (cash crops, fodder, fruit).
 # Finer Module V codes share the parent Module VI group's kcal (e.g. RCW and RCD → rice).
 #

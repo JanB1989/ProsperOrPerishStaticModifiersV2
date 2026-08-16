@@ -1,0 +1,121 @@
+code: BRL
+name: Barley
+scientific_name: Hordeum vulgare
+existed_in_1337: true
+allowed_regions:
+- europe
+- north_africa
+- east_africa
+- near_east
+- central_asia
+- south_asia
+- east_asia
+- southeast_asia
+region_verdicts:
+  europe:
+    present: true
+    confidence: high
+    reason: Staple medieval cereal across Europe including Russia; 14th-c. archaeobotany
+      and documents (e.g. Poland, Denmark) record Hordeum vulgare as food and malt.
+  north_africa:
+    present: true
+    confidence: high
+    reason: Continuous food cereal from Pharaonic Egypt through the Maghreb; Fatimid
+      winter crop and medieval Moroccan archaeobotany (Aghmat) confirm cultivation
+      around 1337.
+  west_africa:
+    present: false
+    confidence: high
+    reason: PROTA places southward spread into West Africa only in the 16th c.; medieval
+      Sahel archaeobotany is millet, sorghum, African rice, and fonio, not barley.
+  central_africa:
+    present: false
+    confidence: high
+    reason: Humid equatorial climates are unsuitable for this temperate cereal; no
+      historical or archaeobotanical evidence of food cultivation by 1337.
+  east_africa:
+    present: true
+    confidence: high
+    reason: Ethiopian/Horn highland staple from Pre-Aksumite times; medieval Harlaa
+      (6th–15th c.) yields barley as food. Region includes the Horn.
+  southern_africa:
+    present: false
+    confidence: high
+    reason: Introduced with Dutch Cape agriculture in the 17th century; not part of
+      indigenous farming systems around 1337.
+  near_east:
+    present: true
+    confidence: high
+    reason: Near Eastern founder domesticate and unbroken staple through Bronze Age,
+      classical, and medieval Islamic agriculture.
+  central_asia:
+    present: true
+    confidence: high
+    reason: Cultivated from the Neolithic; medieval oasis assemblages (e.g. Paykend,
+      Zarafshan) still include barley as a food cereal.
+  south_asia:
+    present: true
+    confidence: high
+    reason: Established Indus and Ganges rabi cereal by the 3rd–2nd millennium BC
+      and still a major food grain in northern South Asia by 1337.
+  east_asia:
+    present: true
+    confidence: high
+    reason: In China by the 2nd–1st millennium BC; Tibetan naked barley (qingke) a
+      highland staple for millennia; Yuan-era plateau farming continued that system.
+  southeast_asia:
+    present: true
+    confidence: medium
+    reason: Six-row barley spread into northern Myanmar highlands from the west; Proto-Burmic
+      barley terms. A highland, not lowland, SEA food crop; archaeobotany south of
+      Yunnan/Myanmar remains thin.
+  oceania:
+    present: false
+    confidence: high
+    reason: No pre-colonial cultivation in Australia, New Zealand, or the Pacific;
+      Australian sowing begins with the First Fleet (1788).
+  north_america:
+    present: false
+    confidence: high
+    reason: H. vulgare arrived after 1492 (English colonies 17th c.). Pre-Columbian
+      little barley is a different species, Hordeum pusillum.
+  mesoamerica:
+    present: false
+    confidence: high
+    reason: Old World cereal introduced by Spaniards after 1492; no pre-Columbian
+      H. vulgare.
+  caribbean:
+    present: false
+    confidence: high
+    reason: Columbus recorded barley on the 1493 Hispaniola voyage; none before the
+      Columbian Exchange.
+  andes:
+    present: false
+    confidence: high
+    reason: Spanish 16th-c. introduction (Chile and northwest Argentina); no pre-1492
+      H. vulgare.
+  tropical_south_america:
+    present: false
+    confidence: high
+    reason: Old World temperate cereal; no pre-Columbian cultivation in Brazil, Venezuela,
+      the Guianas, or non-Andean Colombia.
+  southern_cone:
+    present: false
+    confidence: high
+    reason: Reached Argentina/Paraguay/Uruguay with 16th-c. Spanish settlement, not
+      before 1492.
+notes: Hordeum vulgare is a Near Eastern founder crop that was pan-Eurasian as a food
+  cereal by 1337, including Europe, North Africa, the Ethiopian highlands, Central
+  and South Asia, China–Tibet–Korea, and northern Myanmar highlands. It did not become
+  a West, Central, or southern African field crop until the 16th–17th centuries, nor
+  reach Oceania until European colonization. It was absent from the Americas until
+  the Columbian Exchange (Hispaniola 1493); pre-Columbian North American 'little barley'
+  is Hordeum pusillum, not this taxon.
+sources:
+- 'Lister DL, Jones H, Oliveira HR, Petrie CA, Liu X, Cockram J, et al. 2018. Barley
+  heads east: Genetic analyses reveal routes of spread through diverse Eurasian landscapes.
+  PLOS ONE. https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0196652'
+- Brink M. Hordeum vulgare. Plant Resources of Tropical Africa (PROTA). https://plantuse.plantnet.org/en/Hordeum_vulgare_(PROTA)
+- Beldados A. 2024. Archaeobotany, Plant Economy, Palaeoenvironment and Religious
+  Identity in Medieval Eastern Ethiopia. The Results of Analysis from Harlaa, Dire
+  Dawa Region. Annales d'Éthiopie 35.

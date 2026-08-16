@@ -1,4 +1,4 @@
-﻿# People Fed Yearly Attainable (calorie-optimal crop per cell).
+# People Fed Yearly Attainable (calorie-optimal crop per cell).
 # Yields come from GAEZ v5 RES05-YCX (kg/ha on current cropland).
 # This is not CADI's harvested-area mix: each cell keeps max_c(yield_c × kcal/kg_c).
 #
@@ -7,6 +7,7 @@
 gaez_root: data/input_data/gaez
 output_dir: data/output_data/people_fed_yearly
 crops: config/crops.yaml
+availability: config/availability
 
 time_period: HP0120          # 2001–2020
 climate_model: AGERA5
@@ -15,7 +16,7 @@ scenario: HIST
 # GAEZ water × input: LRLM, HRLM, LILM, HILM (string or list).
 # Each listed value writes {layer}_{water}.tif in output_dir.
 water_management:
-  - HILM   # high input, irrigated
+  - LRLM   # low input, rain-fed
 fallback_water_management: null
 
 kcal_per_person_per_day: 2000
@@ -30,6 +31,6 @@ steps:
   - kind: location_mean
     input: first
     output: population_capacity.tif
-    statistic: sum
-    unit: people/year
+    statistic: mean
+    unit: people/cell/year
     title: Population capacity

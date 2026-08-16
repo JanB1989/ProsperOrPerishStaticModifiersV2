@@ -1,0 +1,108 @@
+code: SFL
+name: Sunflower seed
+scientific_name: Helianthus annuus
+existed_in_1337: true
+allowed_regions:
+- north_america
+region_verdicts:
+  europe:
+    present: false
+    confidence: high
+    reason: Spanish introduction around 1510; grown as an ornamental for centuries.
+      Russian oilseed farming is 18th–19th century, not 1337.
+  north_africa:
+    present: false
+    confidence: high
+    reason: New World crop; no Maghreb or Nile cultivation until after 1492.
+  west_africa:
+    present: false
+    confidence: high
+    reason: New World crop; West African sunflower is a modern introduction, not a
+      14th-century food crop.
+  central_africa:
+    present: false
+    confidence: high
+    reason: New World crop; no pre-1492 Central African cultivation.
+  east_africa:
+    present: false
+    confidence: high
+    reason: New World crop; no pre-1492 Horn or East African food cultivation.
+  southern_africa:
+    present: false
+    confidence: high
+    reason: New World crop; southern African production is modern, not 1337.
+  near_east:
+    present: false
+    confidence: high
+    reason: New World crop; no pre-1492 Near Eastern cultivation.
+  central_asia:
+    present: false
+    confidence: high
+    reason: New World crop; absent from medieval Central Asian agriculture.
+  south_asia:
+    present: false
+    confidence: high
+    reason: New World crop; Indian commercial sunflower is 20th century.
+  east_asia:
+    present: false
+    confidence: high
+    reason: New World crop; not a 14th-century East Asian food crop.
+  southeast_asia:
+    present: false
+    confidence: high
+    reason: New World crop; no pre-1492 Southeast Asian cultivation.
+  oceania:
+    present: false
+    confidence: high
+    reason: New World crop; no pre-colonial Australian, New Zealand, or Pacific food
+      cultivation.
+  north_america:
+    present: true
+    confidence: high
+    reason: Eastern Agricultural Complex domesticate; large-seeded achenes from middle
+      Tennessee ~4265 BP and later Woodland/Mississippian sites. Indigenous food use
+      (flour, porridge with maize-beans-squash, seed oil) continued among Iroquois,
+      Plains village, and Southwest peoples through and after 1337.
+  mesoamerica:
+    present: false
+    confidence: low
+    reason: Lentz et al. argue pre-Columbian Mexican food use (San Andrés, Cueva del
+      Gallo, Aztec ethnohistory), but Heiser and Smith dispute the identifications
+      and texts; genetics of extant cultivars point to a single eastern North American
+      domestication. Uncertain, so treated as absent.
+  caribbean:
+    present: false
+    confidence: high
+    reason: Not a pre-Columbian Antillean food crop; Helianthus food cultivation is
+      a North American, not Caribbean, tradition.
+  andes:
+    present: false
+    confidence: high
+    reason: Not an Andean domesticate. Early European herbals placing origin in Peru
+      (Dodonaeus) are a myth; no pre-1492 PE/EC/BO/CL food cultivation.
+  tropical_south_america:
+    present: false
+    confidence: high
+    reason: Native range and pre-Columbian food cultivation are North American; no
+      cited 1337 cultivation in Brazil, Venezuela, the Guianas, or Colombia.
+  southern_cone:
+    present: false
+    confidence: high
+    reason: Argentine commercial sunflower derives from Russian types in the modern
+      era, not pre-Columbian AR/UY/PY farming.
+notes: Helianthus annuus is a New World oilseed domesticated in eastern North America
+  and eaten as seed, flour, and oil by Indigenous farmers of the Mississippi–Ohio
+  valleys, Plains, and Southwest well before 1337. Spanish explorers took it to Europe
+  around 1510 as an ornamental; Russian oilseed agriculture is 18th–19th century.
+  Independent Mexican domestication remains contested, so Mesoamerica is scored absent.
+  No pre-1492 Afro-Eurasian, Caribbean, Andean, or South American food cultivation.
+sources:
+- Harter, A.V., Gardner, K.A., Falush, D., Lentz, D.L., Bye, R.A., and Rieseberg,
+  L.H. 2004. Origin of extant domesticated sunflowers in eastern North America. Nature
+  430:201–205. https://www.nature.com/articles/nature02710
+- Wales, N., Akman, M., Watson, R.H.B., et al. 2018. Ancient DNA reveals the timing
+  and persistence of organellar genetic bottlenecks over 3,000 years of sunflower
+  domestication and improvement. Evolutionary Applications 12:38–53. https://doi.org/10.1111/eva.12594
+- 'van der Vossen, H.A.M. and Mkamilo, G.S. Helianthus annuus L. Plant Resources of
+  Tropical Africa (PROTA): eastern North American domestication; Europe via Spain
+  ~1510 as ornamental; Russian oil crop from the 18th century. https://plantuse.plantnet.org/en/Helianthus_annuus_(PROTA)'

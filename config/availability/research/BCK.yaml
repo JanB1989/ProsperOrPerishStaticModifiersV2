@@ -1,0 +1,110 @@
+code: BCK
+name: Buckwheat
+scientific_name: Fagopyrum esculentum
+existed_in_1337: true
+allowed_regions:
+- europe
+- central_asia
+- south_asia
+- east_asia
+- southeast_asia
+region_verdicts:
+  europe:
+    present: true
+    confidence: high
+    reason: 'Cultivated as food in UN Europe by ~1337: Siberia/Russia by the 13th
+      c.; Baltic charred grains 14C-dated 1276–1391; 14th-c. buffer-crop rise.'
+  north_africa:
+    present: false
+    confidence: high
+    reason: No medieval Maghreb or Egyptian food-crop record; African cultivation
+      is post-medieval.
+  west_africa:
+    present: false
+    confidence: high
+    reason: Old World temperate crop; tropical West Africa received it only after
+      European colonial introduction.
+  central_africa:
+    present: false
+    confidence: high
+    reason: No pre-modern Central African cultivation; PROTA treats African stands
+      as later sporadic introductions.
+  east_africa:
+    present: false
+    confidence: high
+    reason: Highland Ethiopia grows it only as a modern sporadic introduction, not
+      a 14th-c. Horn staple.
+  southern_africa:
+    present: false
+    confidence: high
+    reason: Introduced with colonial agriculture; absent as a food crop in 1337.
+  near_east:
+    present: false
+    confidence: low
+    reason: 8th-c. 'Minor Asia' claim is unconfirmed; no solid medieval Islamic food-crop
+      record; Caucasus pollen is ambiguous.
+  central_asia:
+    present: true
+    confidence: medium
+    reason: Landrace genetics place the Silk Road/'stans on the northern-China-to-Europe
+      route; Siberia/Russia cultivation by the 13th c. implies steppe presence by
+      1337.
+  south_asia:
+    present: true
+    confidence: high
+    reason: Long-established Himalayan food crop (Nepal, Kashmir, northern India,
+      Bhutan); archaeobotany and monographs put westward Himalayan spread well before
+      1337.
+  east_asia:
+    present: true
+    confidence: high
+    reason: Chinese domesticate; Yuan-era food crop; Japan recorded as rent grain
+      by 1291/1324; Korea documented in Goryeo (13th c.).
+  southeast_asia:
+    present: true
+    confidence: medium
+    reason: PROSEA places millennial Himalayan-zone cultivation in northern Myanmar;
+      northern Vietnam/Thailand highlands are a later/sporadic fringe of the same
+      upland belt.
+  oceania:
+    present: false
+    confidence: high
+    reason: No pre-colonial Australian, New Zealand, or Pacific cultivation.
+  north_america:
+    present: false
+    confidence: high
+    reason: Old World crop; European colonists introduced it in the 17th century,
+      not before 1492.
+  mesoamerica:
+    present: false
+    confidence: high
+    reason: No pre-1492 New World cultivation; post-Columbian introduction only.
+  caribbean:
+    present: false
+    confidence: high
+    reason: No pre-1492 New World cultivation; post-Columbian introduction only.
+  andes:
+    present: false
+    confidence: high
+    reason: No pre-1492 New World cultivation; post-Columbian introduction only.
+  tropical_south_america:
+    present: false
+    confidence: high
+    reason: No pre-1492 New World cultivation; post-Columbian introduction only.
+  southern_cone:
+    present: false
+    confidence: high
+    reason: No pre-1492 New World cultivation; post-Columbian introduction only.
+notes: Fagopyrum esculentum is an East Asian domesticate (southwestern China). By
+  1337 it was eaten in China, Korea, and Japan, along the Himalayan arc into South
+  Asia and northern Myanmar, along the Silk Road into Central Asia, and in eastern
+  Europe (Russia/Baltic). It was not a documented medieval Near Eastern or African
+  staple. Colonists took it to the Americas in the 17th century; Africa is later still.
+sources:
+- 'Hunt HV, Shang X, Jones MK. 2018. Buckwheat: a crop from outside the major Chinese
+  domestication centres? Vegetation History and Archaeobotany 27:493-506. https://pmc.ncbi.nlm.nih.gov/articles/PMC6560938/'
+- Abdrakhmanov M, Kempf M, Karaliute R, et al. 2025. The shifting of buffer crop repertoires
+  in pre-industrial north-eastern Europe. Scientific Reports 15:3720. https://doi.org/10.1038/s41598-025-87792-0
+- Gondola I, Papp PP. 2010. Origin, Geographical Distribution and Phylogenic Relationships
+  of Common Buckwheat (Fagopyrum esculentum Moench.). European Journal of Plant Science
+  and Biotechnology 4(SI1):17-32.

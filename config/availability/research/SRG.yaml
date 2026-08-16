@@ -1,0 +1,119 @@
+code: SRG
+name: Sorghum
+scientific_name: Sorghum bicolor
+existed_in_1337: true
+allowed_regions:
+- europe
+- north_africa
+- west_africa
+- central_africa
+- east_africa
+- southern_africa
+- near_east
+- central_asia
+- south_asia
+- east_asia
+- southeast_asia
+region_verdicts:
+  europe:
+    present: true
+    confidence: high
+    reason: Archaeobotany and medieval texts document grain sorghum as a food cereal
+      in Italy from the 5th century through the 13th–14th, in Aquitaine by the 11th–13th,
+      and in Iberia by the 14th century.
+  north_africa:
+    present: true
+    confidence: high
+    reason: Islamic-era agriculture and archaeobotany (Quseir, Qasr Ibrim, Old Dongola)
+      show sorghum as a summer food cereal in Egypt, Nubia, and the Maghreb well before
+      1337.
+  west_africa:
+    present: true
+    confidence: high
+    reason: Domesticated sorghum reached the West African Sahel by the first millennium
+      BCE, was widespread by the 10th century CE, and was a Mali Empire staple around
+      1337.
+  central_africa:
+    present: true
+    confidence: medium
+    reason: Caudatum sorghum was established in the Lake Chad–northern Cameroon savanna
+      by about 900 CE, even though Inner Congo rainforest farming was not sorghum-based.
+  east_africa:
+    present: true
+    confidence: high
+    reason: Sorghum was domesticated in eastern Sudan and western Ethiopia and remained
+      a Horn, Nile, and Great Lakes food staple through the medieval period.
+  southern_africa:
+    present: true
+    confidence: high
+    reason: Bantu Iron Age farmers carried kafir sorghum south, and 13th-century Mutamba
+      (Mapungubwe) assemblages include grain sorghum as food.
+  near_east:
+    present: true
+    confidence: high
+    reason: Durra sorghum was a medieval Islamic summer cereal, widely grown in 10th-century
+      Iraq and Kirman, with secure Oman finds from the 7th–8th centuries.
+  central_asia:
+    present: true
+    confidence: medium
+    reason: Islamic agricultural sources include sorghum in Transoxania by 1100, and
+      the overland India–China corridor implies cultivation in parts of Central Asia
+      by 1337 despite thin oasis archaeobotany.
+  south_asia:
+    present: true
+    confidence: high
+    reason: African sorghum reached the Indian subcontinent by the 2nd millennium
+      BCE and was a long-established food millet (jowar/durra) by 1337.
+  east_asia:
+    present: true
+    confidence: high
+    reason: Chinese kaoliang was a Song–Jin food and brewing grain, with carbonized
+      sorghum and sorghum-wheat beer from Jin Beijing and Xi’an before 1337.
+  southeast_asia:
+    present: true
+    confidence: medium
+    reason: Sorghum spread from India through Burma (recorded in 12th-century texts)
+      and mainland and island Southeast Asia as a dryland food grain.
+  oceania:
+    present: false
+    confidence: high
+    reason: Cultivated Sorghum bicolor reached Australia only in the 20th century
+      and was not a pre-colonial Pacific food crop.
+  north_america:
+    present: false
+    confidence: high
+    reason: Old World grain sorghum arrived after 1492 via the Columbian Exchange,
+      mainly as slave-trade guinea corn.
+  mesoamerica:
+    present: false
+    confidence: high
+    reason: No pre-1492 sorghum; the crop entered Mexico and Central America only
+      after the Columbian Exchange.
+  caribbean:
+    present: false
+    confidence: high
+    reason: No pre-1492 sorghum; introduction followed the Columbian Exchange.
+  andes:
+    present: false
+    confidence: high
+    reason: No pre-1492 sorghum; introduction followed the Columbian Exchange.
+  tropical_south_america:
+    present: false
+    confidence: high
+    reason: No pre-1492 sorghum; introduction followed the Columbian Exchange.
+  southern_cone:
+    present: false
+    confidence: high
+    reason: No pre-1492 sorghum; introduction followed the Columbian Exchange.
+notes: Sorghum bicolor is an eastern-Sahel African domesticate that by 1337 was a
+  food cereal across sub-Saharan Africa, Egypt and the Maghreb, medieval southern
+  Europe, the Islamic Near East, India, China, and mainland Southeast Asia; it was
+  absent from the Americas and Oceania until after 1492 (Australia only in the 1900s).
+sources:
+- 'Fuller DQ, Stevens CJ. 2018. Sorghum domestication and diversification: a current
+  archaeobotanical perspective. In Mercuri AM et al. (eds), Plants and People in the
+  African Past. Springer.'
+- Peña-Chocarro L et al. 2024. The Path of African Millets (Pennisetum glaucum and
+  Sorghum bicolor) to Iberia. Agronomy 14(10):2375.
+- Watson AM. 1974. The Arab Agricultural Revolution and Its Diffusion, 700–1100. Journal
+  of Economic History 34(1):8–35.

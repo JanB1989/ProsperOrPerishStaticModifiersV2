@@ -1,0 +1,116 @@
+code: RSD
+name: Rapeseed
+scientific_name: Brassica napus / Brassica rapa
+existed_in_1337: true
+allowed_regions:
+- europe
+- south_asia
+- east_asia
+region_verdicts:
+  europe:
+    present: true
+    confidence: high
+    reason: By the 14th century oleiferous B. rapa was a major NW European crop (Netherlands
+      and neighbours) for lamp oil; medieval Italy also pressed B. rapa/napus seed.
+      B. napus oilseed is later (c. 17th c. Netherlands). Vegetable turnip is not
+      scored.
+  north_africa:
+    present: false
+    confidence: high
+    reason: Medieval Maghreb/Egypt oils were olive, sesame, flax, and radish; no evidence
+      of oleiferous rapeseed as an oil or food crop. Turnip vegetables are not RSD.
+  west_africa:
+    present: false
+    confidence: high
+    reason: Cool-season Old World oilseed with no pre-1337 West African cultivation;
+      later colonial/modern introductions only.
+  central_africa:
+    present: false
+    confidence: high
+    reason: No historical or archaeobotanical evidence of rapeseed as an oil/food
+      crop in the Congo basin by 1337.
+  east_africa:
+    present: false
+    confidence: high
+    reason: Horn and East African oils were sesame, castor, and animal fats; rapeseed
+      is not a traditional crop here.
+  southern_africa:
+    present: false
+    confidence: high
+    reason: Absent until modern colonial/commercial plantings; not cultivated as oil/food
+      by 1337.
+  near_east:
+    present: false
+    confidence: medium
+    reason: Wild B. rapa is Mediterranean/West Asian, and turnips were grown, but
+      medieval Western Asian cooking/lamp oils were olive, sesame, flax, and almond.
+      Oleiferous rapeseed as a crop by 1337 is unproven (uncertain → false).
+  central_asia:
+    present: false
+    confidence: medium
+    reason: Literature on 'Central Asian' oilseeds (toria, yellow sarson) refers to
+      Afghan–Pakistan–India mountains (UN Southern Asia). No clear 1337 oilseed cultivation
+      in the five stans (uncertain → false).
+  south_asia:
+    present: true
+    confidence: high
+    reason: Oleiferous B. rapa (sarson, toria) is an ancient Indian oilseed, cited
+      in Sanskrit c. 2000–1500 BCE and grown continuously in India, Pakistan, Bangladesh,
+      and Afghanistan as edible oil; eastern Afghanistan is a centre of brown sarson.
+  east_asia:
+    present: true
+    confidence: high
+    reason: China used rapeseed oil culinarily by the Han and expanded winter-fallow
+      rapeseed–rice systems in the 13th–14th centuries. Japan pressed seed for lamp/cooking
+      oil by the Kamakura/14th century (B. napus only in the 19th c.).
+  southeast_asia:
+    present: false
+    confidence: high
+    reason: Tropical SE Asia used coconut and other oils; leafy Brassica (sawi) are
+      vegetables, not oleiferous rapeseed. No 1337 oilseed crop (uncertain vegetable
+      presence → false).
+  oceania:
+    present: false
+    confidence: high
+    reason: No pre-modern cultivation; Australian canola is a 20th-century introduction.
+  north_america:
+    present: false
+    confidence: high
+    reason: Old World crop; not in the Americas until post-1492, with field oilseed
+      rape mainly 19th–20th century (Canada canola 1970s).
+  mesoamerica:
+    present: false
+    confidence: high
+    reason: Absent before the Columbian Exchange; no pre-1492 Brassica oilseed in
+      Mexico or Central America.
+  caribbean:
+    present: false
+    confidence: high
+    reason: Old World taxon; no pre-Columbian or 1337 Caribbean cultivation.
+  andes:
+    present: false
+    confidence: high
+    reason: Not an Andean crop; arrived only after 1492.
+  tropical_south_america:
+    present: false
+    confidence: high
+    reason: No pre-1492 presence in Brazil, Venezuela, the Guianas, or Colombia.
+  southern_cone:
+    present: false
+    confidence: high
+    reason: No pre-Columbian cultivation in Argentina, Uruguay, or Paraguay; modern
+      introductions only.
+notes: 'GAEZ RSD is oleiferous Brassica napus and B. rapa (turnip rape, sarson, toria),
+  not vegetable turnip, cabbage, or Indian mustard (B. juncea). It is an Old World
+  cool-season oilseed: food oil for millennia in South and East Asia, and a 14th-century
+  lamp-oil crop in northwestern Europe. Traditional European oil was pungent and little
+  eaten; canola is 20th-century. B. napus oilseed is largely post-medieval. Not a
+  Columbian Exchange crop, so the Americas and Oceania are false.'
+sources:
+- 'PROSEA / PlantUse, Brassica (oils and fats): B. rapa/juncea oilseeds domesticated
+  >4000 years ago in South and East Asia; B. rapa a major Netherlands crop by the
+  14th century for lamp oil. https://plantuse.plantnet.org/en/Brassica_(PROSEA_Oils_and_fats)'
+- 'Lu et al. 2025, Plants 14(15):2311: Han-dynasty culinary rapeseed oil in China;
+  13th–14th c. winter-fallow expansion. https://doi.org/10.3390/plants14152311'
+- 'Wikipedia, Rapeseed: cultivated in India by c. 4000 BCE; spread to China and Japan
+  c. 2000 years ago. https://en.wikipedia.org/wiki/Rapeseed'

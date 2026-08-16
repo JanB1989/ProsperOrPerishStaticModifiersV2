@@ -1,0 +1,113 @@
+code: CSV
+name: Cassava
+scientific_name: Manihot esculenta
+existed_in_1337: true
+allowed_regions:
+- mesoamerica
+- caribbean
+- andes
+- tropical_south_america
+- southern_cone
+region_verdicts:
+  europe:
+    present: false
+    confidence: high
+    reason: New World crop; no Afro-Eurasian cultivation until after 1492.
+  north_africa:
+    present: false
+    confidence: high
+    reason: New World crop; Portuguese introduced cassava to Africa only in the 16th
+      century.
+  west_africa:
+    present: false
+    confidence: high
+    reason: Portuguese brought cassava from Brazil to the Gulf of Guinea/Congo in
+      the 16th century (first African mention 1558); absent in 1337.
+  central_africa:
+    present: false
+    confidence: high
+    reason: Introduced via the Congo mouth in the late 16th century; not present in
+      1337.
+  east_africa:
+    present: false
+    confidence: high
+    reason: Reached the east coast via Réunion, Madagascar, and Zanzibar in the 18th
+      century; absent in 1337.
+  southern_africa:
+    present: false
+    confidence: high
+    reason: Post-Columbian African introduction; no pre-1492 cultivation.
+  near_east:
+    present: false
+    confidence: high
+    reason: New World crop; not in the Old World until after 1492.
+  central_asia:
+    present: false
+    confidence: high
+    reason: New World tropical crop; no Central Asian cultivation before or around
+      1337.
+  south_asia:
+    present: false
+    confidence: high
+    reason: Portuguese/Spanish Columbian Exchange introduction (Goa and later India,
+      16th–18th centuries); absent in 1337.
+  east_asia:
+    present: false
+    confidence: high
+    reason: Asian introductions are post-1492; no 14th-century East Asian cultivation.
+  southeast_asia:
+    present: false
+    confidence: high
+    reason: Spanish Philippines and later Dutch Indonesia introductions (16th–18th
+      centuries); no pre-Columbian American root crops in SE Asia.
+  oceania:
+    present: false
+    confidence: high
+    reason: Unlike sweet potato, cassava has no pre-Columbian Pacific transfer; Spaniards
+      introduced it after 1492.
+  north_america:
+    present: false
+    confidence: high
+    reason: Gulf of Mexico pollen is from Tabasco (Mesoamerica). No pre-Columbian
+      M. esculenta farming in the US/Canada; the crop is frost-intolerant.
+  mesoamerica:
+    present: true
+    confidence: high
+    reason: Manihot pollen at San Andrés, Tabasco (~4600 BC); Classic Maya manioc
+      fields at Joya de Cerén, El Salvador (~AD 600); a southern Mesoamerican staple
+      by contact.
+  caribbean:
+    present: true
+    confidence: high
+    reason: Taíno/Arawak staple (casabe bread) across the Greater Antilles by 1492;
+      already long established by 1337.
+  andes:
+    present: true
+    confidence: high
+    reason: Early Holocene manioc at Llanos de Moxos, Bolivia (~10,350 cal BP); starch
+      at Real Alto, Ecuador; Peruvian Amazon landraces; coastal Peru (Moche, Chimú)
+      depicted yuca. Region includes PE/EC/BO lowlands.
+  tropical_south_america:
+    present: true
+    confidence: high
+    reason: Domestication centre (SW Amazonia/Cerrado, Brazil) and core staple of
+      Amazonia, Orinoco, Guianas, and Colombia well before 1337.
+  southern_cone:
+    present: true
+    confidence: high
+    reason: Guaraní slash-and-burn horticulture of mandioca in Paraguay and adjacent
+      NE Argentina is documented archaeologically and ethnohistorically by the late
+      Holocene, well before 1337.
+notes: 'Manihot esculenta was domesticated in southwestern Amazonia from M. esculenta
+  ssp. flabellifolia by the early Holocene and was a Neotropical food staple from
+  Amazonia through the Caribbean and southern Mesoamerica by 1337, including Guaraní
+  Paraguay. It did not leave the Americas until the Columbian Exchange: Portuguese
+  traders took it to West/Central Africa in the 16th century and later East Africa,
+  while Spanish and Portuguese routes reached Asia and the Pacific only after 1492.'
+sources:
+- 'Isendahl, C. 2011. The domestication and early spread of manioc (Manihot esculenta
+  Crantz): a brief synthesis. Latin American Antiquity 22(4):452–468. https://doi.org/10.7183/1045-6635.22.4.452'
+- Lombardo, U. et al. 2020. Early Holocene crop cultivation and landscape modification
+  in Amazonia. Nature 581:190–193. https://doi.org/10.1038/s41586-020-2162-7
+- 'Bredeson, J.V. et al. 2019 / FAO-CABI summaries: Portuguese 16th-c. African introductions;
+  Asian/Pacific arrivals 16th–18th c. (e.g. Hillocks 2002; Boomgaard 2003).'

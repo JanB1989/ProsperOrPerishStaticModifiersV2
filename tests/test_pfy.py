@@ -31,6 +31,8 @@ from popsm.pfy import (
     water_raster_path,
     write_crop_qml,
     write_viridis_qml,
+    argmax_crop_shares,
+    qualitative_colors,
 )
 
 
@@ -193,16 +195,18 @@ def test_water_raster_path_dumps_into_one_folder(tmp_path) -> None:
     assert out == tmp_path / "people_fed_yearly" / "pfy_cell_HILM.tif"
 
 
-def test_repo_pfy_job_uses_hilm_and_population_capacity() -> None:
+def test_repo_pfy_job_uses_lrlm_and_population_capacity() -> None:
     config = PfyConfig.load(default_config_path(), repo_root())
-    assert config.water_management == ("HILM",)
+    assert config.water_management == ("LRLM",)
     assert config.output_dir.name == "people_fed_yearly"
+    assert config.availability is not None
+    assert config.availability.year == 1337
     assert len(config.steps) == 1
     step = config.steps[0]
     assert step.kind == "location_mean"
     assert step.input == "first"
     assert step.output == "population_capacity.tif"
-    assert step.statistic == "sum"
+    assert step.statistic == "mean"
 
 
 def test_stretch_limits_use_percentiles() -> None:
@@ -244,6 +248,64 @@ def test_crop_qml_labels_included_crops(tmp_path) -> None:
     assert "Wheat (WHE)" in text
     assert "Alfalfa" not in text
     assert "No data" in text
+
+
+def test_crop_qml_omits_crops_that_never_win(tmp_path) -> None:
+    crops = [
+        CropSpec("WHE", "Wheat", 377, True, 1),
+        CropSpec("MZE", "Maize", 407, True, 4),
+        CropSpec("TRI", "Triticale", 404, True, 16),
+    ]
+    qml = write_crop_qml(
+        tmp_path / "argmax_crop.tif",
+        crops,
+        present_ids={1, 4},
+    )
+    text = qml.read_text(encoding="utf-8")
+    assert "Wheat (WHE)" in text
+    assert "Maize (MZE)" in text
+    assert "Triticale" not in text
+    assert "No data" in text
+
+
+def test_argmax_crop_shares_ignore_nodata() -> None:
+    argmax = np.array([[0, 1, 1, 4], [4, 4, 0, 0]], dtype=np.uint16)
+    shares = argmax_crop_shares(argmax)
+    assert shares[1] == 40.0
+    assert shares[4] == 60.0
+    assert 0 not in shares
+
+
+def test_crop_qml_legend_has_unique_colors_and_percents(tmp_path) -> None:
+    crops = [
+        CropSpec("WHE", "Wheat", 377, True, 1),
+        CropSpec("TANN", "Tannia", 388, True, 21),
+        CropSpec("MZE", "Maize", 407, True, 4),
+        CropSpec("TRI", "Triticale", 404, True, 16),
+    ]
+    qml = write_crop_qml(
+        tmp_path / "argmax_crop.tif",
+        crops,
+        shares={1: 70.0, 4: 25.0, 21: 5.0},
+    )
+    text = qml.read_text(encoding="utf-8")
+    assert "Wheat (WHE)  70.0%" in text
+    assert "Maize (MZE)  25.0%" in text
+    assert "Tannia (TANN)  5.0%" in text
+    assert "Triticale" not in text
+    wheat_pos = text.index("Wheat (WHE)")
+    maize_pos = text.index("Maize (MZE)")
+    tannia_pos = text.index("Tannia (TANN)")
+    assert wheat_pos < maize_pos < tannia_pos
+    colors = [
+        match.split('color="', 1)[1]
+        for match in text.split("paletteEntry")
+        if 'color="' in match and 'label="No data"' not in match
+    ]
+    hexes = [part.split('"', 1)[0] for part in colors]
+    assert len(hexes) == 3
+    assert len(set(hexes)) == 3
+    assert qualitative_colors(40) == list(dict.fromkeys(qualitative_colors(40)))
 
 
 def _write_tif(

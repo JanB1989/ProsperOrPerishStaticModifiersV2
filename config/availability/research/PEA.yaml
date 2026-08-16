@@ -1,0 +1,121 @@
+code: PEA
+name: Dry pea
+scientific_name: Pisum sativum
+existed_in_1337: true
+allowed_regions:
+- europe
+- north_africa
+- east_africa
+- near_east
+- central_asia
+- south_asia
+- east_asia
+region_verdicts:
+  europe:
+    present: true
+    confidence: high
+    reason: Neolithic pulse in Europe by ~4000 BCE (Fennoscandia); medieval dry field
+      pea was a famine-staple food (e.g. Flanders 1124; pease porridge), long before
+      green garden peas.
+  north_africa:
+    present: true
+    confidence: high
+    reason: Archaeological peas in the Nile Delta c. 4800–4400 BCE and Upper Egypt
+      c. 3800–3600 BCE; wild P. sativum subsp. elatius ranges into northern Africa;
+      Greco-Roman and medieval Maghreb agriculture kept it as a pulse.
+  west_africa:
+    present: false
+    confidence: high
+    reason: Cool-season crop unsuited to lowland tropics; PROTA notes field pea is
+      hardly grown in West Africa and was not a medieval Sahel staple (cowpea/sorghum/millet
+      instead).
+  central_africa:
+    present: false
+    confidence: low
+    reason: Highland peas in Rwanda/Great Lakes are documented as important by 1860
+      and as pre-European in mountain zones, but that is not dated to ~1337; uncertain
+      so scored absent.
+  east_africa:
+    present: true
+    confidence: high
+    reason: Ethiopia/Horn is a FAO centre of diversity; field pea (P. sativum, including
+      endemic subsp. abyssinicum) is an ancient highland food crop, with Aksumite/Eritrean
+      remains by ~400 CE.
+  southern_africa:
+    present: false
+    confidence: high
+    reason: Temperate dry pea reached southern Africa with later colonial agriculture,
+      not as a pre-1337 food crop.
+  near_east:
+    present: true
+    confidence: high
+    reason: Founder Neolithic pulse domesticated in the Fertile Crescent ~10,000 BCE;
+      continuously cultivated as dry seed across the Levant, Anatolia, and Mesopotamia
+      through the Middle Ages.
+  central_asia:
+    present: true
+    confidence: high
+    reason: Early archaeobotanical peas in Central Asia; present in Afghanistan c.
+      2000 BCE and in Transcaucasia/Georgia from the 5th millennium BCE; Iranian/Uighur
+      names mark Silk Road pulse culture.
+  south_asia:
+    present: true
+    confidence: high
+    reason: Harappan Pakistan/NW India 2250–1750 BCE; by the later 2nd millennium
+      BCE in the Ganges basin and southern India as a dry pulse.
+  east_asia:
+    present: true
+    confidence: high
+    reason: Introduced from the west (hu tou/wandou); securely cultivated in China
+      by Sui/Tang and treated as a famine pulse in Yuan agronomy (Wang Zhen) around
+      the early 14th century.
+  southeast_asia:
+    present: false
+    confidence: low
+    reason: Cool-season Old World pulse with no cited ~1337 cultivation in tropical
+      Southeast Asia; highland Myanmar/Thai claims are unproven, so uncertain is scored
+      absent.
+  oceania:
+    present: false
+    confidence: high
+    reason: Reached Australia, New Zealand, and the Pacific only with European colonial
+      introduction, not by 1337.
+  north_america:
+    present: false
+    confidence: high
+    reason: Old World crop; post-Columbian introductions (e.g. 16th-c. Spanish/French
+      accounts), no pre-1492 cultivation.
+  mesoamerica:
+    present: false
+    confidence: high
+    reason: No pre-1492 Pisum; dry pea arrived with the Columbian Exchange after 1492.
+  caribbean:
+    present: false
+    confidence: high
+    reason: No pre-1492 Pisum; European introduction after 1492.
+  andes:
+    present: false
+    confidence: high
+    reason: No pre-1492 Old World pea in the Andes; post-Columbian introduction.
+  tropical_south_america:
+    present: false
+    confidence: high
+    reason: No pre-1492 Pisum in Brazil, Venezuela, the Guianas, or Colombia.
+  southern_cone:
+    present: false
+    confidence: high
+    reason: No pre-1492 Pisum in Argentina, Uruguay, or Paraguay; colonial introduction
+      only.
+notes: Dry pea is a Near Eastern Neolithic founder crop grown for mature dry seed
+  (not early-modern green garden pea). By 1337 it was a staple pulse from Europe and
+  North Africa through the Near East, Central Asia, India, and China, and an ancient
+  highland food in Ethiopia; it is a cool-season plant, so tropical West/Central/southern
+  Africa, Southeast Asia, Oceania, and the Americas lack pre-1337 food cultivation
+  (Americas only after 1492).
+sources:
+- Wikipedia, Pea — archaeobotany (Near East/Central Asia ~10,000 BCE; Egypt; Europe;
+  Harappan and later India) and medieval dry-pea food use
+- PROTA, Pisum sativum — western Asian origin; Ethiopian/East African highlands; hardly
+  grown in West Africa
+- Laufer, Sino-Iranica (1919) — Chinese wandou/hu tou cultivation by Sui/Tang from
+  Iranian/Central Asian pulse culture

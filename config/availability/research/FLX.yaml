@@ -1,0 +1,123 @@
+code: FLX
+name: Flax
+scientific_name: Linum usitatissimum
+existed_in_1337: true
+allowed_regions:
+- europe
+- north_africa
+- east_africa
+- near_east
+- central_asia
+- south_asia
+- east_asia
+region_verdicts:
+  europe:
+    present: true
+    confidence: high
+    reason: Neolithic spread into temperate Europe; Charlemagne revived fibre and
+      linseed; Flanders was the medieval linen centre; Rus/Russia also grew flax by
+      1337.
+  north_africa:
+    present: true
+    confidence: high
+    reason: Pharaonic through Fatimid Egypt grew flax for linen and oil; medieval
+      Maghreb archaeobotany (Volubilis, Rirha, Aghmat) and al-Basra as a flax market
+      confirm Maghrebi cultivation.
+  west_africa:
+    present: false
+    confidence: high
+    reason: Linseed at Essouk-Tadmakka is from a trans-Saharan entrepôt and is best
+      read as Maghrebi trade, not local farming; the crop is poorly suited to tropical
+      West African lowlands.
+  central_africa:
+    present: false
+    confidence: high
+    reason: No archaeobotanical or historical record of L. usitatissimum in the Congo
+      basin or adjacent tropics before European contact.
+  east_africa:
+    present: true
+    confidence: high
+    reason: Linseed is in the Pre-Aksumite Near Eastern package at Mezber (mid-2nd
+      millennium BC) and later Horn sites; Ethiopian highland telba remained a staple
+      oilseed through the medieval period.
+  southern_africa:
+    present: false
+    confidence: high
+    reason: Not an indigenous southern African crop; Cape and later colonial plantings
+      post-date 1337. Madagascar endemic Linum species are not this taxon.
+  near_east:
+    present: true
+    confidence: high
+    reason: Fertile Crescent founder crop, domesticated by the PPNB; fibre and linseed
+      remain documented through Bronze Age Levant and the medieval Islamic Near East.
+  central_asia:
+    present: true
+    confidence: high
+    reason: Flax seeds occur in Samanid–Qarakhanid archaeobotany at Bukhara and Paykend
+      as an oasis oil/fibre crop; oasis farming is inferred to continue that use to
+      1337.
+  south_asia:
+    present: true
+    confidence: high
+    reason: India is a major linseed diversity centre; alsi is a long-established
+      rabi oilseed in Sanskrit/Ayurvedic sources and remained an economic crop through
+      the medieval period.
+  east_asia:
+    present: true
+    confidence: high
+    reason: China grew flax mainly for oil and medicine for more than 2000 years (Han
+      slips; Murong Zhi tomb AD 691; Tangchaodun 10th c.). Japan’s 17th-century introduction
+      is later, but China suffices.
+  southeast_asia:
+    present: false
+    confidence: medium
+    reason: Cool-season Old World crop with no credible medieval cultivation record
+      in mainland or island Southeast Asia; possible highland presence is unproven,
+      hence treated as absent.
+  oceania:
+    present: false
+    confidence: high
+    reason: L. usitatissimum reached Australia, New Zealand, and the Pacific only
+      with European colonisation; New Zealand flax is Phormium, not this taxon.
+  north_america:
+    present: false
+    confidence: high
+    reason: Columbian Exchange crop; colonists introduced it (e.g. New France 1617).
+      Indigenous uses of native Linum species were not L. usitatissimum.
+  mesoamerica:
+    present: false
+    confidence: high
+    reason: No pre-1492 cultivation; flax is an Old World introduction after the Columbian
+      Exchange.
+  caribbean:
+    present: false
+    confidence: high
+    reason: No pre-Columbian cultivation of L. usitatissimum in the Caribbean.
+  andes:
+    present: false
+    confidence: high
+    reason: Andean agriculture lacked L. usitatissimum before Spanish introduction.
+  tropical_south_america:
+    present: false
+    confidence: high
+    reason: Amazonian and northern South American crop complexes did not include flax
+      before European contact.
+  southern_cone:
+    present: false
+    confidence: high
+    reason: Argentina later became a linseed producer, but that is a post-Columbian
+      introduction, not a 1337 crop.
+notes: Linum usitatissimum is an Old World Fertile Crescent founder crop grown for
+  bast fibre and linseed oil/food from the Neolithic; by 1337 it was established from
+  Atlantic Europe through the Maghreb, Near East, and Central Asian oases to India,
+  China, and the Ethiopian highlands. It did not reach Oceania, Southeast Asia, the
+  Americas, or tropical Africa outside the Horn before the Columbian Exchange and
+  later colonial plantings. Seed remains at Saharan trade towns are treated as imports,
+  not proof of West African cultivation.
+sources:
+- Zohary, D., Hopf, M. & Weiss, E. (2012). Domestication of Plants in the Old World.
+  4th ed. Oxford University Press.
+- 'Liu, F.-H., Chen, X., Long, B., Shuai, R.-Y. & Long, C.-L. (2011). Historical and
+  botanical evidence of distribution, cultivation and utilization of Linum usitatissimum
+  L. (flax) in China. Vegetation History and Archaeobotany 20: 561–566.'
+- Brink, M. Linum usitatissimum L. Plant Resources of Tropical Africa (PROTA). https://plantuse.plantnet.org/en/Linum_usitatissimum_(PROTA)

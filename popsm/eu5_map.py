@@ -265,6 +265,9 @@ def warp_raster(
     """Resample a geographic raster onto the EU5 map pixel grid."""
 
     if output_path.exists() and not force:
+        qml_src = source_path.with_suffix(".qml")
+        if qml_src.exists():
+            shutil.copy2(qml_src, output_path.with_suffix(".qml"))
         return output_path
     if not source_path.exists():
         raise FileNotFoundError(f"raster not found: {source_path}")

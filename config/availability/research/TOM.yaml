@@ -1,0 +1,113 @@
+code: TOM
+name: Tomato
+scientific_name: Solanum lycopersicum
+existed_in_1337: true
+allowed_regions:
+- mesoamerica
+region_verdicts:
+  europe:
+    present: false
+    confidence: high
+    reason: New World crop; first European botanical description is Mattioli 1544,
+      after Spanish transfer from Mexico in the 1520s–40s.
+  north_africa:
+    present: false
+    confidence: high
+    reason: Columbian Exchange crop; Maghreb field cultivation is attested only from
+      the 17th century (e.g. 1671 West Barbary), not by 1337.
+  west_africa:
+    present: false
+    confidence: high
+    reason: No pre-1492 Atlantic transfer; Portuguese and later colonial introductions
+      post-date 1337.
+  central_africa:
+    present: false
+    confidence: high
+    reason: Absent from the pre-Columbian Old World; equatorial African food use is
+      a post-1492 introduction.
+  east_africa:
+    present: false
+    confidence: high
+    reason: Horn and East African cultivation follows Indian Ocean/colonial introductions
+      after 1492, not medieval agriculture.
+  southern_africa:
+    present: false
+    confidence: high
+    reason: No indigenous or medieval cultivation; European colonial gardens and later
+      commercial crops only.
+  near_east:
+    present: false
+    confidence: high
+    reason: Ottoman/Levantine food use is a 16th-century onward Columbian Exchange
+      spread, not present in 1337.
+  central_asia:
+    present: false
+    confidence: high
+    reason: Temperate Inner Asian diets had no tomato before early-modern introductions
+      from the west.
+  south_asia:
+    present: false
+    confidence: high
+    reason: Portuguese and later introductions after 1492; not a medieval South Asian
+      crop.
+  east_asia:
+    present: false
+    confidence: high
+    reason: Chinese fan qie (barbarian eggplant) names mark a post-1564 Manila-galleon
+      introduction from Spanish Mexico via the Philippines.
+  southeast_asia:
+    present: false
+    confidence: high
+    reason: Reached the Philippines with Spaniards from Mexico after 1564; not cultivated
+      in 1337.
+  oceania:
+    present: false
+    confidence: high
+    reason: Australia, New Zealand, and the Pacific received tomato only with European
+      contact, centuries after 1337.
+  north_america:
+    present: false
+    confidence: high
+    reason: Not a pre-Columbian US/Canada food crop; later reintroduced from Europe
+      in the 18th century.
+  mesoamerica:
+    present: true
+    confidence: high
+    reason: Domesticated large-fruited S. lycopersicum (xitomatl/tomatl) was a Mexican
+      food crop long before 1337; Sahagún records many market types at Tenochtitlan/Tlatelolco.
+  caribbean:
+    present: false
+    confidence: medium
+    reason: Oviedo, who described Caribbean flora, does not mention tomato as a crop;
+      putative coprolite DNA from Vieques is unconfirmed cultivation and is treated
+      as uncertain.
+  andes:
+    present: false
+    confidence: medium
+    reason: Wild S. pimpinellifolium/SLC are native to coastal Ecuador–Peru, but archaeobotany,
+      Quechua crop lists, and Inca chronicles do not securely show cultivation as
+      food by 1337.
+  tropical_south_america:
+    present: false
+    confidence: high
+    reason: Brazil, the Guianas, Venezuela, and Colombia lack evidence of tomato as
+      a cultivated food crop by 1337; any weedy SLC along a northern corridor is not
+      attested cultivation.
+  southern_cone:
+    present: false
+    confidence: high
+    reason: Argentina, Uruguay, and Paraguay lie outside the pre-Columbian cultivated
+      range; Andean wild relatives do not establish a southern-cone food crop.
+notes: 'Solanum lycopersicum is a New World plant: wild red-fruited ancestors are
+  Andean, but the large-fruited food tomato was improved in Mesoamerica and is documented
+  as Aztec market produce at contact, implying cultivation by 1337. It did not exist
+  as a crop in Afro-Eurasia, Oceania, or extra-Mesoamerican America until the Columbian
+  Exchange (Europe from the 1540s). Andean wild/weedy cherry tomatoes are not scored
+  as a cultivated food crop because archaeology and Inca-era sources do not demonstrate
+  pre-Hispanic Andean cultivation.'
+sources:
+- 'Jenkins, J.A. 1948. The origin of the cultivated tomato. Economic Botany 2: 379–392.'
+- 'Razifard, H. et al. 2020. Genomic evidence for complex domestication history of
+  the cultivated tomato in Latin America. Molecular Biology and Evolution 37: 1118–1132.'
+- Long, J. 2000. Tomatoes. In Kiple, K.F. and Ornelas, K.C. (eds.), The Cambridge
+  World History of Food, Vol. 1. Cambridge University Press.

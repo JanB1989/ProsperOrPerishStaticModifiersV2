@@ -1,0 +1,129 @@
+code: SES
+name: Sesame seed
+scientific_name: Sesamum indicum
+existed_in_1337: true
+allowed_regions:
+- europe
+- north_africa
+- west_africa
+- east_africa
+- near_east
+- central_asia
+- south_asia
+- east_asia
+- southeast_asia
+region_verdicts:
+  europe:
+    present: true
+    confidence: medium
+    reason: Andalusi agronomy (Ibn al-Awwam, 12th c.) treats sesame as a sown food/oil
+      crop in Iberia; Arab Sicily likewise grew it, and that southern Mediterranean
+      cultivation continued under Granada and in Sicily by 1337.
+  north_africa:
+    present: true
+    confidence: high
+    reason: Egypt grew sesame as food and oil from the 2nd millennium BCE (Ebers Papyrus;
+      Tutankhamun); Mesopotamia supplied the Maghreb via the medieval Islamic Mediterranean
+      package.
+  west_africa:
+    present: true
+    confidence: medium
+    reason: Arabic sources record sesame in West Africa by the 12th century (Burkill;
+      Alpern), introduced via the Mediterranean; later benne/simsim food use matches
+      that earlier establishment.
+  central_africa:
+    present: false
+    confidence: medium
+    reason: Wild Sesamum is native, but introduction of cultivated S. indicum into
+      the Congo basin is poorly documented; large-scale food cultivation there is
+      not attested by 1337.
+  east_africa:
+    present: true
+    confidence: high
+    reason: Known on the Horn via Red Sea/India trade by the 2nd century BCE; Swahili-coast
+      archaeobotany has sesame by the late first millennium CE; Ethiopia remains a
+      historic food-oil centre.
+  southern_africa:
+    present: false
+    confidence: high
+    reason: Cultivated sesame was little grown south of Ethiopia until 19th-century
+      Arab and Indian export demand; no 14th-century food crop there.
+  near_east:
+    present: true
+    confidence: high
+    reason: A major Mesopotamian oilseed by ~2000 BCE, with Levantine consumption
+      in the 2nd millennium BCE and Urartian oil-pressing by 750 BCE; staple of medieval
+      Near Eastern food and tahini/halva use.
+  central_asia:
+    present: true
+    confidence: high
+    reason: Chinese tradition derives sesame from Ferghana; archaeobotany finds it
+      at Bukhara (9th–10th c.) and Ak-Beshim (10th–11th c.); oasis farming lists sesame
+      among medieval irrigated oil crops.
+  south_asia:
+    present: true
+    confidence: high
+    reason: Domesticated on the Indian subcontinent; Harappan charred seed and Vedic
+      til references show food use millennia before 1337, remaining a core oilseed
+      across India.
+  east_asia:
+    present: true
+    confidence: high
+    reason: A prominent Chinese oil crop from the Western Han; Korea used sesame oil
+      by Unified Silla/Goryeo; Japanese farmers raised sesame by the 10th century
+      (Nara oil use earlier).
+  southeast_asia:
+    present: true
+    confidence: high
+    reason: Eastward trade is visible in early Thai archaeobotany; Myanmar (hnan)
+      was cultivated as a food oilseed by the Bagan dynasty (1044 CE), well before
+      1337.
+  oceania:
+    present: false
+    confidence: high
+    reason: No pre-colonial Australian, New Zealand, or Pacific cultivation of sesame
+      as food; an Old World crop that reached the Pacific only in modern times.
+  north_america:
+    present: false
+    confidence: high
+    reason: Old World crop; sesame (benne) arrived in colonial North America in the
+      17th century with enslaved West Africans, after 1492.
+  mesoamerica:
+    present: false
+    confidence: high
+    reason: Absent before the Columbian Exchange; not a pre-Hispanic Mexican or Central
+      American food crop.
+  caribbean:
+    present: false
+    confidence: high
+    reason: Post-1492 introduction; Caribbean benne sweets and cultivation follow
+      the African diaspora, not 1337 agriculture.
+  andes:
+    present: false
+    confidence: high
+    reason: No pre-Columbian Andean sesame; an Old World oilseed introduced after
+      1492.
+  tropical_south_america:
+    present: false
+    confidence: high
+    reason: Not cultivated in Brazil, Venezuela, the Guianas, or Colombia until after
+      the Columbian Exchange.
+  southern_cone:
+    present: false
+    confidence: high
+    reason: No 1337 food cultivation in Argentina, Uruguay, or Paraguay; sesame is
+      a later Old World introduction.
+notes: Sesamum indicum is an Old World oilseed domesticated in South Asia and already
+  a food and cooking-oil crop from India through Mesopotamia, Egypt, and China long
+  before 1337; medieval agronomy and archaeobotany also place it in Iberia and Sicily,
+  Central Asian oases, the Horn and Swahili coast, 12th-century West Africa, and Bagan
+  Myanmar. It was not a Columbian-Exchange American crop and reached the New World
+  mainly in the 17th century.
+sources:
+- 'Bedigian, D. and Harlan, J.R. 1986. Evidence for cultivation of sesame in the ancient
+  world. Economic Botany 40: 137–154.'
+- 'van der Vossen, H.A.M. and Mkamilo, G.S. (eds). 2007. Sesamum indicum L. In: Plant
+  Resources of Tropical Africa 14. Vegetable oils. PROTA, Wageningen.'
+- Blench, R. 2009 / Boivin et al. summaries in Champion et al. 2018. Worldwide interconnections
+  of Africa using crops as historical and cultural markers (Swahili sesame by late
+  1st millennium CE; West African sesame by the 12th century).

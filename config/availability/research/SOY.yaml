@@ -1,0 +1,111 @@
+code: SOY
+name: Soybean
+scientific_name: Glycine max
+existed_in_1337: true
+allowed_regions:
+- east_asia
+- southeast_asia
+region_verdicts:
+  europe:
+    present: false
+    confidence: high
+    reason: First grown in Europe as a botanical curiosity (Netherlands 1737, Linnaeus
+      Hortus Cliffortianus); not a medieval food crop in Europe or European Russia.
+  north_africa:
+    present: false
+    confidence: high
+    reason: Introduced to Egypt in the 20th century by British agronomists; no Maghreb
+      cultivation around 1337.
+  west_africa:
+    present: false
+    confidence: high
+    reason: Sub-Saharan introduction is 19th century; Nigeria first cultivated about
+      1908.
+  central_africa:
+    present: false
+    confidence: high
+    reason: Colonial missionary introductions (e.g. Belgian Congo) in the 20th century;
+      not present in 1337.
+  east_africa:
+    present: false
+    confidence: high
+    reason: Brought by Chinese traders in the 19th century; first dated plantings
+      Tanzania 1907, Sudan 1910.
+  southern_africa:
+    present: false
+    confidence: high
+    reason: First cultivation record in South Africa is 1903.
+  near_east:
+    present: false
+    confidence: high
+    reason: Remained an East Asian crop until the modern era; no medieval West Asian
+      field cultivation.
+  central_asia:
+    present: false
+    confidence: high
+    reason: First cited cultivation in Transcaucasia in 1876 (Dungans); Silk Road
+      transit is not 14th-century cropping.
+  south_asia:
+    present: false
+    confidence: medium
+    reason: Hymowitz infers Himalayan-hill entry after 1000 CE, but the earliest dated
+      records are 18th-century (Hermann 1726 Ceylon; Roxburgh); no 14th-century cultivation
+      proof, so uncertain is false.
+  east_asia:
+    present: true
+    confidence: high
+    reason: Domesticated in China; Shang–Zhou food grain; Yuan Nongsang jiyao (1273)
+      and Wang Zhen Nongshu (1313) treat it as a staple; Korea and Japan had long
+      prehistoric/historic cultivation.
+  southeast_asia:
+    present: true
+    confidence: medium
+    reason: Old Javanese Serat Sri Tanjung names kadele in a 12th–13th-century East
+      Java setting; consensus that soy was cultivated in Indonesia by the 13th century,
+      hence by 1337.
+  oceania:
+    present: false
+    confidence: high
+    reason: No precolonial Australian, New Zealand, or Pacific cultivation; experimental
+      introductions in the 19th century.
+  north_america:
+    present: false
+    confidence: high
+    reason: Old World crop; first documented US cultivation 1765 in Georgia, after
+      1492.
+  mesoamerica:
+    present: false
+    confidence: high
+    reason: No pre-1492 Glycine max in Mexico or Central America.
+  caribbean:
+    present: false
+    confidence: high
+    reason: Post-Columbian introduction; absent before 1492.
+  andes:
+    present: false
+    confidence: high
+    reason: No pre-1492 Old World soybean in Peru, Ecuador, Bolivia, or Chile.
+  tropical_south_america:
+    present: false
+    confidence: high
+    reason: Brazilian and northern South American soybean is 20th-century; none before
+      1492.
+  southern_cone:
+    present: false
+    confidence: high
+    reason: Argentina, Uruguay, and Paraguay soybean expansion is 20th-century; none
+      before 1492.
+notes: Glycine max is an Old World East Asian domesticate (from wild G. soja), a Chinese
+  staple by the Shang–Zhou and still a Yuan food crop in 1337 (late Yuan, just before
+  Ming 1368), with deep archaeobotanical and textual records in China, Korea, and
+  Japan. It had reached Java by the 12th–13th centuries (kadele in Serat Sri Tanjung)
+  but not Europe until the 18th century, not Africa until the 19th, and not the Americas
+  until after 1492. Traditional Himalayan-hill soy in India/Nepal is undated for 1337
+  and is therefore excluded.
+sources:
+- 'Hymowitz, T. 1970. On the domestication of the soybean. Economic Botany 24: 408–421.'
+- 'Lee, G.-A., Crawford, G.W., Liu, L., Sasaki, Y. & Chen, X. 2011. Archaeological
+  soybean (Glycine max) in East Asia: Does size matter? PLoS ONE 6(11): e26720.'
+- Shurtleff, W. & Aoyagi, A. 2010. History of Soybeans and Soyfoods in Southeast Asia
+  (13th Century to 2010). Soyinfo Center (Sri Tanjung/Java); cf. their Europe and
+  Indian Subcontinent chronologies.

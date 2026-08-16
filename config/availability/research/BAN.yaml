@@ -1,0 +1,136 @@
+code: BAN
+name: Banana and plantain
+scientific_name: Musa spp.
+existed_in_1337: true
+allowed_regions:
+- europe
+- north_africa
+- west_africa
+- central_africa
+- east_africa
+- near_east
+- south_asia
+- east_asia
+- southeast_asia
+- oceania
+region_verdicts:
+  europe:
+    present: true
+    confidence: medium
+    reason: Nasrid Granada still grew irrigated bananas as food in 1337; Ibn al-Awwam
+      (12th c.) treats Musa cultivation, and medieval sources ranked Granada bananas
+      among the best in the Islamic world. Niche coastal Andalusian crop, not temperate
+      Europe.
+  north_africa:
+    present: true
+    confidence: high
+    reason: By the 10th century bananas appear in Egyptian and Maghrebi/Islamic texts
+      and spread with irrigation; Watson treats banana/plantain as an established
+      Islamic-era food crop in Egypt and North Africa well before 1337.
+  west_africa:
+    present: true
+    confidence: high
+    reason: AAB plantains are a long-established humid-forest staple from Guinea to
+      Nigeria; high cultivar diversity and 15th-c. Portuguese encounter as an already
+      common food imply cultivation centuries before 1337 (Nkang phytoliths debated,
+      but later presence is not).
+  central_africa:
+    present: true
+    confidence: high
+    reason: Humid Central Africa is the African centre of AAB plantain diversity (~100+
+      landraces); plantain was the rainforest starch staple long before Portuguese
+      contact.
+  east_africa:
+    present: true
+    confidence: high
+    reason: East African Highland AAA bananas were a Great Lakes staple with deep
+      cultivar diversity; Ibn Battuta (1331) found Mombasa living chiefly on bananas
+      and fish; Madagascar had Austronesian Musa from the 1st millennium CE. Horn
+      ensete is not Musa, but the region still qualifies.
+  southern_africa:
+    present: false
+    confidence: medium
+    reason: UN Southern Africa (RSA, Namibia, Botswana, Lesotho, Eswatini) is mostly
+      too dry/cool; precolonial farming was sorghum–millet–cattle. No solid 1337 Musa
+      food cultivation; Mozambique/Madagascar sit in east_africa.
+  near_east:
+    present: true
+    confidence: high
+    reason: Islamic-era texts have bananas in Palestine by the 10th c.; Ibn Battuta
+      in the 1330s describes large sweet bananas grown around Dhofar (Yemen). Southern
+      Arabia and the Levant had food cultivation by 1337.
+  central_asia:
+    present: false
+    confidence: high
+    reason: Continental climate precludes Musa; medieval archaeobotany and sources
+      list cereals, cotton, grapes, and temperate fruits, not banana.
+  south_asia:
+    present: true
+    confidence: high
+    reason: India/Sri Lanka are a major secondary centre of edible Musa (including
+      M. balbisiana hybrids); bananas are attested from antiquity (Buddhist texts;
+      Alexander in India) and were ordinary garden/food plants by the medieval period.
+  east_asia:
+    present: true
+    confidence: high
+    reason: Southern China (Lingnan) grew edible bananas by the 4th c. CE (Nanfang
+      Caomu Zhuang) and through the Yuan era. Japan’s Musa was mainly fiber (bashō);
+      China alone makes the region present.
+  southeast_asia:
+    present: true
+    confidence: high
+    reason: 'Primary domestication/hybridization zone (Island and mainland SEA): cultivated
+      AA/AAA/AAB/ABB bananas were ancient Austronesian and mainland staples millennia
+      before 1337.'
+  oceania:
+    present: true
+    confidence: high
+    reason: New Guinea is the domestication centre (Kuk); Pacific plantains (Iholena,
+      Maoli-Popo'ulu) and Fe'i bananas were Polynesian/Melanesian staples long before
+      1337. Magellan (1521) found them already grown in Guam.
+  north_america:
+    present: false
+    confidence: high
+    reason: Old World crop; no pre-1492 cultivation. Commercial/food bananas arrive
+      only in the modern era.
+  mesoamerica:
+    present: false
+    confidence: high
+    reason: Spanish/Portuguese introduction in the 16th c. (from Canaries and later
+      Manila galleons). Pre-Columbian claims are unproven; uncertain treated as absent.
+  caribbean:
+    present: false
+    confidence: high
+    reason: First documented New World planting is 1516 Santo Domingo from the Canary
+      Islands; not present in 1337.
+  andes:
+    present: false
+    confidence: high
+    reason: Reached Ecuador/Peru only in the 16th-c. colonial spread; no cited pre-1492
+      exception.
+  tropical_south_america:
+    present: false
+    confidence: high
+    reason: Portuguese brought bananas from West Africa in the 16th c. (Brazil and
+      the Caribbean rim). Polynesian pre-Columbian hypotheses remain unproven.
+  southern_cone:
+    present: false
+    confidence: high
+    reason: 'Climate and chronology: Musa food cultivation is post-Columbian and marginal
+      even later; not a 1337 crop.'
+notes: Edible bananas and plantains (sterile Musa cultivars) originated in New Guinea–Island
+  Southeast Asia and were ancient food plants across South/Southeast Asia, southern
+  China, and the Pacific. They reached tropical Africa well before 1337 (AAB plantains
+  in the west-central rainforest; AAA highland bananas around the Great Lakes; Swahili
+  and Malagasy cultivation). Islamic trade carried dessert types to Egypt, the Maghreb,
+  southern Arabia, the Levant, and irrigated Al-Andalus. They were not a temperate
+  or Central Asian crop, and they were absent from UN Southern Africa and the Americas
+  until after 1492 (Canaries to Hispaniola 1516).
+sources:
+- 'Perrier X, De Langhe E, Donohue M, et al. (2011). Multidisciplinary perspectives
+  on banana (Musa spp.) domestication. PNAS 108(28): 11311–11318.'
+- 'Watson AM (1983). Agricultural Innovation in the Early Islamic World: The Diffusion
+  of Crops and Farming Techniques, 700–1100. Cambridge University Press (banana and
+  plantain).'
+- 'Ferrero L, Rivera D, Obón C, Alcaraz F, Valera J (2022). The dispersal of bananas
+  (Musa spp.) to the Americas in the sixteenth century. Economic Botany 76: 354–367.'

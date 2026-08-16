@@ -1,0 +1,127 @@
+code: COW
+name: Cowpea
+scientific_name: Vigna unguiculata
+existed_in_1337: true
+allowed_regions:
+- europe
+- north_africa
+- west_africa
+- central_africa
+- east_africa
+- southern_africa
+- near_east
+- south_asia
+- east_asia
+- southeast_asia
+region_verdicts:
+  europe:
+    present: true
+    confidence: high
+    reason: Mediterranean food crop by Greco-Roman antiquity (Virgil's phaselum, Athenaeus,
+      Galen lobio); not Phaseolus. UN Europe includes this southern belt by 1337.
+  north_africa:
+    present: true
+    confidence: high
+    reason: Cultivated cowpea in Egyptian Fifth Dynasty tombs by ~2500 BCE; Maghreb
+      part of the long-established Mediterranean cowpea belt.
+  west_africa:
+    present: true
+    confidence: high
+    reason: Primary domestication centre; charred domesticated cowpea in central Ghana
+      (Kintampo) by the 2nd millennium BCE; staple Sahel pulse.
+  central_africa:
+    present: true
+    confidence: medium
+    reason: Proto-Bantu *-kunde for cowpea; Bantu farmers carried the crop into the
+      equatorial rainforest from the Cameroon–Nigeria homeland well before 1337. Direct
+      archaeobotany is thin.
+  east_africa:
+    present: true
+    confidence: high
+    reason: Likely second domestication; cowpea at Kakapel (western Kenya) ~2300 BP
+      with Bantu/Urewe contexts; Horn/Ethiopia in the same early African range.
+  southern_africa:
+    present: true
+    confidence: medium
+    reason: Brought with Bantu settlement (root *-emba); agriculture and cowpea arrive
+      with Bantu speakers in the 1st millennium CE, centuries before 1337. Not independently
+      domesticated there.
+  near_east:
+    present: true
+    confidence: high
+    reason: Reached Egypt then the Mediterranean; Sabaean-lane transit via Yemen to
+      India; Aramaic rubiya in the Babylonian Talmud and Arabic/Persian lubiya denote
+      Old World cowpea, not Phaseolus.
+  central_asia:
+    present: false
+    confidence: low
+    reason: No archaeobotanical cowpea in a timeframe that would support Silk Road
+      spread; Mediterranean–Southeast Asian genetic affinity is unexplained. Uncertain,
+      so absent.
+  south_asia:
+    present: true
+    confidence: high
+    reason: Definite remains at Daimabad (western India) 1500–1200 BCE; secondary
+      diversification including catjang/yardlong types. Distinct from native Vigna
+      mungo/radiata.
+  east_asia:
+    present: true
+    confidence: medium
+    reason: Qimin Yaoshu (c. 544) and Wang Zhen Nongshu (1313) list 江豆 among cultivated
+      food pulses, conventionally V. unguiculata; Li Shizhen later describes 豇豆 as
+      a ubiquitous vegetable/grain. First materia medica entry is Ming, so identification
+      is not fully airtight.
+  southeast_asia:
+    present: true
+    confidence: medium
+    reason: Herniter et al. reconstruct establishment by ~400 BCE after the Indian
+      introduction, with sesquipedalis (yardlong bean) selected in South/Southeast
+      Asia. Direct early texts/archaeobotany are sparse.
+  oceania:
+    present: false
+    confidence: high
+    reason: Not in the Lapita/Pacific crop package; Australian native Vigna eaten
+      by First Nations are other species. Cultivated cowpea is a colonial introduction.
+  north_america:
+    present: false
+    confidence: high
+    reason: Columbian Exchange; earliest US records 17th century (Virginia 1666; Fusihatchee
+      ~1670). No pre-1492 cultivation.
+  mesoamerica:
+    present: false
+    confidence: high
+    reason: Spanish/Mediterranean cowpea to northwest Mexico only in the 16th–17th
+      centuries. Pre-1492 beans here are Phaseolus, not Vigna.
+  caribbean:
+    present: false
+    confidence: high
+    reason: Introduced in the 16th century via the slave trade (documented in Jamaica
+      by the 1680s). No pre-1492 exception.
+  andes:
+    present: false
+    confidence: high
+    reason: Old World African pulse; Andean food legumes were Phaseolus and native
+      crops. No pre-1492 cowpea.
+  tropical_south_america:
+    present: false
+    confidence: high
+    reason: West African germplasm reached Brazil and the Guianas with the 16th-century
+      slave trade, not before.
+  southern_cone:
+    present: false
+    confidence: high
+    reason: No pre-Columbian Vigna unguiculata; post-1492 introduction only.
+notes: Cowpea is an Old World African domesticate (Vigna unguiculata, not Phaseolus).
+  It was a food crop across sub-Saharan Africa by the early Iron Age, in Egypt by
+  the 3rd millennium BCE, around the Mediterranean by classical antiquity, and in
+  India by the 2nd millennium BCE, with later Asian vegetable types (yardlong bean).
+  It reached the Americas only after 1492.
+sources:
+- Herniter IA, Muñoz-Amatriaín M, Close TJ. 2020. Genetic, textual, and archeological
+  evidence of the historical global spread of cowpea (Vigna unguiculata [L.] Walp.).
+  Legume Science 2:e57. https://doi.org/10.1002/leg3.57
+- D'Andrea AC, Kahlheber S, Logan AL, Watson DJ. 2007. Early domesticated cowpea (Vigna
+  unguiculata) from Central Ghana. Antiquity 81:686–698.
+- 'Fuller DQ. 2003. African crops in prehistoric South Asia: a critical review. In
+  Neumann K, Butler A, Kahlheber S (eds), Food, Fuel and Fields. Cologne: Heinrich-Barth-Institut,
+  239–272.'

@@ -1,0 +1,116 @@
+code: CHK
+name: Chickpea
+scientific_name: Cicer arietinum
+existed_in_1337: true
+allowed_regions:
+- europe
+- north_africa
+- east_africa
+- near_east
+- central_asia
+- south_asia
+- east_asia
+region_verdicts:
+  europe:
+    present: true
+    confidence: high
+    reason: Late Neolithic Greece and Bronze Age Crete; Roman cicer; Charlemagne's
+      Capitulare de villis (c. 800) ordered cicer italicum on imperial estates; medieval
+      Italian Tacuinum Sanitatis and Iberian garbanzo cultivation.
+  north_africa:
+    present: true
+    confidence: high
+    reason: Nile-valley food from the New Kingdom onward (Deir el-Medina c. 1400 BCE);
+      archaeobotany in Morocco by the mid-Holocene; Berber ikiker/kiker; historic
+      Maghreb landraces.
+  west_africa:
+    present: false
+    confidence: medium
+    reason: No reliable medieval cultivation record; Sahel pulses were cowpea and
+      related Vigna; modern Niger/Togo plantings are a late SSA expansion.
+  central_africa:
+    present: false
+    confidence: high
+    reason: Outside the historic Cicer range; no archaeobotanical or medieval textual
+      evidence of food cultivation.
+  east_africa:
+    present: true
+    confidence: high
+    reason: Iron Age seeds at Lalibela; Vavilov secondary centre of diversity in Ethiopia/Eritrea;
+      desi landraces with mixed South Asian and Near Eastern ancestry.
+  southern_africa:
+    present: false
+    confidence: high
+    reason: Post-medieval experimental/modern introduction; not a pre-1337 food crop.
+  near_east:
+    present: true
+    confidence: high
+    reason: Fertile Crescent founder crop domesticated from C. reticulatum in SE Turkey/Syria
+      c. 10,000 BP; continuous Bronze/Iron Age and Islamic-era food use (halluru,
+      hummus).
+  central_asia:
+    present: true
+    confidence: high
+    reason: Archaeobotany at Tashbulak, Uzbekistan (800–1100 CE); earlier Indus/western-Central
+      Asian spread; nakhut/nohut vernaculars from Iran through the Stans; Vavilov
+      Uzbek landraces.
+  south_asia:
+    present: true
+    confidence: high
+    reason: Bronze Age archaeobotany (Atranjikhera, Inamgaon, Daimabad, etc.); Sanskrit
+      chana and distinct Dravidian names; Ibn Battuta recorded chickpeas in 14th-century
+      India.
+  east_asia:
+    present: true
+    confidence: medium
+    reason: Yuan Yinshan zhengyao (Hu Sihui, d. 1330) treats Huihui dou as a staple
+      puree and says it grows in open fields; likely 11th-c. Uyghur-bean introduction;
+      northwestern China (Ningxia/Gansu) is the historic Chinese production zone.
+  southeast_asia:
+    present: false
+    confidence: low
+    reason: Myanmar dry-zone cultivation is historically from India but undated; uncertain
+      for 1337 so scored absent.
+  oceania:
+    present: false
+    confidence: high
+    reason: Australian commercial crop is 19th–20th century; no pre-1337 Pacific cultivation.
+  north_america:
+    present: false
+    confidence: high
+    reason: Old World pulse; Spanish/Portuguese introduction after 1492.
+  mesoamerica:
+    present: false
+    confidence: high
+    reason: Mexico became a New World centre only after 16th-century Iberian introduction.
+  caribbean:
+    present: false
+    confidence: high
+    reason: No pre-Columbian Cicer; post-1492 introduction.
+  andes:
+    present: false
+    confidence: high
+    reason: Chile/Peru plantings are colonial; not Andean before 1492.
+  tropical_south_america:
+    present: false
+    confidence: high
+    reason: Brazil and northern South America received chickpea only after Iberian
+      contact.
+  southern_cone:
+    present: false
+    confidence: high
+    reason: Argentine cultivation is post-Columbian; no 1337 presence.
+notes: Cicer arietinum is a Fertile Crescent founder pulse, grown as food from the
+  Neolithic Near East across the Mediterranean, Nile, Ethiopia, Central Asia, and
+  India long before 1337. Yuan-court Huihui dou and northwestern Chinese field claims
+  put it in East Asia by the early 14th century. It did not reach the Americas or
+  Oceania until after 1492; West, Central, and southern Africa and Southeast Asia
+  lack a secure 1337 cultivation record.
+sources:
+- van der Maesen, L.J.G. 1987. Origin, history and taxonomy of chickpea. In M.C. Saxena
+  and K.B. Singh (eds.), The Chickpea, pp. 11–34. CAB International.
+- 'Igolkina, A.A. et al. 2023. Historical routes for diversification of domesticated
+  chickpea inferred from landrace genomics. Molecular Biology and Evolution 40(6):
+  msad110.'
+- 'Zuo, Y. 2026. The chickpea in premodern China: a perpetual foreigner in the Central
+  Lands. Journal of Chinese History. doi:10.1017/jch.2025.10071.'

@@ -1,0 +1,124 @@
+code: TAROD
+name: Taro (dryland)
+scientific_name: Colocasia esculenta (dryland)
+existed_in_1337: true
+allowed_regions:
+- north_africa
+- west_africa
+- central_africa
+- east_africa
+- near_east
+- south_asia
+- east_asia
+- southeast_asia
+- oceania
+region_verdicts:
+  europe:
+    present: false
+    confidence: medium
+    reason: Medieval Iberian and Italian sources (Ibn al-Awwam; Palladius; Silvatico
+      1317) describe pond, fountain, or stagnant-water culture, i.e. wetland taro,
+      not rainfed/upland dryland food fields; UN Europe has no clear 1337 dryland
+      system.
+  north_africa:
+    present: true
+    confidence: high
+    reason: Desiccated corms at Quseir al-Qadim (AD 1050–1170) and Arabic accounts
+      show qulqas as a Nile food crop by ~AD 1000; Egyptian ridge-and-furrow with
+      supplemental irrigation matches GAEZ dryland (not flooded paddy).
+  west_africa:
+    present: true
+    confidence: high
+    reason: Ibn Battuta (1352) found colocasia-like kafi a staple in Mali; Grimaldi/Watson
+      treat Colocasia as too well established by the 1300s to be Portuguese; traditional
+      forest/savanna mounds are rainfed upland, not Xanthosoma.
+  central_africa:
+    present: true
+    confidence: medium
+    reason: Cameroon–Congo forest cocoyam (Colocasia) is a long-embedded rainfed intercrop/staple
+      continuous with the Nigerian taro belt already implied by 14th-c. West African
+      establishment; no separate 1337 text, but not a post-1492 crop.
+  east_africa:
+    present: true
+    confidence: high
+    reason: Al-Masudi (10th c.) reports Zanj kalari pulled from the earth like Egyptian
+      colocasia; Austronesian Madagascar and Ethiopian highland garden taro (non-wetland
+      boyna vs wetland h’are) predate 1337.
+  southern_africa:
+    present: false
+    confidence: medium
+    reason: Amadumbe in South Africa is cited as a Portuguese (1500s) and later Indian-indenture
+      introduction; no secure pre-1337 dryland food cultivation in UN Southern Africa.
+  near_east:
+    present: true
+    confidence: high
+    reason: Rabbinic qolqas as a tithed vegetable, Abd al-Latif on Syria/Yemen, and
+      10th–13th-c. Arabic agronomy/cookery show irrigated-garden Colocasia food use;
+      Yemeni kalari was dug from soil, not flooded paddy.
+  central_asia:
+    present: false
+    confidence: high
+    reason: No medieval citation of cultivated dryland taro in the Central Asian steppe/oasis
+      belt; the crop’s humidity needs make 1337 food cultivation implausible.
+  south_asia:
+    present: true
+    confidence: high
+    reason: Northeast India–Bengal is a domestication core; both flooded dasheen and
+      drought-tougher upland eddoe types were ancient food cultivars long before 1337.
+  east_asia:
+    present: true
+    confidence: high
+    reason: Taro reached China by ~2200 years ago and Japan by late Jomon; Chinese
+      rainfed upland/home-garden yu and Japanese satoimo are predominantly dryland
+      food crops through the Yuan/medieval period.
+  southeast_asia:
+    present: true
+    confidence: high
+    reason: Core range of Colocasia; Matthews and others document prehistoric to historic
+      food production in forest swiddens and rainfed upland fields as well as wetlands.
+  oceania:
+    present: true
+    confidence: high
+    reason: Austronesian/Lapita taro is a Pacific staple from the 2nd–1st millennium
+      BC; unirrigated rainfed/upland gardens dominate wet windward production, distinct
+      from irrigated pondfields.
+  north_america:
+    present: false
+    confidence: high
+    reason: Old World/Pacific crop; no pre-1492 cultivation in North America (Columbian
+      Exchange).
+  mesoamerica:
+    present: false
+    confidence: high
+    reason: Not native; colonial African/Asian introduction. Do not conflate with
+      New World tannia (Xanthosoma).
+  caribbean:
+    present: false
+    confidence: high
+    reason: Post-Columbian introduction via Africa/Asia (clear mentions only in the
+      colonial era); pre-1492 Caribbean aroids of this role are tannia, not Colocasia.
+  andes:
+    present: false
+    confidence: high
+    reason: No pre-1492 Colocasia in PE/EC/BO/CL; Andean tubers are other taxa.
+  tropical_south_america:
+    present: false
+    confidence: high
+    reason: No pre-1492 dryland taro in BR/VE/Guianas/CO; introduced after 1492.
+  southern_cone:
+    present: false
+    confidence: high
+    reason: No pre-1492 Colocasia food cultivation in AR/UY/PY.
+notes: TAROD is rainfed/upland Colocasia esculenta (dryland), an Old World/Pacific
+  aroid cultivated as food by 1337 from South–East–Southeast Asia and Oceania west
+  to the Islamic Nile, Levant/Yemen, and sub-Saharan Africa (Ibn Battuta in Mali).
+  It is not tannia (Xanthosoma) and did not exist as a food crop in the Americas before
+  1492. Mediterranean pond/stagnant-water plantings are treated as wetland (TAROW),
+  so Europe is excluded from dryland.
+sources:
+- 'Grimaldi IM et al. (2018) Literary evidence for taro in the ancient Mediterranean.
+  PLoS ONE 13(6): e0198333.'
+- 'Chaïr H et al. (2016) Genetic diversification and dispersal of taro (Colocasia
+  esculenta). PLoS ONE 11(6): e0157712.'
+- 'Power RC et al. (2019) Asian crop dispersal in Africa and Late Holocene human adaptation
+  to tropical environments. J. World Prehist. 32: 353–392.'

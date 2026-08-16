@@ -1,0 +1,25 @@
+# Exclusive 1337 agricultural regions on the GAEZ 5′ grid.
+# Pixel values in regions.tif match `id`. 0 is ocean / unassigned (always masked).
+# Built from Natural Earth 50m admin-0; South America is split by country.
+
+year: 1337
+nodata: 0
+regions:
+  - {id: 1, key: europe, label: Europe (UN, including Russia at country grain)}
+  - {id: 2, key: north_africa, label: Northern Africa}
+  - {id: 3, key: west_africa, label: Western Africa}
+  - {id: 4, key: central_africa, label: Middle Africa}
+  - {id: 5, key: east_africa, label: Eastern Africa (includes Horn / Ethiopia)}
+  - {id: 6, key: southern_africa, label: Southern Africa}
+  - {id: 7, key: near_east, label: Western Asia}
+  - {id: 8, key: central_asia, label: Central Asia}
+  - {id: 9, key: south_asia, label: Southern Asia}
+  - {id: 10, key: east_asia, label: Eastern Asia}
+  - {id: 11, key: southeast_asia, label: South-Eastern Asia}
+  - {id: 12, key: oceania, label: Australia, New Zealand, and Pacific}
+  - {id: 13, key: north_america, label: Canada, USA, Greenland}
+  - {id: 14, key: mesoamerica, label: Mexico and Central America}
+  - {id: 15, key: caribbean, label: Caribbean}
+  - {id: 16, key: andes, label: Peru, Ecuador, Bolivia, Chile}
+  - {id: 17, key: tropical_south_america, label: Brazil, Venezuela, Guianas, Colombia}
+  - {id: 18, key: southern_cone, label: Argentina, Uruguay, Paraguay}

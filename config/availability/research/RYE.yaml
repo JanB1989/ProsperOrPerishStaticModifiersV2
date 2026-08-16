@@ -1,0 +1,111 @@
+code: RYE
+name: Rye
+scientific_name: Secale cereale
+existed_in_1337: true
+allowed_regions:
+- europe
+- near_east
+region_verdicts:
+  europe:
+    present: true
+    confidence: high
+    reason: Medieval European bread staple, including Russia. Novgorod 14th-century
+      layers yielded millions of rye grains; Behre documents intensive cultivation
+      from Iberia to the Baltic and east-central Europe by the Middle Ages.
+  north_africa:
+    present: false
+    confidence: medium
+    reason: Absent from ancient Egyptian agriculture; Maghreb medieval cereals were
+      wheat and barley. Modern rye in Morocco, Algeria, and Egypt is not evidence
+      of 1337 food cultivation.
+  west_africa:
+    present: false
+    confidence: high
+    reason: Temperate Old World cereal with no historical or archaeobotanical record
+      of pre-modern West African food cultivation.
+  central_africa:
+    present: false
+    confidence: high
+    reason: Humid tropics lie outside rye's climate range; no pre-modern cultivation
+      record.
+  east_africa:
+    present: false
+    confidence: high
+    reason: PROTA records Ethiopian highland rye as a 1960s Swedish-project introduction,
+      not a medieval Horn or East African food crop.
+  southern_africa:
+    present: false
+    confidence: high
+    reason: Cultivated S. cereale arrived with modern European settlement. Native
+      Secale africanum is a different wild species, not 1337 rye farming.
+  near_east:
+    present: true
+    confidence: medium
+    reason: Origin in eastern Anatolia. Byzantine agriculture cultivated rye as a
+      secondary food cereal beside wheat and barley; Anatolian archaeobotany and pollen
+      show rye from Early Byzantine times onward. Sparse or absent as a crop in Arabia
+      and much of the Levant.
+  central_asia:
+    present: false
+    confidence: low
+    reason: Medieval oasis assemblages (Bukhara/Paykend, Tien Shan) list wheat, barley,
+      and millets, not rye. Weedy rye may have spread east, but 1337 food cultivation
+      is unproven.
+  south_asia:
+    present: false
+    confidence: low
+    reason: Iran and Afghanistan are a weedy-rye diversity centre; Vavilov recorded
+      Afghan farmers removing rye from wheat as a pest. No clear 1337 food-crop cultivation
+      in India or the wider subcontinent.
+  east_asia:
+    present: false
+    confidence: high
+    reason: Not part of the historical Chinese or Japanese cereal package. Modern
+      Chinese rye is a later introduction with low genetic diversity.
+  southeast_asia:
+    present: false
+    confidence: high
+    reason: Tropical climates are outside rye's temperate niche; no pre-modern cultivation.
+  oceania:
+    present: false
+    confidence: high
+    reason: Old World crop with no pre-colonial Australian, New Zealand, or Pacific
+      cultivation.
+  north_america:
+    present: false
+    confidence: high
+    reason: Columbian Exchange introduction; colonial harvests begin in the 1620s–1630s
+      (e.g. New Amsterdam 1625). No pre-1492 exception.
+  mesoamerica:
+    present: false
+    confidence: high
+    reason: Old World cereal absent before 1492; no pre-Columbian exception.
+  caribbean:
+    present: false
+    confidence: high
+    reason: Old World cereal absent before 1492; no pre-Columbian exception.
+  andes:
+    present: false
+    confidence: high
+    reason: Old World cereal absent before 1492; no pre-Columbian exception.
+  tropical_south_america:
+    present: false
+    confidence: high
+    reason: Old World cereal absent before 1492; no pre-Columbian exception.
+  southern_cone:
+    present: false
+    confidence: high
+    reason: Old World cereal absent before 1492; no pre-Columbian exception.
+notes: Rye originated as a secondary Near Eastern domesticate and by 1337 was a major
+  European bread cereal, including in Russia, and a minor cultivated food grain in
+  Byzantine Anatolia. In Afghanistan and Iran it remained largely a weed of wheat
+  rather than a sown food crop. It was not a traditional African, South, East, or
+  Southeast Asian staple and reached the Americas only after 1492.
+sources:
+- Behre, K.-E. 1992. The history of rye cultivation in Europe. Vegetation History
+  and Archaeobotany 1:141–156.
+- 'Xoplaki, E., Fleitmann, D., Luterbacher, J., Wagner, S., Haldon, J.F., Zorita,
+  E., Telelis, I., Toreti, A., and Izdebski, A. 2016. The medieval climate anomaly
+  and Byzantium: a review of the evidence on climatic fluctuations, economic performance
+  and societal change. Quaternary Science Reviews 136:229–252.'
+- Encyclopaedia Britannica. Columbian Exchange. https://www.britannica.com/event/Columbian-exchange

@@ -1,0 +1,116 @@
+code: WPO
+name: White potato
+scientific_name: Solanum tuberosum
+existed_in_1337: true
+allowed_regions:
+- tropical_south_america
+- andes
+- southern_cone
+region_verdicts:
+  europe:
+    present: false
+    confidence: high
+    reason: New World crop; first European cultivation Canaries ~1562 and Spain ~1570,
+      well after 1492.
+  north_africa:
+    present: false
+    confidence: high
+    reason: No pre-1492 Solanum tuberosum; African potatoes arrive with early-modern
+      colonists.
+  west_africa:
+    present: false
+    confidence: high
+    reason: Andean domesticate absent from West Africa until the Columbian Exchange.
+  central_africa:
+    present: false
+    confidence: high
+    reason: No pre-1492 cultivation; potatoes enter Africa only with later colonial
+      introductions.
+  east_africa:
+    present: false
+    confidence: high
+    reason: Not in the Horn or East Africa before 1492; highland staples there were
+      Old World cereals.
+  southern_africa:
+    present: false
+    confidence: high
+    reason: No pre-1492 potato; southern African cultivation is colonial and later.
+  near_east:
+    present: false
+    confidence: high
+    reason: Not grown outside South America before 1500; Near Eastern potatoes are
+      post-Columbian.
+  central_asia:
+    present: false
+    confidence: high
+    reason: Afro-Eurasian absence until after 1492; no medieval Central Asian potato
+      crop.
+  south_asia:
+    present: false
+    confidence: high
+    reason: Indian records of potato begin in the 17th century; not a 1337 crop.
+  east_asia:
+    present: false
+    confidence: high
+    reason: China receives potato only in the late Ming after 1600, not by 1337.
+  southeast_asia:
+    present: false
+    confidence: high
+    reason: Irish potato in Indonesia is 18th-century; sweet potato there is a different
+      taxon.
+  oceania:
+    present: false
+    confidence: high
+    reason: Polynesian pre-1492 tuber is Ipomoea batatas, not Solanum tuberosum.
+  north_america:
+    present: false
+    confidence: high
+    reason: Pre-Columbian starch is wild Four Corners potato (S. jamesii), not cultivated
+      S. tuberosum; the Irish potato arrives post-1492 (securely 1719).
+  mesoamerica:
+    present: false
+    confidence: high
+    reason: Wild Petota occur in Mexico/Central America, but landrace S. tuberosum
+      there is a post-Columbian introduction (Ugent 1968).
+  caribbean:
+    present: false
+    confidence: high
+    reason: No pre-Columbian cultivated potato; Caribbean introductions follow 1492.
+  andes:
+    present: true
+    confidence: high
+    reason: South-central Andean domesticate (Peru–Bolivia) by ~8000–10,000 years
+      ago; staple through Formative, Tiwanaku, and Late Intermediate; Chilotanum/Mapuche/Chono
+      cultivation in Chile before Spanish contact; west-Andean Colombia (e.g. Popayán/Pasto)
+      already a potato staple at first Spanish sighting.
+  tropical_south_america:
+    present: true
+    confidence: high
+    reason: Muisca Eastern Cordillera (rest of Colombia) grew potato as a raised-field
+      staple by Herrera/Late Muisca (~1000–1550, including 1337); Timoto-Cuica of
+      the Venezuelan Andes cultivated potato on terraces. Absent from Amazon/Brazil/Guianas
+      lowlands.
+  southern_cone:
+    present: true
+    confidence: medium
+    reason: Andigenum landraces extend to northwest Argentina as the southern pre-Columbian
+      range; not cultivated in Paraguay or Uruguay lowlands. Direct 14th-century Argentine
+      archaeobotany is thinner than for Peru–Bolivia, so medium confidence.
+notes: 'Solanum tuberosum is an Andean domesticate (S. brevicaule complex, south Peru/NW
+  Bolivia). By ~1337 it was a highland food staple from Chile through Peru, Ecuador,
+  and Bolivia, and had already spread as a cultivated crop into the Colombian and
+  Venezuelan Andes and NW Argentina. Spread is not origin: wild tuber-bearing Solanum
+  occur from the SW United States to Chile, but cultivated S. tuberosum did not reach
+  Mesoamerica, North America, or the Caribbean as a food crop before 1492. It was
+  not grown anywhere in Afro-Eurasia or Oceania until after the Columbian Exchange
+  (Canaries ~1562; Spain ~1570).'
+sources:
+- Rumold CU, Aldenderfer MS. 2016. Late Archaic–Early Formative period microbotanical
+  evidence for potato at Jiskairumoko in the Titicaca Basin of southern Peru. PNAS
+  113(48):13666–13671.
+- Spooner DM, McLean K, Ramsay G, Waugh R, Bryan GJ. 2005. A single domestication
+  for potato based on multilocus AFLP genotyping. PNAS 102(41):14694–14699; Ovchinnikova
+  et al. 2011. Taxonomy of cultivated potatoes. Bot. J. Linn. Soc. 165:107–155 (landraces
+  Venezuela–N Argentina and Chile; Mexico/CA post-Columbian).
+- Hawkes JG, Francisco-Ortega J. 1993. The early history of the potato in Europe.
+  Euphytica 70:1–7 (Canaries 1567 export; introduction ~1562).

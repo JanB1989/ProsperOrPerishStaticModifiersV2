@@ -1,0 +1,115 @@
+code: OAT
+name: Oat
+scientific_name: Avena sativa
+existed_in_1337: true
+allowed_regions:
+- europe
+- east_asia
+region_verdicts:
+  europe:
+    present: true
+    confidence: high
+    reason: Domesticated hexaploid oat is abundant in European archaeobotany from
+      the Roman period onward and is a documented 14th-century food and ale cereal
+      from Ireland and England through Poland, Croatia, and Rus/Volga Russia.
+  north_africa:
+    present: false
+    confidence: low
+    reason: Wild Avena is native and medieval Moroccan sites yield Avena remains,
+      but cultivated versus weedy status is unresolved; FAO dates Maghreb A. sativa
+      fodder cultivars to the colonial era.
+  west_africa:
+    present: false
+    confidence: high
+    reason: Temperate Old World cereal with no evidence of precolonial West African
+      food cultivation.
+  central_africa:
+    present: false
+    confidence: high
+    reason: No historical or archaeobotanical evidence that common oat was a Central
+      African food crop by 1337.
+  east_africa:
+    present: false
+    confidence: high
+    reason: Highland Ethiopia grew endemic tetraploid Avena abyssinica as a tolerated
+      barley-wheat companion, not hexaploid A. sativa, which arrived later as an introduced
+      fodder.
+  southern_africa:
+    present: false
+    confidence: high
+    reason: Common oat reached southern Africa only with colonial agriculture, well
+      after 1337.
+  near_east:
+    present: false
+    confidence: low
+    reason: Wild A. sterilis is native and Neolithic caches exist, but Zohary et al.
+      place domestication in Europe; medieval Levant/Anatolian Avena finds are weedy
+      or unproven as a food crop.
+  central_asia:
+    present: false
+    confidence: low
+    reason: Weedy hexaploid oats infested Turkestan cereal fields, but 1337 food cultivation
+      of A. sativa in the steppes and Mongolia is not securely documented.
+  south_asia:
+    present: false
+    confidence: high
+    reason: Oat is absent from medieval Indian crop lists such as the later Ain-i-Akbari
+      tradition and became a fodder/health cereal only in the modern period.
+  east_asia:
+    present: true
+    confidence: high
+    reason: Naked oat (A. sativa ssp. nuda) has been a North Chinese food cereal for
+      about 2100 years and was a Yuan-era highland staple; hulled types arrived later
+      but the taxon was already present.
+  southeast_asia:
+    present: false
+    confidence: high
+    reason: Tropical Southeast Asia was outside the premodern oat belt; no 14th-century
+      food cultivation is attested.
+  oceania:
+    present: false
+    confidence: high
+    reason: Oat reached Australia, New Zealand, and the Pacific only with European
+      colonization after 1492.
+  north_america:
+    present: false
+    confidence: high
+    reason: Old World cereal introduced after 1492; earliest documented plantings
+      are Gosnold 1602 and Jamestown 1611.
+  mesoamerica:
+    present: false
+    confidence: high
+    reason: No pre-1492 oat in Mexico or Central America; a Columbian Exchange introduction.
+  caribbean:
+    present: false
+    confidence: high
+    reason: No pre-1492 Caribbean cultivation; oats arrived with European colonization.
+  andes:
+    present: false
+    confidence: high
+    reason: No pre-1492 Andean cultivation; oats arrived with European colonization.
+  tropical_south_america:
+    present: false
+    confidence: high
+    reason: No pre-1492 cultivation in Brazil, the Guianas, or lowland northern South
+      America.
+  southern_cone:
+    present: false
+    confidence: high
+    reason: No pre-1492 cultivation in Argentina, Uruguay, or Paraguay; a post-Columbian
+      introduction.
+notes: Avena sativa is a secondary Old World domesticate that evolved from weedy hexaploid
+  oats of the Near Eastern–Mediterranean A. sterilis complex and became a true crop
+  in temperate Europe by the 1st millennium BCE, remaining a medieval European food
+  grain. A parallel naked-oat lineage was a long-standing North Chinese food crop
+  by 1337. Maghreb and Near Eastern Avena remains are mostly wild or weedy; Ethiopian
+  oat food use was A. abyssinica, not A. sativa. The crop was absent from the Americas,
+  Oceania, sub-Saharan Africa, South and Southeast Asia until after 1492 or later
+  colonial introductions.
+sources:
+- Zohary D., Hopf M., Weiss E. 2012. Domestication of Plants in the Old World. 4th
+  ed. Oxford University Press.
+- 'Suttie J.M., Reynolds S.G. (eds). 2004. Fodder oats: a world overview. FAO Plant
+  Production and Protection Series No. 33. https://www.fao.org/4/y5765e/y5765e00.htm'
+- Ruas M.-P. et al. 2024. Agrobiodiversity and crop diffusion in Morocco from Antiquity
+  to the early Modern period. Vegetation History and Archaeobotany. https://doi.org/10.1007/s00334-024-01013-8

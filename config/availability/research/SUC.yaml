@@ -1,0 +1,128 @@
+code: SUC
+name: Sugarcane
+scientific_name: Saccharum officinarum
+existed_in_1337: true
+allowed_regions:
+- europe
+- north_africa
+- east_africa
+- near_east
+- south_asia
+- east_asia
+- southeast_asia
+- oceania
+region_verdicts:
+  europe:
+    present: true
+    confidence: high
+    reason: 'Cultivated in Mediterranean Europe by 1337: Sicily (Arab introduction
+      ~9th c.; still milling in the 14th c.), Nasrid Granada/Andalusia, and Crete/Rhodes.
+      Cyprus was a Lusignan centre but is UN Western Asia. Madeira/Valencia expansions
+      are 15th-c. and do not affect the 1337 verdict.'
+  north_africa:
+    present: true
+    confidence: high
+    reason: Mamluk Egypt ran large irrigated cane estates in Upper Egypt at their
+      13th–14th-c. peak. In the Maghreb, al-Bakri already records Sous (Morocco) sugar
+      exports in the 11th c.; al-Umari in the early 14th c. notes plantations around
+      Marrakech, Salé, and Ceuta.
+  west_africa:
+    present: false
+    confidence: high
+    reason: Linguistic and historical synthesis places sugarcane in West–Central Africa
+      only with the Columbian Exchange (16th c.); Portuguese Atlantic-island cane
+      (Madeira) is 15th-c. and European, not West African.
+  central_africa:
+    present: false
+    confidence: high
+    reason: Same 16th-c. introduction as West-Coastal Bantu; not part of the earlier
+      banana/taro package and absent around 1337.
+  east_africa:
+    present: true
+    confidence: medium
+    reason: Madagascar (UN Eastern Africa) grew chewing cane as an Austronesian introduction;
+      Portuguese in 1507 found it already used as food, implying pre-European cultivation.
+      Beaujard’s 1100–1400 linguistic window straddles 1337, so mainland Swahili/Horn
+      cultivation remains poorly documented; Madagascar alone carries the region.
+  southern_africa:
+    present: false
+    confidence: high
+    reason: No precolonial cultivation; cane arrives only with later colonial agriculture.
+  near_east:
+    present: true
+    confidence: high
+    reason: Islamic/Crusader-Mamluk Levantine industry at its 13th–14th-c. acme; 10th-c.
+      sources already have cane in Mesopotamian villages; Lusignan Cyprus was a major
+      14th-c. mill-and-refinery island. Khuzestan still produced cane in the 14th
+      c. (Nozhat al-qolub).
+  central_asia:
+    present: false
+    confidence: medium
+    reason: Documented Persian/Islamic cane (Khuzestan, Makran, Balkh, Iraq) lies
+      in south_asia or near_east, not the five UN Central Asian states. Frosty continental
+      winters make field cane implausible; no 14th-c. oasis evidence.
+  south_asia:
+    present: true
+    confidence: high
+    reason: India is the classical centre of cane sugar-making (Sanskrit/Pali evidence;
+      S. barberi after officinarum intro). Continuous medieval cultivation; Makran
+      and (if counted here) Iranian Khuzestan still produced cane into the 14th c.
+  east_asia:
+    present: true
+    confidence: high
+    reason: Southern China had cane by ~500 BC; Song Tangshuangpu (12th c.) describes
+      widespread planting and sugar-frost making (Sichuan, Fujian, Guangdong). That
+      system continues through Yuan (1337). Okinawa/Japan are 16th–17th-c. and unnecessary
+      for the regional yes.
+  southeast_asia:
+    present: true
+    confidence: high
+    reason: Noble S. officinarum is an Indonesian/New Guinea cultigen; Austronesian
+      *tebuh and island-SEA garden cane long predate 1337 and remain the westward
+      source of the crop.
+  oceania:
+    present: true
+    confidence: high
+    reason: New Guinea is the domestication centre (~8000 BP); Austronesian voyagers
+      carried it as a canoe plant through Melanesia, Micronesia, and Polynesia by
+      ~3500 BP. Mainland Australia/NZ lack precolonial cultivation, but the Pacific
+      is inside this region.
+  north_america:
+    present: false
+    confidence: high
+    reason: Old World crop; not in the Americas until after 1492.
+  mesoamerica:
+    present: false
+    confidence: high
+    reason: Spanish post-1492 introduction; no pre-Columbian Saccharum.
+  caribbean:
+    present: false
+    confidence: high
+    reason: Columbus brought Canary cuttings to Hispaniola only in 1493; first harvest
+      1501. Absent in 1337.
+  andes:
+    present: false
+    confidence: high
+    reason: No pre-1492 cane in Peru, Ecuador, Bolivia, or Chile.
+  tropical_south_america:
+    present: false
+    confidence: high
+    reason: Portuguese introduced cane to Brazil in the early 16th c.; none in 1337
+      in Brazil, Venezuela, the Guianas, or non-Andean Colombia.
+  southern_cone:
+    present: false
+    confidence: high
+    reason: No pre-Columbian cultivation in Argentina, Uruguay, or Paraguay.
+notes: Saccharum officinarum is an Old World noble cane domesticated in New Guinea
+  and spread by Austronesians through Island Southeast Asia, India, southern China,
+  and the Pacific (and to Madagascar). By ~1337 it was a food and sugar crop across
+  South/East/Southeast Asia, the Islamic Near East and North Africa (Mamluk Egypt,
+  Maghreb), and Mediterranean Europe (Sicily, Granada, Crete), with chewing cane in
+  Oceania and Madagascar. It was not a West, Central, or southern African field crop
+  until the 16th century and reached the Americas only with Columbus in 1493.
+sources:
+- Sato Tsugitaka. 2004. Sugar in the Economic Life of Mamluk Egypt. Mamlūk Studies
+  Review 8(2). https://knowledge.uchicago.edu/record/1106
+- Encyclopaedia Iranica. Sugar (cultivation). https://www.iranicaonline.org/articles/sugar-cultivation/
+- Wikipedia. Sugarcane (domestication, Islamic/Mediterranean spread, Columbian introduction
+  1493). https://en.wikipedia.org/wiki/Sugarcane

@@ -1,0 +1,108 @@
+code: TRI
+name: Triticale
+scientific_name: ×Triticosecale
+existed_in_1337: false
+allowed_regions: []
+region_verdicts:
+  europe:
+    present: false
+    confidence: high
+    reason: Wheat and rye were grown, but triticale is a man-made amphiploid first
+      produced as a sterile hybrid by Wilson in Scotland (1875) and as a fertile true-breeding
+      form by Rimpau in Germany (1888).
+  north_africa:
+    present: false
+    confidence: high
+    reason: Triticale did not exist until 19th-century laboratory hybridization; no
+      Maghreb cultivation in 1337.
+  west_africa:
+    present: false
+    confidence: high
+    reason: Triticale did not exist until 19th-century laboratory hybridization; no
+      West African cultivation in 1337.
+  central_africa:
+    present: false
+    confidence: high
+    reason: Triticale did not exist until 19th-century laboratory hybridization; no
+      Central African cultivation in 1337.
+  east_africa:
+    present: false
+    confidence: high
+    reason: Triticale did not exist until 19th-century laboratory hybridization; no
+      East African cultivation in 1337.
+  southern_africa:
+    present: false
+    confidence: high
+    reason: Triticale did not exist until 19th-century laboratory hybridization; no
+      Southern African cultivation in 1337.
+  near_east:
+    present: false
+    confidence: high
+    reason: Wheat and rye were present, but the wheat–rye amphiploid triticale was
+      first created in late-19th-century Europe, not as a medieval Near Eastern crop.
+  central_asia:
+    present: false
+    confidence: high
+    reason: Triticale did not exist until 19th-century laboratory hybridization; no
+      Central Asian cultivation in 1337.
+  south_asia:
+    present: false
+    confidence: high
+    reason: Triticale did not exist until 19th-century laboratory hybridization; no
+      South Asian cultivation in 1337.
+  east_asia:
+    present: false
+    confidence: high
+    reason: Triticale did not exist until 19th-century laboratory hybridization; no
+      East Asian cultivation in 1337.
+  southeast_asia:
+    present: false
+    confidence: high
+    reason: Triticale did not exist until 19th-century laboratory hybridization; no
+      Southeast Asian cultivation in 1337.
+  oceania:
+    present: false
+    confidence: high
+    reason: Triticale did not exist until 19th-century laboratory hybridization; Australian
+      breeding programs began only in the 1970s.
+  north_america:
+    present: false
+    confidence: high
+    reason: Not a Columbian Exchange crop; first produced in Europe in the late 19th
+      century and commercialized in the 20th.
+  mesoamerica:
+    present: false
+    confidence: high
+    reason: Not a Columbian Exchange crop; CIMMYT triticale breeding began only in
+      the 1960s.
+  caribbean:
+    present: false
+    confidence: high
+    reason: Triticale did not exist until 19th-century laboratory hybridization; no
+      Caribbean cultivation in 1337.
+  andes:
+    present: false
+    confidence: high
+    reason: Triticale did not exist until 19th-century laboratory hybridization; no
+      Andean cultivation in 1337.
+  tropical_south_america:
+    present: false
+    confidence: high
+    reason: Triticale did not exist until 19th-century laboratory hybridization; Brazilian
+      breeding programs began only in the 1970s.
+  southern_cone:
+    present: false
+    confidence: high
+    reason: Triticale did not exist until 19th-century laboratory hybridization; no
+      Southern Cone cultivation in 1337.
+notes: ×Triticosecale is a man-made wheat × rye amphiploid. Wilson reported the first
+  sterile hybrids in 1875; Rimpau produced the first fertile true-breeding triticale
+  in 1888. Systematic production followed colchicine chromosome doubling (1937), with
+  commercial varieties only in the 20th century (c. 1970). It is not a Columbian Exchange
+  crop and did not exist anywhere in 1337.
+sources:
+- 'Ammar K, Mergoum M, Rajaram S. 2004. The history and evolution of triticale. In:
+  Mergoum M, Gómez-Macpherson H, eds. Triticale improvement and production. FAO Plant
+  Production and Protection Paper 179. https://www.fao.org/4/y5553e/y5553e00.pdf'
+- Triticale.org. Triticale History. https://triticale.org/triticale-history/
+- Wikipedia. Triticale. https://en.wikipedia.org/wiki/Triticale

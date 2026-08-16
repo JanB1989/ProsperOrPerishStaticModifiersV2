@@ -1,0 +1,112 @@
+code: MZS
+name: Silage maize
+scientific_name: Zea mays (silage; same taxon as grain maize)
+existed_in_1337: true
+allowed_regions:
+- north_america
+- mesoamerica
+- caribbean
+- andes
+- tropical_south_america
+- southern_cone
+region_verdicts:
+  europe:
+    present: false
+    confidence: high
+    reason: Maize reached Spain with Columbus in 1493 and was absent from Europe before
+      the Columbian Exchange.
+  north_africa:
+    present: false
+    confidence: high
+    reason: No accepted pre-1492 cultivation; maize arrived in the Maghreb only after
+      the Columbian Exchange.
+  west_africa:
+    present: false
+    confidence: high
+    reason: Portuguese and other Atlantic traders introduced maize after 1492; it
+      was not a West African food crop in 1337.
+  central_africa:
+    present: false
+    confidence: high
+    reason: Maize is a post-Columbian introduction to Central Africa, with no cited
+      pre-1492 exception.
+  east_africa:
+    present: false
+    confidence: high
+    reason: Maize reached the Horn and East African coast only after 1492, not as
+      a 1337 food crop.
+  southern_africa:
+    present: false
+    confidence: high
+    reason: Maize was introduced to Southern Africa after the Columbian Exchange,
+      centuries after 1337.
+  near_east:
+    present: false
+    confidence: high
+    reason: Maize is a New World crop that entered the Near East only after 1492.
+  central_asia:
+    present: false
+    confidence: high
+    reason: No pre-Columbian maize cultivation; the crop reached Central Asia only
+      after the Columbian Exchange.
+  south_asia:
+    present: false
+    confidence: high
+    reason: Maize was introduced to South Asia in the early modern period, not as
+      a 1337 food crop.
+  east_asia:
+    present: false
+    confidence: high
+    reason: Maize reached East Asia via post-1492 Iberian and overland routes, not
+      as a 1337 food crop.
+  southeast_asia:
+    present: false
+    confidence: high
+    reason: Spanish and Portuguese introductions after 1492 brought maize to Southeast
+      Asia; it was absent in 1337.
+  oceania:
+    present: false
+    confidence: high
+    reason: Maize reached Australia, New Zealand, and the Pacific only with late-18th-
+      and 19th-century European introductions.
+  north_america:
+    present: true
+    confidence: high
+    reason: By about 1337 maize was a staple of Mississippian and other Eastern Woodlands
+      farming and of Southwestern Pueblo agriculture.
+  mesoamerica:
+    present: true
+    confidence: high
+    reason: Maize was domesticated in southern Mexico about 9000 BP and was the staple
+      food crop of Mexico and Central America by 1337.
+  caribbean:
+    present: true
+    confidence: high
+    reason: Archaeobotany shows maize processed in the southern Caribbean millennia
+      before 1337, and Columbus recorded mahiz in 1492.
+  andes:
+    present: true
+    confidence: high
+    reason: Maize was established as a food crop in coastal Ecuador and Peru and in
+      Andean valleys thousands of years before 1337.
+  tropical_south_america:
+    present: true
+    confidence: high
+    reason: Maize had spread into Amazonia, northern South America, and the Guianas
+      well before 1337 as a cultivated food plant.
+  southern_cone:
+    present: true
+    confidence: high
+    reason: Archaeobotany documents pre-Hispanic maize in central Argentina, the Parana
+      Delta around the 14th century, Uruguay, and Guarani Paraguay.
+notes: GAEZ MZS (silage maize) is Zea mays, the same taxon as grain maize (MZE); industrial
+  whole-plant ensiling is a 19th-20th-century fodder practice and does not change
+  the 1337 food-crop geography. Maize originated in Mesoamerica and was widely cultivated
+  as food across the pre-Columbian Americas by 1337, but it did not enter Afro-Eurasia
+  or Oceania until after 1492.
+sources:
+- Tenaillon MI, Charcosset A. 2011. A European perspective on maize history. Comptes
+  Rendus Biologies 334:221-228.
+- Kistler L et al. 2018. Multiproxy evidence highlights a complex evolutionary legacy
+  of maize in South America. Science 362:1309-1313.
+- Smith BD. 1989. Origins of Agriculture in Eastern North America. Science 246:1566-1571.

@@ -1,0 +1,124 @@
+code: PHB
+name: Phaseolus bean
+scientific_name: Phaseolus spp. (vulgaris/lunatus)
+existed_in_1337: true
+allowed_regions:
+- north_america
+- mesoamerica
+- caribbean
+- andes
+- tropical_south_america
+- southern_cone
+region_verdicts:
+  europe:
+    present: false
+    confidence: high
+    reason: Phaseolus reached Europe only after 1492; first firm European records
+      are mid-16th century (Fuchs 1542; Andean cultigens after Pizarro 1529). Medieval
+      European pulses were Vicia faba and Vigna, not Phaseolus.
+  north_africa:
+    present: false
+    confidence: high
+    reason: No pre-1492 Phaseolus in the Maghreb or Egypt; Maghrebi food beans were
+      faba and cowpea until Columbian Exchange introductions.
+  west_africa:
+    present: false
+    confidence: high
+    reason: Lima and common bean entered West Africa via the slave trade and Portuguese
+      routes after 1492; pre-1337 pulses here were Vigna unguiculata, not Phaseolus.
+  central_africa:
+    present: false
+    confidence: high
+    reason: Highland Phaseolus farming in the Great Lakes is a 16th-century and later
+      introduction; no pre-Columbian cultivation.
+  east_africa:
+    present: false
+    confidence: high
+    reason: Portuguese traders brought common bean via Sofala, Zanzibar, and Mombasa
+      in the 16th century; Horn and East African 1337 pulses were not Phaseolus.
+  southern_africa:
+    present: false
+    confidence: high
+    reason: Phaseolus is a post-1492 introduction; it was not a food crop in southern
+      Africa around 1337.
+  near_east:
+    present: false
+    confidence: high
+    reason: Near Eastern medieval pulses were faba, lentil, chickpea, and cowpea;
+      Phaseolus arrived only after the Columbian Exchange.
+  central_asia:
+    present: false
+    confidence: high
+    reason: No archaeobotanical or historical evidence of Phaseolus west or north
+      of the Americas before 1492.
+  south_asia:
+    present: false
+    confidence: high
+    reason: South Asian 'beans' in 1337 were Vigna (mung, urd, cowpea) and other Old
+      World pulses; Phaseolus arrived with Iberian trade after 1492.
+  east_asia:
+    present: false
+    confidence: high
+    reason: East Asia received Phaseolus after 1492; soybean and Vigna, not New World
+      beans, were the 14th-century food legumes.
+  southeast_asia:
+    present: false
+    confidence: high
+    reason: Spaniards took lima bean across the Pacific to the Philippines after 1492;
+      no pre-Columbian Phaseolus cultivation.
+  oceania:
+    present: false
+    confidence: high
+    reason: No credible pre-1492 Phaseolus in Australia, New Zealand, or the Pacific;
+      Polynesian agriculture lacked this genus.
+  north_america:
+    present: true
+    confidence: high
+    reason: Common bean entered the Southwest by about 500 BC; AMS dates show P. vulgaris
+      archaeologically visible from the Illinois Valley to New England by the late
+      13th century, so it was a Three Sisters food crop by 1337.
+  mesoamerica:
+    present: true
+    confidence: high
+    reason: P. vulgaris was independently domesticated in Mesoamerica (Oaxaca gene
+      pool); P. lunatus, P. coccineus, P. acutifolius, and P. dumosus were also pre-Columbian
+      food crops in Mexico and Central America.
+  caribbean:
+    present: true
+    confidence: high
+    reason: Columbus recorded indigenous faxones and habas (common and lima beans)
+      on Cuba in November 1492; Arawak farmers had carried Phaseolus through the Antilles
+      centuries earlier.
+  andes:
+    present: true
+    confidence: high
+    reason: Independent Andean domestication of P. vulgaris and large-seeded P. lunatus
+      (pallar) in Peru/Ecuador; archaeological beans at Guitarrero, Chilca, and Chilean
+      sites (Atacama, Isla Mocha) long predate 1337.
+  tropical_south_america:
+    present: true
+    confidence: high
+    reason: Muisca and other Colombian farmers grew common bean as food; Phaseolus
+      starch occurs in southwestern Amazonia (Teotonio) and coastal Guianas, and lima
+      bean was a lowland tropical staple by contact.
+  southern_cone:
+    present: true
+    confidence: high
+    reason: Northern Argentina is a proposed Andean P. vulgaris domestication centre,
+      with cultivated remains from early agriculture through ~600 BP; lima bean was
+      also grown in the Chaco (Paraguay/Argentina).
+notes: Phaseolus (common bean, lima bean, and related New World species) was domesticated
+  independently in Mesoamerica and the Andes millennia before 1337 and had spread
+  as a food crop through North America, the Caribbean, Amazonia/Colombia, and the
+  southern cone. It was absent from Afro-Eurasia and Oceania until after 1492; Old
+  World 'beans' of 1337 were Vigna (cowpea, mung) or Vicia faba, which must not be
+  scored as PHB.
+sources:
+- Bitocchi E, Bellucci E, Giardini A, Rau D, Rodriguez M, Biagetti E, et al. 2013.
+  Molecular analysis of the parallel domestication of the common bean (Phaseolus vulgaris)
+  in Mesoamerica and the Andes. New Phytologist 197(1):300–313.
+- Hart JP, Scarry CM. 1999. The Age of Common Beans (Phaseolus vulgaris) in the Northeastern
+  United States. American Antiquity 64(4):653–658; Hart JP et al. 2002. The age of
+  the common bean in the northern Eastern Woodlands of North America. Antiquity 76:377–385.
+- Myers JR, et al. 2022. Iconography of Beans and Related Legumes Following the Columbian
+  Exchange. Frontiers in Plant Science 13:851029.

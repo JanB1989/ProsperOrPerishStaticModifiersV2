@@ -1,0 +1,113 @@
+code: MZE
+name: Maize
+scientific_name: Zea mays
+existed_in_1337: true
+allowed_regions:
+- north_america
+- mesoamerica
+- caribbean
+- andes
+- tropical_south_america
+- southern_cone
+region_verdicts:
+  europe:
+    present: false
+    confidence: high
+    reason: Maize reached Spain only decades after 1492 and became a southern European
+      food crop in the 16th–17th centuries.
+  north_africa:
+    present: false
+    confidence: high
+    reason: As a New World domesticate, maize entered North Africa only after the
+      Columbian Exchange, not by 1337.
+  west_africa:
+    present: false
+    confidence: high
+    reason: Portuguese traders introduced maize to West Africa in the 16th century;
+      it was not cultivated there around 1337.
+  central_africa:
+    present: false
+    confidence: high
+    reason: Central African maize farming is post-1492; there is no pre-Columbian
+      cultivation record.
+  east_africa:
+    present: false
+    confidence: high
+    reason: Maize reached the Horn and East Africa after Iberian Atlantic transfer,
+      centuries after 1337.
+  southern_africa:
+    present: false
+    confidence: high
+    reason: Southern African maize is a Portuguese-era introduction and was absent
+      as a food crop in 1337.
+  near_east:
+    present: false
+    confidence: high
+    reason: No archaeobotanical or historical evidence places Zea mays in the Near
+      East before 1492.
+  central_asia:
+    present: false
+    confidence: high
+    reason: Central Asia received maize only via post-Columbian Old World diffusion.
+  south_asia:
+    present: false
+    confidence: high
+    reason: South Asian maize cultivation begins after Portuguese and later land transfers,
+      not in the 14th century.
+  east_asia:
+    present: false
+    confidence: high
+    reason: East Asia obtained maize after 1492 through Pacific and overland Columbian
+      Exchange routes.
+  southeast_asia:
+    present: false
+    confidence: high
+    reason: Spanish-era introductions (e.g. the Philippines) brought maize to Southeast
+      Asia well after 1337.
+  oceania:
+    present: false
+    confidence: high
+    reason: Unlike sweet potato, maize has no credible pre-1492 Pacific, Australian,
+      or New Zealand cultivation.
+  north_america:
+    present: true
+    confidence: high
+    reason: Southwest maize farming is millennia old, and Eastern Woodlands Mississippian
+      societies adopted intensive maize agriculture by about AD 900.
+  mesoamerica:
+    present: true
+    confidence: high
+    reason: Maize was domesticated from Balsas teosinte in southern Mexico and was
+      the staple food crop of Mesoamerican civilizations long before 1337.
+  caribbean:
+    present: true
+    confidence: high
+    reason: Taíno farmers grew maize in slash-and-burn clearings as a food crop (the
+      name maize derives from Taíno mahis), alongside cassava.
+  andes:
+    present: true
+    confidence: high
+    reason: Maize reached highland Ecuador by about 8000 BP and Colombian Andean valleys
+      by 7000–6000 BP and was a pre-Inca Andean food staple by 1337.
+  tropical_south_america:
+    present: true
+    confidence: high
+    reason: After entering South America, maize was grown as food in Colombian valleys,
+      Amazonia, Venezuela, and the Guianas well before 1337, often beside manioc.
+  southern_cone:
+    present: true
+    confidence: high
+    reason: Guaraní cultivators in Paraguay grew maize with manioc, and pre-Hispanic
+      maize occurs in northwestern Argentina as far south as about 40°S.
+notes: Zea mays was domesticated once in Mesoamerica from Balsas teosinte and, by
+  1337, was a food crop across the Americas from the Eastern Woodlands and Southwest
+  through the Caribbean, Andes, Amazonia, and southern cone. It was absent from Afro-Eurasia
+  and Oceania until Spanish and Portuguese transfer after 1492.
+sources:
+- Ranere AJ, Piperno DR, Holst I, Dickau R, Iriarte J. 2009. The cultural and chronological
+  context of early Holocene maize and squash domestication in the Central Balsas River
+  Valley, Mexico. PNAS 106(13):5014–5018.
+- 'Piperno DR. 2011. The Origins of Plant Cultivation and Domestication in the New
+  World Tropics: Patterns, Process, and New Developments. Current Anthropology 52(S4):S453–S470.'
+- 'Crosby AW. 1972. The Columbian Exchange: Biological and Cultural Consequences of
+  1492. Greenwood Press.'

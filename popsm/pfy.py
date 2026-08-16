@@ -5,7 +5,8 @@ import math
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Iterable
+from colorsys import hsv_to_rgb
+from typing import Any, Iterable, Mapping
 
 import numpy as np
 import rasterio
@@ -15,6 +16,7 @@ from rasterio.transform import Affine
 from rasterio.warp import reproject
 from tqdm import tqdm
 
+from popsm.availability import Availability, load_availability, resolve_availability_dir
 from popsm.gaez import parse_res05_filename, repo_root, resolve_path
 
 STEP_KINDS = frozenset({"location_mean"})
@@ -109,6 +111,7 @@ class PfyConfig:
     cropland_raster: Path
     crops: list[CropSpec]
     steps: tuple[PipelineStep, ...] = ()
+    availability: Availability | None = None
 
     @classmethod
     def load(
@@ -121,6 +124,14 @@ class PfyConfig:
         raw = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
         crops_file = crops_path or resolve_path(root, raw.get("crops", "config/crops.yaml"))
         gaez_root = resolve_path(root, raw.get("gaez_root", "data/input_data/gaez"))
+        crops = load_crops(crops_file)
+        availability_dir = resolve_availability_dir(root, raw.get("availability"))
+        availability = None
+        if availability_dir is not None:
+            required = [
+                crop.code for crop in crops if crop.include and crop.kcal_per_100g > 0
+            ]
+            availability = load_availability(availability_dir, required_codes=required)
         return cls(
             gaez_root=gaez_root,
             output_dir=resolve_path(
@@ -144,8 +155,9 @@ class PfyConfig:
                     "DATA/GAEZ-V5/MAPSET/LR-LCC/GAEZ-V5.LR-LCC.LC02.tif",
                 ),
             ),
-            crops=load_crops(crops_file),
+            crops=crops,
             steps=load_pipeline_steps(path, raw.get("steps") or []),
+            availability=availability,
         )
 
     @property
@@ -416,6 +428,11 @@ def compute_pfy(config: PfyConfig, plan: Plan, water: str | None = None) -> dict
 
     max_kcal = np.full((height, width), np.nan, dtype=np.float32)
     argmax = np.zeros((height, width), dtype=np.uint16)
+    region_ids = None
+    if config.availability is not None:
+        region_ids = config.availability.region_ids_for(
+            (height, width), transform, crs
+        )
 
     for layer in tqdm(plan.used, desc="crops", unit="crop"):
         with rasterio.open(layer.path) as src:
@@ -425,6 +442,8 @@ def compute_pfy(config: PfyConfig, plan: Plan, water: str | None = None) -> dict
                     f"{src.width}x{src.height} vs {width}x{height}"
                 )
             data = src.read(1)
+            if config.availability is not None and region_ids is not None:
+                data = config.availability.apply(data, layer.crop.code, region_ids)
             kcal = yield_to_kcal_ha(
                 data, layer.crop.kcal_per_100g, nodata=src.nodata
             )
@@ -506,7 +525,8 @@ def compute_pfy(config: PfyConfig, plan: Plan, water: str | None = None) -> dict
     (config.output_dir / "crops.json").write_text(
         json.dumps(crops_json, indent=2) + "\n", encoding="utf-8"
     )
-    write_crop_qml(paths["argmax_crop"], config.crops)
+    shares = argmax_crop_shares(argmax)
+    write_crop_qml(paths["argmax_crop"], config.crops, shares=shares)
     metadata = {
         "time_period": config.time_period,
         "climate_model": config.climate_model,
@@ -528,6 +548,9 @@ def compute_pfy(config: PfyConfig, plan: Plan, water: str | None = None) -> dict
         ],
         "crops_missing": [crop.code for crop in plan.missing],
         "unknown_on_disk": plan.skipped,
+        "availability": (
+            config.availability.metadata() if config.availability is not None else None
+        ),
     }
     (config.output_dir / f"metadata_{current}.json").write_text(
         json.dumps(metadata, indent=2) + "\n", encoding="utf-8"
@@ -563,6 +586,13 @@ def print_plan(config: PfyConfig, plan: Plan, water: str | None = None) -> None:
     if plan.skipped:
         print(f"on disk but not in crops.yaml: {', '.join(plan.skipped)}")
     print(f"cropland: {config.cropland_raster}")
+    if config.availability is not None:
+        excluded = ", ".join(config.availability.globally_excluded()) or "(none)"
+        print(
+            f"availability: year={config.availability.year}  "
+            f"regions={config.availability.regions_path}  "
+            f"globally_excluded={excluded}"
+        )
     print(f"output:   {config.output_dir}")
     for stem in PFY_RASTER_STEMS:
         print(f"  {water_raster_path(config.output_dir, stem, current).name}")
@@ -817,7 +847,69 @@ def write_viridis_qml(
     return qml_path
 
 
-def write_crop_qml(tif_path: Path, crops: Iterable[CropSpec]) -> Path:
+def argmax_crop_shares(argmax: np.ndarray) -> dict[int, float]:
+    """Percent of crop-classified cells won by each crop id (excludes nodata)."""
+    valid = np.asarray(argmax)[np.asarray(argmax) != NODATA_CROP_ID]
+    if valid.size == 0:
+        return {}
+    ids, counts = np.unique(valid, return_counts=True)
+    total = float(counts.sum())
+    return {int(crop_id): 100.0 * float(count) / total for crop_id, count in zip(ids, counts)}
+
+
+def qualitative_colors(n: int) -> list[tuple[int, int, int]]:
+    """Distinct RGB triples for n legend entries. Does not cycle."""
+    colors: list[tuple[int, int, int]] = []
+    seen: set[tuple[int, int, int]] = {(247, 247, 247)}
+    for rgb in CROP_PALETTE:
+        if rgb not in seen:
+            seen.add(rgb)
+            colors.append(rgb)
+        if len(colors) >= n:
+            return colors
+    extra = 0
+    while len(colors) < n:
+        hue = (0.07 + extra * 0.618033988749895) % 1.0
+        sat = 0.78 - 0.22 * (extra % 3) / 2.0
+        val = 0.93 - 0.22 * ((extra // 3) % 2)
+        red, green, blue = hsv_to_rgb(hue, sat, val)
+        rgb = (int(round(red * 255)), int(round(green * 255)), int(round(blue * 255)))
+        extra += 1
+        if rgb in seen or min(rgb) > 240:
+            continue
+        seen.add(rgb)
+        colors.append(rgb)
+        if extra > 500:
+            break
+    return colors[:n]
+
+
+def _format_share(percent: float) -> str:
+    if percent >= 0.1:
+        return f"{percent:.1f}%"
+    return f"{percent:.2f}%"
+
+
+def write_crop_qml(
+    tif_path: Path,
+    crops: Iterable[CropSpec],
+    *,
+    present_ids: Iterable[int] | None = None,
+    shares: Mapping[int, float] | None = None,
+) -> Path:
+    crop_list = [crop for crop in crops if crop.crop_id != NODATA_CROP_ID]
+    if shares is not None:
+        allowed = {int(crop_id) for crop_id in shares}
+    elif present_ids is not None:
+        allowed = {int(crop_id) for crop_id in present_ids}
+    else:
+        allowed = None
+    visible = [
+        crop for crop in crop_list if allowed is None or crop.crop_id in allowed
+    ]
+    if shares is not None:
+        visible.sort(key=lambda crop: (-float(shares.get(crop.crop_id, 0.0)), crop.crop_id))
+    colors = qualitative_colors(len(visible))
     renderer = ET.Element(
         "rasterrenderer",
         {
@@ -840,17 +932,17 @@ def write_crop_qml(tif_path: Path, crops: Iterable[CropSpec]) -> Path:
             "alpha": "0",
         },
     )
-    for crop in crops:
-        if crop.crop_id == NODATA_CROP_ID:
-            continue
-        red, green, blue = CROP_PALETTE[(crop.crop_id - 1) % len(CROP_PALETTE)]
+    for crop, (red, green, blue) in zip(visible, colors):
+        label = f"{crop.name} ({crop.code})"
+        if shares is not None:
+            label = f"{label}  {_format_share(float(shares.get(crop.crop_id, 0.0)))}"
         ET.SubElement(
             palette,
             "paletteEntry",
             {
                 "value": str(crop.crop_id),
                 "color": f"#{red:02x}{green:02x}{blue:02x}",
-                "label": f"{crop.name} ({crop.code})",
+                "label": label,
                 "alpha": "255",
             },
         )

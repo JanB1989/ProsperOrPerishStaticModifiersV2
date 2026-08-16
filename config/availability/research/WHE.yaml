@@ -1,0 +1,125 @@
+code: WHE
+name: Wheat
+scientific_name: Triticum spp. (T. aestivum / T. turgidum durum)
+existed_in_1337: true
+allowed_regions:
+- europe
+- north_africa
+- west_africa
+- east_africa
+- near_east
+- central_asia
+- south_asia
+- east_asia
+region_verdicts:
+  europe:
+    present: true
+    confidence: high
+    reason: Free-threshing bread and durum wheat were staple medieval cereals across
+      Europe, with abundant 13th–14th-century archaeobotany and manorial records from
+      England, Italy, Iberia, and the Balkans.
+  north_africa:
+    present: true
+    confidence: high
+    reason: Durum and bread wheat were staple Maghrebi and Egyptian food cereals through
+      the medieval Islamic period, including 11th–14th-century Aghmat and Egyptian
+      rural grain taxation.
+  west_africa:
+    present: true
+    confidence: medium
+    reason: Fourteenth-century Arabic sources report wheat growing near Gao, and T.
+      aestivum/durum occurs at Sahelian entrepôts, though humid-forest finds such
+      as Ile-Ife were imported prestige food that could not be grown locally.
+  central_africa:
+    present: false
+    confidence: medium
+    reason: No uncontroversial record of wheat as a cultivated food crop in the Congo
+      basin or equatorial zone by 1337; Kanem dietary mentions of wheat are as likely
+      imports as local fields.
+  east_africa:
+    present: true
+    confidence: high
+    reason: Emmer and free-threshing wheat were established Ethiopian highland food
+      crops from Pre-Aksumite/Aksumite times, and medieval archaeobotany at Harlaa
+      confirms continued cultivation around the 14th century.
+  southern_africa:
+    present: false
+    confidence: high
+    reason: Precolonial farmers grew sorghum and millets; wheat was introduced by
+      the Dutch at the Cape after 1652.
+  near_east:
+    present: true
+    confidence: high
+    reason: Wheat originated in the Fertile Crescent and remained the core bread cereal
+      of the medieval Islamic Near East, including 14th-century Mamluk Syria and Mesopotamia.
+  central_asia:
+    present: true
+    confidence: high
+    reason: Bread wheat had reached Central Asia by about 6000 BP and was a staple
+      of medieval oasis and Silk Road agriculture across Transoxiana and adjacent
+      steppe margins.
+  south_asia:
+    present: true
+    confidence: high
+    reason: Wheat was a principal rabi cereal of the Indo-Gangetic plains from the
+      Bronze Age and remained a documented Delhi Sultanate food crop in the 14th century.
+  east_asia:
+    present: true
+    confidence: high
+    reason: Wheat reached China by the late third–second millennium BCE and was a
+      northern staple by Han–Song–Yuan times; Korea and Japan also grew wheat as food
+      well before 1337.
+  southeast_asia:
+    present: false
+    confidence: low
+    reason: Rice dominated; highland wheat pockets in Java or northern Vietnam are
+      described only as existing for many centuries without secure 14th-century cultivation,
+      and the Philippines introduction is 1664.
+  oceania:
+    present: false
+    confidence: high
+    reason: Wheat was absent until European introductions (Australia 1788; New Zealand
+      late 18th century); Pacific islands had no pre-contact wheat agriculture.
+  north_america:
+    present: false
+    confidence: high
+    reason: Old World cereal unknown before 1492; Spaniards and later colonists introduced
+      wheat after the Columbian Exchange.
+  mesoamerica:
+    present: false
+    confidence: high
+    reason: No pre-1492 wheat; Spaniards introduced cultivation in Mexico in the early
+      1500s.
+  caribbean:
+    present: false
+    confidence: high
+    reason: Wheat was unknown in the pre-Columbian Caribbean; Columbus brought it
+      on the 1494 second voyage.
+  andes:
+    present: false
+    confidence: high
+    reason: Wheat is a European introduction after 1492; pre-Columbian Andean staples
+      were potato, quinoa, and maize.
+  tropical_south_america:
+    present: false
+    confidence: high
+    reason: No pre-Columbian wheat; Portuguese and Spanish introduction followed 1492.
+  southern_cone:
+    present: false
+    confidence: high
+    reason: Wheat arrived with Iberian colonization after 1492, not as a pre-Columbian
+      food crop.
+notes: GAEZ WHE is Triticum spp. (bread and durum wheat), not a folk cereal name.
+  By 1337 wheat was a pan-Eurasian and North African food crop, with a long Ethiopian
+  highland tradition and limited Sahelian irrigated cultivation reported near Gao,
+  while humid West African grains are imported prestige food. Hard Columbian Exchange
+  exclusion applies to all six American regions; southern Africa, equatorial Central
+  Africa, Southeast Asia, and Oceania lack secure pre-1337 food-crop cultivation.
+  Residual uncertainty is whether rare mainland-Southeast-Asian highland pockets and
+  Kanem dietary wheat count as local cultivation (both scored false).
+sources:
+- Bonnet C. et al. 2024. Adaptation and the Geographic Spread of Crop Species. Annual
+  Review of Plant Biology. https://doi.org/10.1146/annurev-arplant-060223-030954
+- Logan A.L. et al. 2024. Early archaeological evidence of wheat and cotton from medieval
+  Ile-Ife, Nigeria. PNAS. https://doi.org/10.1073/pnas.2403256121
+- Wikipedia. Wheat. https://en.wikipedia.org/wiki/Wheat

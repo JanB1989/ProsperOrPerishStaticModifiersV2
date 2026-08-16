@@ -1,10 +1,11 @@
-﻿from __future__ import annotations
+from __future__ import annotations
 
 import argparse
 from pathlib import Path
 
 import httpx
 
+from popsm.availability import build_region_raster, default_availability_dir
 from popsm.eu5_map import Eu5MapConfig, collect_pfy_rasters, default_config_path as eu5_map_config_path, run as run_eu5_map
 from popsm.gaez import GaezConfig, download_objects, repo_root, resolve_objects
 from popsm.pfy import PfyConfig, default_config_path, run, water_management_list
@@ -264,6 +265,33 @@ def main_trade_good(argv: list[str] | None = None) -> None:
     waters = water_management_list(args.waters) if args.waters else None
     for config in configs:
         run_trade_good(config, climate, dry_run=args.dry_run, waters=waters)
+
+
+def build_availability_parser() -> argparse.ArgumentParser:
+    return argparse.ArgumentParser(
+        prog="build-availability-regions",
+        description=(
+            "Rasterize Natural Earth 50m countries onto the GAEZ 5′ grid "
+            "and write config/availability/regions.tif."
+        ),
+    )
+
+
+def main_availability_regions(argv: list[str] | None = None) -> None:
+    parser = build_availability_parser()
+    parser.add_argument(
+        "--output",
+        type=Path,
+        default=None,
+        help="Output GeoTIFF (default: config/availability/regions.tif)",
+    )
+    args = parser.parse_args(argv)
+    root = repo_root()
+    dest = args.output or (default_availability_dir(root) / "regions.tif")
+    if dest.exists() and not dest.is_file():
+        raise SystemExit(f"Not a file: {dest}")
+    path = build_region_raster(dest)
+    print(f"wrote {path}")
 
 
 if __name__ == "__main__":

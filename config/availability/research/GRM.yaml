@@ -1,0 +1,118 @@
+code: GRM
+name: Gram
+scientific_name: Vigna radiata
+existed_in_1337: true
+allowed_regions:
+- east_africa
+- central_asia
+- south_asia
+- east_asia
+- southeast_asia
+region_verdicts:
+  europe:
+    present: false
+    confidence: high
+    reason: Old World Asian pulse with no medieval European food cultivation; not
+      a European crop until modern introductions.
+  north_africa:
+    present: false
+    confidence: high
+    reason: Roman Red Sea port finds in Egypt are Indian-trader imports in Mediterranean
+      assemblages, not Maghreb or Nile cultivation.
+  west_africa:
+    present: false
+    confidence: high
+    reason: Asian Vigna radiata reached tropical Africa only in the modern era; 1337
+      West African pulses were cowpea and other African legumes.
+  central_africa:
+    present: false
+    confidence: high
+    reason: No archaeobotanical or historical evidence of cultivated mung bean as
+      a Central African food crop by 1337.
+  east_africa:
+    present: true
+    confidence: high
+    reason: Austronesian settlers cultivated mung bean as a staple on Madagascar and
+      the Comoros by 650–1200 CE; Swahili-coast assemblages also include green gram
+      by the late first millennium, with food remains at 14th–15th-c. Songo Mnara.
+  southern_africa:
+    present: false
+    confidence: high
+    reason: No precolonial southern African cultivation; a later introduction outside
+      the 1337 range.
+  near_east:
+    present: false
+    confidence: medium
+    reason: Rice–mung assemblages are rare in Arabia and the Near East; Crowther et
+      al. note absence from medieval Islamic cookbooks, so local food cultivation
+      by 1337 is unproven.
+  central_asia:
+    present: true
+    confidence: medium
+    reason: Vigna cf. radiata is now reported as food at Bukhara (hundreds of beans
+      in a cooking khum, direct date cal CE 663–775), Balalyk-Tepe (4th–5th c.), and
+      other first-millennium Transoxiana sites; continuity to 1337 is inferred after
+      the Mongol sack.
+  south_asia:
+    present: true
+    confidence: high
+    reason: Domesticated in India ~4000–6000 years ago; carbonized seeds are widespread
+      from Harappan and South Indian sites, and it was a staple pulse across the subcontinent
+      long before 1337.
+  east_asia:
+    present: true
+    confidence: high
+    reason: First recorded as a northern Chinese crop in Qimin Yaoshu (544 CE) and
+      established as food and green manure well before the Yuan; Korea used mung bean
+      as a food pulse by late Goryeo/early Joseon.
+  southeast_asia:
+    present: true
+    confidence: high
+    reason: Archaeobotany at Khao Sam Kaeo (southern Thailand) dates cultivated mung
+      bean to ca. 400–100 BCE; it remained a major grain legume across mainland and
+      island Southeast Asia by 1337.
+  oceania:
+    present: false
+    confidence: high
+    reason: Wild V. radiata subsp. sublobata occurs in Australia, but the cultivated
+      crop is an Asian domesticate; Australian and Pacific food cultivation is modern,
+      not 1337.
+  north_america:
+    present: false
+    confidence: high
+    reason: Old World pulse; no pre-1492 North American cultivation.
+  mesoamerica:
+    present: false
+    confidence: high
+    reason: Columbian Exchange introduction; not present in Mexico or Central America
+      in 1337.
+  caribbean:
+    present: false
+    confidence: high
+    reason: No pre-1492 Caribbean cultivation; arrived with later colonial and Asian
+      migrant agriculture.
+  andes:
+    present: false
+    confidence: high
+    reason: No pre-1492 Andean cultivation.
+  tropical_south_america:
+    present: false
+    confidence: high
+    reason: No pre-1492 cultivation in Brazil, the Guianas, Venezuela, or lowland
+      Colombia.
+  southern_cone:
+    present: false
+    confidence: high
+    reason: No pre-1492 cultivation in Argentina, Uruguay, or Paraguay.
+notes: GAEZ models Gram (GRM) as Vigna radiata (mung bean/green gram), a separate
+  LUT from chickpea (CHK, Cicer arietinum); this is not Bengal gram and not Phaseolus.
+  The cultivated taxon is a South Asian domesticate that had spread as a food pulse
+  through Southeast and East Asia well before 1337, with additional cultivated food
+  use on Madagascar/the Swahili coast and in southern Central Asian oases.
+sources:
+- 'FAO/IIASA GAEZ crop list: Gram = Vigna radiata (pulses); chickpea listed separately
+  as Cicer arietinum. https://www.gaez.iiasa.ac.at/docs/GAEZ_User_Guide.pdf'
+- Wu et al. 2023. Environment as a limiting factor of the historical global spread
+  of mungbean. eLife 12:e85725. https://doi.org/10.7554/eLife.85725
+- Crowther et al. 2016. Ancient crops provide first archaeological signature of the
+  westward Austronesian expansion. PNAS 113:6635–6640. https://doi.org/10.1073/pnas.1522714113

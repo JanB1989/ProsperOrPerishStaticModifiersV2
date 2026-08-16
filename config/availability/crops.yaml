@@ -1,0 +1,1145 @@
+year: 1337
+crops:
+  WHE:
+    name: Wheat
+    scientific_name: Triticum spp. (T. aestivum / T. turgidum durum)
+    existed_in_1337: true
+    allowed_regions:
+    - europe
+    - north_africa
+    - west_africa
+    - east_africa
+    - near_east
+    - central_asia
+    - south_asia
+    - east_asia
+    notes: GAEZ WHE is Triticum spp. (bread and durum wheat), not a folk cereal name.
+      By 1337 wheat was a pan-Eurasian and North African food crop, with a long Ethiopian
+      highland tradition and limited Sahelian irrigated cultivation reported near
+      Gao, while humid West African grains are imported prestige food. Hard Columbian
+      Exchange exclusion applies to all six American regions; southern Africa, equatorial
+      Central Africa, Southeast Asia, and Oceania lack secure pre-1337 food-crop cultivation.
+      Residual uncertainty is whether rare mainland-Southeast-Asian highland pockets
+      and Kanem dietary wheat count as local cultivation (both scored false).
+    sources:
+    - Bonnet C. et al. 2024. Adaptation and the Geographic Spread of Crop Species.
+      Annual Review of Plant Biology. https://doi.org/10.1146/annurev-arplant-060223-030954
+    - Logan A.L. et al. 2024. Early archaeological evidence of wheat and cotton from
+      medieval Ile-Ife, Nigeria. PNAS. https://doi.org/10.1073/pnas.2403256121
+    - Wikipedia. Wheat. https://en.wikipedia.org/wiki/Wheat
+  RCW:
+    name: Wetland rice
+    scientific_name: Oryza sativa (wetland/paddy)
+    existed_in_1337: true
+    allowed_regions:
+    - europe
+    - north_africa
+    - east_africa
+    - near_east
+    - central_asia
+    - south_asia
+    - east_asia
+    - southeast_asia
+    - oceania
+    notes: Asian wetland rice was the Old World paddy staple from East, South, and
+      Southeast Asia westward through irrigated Islamic lands (Near East, Egypt, Iberia,
+      Central Asian oases) and, via Indian Ocean settlement, the Swahili coast and
+      Madagascar. West Africa in 1337 grew only African rice (O. glaberrima); Remote
+      Oceania had food rice only in the Marianas; and the Americas received O. sativa
+      only after 1492.
+    sources:
+    - 'Linares OF. 2002. African rice (Oryza glaberrima): History and future potential.
+      PNAS 99:16360–16365.'
+    - Crowther A et al. 2016. Ancient crops provide first archaeological signature
+      of the westward Austronesian expansion. PNAS 113:6635–6640.
+    - 'Spengler RN et al. 2021. A Journey to the West: The Ancient Dispersal of Rice
+      Out of East Asia. Rice 14:83.'
+  RCD:
+    name: Dryland rice
+    scientific_name: Oryza sativa (dryland/upland)
+    existed_in_1337: true
+    allowed_regions:
+    - east_africa
+    - south_asia
+    - east_asia
+    - southeast_asia
+    - oceania
+    notes: RCD is Asian dryland/upland Oryza sativa (aerobic rainfed fields), not
+      wetland paddy and not African O. glaberrima. By ~1337 it was a food crop across
+      monsoon Asia and, via Austronesian dispersal, as upland tavy rice on Madagascar
+      and dry-land rice in the Marianas. West Africa grew only glaberrima until the
+      sixteenth century. Medieval rice in Europe, North Africa, the Near East, and
+      Central Asia was irrigated wetland and so is not this taxon. The Americas lack
+      O. sativa until the Columbian Exchange.
+    sources:
+    - 'Gutaker RM et al. 2020. Genomic history and ecology of the geographic spread
+      of rice. Nature Plants 6: 492–502.'
+    - 'Linares OF. 2002. African rice (Oryza glaberrima): History and future potential.
+      PNAS 99: 16360–16365.'
+    - 'Crowther A et al. 2016. Ancient crops provide first archaeological signature
+      of the westward Austronesian expansion. PNAS 113: 6635–6640.'
+  MZE:
+    name: Maize
+    scientific_name: Zea mays
+    existed_in_1337: true
+    allowed_regions:
+    - north_america
+    - mesoamerica
+    - caribbean
+    - andes
+    - tropical_south_america
+    - southern_cone
+    notes: Zea mays was domesticated once in Mesoamerica from Balsas teosinte and,
+      by 1337, was a food crop across the Americas from the Eastern Woodlands and
+      Southwest through the Caribbean, Andes, Amazonia, and southern cone. It was
+      absent from Afro-Eurasia and Oceania until Spanish and Portuguese transfer after
+      1492.
+    sources:
+    - Ranere AJ, Piperno DR, Holst I, Dickau R, Iriarte J. 2009. The cultural and
+      chronological context of early Holocene maize and squash domestication in the
+      Central Balsas River Valley, Mexico. PNAS 106(13):5014–5018.
+    - 'Piperno DR. 2011. The Origins of Plant Cultivation and Domestication in the
+      New World Tropics: Patterns, Process, and New Developments. Current Anthropology
+      52(S4):S453–S470.'
+    - 'Crosby AW. 1972. The Columbian Exchange: Biological and Cultural Consequences
+      of 1492. Greenwood Press.'
+  MZS:
+    name: Silage maize
+    scientific_name: Zea mays (silage; same taxon as grain maize)
+    existed_in_1337: true
+    allowed_regions:
+    - north_america
+    - mesoamerica
+    - caribbean
+    - andes
+    - tropical_south_america
+    - southern_cone
+    notes: GAEZ MZS (silage maize) is Zea mays, the same taxon as grain maize (MZE);
+      industrial whole-plant ensiling is a 19th-20th-century fodder practice and does
+      not change the 1337 food-crop geography. Maize originated in Mesoamerica and
+      was widely cultivated as food across the pre-Columbian Americas by 1337, but
+      it did not enter Afro-Eurasia or Oceania until after 1492.
+    sources:
+    - Tenaillon MI, Charcosset A. 2011. A European perspective on maize history. Comptes
+      Rendus Biologies 334:221-228.
+    - Kistler L et al. 2018. Multiproxy evidence highlights a complex evolutionary
+      legacy of maize in South America. Science 362:1309-1313.
+    - Smith BD. 1989. Origins of Agriculture in Eastern North America. Science 246:1566-1571.
+  SRG:
+    name: Sorghum
+    scientific_name: Sorghum bicolor
+    existed_in_1337: true
+    allowed_regions:
+    - europe
+    - north_africa
+    - west_africa
+    - central_africa
+    - east_africa
+    - southern_africa
+    - near_east
+    - central_asia
+    - south_asia
+    - east_asia
+    - southeast_asia
+    notes: Sorghum bicolor is an eastern-Sahel African domesticate that by 1337 was
+      a food cereal across sub-Saharan Africa, Egypt and the Maghreb, medieval southern
+      Europe, the Islamic Near East, India, China, and mainland Southeast Asia; it
+      was absent from the Americas and Oceania until after 1492 (Australia only in
+      the 1900s).
+    sources:
+    - 'Fuller DQ, Stevens CJ. 2018. Sorghum domestication and diversification: a current
+      archaeobotanical perspective. In Mercuri AM et al. (eds), Plants and People
+      in the African Past. Springer.'
+    - Peña-Chocarro L et al. 2024. The Path of African Millets (Pennisetum glaucum
+      and Sorghum bicolor) to Iberia. Agronomy 14(10):2375.
+    - Watson AM. 1974. The Arab Agricultural Revolution and Its Diffusion, 700–1100.
+      Journal of Economic History 34(1):8–35.
+  PML:
+    name: Pearl millet
+    scientific_name: Pennisetum glaucum / Cenchrus americanus
+    existed_in_1337: true
+    allowed_regions:
+    - north_africa
+    - west_africa
+    - central_africa
+    - east_africa
+    - southern_africa
+    - south_asia
+    notes: Pearl millet was domesticated in the West African Sahel by the mid-third
+      millennium BCE, was widespread across Sahelian Africa by 1500 BCE, and was established
+      in India by the mid-second millennium BCE. By 1337 it was a food staple of dry
+      West, Central, East, and southern Africa, Sudanese North Africa, and South Asia.
+      It was absent from Europe, temperate and eastern Asia, Southeast Asia, Oceania,
+      and the Americas until after the Columbian Exchange.
+    sources:
+    - Manning K, Pelling R, Higham T, Schwenniger JL, Fuller DQ. 2011. 4500-year-old
+      domesticated pearl millet (Pennisetum glaucum) from the Tilemsi Valley, Mali.
+      Journal of Archaeological Science 38(2):312-322.
+    - Winchell F, Brass M, Manzo A, Beldados A, Perna V, Murphy C, Stevens C, Fuller
+      DQ. 2018. On the Origins and Dissemination of Domesticated Sorghum and Pearl
+      Millet across Africa and into India. African Archaeological Review 35:483-505.
+    - Varshney RK, Shi C, Thudi M, et al. 2017. Pearl millet genome sequence provides
+      a resource to improve agronomic traits in arid environments. Nature Biotechnology
+      35:969-976.
+  FML:
+    name: Foxtail millet
+    scientific_name: Setaria italica
+    existed_in_1337: true
+    allowed_regions:
+    - europe
+    - north_africa
+    - near_east
+    - central_asia
+    - south_asia
+    - east_asia
+    - southeast_asia
+    notes: Setaria italica was domesticated in northern China and had spread as an
+      Old World summer cereal across East, Southeast, South, and Central Asia, into
+      the Near East and Europe, well before 1337; Fuller also reports it among medieval
+      Nubian cereals. It was not part of indigenous American agriculture and reached
+      the New World only after 1492. African records outside Nubia are lacking, and
+      Pacific Austronesian farmers dropped millet before colonizing Remote Oceania.
+    sources:
+    - 'Stevens CJ, Murphy C, Roberts R, Lucas L, Silva F, Fuller DQ. 2016. Between
+      China and South Asia: A Middle Asian corridor of crop dispersal and agricultural
+      innovation in the Bronze Age. The Holocene 26(10): 1541-1555.'
+    - 'Fuller DQ, Edwards DN. 2001. Medieval plant economy in Middle Nubia: preliminary
+      archaeobotanical evidence from Nauri. Sudan & Nubia 5: 97-103.'
+    - 'de Wet JMJ, Oestry-Stidd LL, Cubero JI. 1979. Origins and evolution of foxtail
+      millets (Setaria italica). Journal d''agriculture traditionnelle et de botanique
+      appliquee 26: 53-64.'
+  FIML:
+    name: Finger millet
+    scientific_name: Eleusine coracana
+    existed_in_1337: true
+    allowed_regions:
+    - central_africa
+    - east_africa
+    - southern_africa
+    - south_asia
+    notes: Eleusine coracana is an East African highland domesticate that was a food
+      cereal in the Horn, Great Lakes, and eastern Congo highlands by the later Iron
+      Age, had reached northern South Africa by the 13th century, and was long established
+      as ragi/kurakkan/kodo in India, Sri Lanka, and Nepal. It is an Old World crop
+      with no pre-1492 American presence; West Africa, North Africa, Europe, the Near
+      East, Central and East Asia, Southeast Asia, and Oceania lack secure 1337 food-crop
+      evidence.
+    sources:
+    - de Wet, J.M.J. 2006. Eleusine coracana (L.) Gaertn. In Brink, M. and Belay,
+      G. (eds), PROTA. Wageningen. https://plantuse.plantnet.org/en/Eleusine_coracana_(PROTA)
+    - 'Fuller, D.Q. 2014. Finger Millet: Origins and Development. In Smith, C. (ed.),
+      Encyclopedia of Global Archaeology. Springer.'
+    - 'Goldstein, S.T. et al. 2024. Early agriculture and crop transitions at Kakapel
+      Rockshelter in the Lake Victoria region of eastern Africa. Proc. R. Soc. B 291:
+      20232747.'
+  FONIO:
+    name: Fonio
+    scientific_name: Digitaria exilis / Digitaria iburua
+    existed_in_1337: true
+    allowed_regions:
+    - west_africa
+    notes: White and black fonio are indigenous West African millets (D. exilis/D.
+      iburua), domesticated in the Nigerian/Niger-basin sphere and cultivated as food
+      across the West African savanna by the late first millennium AD. Archaeobotany
+      at Sadia (Mali) and Ibn Battuta’s mid-14th-century Mali account place food use
+      firmly around 1337. The traditional range runs from Senegal/Cape Verde to Lake
+      Chad and does not extend as a food crop into East Africa, Eurasia, or the pre-Columbian
+      Americas; Caribbean funde is a post-1492 introduction.
+    sources:
+    - Kaczmarek T, Cubry P, Champion L, et al. 2025. Independent domestication and
+      cultivation histories of two West African indigenous fonio millet crops. Nature
+      Communications. https://www.nature.com/articles/s41467-025-59454-2
+    - 'Champion L, Fuller DQ, Ozainne S, Huysecom É, Mayor A. 2021. Agricultural diversification
+      in West Africa: an archaeobotanical study of the site of Sadia (Dogon Country,
+      Mali). Archaeological and Anthropological Sciences.'
+    - 'National Research Council. 1996. Lost Crops of Africa: Volume I: Grains (Fonio).
+      National Academies Press. https://www.nationalacademies.org/read/2305/chapter/6'
+  TEF:
+    name: Tef
+    scientific_name: Eragrostis tef
+    existed_in_1337: true
+    allowed_regions:
+    - east_africa
+    - near_east
+    notes: Eragrostis tef is an Ethiopian-highland domesticate (wild progenitor E.
+      pilosa) used as food by the 1st millennium BCE and firmly established in Aksumite–Post-Aksumite
+      systems; by 1337 it remained a Horn staple and a minor Rasulid Yemeni cereal
+      (tahf), but had not spread as grain to India, Egypt, the rest of Africa, or
+      the Americas.
+    sources:
+    - D'Andrea, A. C. 2008. T'ef (Eragrostis tef) in Ancient Agricultural Systems
+      of Highland Ethiopia. Economic Botany 62(4):547-566.
+    - Mekonnen, D. Z., Gomes, A. I., Machado, R. S. R., and Oliveira, H. R. 2025.
+      The genomics of t'ef and finger millet domestication and spread. Philosophical
+      Transactions of the Royal Society B 380:20240196.
+    - Varisco, D. M. 2006. The State of Agriculture in Late 13th Century Rasulid Yemen.
+      Convegno Storia e Cultura dello Yemen in età Islamica (Roma 2003). Accademia
+      Nazionale dei Lincei, 161-174.
+  BRL:
+    name: Barley
+    scientific_name: Hordeum vulgare
+    existed_in_1337: true
+    allowed_regions:
+    - europe
+    - north_africa
+    - east_africa
+    - near_east
+    - central_asia
+    - south_asia
+    - east_asia
+    - southeast_asia
+    notes: Hordeum vulgare is a Near Eastern founder crop that was pan-Eurasian as
+      a food cereal by 1337, including Europe, North Africa, the Ethiopian highlands,
+      Central and South Asia, China–Tibet–Korea, and northern Myanmar highlands. It
+      did not become a West, Central, or southern African field crop until the 16th–17th
+      centuries, nor reach Oceania until European colonization. It was absent from
+      the Americas until the Columbian Exchange (Hispaniola 1493); pre-Columbian North
+      American 'little barley' is Hordeum pusillum, not this taxon.
+    sources:
+    - 'Lister DL, Jones H, Oliveira HR, Petrie CA, Liu X, Cockram J, et al. 2018.
+      Barley heads east: Genetic analyses reveal routes of spread through diverse
+      Eurasian landscapes. PLOS ONE. https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0196652'
+    - Brink M. Hordeum vulgare. Plant Resources of Tropical Africa (PROTA). https://plantuse.plantnet.org/en/Hordeum_vulgare_(PROTA)
+    - Beldados A. 2024. Archaeobotany, Plant Economy, Palaeoenvironment and Religious
+      Identity in Medieval Eastern Ethiopia. The Results of Analysis from Harlaa,
+      Dire Dawa Region. Annales d'Éthiopie 35.
+  OAT:
+    name: Oat
+    scientific_name: Avena sativa
+    existed_in_1337: true
+    allowed_regions:
+    - europe
+    - east_asia
+    notes: Avena sativa is a secondary Old World domesticate that evolved from weedy
+      hexaploid oats of the Near Eastern–Mediterranean A. sterilis complex and became
+      a true crop in temperate Europe by the 1st millennium BCE, remaining a medieval
+      European food grain. A parallel naked-oat lineage was a long-standing North
+      Chinese food crop by 1337. Maghreb and Near Eastern Avena remains are mostly
+      wild or weedy; Ethiopian oat food use was A. abyssinica, not A. sativa. The
+      crop was absent from the Americas, Oceania, sub-Saharan Africa, South and Southeast
+      Asia until after 1492 or later colonial introductions.
+    sources:
+    - Zohary D., Hopf M., Weiss E. 2012. Domestication of Plants in the Old World.
+      4th ed. Oxford University Press.
+    - 'Suttie J.M., Reynolds S.G. (eds). 2004. Fodder oats: a world overview. FAO
+      Plant Production and Protection Series No. 33. https://www.fao.org/4/y5765e/y5765e00.htm'
+    - Ruas M.-P. et al. 2024. Agrobiodiversity and crop diffusion in Morocco from
+      Antiquity to the early Modern period. Vegetation History and Archaeobotany.
+      https://doi.org/10.1007/s00334-024-01013-8
+  RYE:
+    name: Rye
+    scientific_name: Secale cereale
+    existed_in_1337: true
+    allowed_regions:
+    - europe
+    - near_east
+    notes: Rye originated as a secondary Near Eastern domesticate and by 1337 was
+      a major European bread cereal, including in Russia, and a minor cultivated food
+      grain in Byzantine Anatolia. In Afghanistan and Iran it remained largely a weed
+      of wheat rather than a sown food crop. It was not a traditional African, South,
+      East, or Southeast Asian staple and reached the Americas only after 1492.
+    sources:
+    - Behre, K.-E. 1992. The history of rye cultivation in Europe. Vegetation History
+      and Archaeobotany 1:141–156.
+    - 'Xoplaki, E., Fleitmann, D., Luterbacher, J., Wagner, S., Haldon, J.F., Zorita,
+      E., Telelis, I., Toreti, A., and Izdebski, A. 2016. The medieval climate anomaly
+      and Byzantium: a review of the evidence on climatic fluctuations, economic performance
+      and societal change. Quaternary Science Reviews 136:229–252.'
+    - Encyclopaedia Britannica. Columbian Exchange. https://www.britannica.com/event/Columbian-exchange
+  BCK:
+    name: Buckwheat
+    scientific_name: Fagopyrum esculentum
+    existed_in_1337: true
+    allowed_regions:
+    - europe
+    - central_asia
+    - south_asia
+    - east_asia
+    - southeast_asia
+    notes: Fagopyrum esculentum is an East Asian domesticate (southwestern China).
+      By 1337 it was eaten in China, Korea, and Japan, along the Himalayan arc into
+      South Asia and northern Myanmar, along the Silk Road into Central Asia, and
+      in eastern Europe (Russia/Baltic). It was not a documented medieval Near Eastern
+      or African staple. Colonists took it to the Americas in the 17th century; Africa
+      is later still.
+    sources:
+    - 'Hunt HV, Shang X, Jones MK. 2018. Buckwheat: a crop from outside the major
+      Chinese domestication centres? Vegetation History and Archaeobotany 27:493-506.
+      https://pmc.ncbi.nlm.nih.gov/articles/PMC6560938/'
+    - Abdrakhmanov M, Kempf M, Karaliute R, et al. 2025. The shifting of buffer crop
+      repertoires in pre-industrial north-eastern Europe. Scientific Reports 15:3720.
+      https://doi.org/10.1038/s41598-025-87792-0
+    - Gondola I, Papp PP. 2010. Origin, Geographical Distribution and Phylogenic Relationships
+      of Common Buckwheat (Fagopyrum esculentum Moench.). European Journal of Plant
+      Science and Biotechnology 4(SI1):17-32.
+  TRI:
+    name: Triticale
+    scientific_name: ×Triticosecale
+    existed_in_1337: false
+    allowed_regions: []
+    notes: ×Triticosecale is a man-made wheat × rye amphiploid. Wilson reported the
+      first sterile hybrids in 1875; Rimpau produced the first fertile true-breeding
+      triticale in 1888. Systematic production followed colchicine chromosome doubling
+      (1937), with commercial varieties only in the 20th century (c. 1970). It is
+      not a Columbian Exchange crop and did not exist anywhere in 1337.
+    sources:
+    - 'Ammar K, Mergoum M, Rajaram S. 2004. The history and evolution of triticale.
+      In: Mergoum M, Gómez-Macpherson H, eds. Triticale improvement and production.
+      FAO Plant Production and Protection Paper 179. https://www.fao.org/4/y5553e/y5553e00.pdf'
+    - Triticale.org. Triticale History. https://triticale.org/triticale-history/
+    - Wikipedia. Triticale. https://en.wikipedia.org/wiki/Triticale
+  WPO:
+    name: White potato
+    scientific_name: Solanum tuberosum
+    existed_in_1337: true
+    allowed_regions:
+    - tropical_south_america
+    - andes
+    - southern_cone
+    notes: 'Solanum tuberosum is an Andean domesticate (S. brevicaule complex, south
+      Peru/NW Bolivia). By ~1337 it was a highland food staple from Chile through
+      Peru, Ecuador, and Bolivia, and had already spread as a cultivated crop into
+      the Colombian and Venezuelan Andes and NW Argentina. Spread is not origin: wild
+      tuber-bearing Solanum occur from the SW United States to Chile, but cultivated
+      S. tuberosum did not reach Mesoamerica, North America, or the Caribbean as a
+      food crop before 1492. It was not grown anywhere in Afro-Eurasia or Oceania
+      until after the Columbian Exchange (Canaries ~1562; Spain ~1570).'
+    sources:
+    - Rumold CU, Aldenderfer MS. 2016. Late Archaic–Early Formative period microbotanical
+      evidence for potato at Jiskairumoko in the Titicaca Basin of southern Peru.
+      PNAS 113(48):13666–13671.
+    - Spooner DM, McLean K, Ramsay G, Waugh R, Bryan GJ. 2005. A single domestication
+      for potato based on multilocus AFLP genotyping. PNAS 102(41):14694–14699; Ovchinnikova
+      et al. 2011. Taxonomy of cultivated potatoes. Bot. J. Linn. Soc. 165:107–155
+      (landraces Venezuela–N Argentina and Chile; Mexico/CA post-Columbian).
+    - Hawkes JG, Francisco-Ortega J. 1993. The early history of the potato in Europe.
+      Euphytica 70:1–7 (Canaries 1567 export; introduction ~1562).
+  SPO:
+    name: Sweet potato
+    scientific_name: Ipomoea batatas
+    existed_in_1337: true
+    allowed_regions:
+    - oceania
+    - mesoamerica
+    - caribbean
+    - andes
+    - tropical_south_america
+    - southern_cone
+    notes: Ipomoea batatas is a Neotropical hexaploid food crop (Central America/Caribbean
+      and northwestern South America genepools) already cultivated across tropical
+      America by 1337. The only well-cited extra-American exception is Polynesia,
+      reached by late pre-Columbian voyaging (radiocarbon-dated kūmara before 1492).
+      Afro-Eurasia and temperate North America received the crop only after 1492 (Spain
+      1493; Portuguese Africa/Asia in the 1500s; China 1590s).
+    sources:
+    - 'Roullier C, Duputié A, Wennekes P, et al. 2013. Disentangling the Origins of
+      Cultivated Sweet Potato (Ipomoea batatas (L.) Lam.). PLoS ONE 8(5): e62707.
+      https://doi.org/10.1371/journal.pone.0062707'
+    - 'Iriarte J, Elliott S, Maezumi SY, et al. 2020. The origins of Amazonian landscapes:
+      Plant cultivation, domestication and the spread of food production in tropical
+      South America. Quaternary Science Reviews 227: 106582.'
+    - 'Barber IG, Higham TFG. 2021. Archaeological science meets Māori knowledge to
+      model pre-Columbian sweet potato (Ipomoea batatas) dispersal to Polynesia''s
+      southernmost habitable margins. PLoS ONE 16(4): e0247643. https://doi.org/10.1371/journal.pone.0247643'
+  CSV:
+    name: Cassava
+    scientific_name: Manihot esculenta
+    existed_in_1337: true
+    allowed_regions:
+    - mesoamerica
+    - caribbean
+    - andes
+    - tropical_south_america
+    - southern_cone
+    notes: 'Manihot esculenta was domesticated in southwestern Amazonia from M. esculenta
+      ssp. flabellifolia by the early Holocene and was a Neotropical food staple from
+      Amazonia through the Caribbean and southern Mesoamerica by 1337, including Guaraní
+      Paraguay. It did not leave the Americas until the Columbian Exchange: Portuguese
+      traders took it to West/Central Africa in the 16th century and later East Africa,
+      while Spanish and Portuguese routes reached Asia and the Pacific only after
+      1492.'
+    sources:
+    - 'Isendahl, C. 2011. The domestication and early spread of manioc (Manihot esculenta
+      Crantz): a brief synthesis. Latin American Antiquity 22(4):452–468. https://doi.org/10.7183/1045-6635.22.4.452'
+    - Lombardo, U. et al. 2020. Early Holocene crop cultivation and landscape modification
+      in Amazonia. Nature 581:190–193. https://doi.org/10.1038/s41586-020-2162-7
+    - 'Bredeson, J.V. et al. 2019 / FAO-CABI summaries: Portuguese 16th-c. African
+      introductions; Asian/Pacific arrivals 16th–18th c. (e.g. Hillocks 2002; Boomgaard
+      2003).'
+  YAM:
+    name: Yam
+    scientific_name: 'Dioscorea spp. (Old World tropical food yams: African D. rotundata/cayenensis
+      and Asian D. alata; GAEZ white/greater/yellow yam LUTs. Not D. trifida, not
+      Ipomoea batatas, not temperate D. polystachya)'
+    existed_in_1337: true
+    allowed_regions:
+    - west_africa
+    - central_africa
+    - east_africa
+    - south_asia
+    - east_asia
+    - southeast_asia
+    - oceania
+    notes: GAEZ YAM is modelled as tropical Old World yams (white D. rotundata, greater
+      D. alata, yellow D. cayenensis), not sweet potato and not cush-cush (D. trifida).
+      By 1337 these were staple food crops in the West–Central African yam belt, in
+      East Africa/Madagascar, and across South/Southeast Asia and the Pacific, with
+      D. alata also in southern East Asia. Old World yams reached the Americas only
+      after 1492.
+    sources:
+    - Scarcelli N. et al. (2019). Yam genomics supports West Africa as a major cradle
+      of crop domestication. Science Advances 5:eaaw1947.
+    - Sharif B.M. et al. (2020). Genome-wide genotyping elucidates the geographical
+      diversification and dispersal of Dioscorea alata. Annals of Botany 126:1029–1038.
+    - 'FAO/IIASA GAEZ crop definitions: White/Greater/Yellow yam LUTs = Dioscorea
+      spp. (tropical yams), distinct from sweet potato and cocoyam.'
+  TANN:
+    name: Tannia
+    scientific_name: Xanthosoma sagittifolium
+    existed_in_1337: true
+    allowed_regions:
+    - mesoamerica
+    - caribbean
+    - andes
+    - tropical_south_america
+    notes: 'Xanthosoma sagittifolium (tannia/malanga/yautía) is a New World aroid
+      domesticated in northern lowland South America and cultivated as food from Amazonia
+      through the Andes lowlands, Mesoamerica, and the Caribbean well before 1337;
+      archaeobotany includes early Holocene starch in tropical SA, Maya macal remains,
+      and precolonial Antillean dental/griddle starch. It must not be conflated with
+      Old World Colocasia taro. No pre-1492 Afro-Eurasian or Oceanian exception: slave-trade
+      era to Africa, 19th–early 20th centuries to Asia and the Pacific.'
+    sources:
+    - 'Iriarte, J. et al. 2020. The origins of Amazonian landscapes: plant cultivation,
+      domestication and the spread of food production in tropical South America. Quaternary
+      Science Reviews 232:106209. https://eprints.bournemouth.ac.uk/34592/1/Iriarte%20Elliott%20et%20al%202020.pdf'
+    - Jansen, P.C.M. & Premchand, V. Xanthosoma Schott. Plant Resources of South-East
+      Asia (PROSEA). Tropical American cultivation since ancient times; Africa via
+      the slave trade; Oceania/Asia 19th–early 20th c. https://plantuse.plantnet.org/en/Xanthosoma_Schott_(PROSEA)
+    - Mickleburgh, H.L. & Pagán-Jiménez, J.R. 2012. New insights into the consumption
+      of maize and other food plants in the pre-Columbian Caribbean from starch grains
+      trapped in human dental calculus. J. Archaeol. Sci. 39:2465–2473; Morell-Hart,
+      S. et al. 2023. Agriculture in the Ancient Maya Lowlands (Part 1). J. Archaeol.
+      Res. (Xanthosoma starch/macroremains, Joya de Cerén).
+  TAROD:
+    name: Taro (dryland)
+    scientific_name: Colocasia esculenta (dryland)
+    existed_in_1337: true
+    allowed_regions:
+    - north_africa
+    - west_africa
+    - central_africa
+    - east_africa
+    - near_east
+    - south_asia
+    - east_asia
+    - southeast_asia
+    - oceania
+    notes: TAROD is rainfed/upland Colocasia esculenta (dryland), an Old World/Pacific
+      aroid cultivated as food by 1337 from South–East–Southeast Asia and Oceania
+      west to the Islamic Nile, Levant/Yemen, and sub-Saharan Africa (Ibn Battuta
+      in Mali). It is not tannia (Xanthosoma) and did not exist as a food crop in
+      the Americas before 1492. Mediterranean pond/stagnant-water plantings are treated
+      as wetland (TAROW), so Europe is excluded from dryland.
+    sources:
+    - 'Grimaldi IM et al. (2018) Literary evidence for taro in the ancient Mediterranean.
+      PLoS ONE 13(6): e0198333.'
+    - 'Chaïr H et al. (2016) Genetic diversification and dispersal of taro (Colocasia
+      esculenta). PLoS ONE 11(6): e0157712.'
+    - 'Power RC et al. (2019) Asian crop dispersal in Africa and Late Holocene human
+      adaptation to tropical environments. J. World Prehist. 32: 353–392.'
+  TAROW:
+    name: Taro (wetland)
+    scientific_name: Colocasia esculenta (wetland)
+    existed_in_1337: true
+    allowed_regions:
+    - europe
+    - north_africa
+    - west_africa
+    - central_africa
+    - east_africa
+    - near_east
+    - south_asia
+    - east_asia
+    - southeast_asia
+    - oceania
+    notes: TAROW is flooded/paddy Colocasia esculenta, an Old World/Pacific crop domesticated
+      in Indo-Pacific wetlands and carried east by Austronesians and west via India–Arabia
+      to the Nile, Levant, Iberia, and tropical Africa well before 1337. Do not confuse
+      with New World Xanthosoma (tannia) or with purely rainfed upland taro (TAROD),
+      though many African systems are hydromorphic rather than Hawaiian-style loʻi.
+      Americas remain false absent a cited pre-1492 exception.
+    sources:
+    - 'Grimaldi IM, Muthukumaran S, Tozzi C, et al. (2018) Literary evidence for taro
+      in the ancient Mediterranean: A chronology of names and uses in a multilingual
+      world. PLoS ONE 13(6): e0198333.'
+    - 'Chaïr H, Traore RE, Duval MF, et al. (2016) Genetic diversification and dispersal
+      of taro (Colocasia esculenta (L.) Schott). PLoS ONE 11(6): e0157712.'
+    - 'Spriggs M, Matthews PJ, Robarts B (eds.) (2012) Irrigated Taro in the Indo-Pacific:
+      Multiple Perspectives. Senri Ethnological Studies 78. Osaka: National Museum
+      of Ethnology.'
+  SUB:
+    name: Sugar beet
+    scientific_name: Beta vulgaris (sugar beet)
+    existed_in_1337: false
+    allowed_regions: []
+    notes: GAEZ SUB is sugar beet (Beta vulgaris) as a temperate sucrose crop, not
+      leaf chard or table beet. Leafy beets were eaten from antiquity in the Mediterranean,
+      but the sugar-beet cultivar group was selected from white fodder beet in Silesia
+      after Marggraf isolated beet sucrose in 1747 and Achard opened the first factory
+      in 1801. It therefore did not exist anywhere in 1337; later 19th-c. plantings
+      in Europe, North America, and Chile are irrelevant to 1337 availability.
+    sources:
+    - Dohm JC et al. 2014. The genome of the recently domesticated crop plant sugar
+      beet (Beta vulgaris). Nature 505:546–549. https://www.nature.com/articles/nature12817
+    - Wikipedia. Sugar beet. https://en.wikipedia.org/wiki/Sugar_beet
+    - FAO/IIASA GAEZ. Sugar beet (Beta vulgaris L.) listed among sugar crops. https://www.fao.org/fileadmin/user_upload/gaez/docs/Definitions_EN.pdf
+  SUC:
+    name: Sugarcane
+    scientific_name: Saccharum officinarum
+    existed_in_1337: true
+    allowed_regions:
+    - europe
+    - north_africa
+    - east_africa
+    - near_east
+    - south_asia
+    - east_asia
+    - southeast_asia
+    - oceania
+    notes: Saccharum officinarum is an Old World noble cane domesticated in New Guinea
+      and spread by Austronesians through Island Southeast Asia, India, southern China,
+      and the Pacific (and to Madagascar). By ~1337 it was a food and sugar crop across
+      South/East/Southeast Asia, the Islamic Near East and North Africa (Mamluk Egypt,
+      Maghreb), and Mediterranean Europe (Sicily, Granada, Crete), with chewing cane
+      in Oceania and Madagascar. It was not a West, Central, or southern African field
+      crop until the 16th century and reached the Americas only with Columbus in 1493.
+    sources:
+    - Sato Tsugitaka. 2004. Sugar in the Economic Life of Mamluk Egypt. Mamlūk Studies
+      Review 8(2). https://knowledge.uchicago.edu/record/1106
+    - Encyclopaedia Iranica. Sugar (cultivation). https://www.iranicaonline.org/articles/sugar-cultivation/
+    - Wikipedia. Sugarcane (domestication, Islamic/Mediterranean spread, Columbian
+      introduction 1493). https://en.wikipedia.org/wiki/Sugarcane
+  PHB:
+    name: Phaseolus bean
+    scientific_name: Phaseolus spp. (vulgaris/lunatus)
+    existed_in_1337: true
+    allowed_regions:
+    - north_america
+    - mesoamerica
+    - caribbean
+    - andes
+    - tropical_south_america
+    - southern_cone
+    notes: Phaseolus (common bean, lima bean, and related New World species) was domesticated
+      independently in Mesoamerica and the Andes millennia before 1337 and had spread
+      as a food crop through North America, the Caribbean, Amazonia/Colombia, and
+      the southern cone. It was absent from Afro-Eurasia and Oceania until after 1492;
+      Old World 'beans' of 1337 were Vigna (cowpea, mung) or Vicia faba, which must
+      not be scored as PHB.
+    sources:
+    - Bitocchi E, Bellucci E, Giardini A, Rau D, Rodriguez M, Biagetti E, et al. 2013.
+      Molecular analysis of the parallel domestication of the common bean (Phaseolus
+      vulgaris) in Mesoamerica and the Andes. New Phytologist 197(1):300–313.
+    - Hart JP, Scarry CM. 1999. The Age of Common Beans (Phaseolus vulgaris) in the
+      Northeastern United States. American Antiquity 64(4):653–658; Hart JP et al.
+      2002. The age of the common bean in the northern Eastern Woodlands of North
+      America. Antiquity 76:377–385.
+    - Myers JR, et al. 2022. Iconography of Beans and Related Legumes Following the
+      Columbian Exchange. Frontiers in Plant Science 13:851029.
+  CHK:
+    name: Chickpea
+    scientific_name: Cicer arietinum
+    existed_in_1337: true
+    allowed_regions:
+    - europe
+    - north_africa
+    - east_africa
+    - near_east
+    - central_asia
+    - south_asia
+    - east_asia
+    notes: Cicer arietinum is a Fertile Crescent founder pulse, grown as food from
+      the Neolithic Near East across the Mediterranean, Nile, Ethiopia, Central Asia,
+      and India long before 1337. Yuan-court Huihui dou and northwestern Chinese field
+      claims put it in East Asia by the early 14th century. It did not reach the Americas
+      or Oceania until after 1492; West, Central, and southern Africa and Southeast
+      Asia lack a secure 1337 cultivation record.
+    sources:
+    - van der Maesen, L.J.G. 1987. Origin, history and taxonomy of chickpea. In M.C.
+      Saxena and K.B. Singh (eds.), The Chickpea, pp. 11–34. CAB International.
+    - 'Igolkina, A.A. et al. 2023. Historical routes for diversification of domesticated
+      chickpea inferred from landrace genomics. Molecular Biology and Evolution 40(6):
+      msad110.'
+    - 'Zuo, Y. 2026. The chickpea in premodern China: a perpetual foreigner in the
+      Central Lands. Journal of Chinese History. doi:10.1017/jch.2025.10071.'
+  COW:
+    name: Cowpea
+    scientific_name: Vigna unguiculata
+    existed_in_1337: true
+    allowed_regions:
+    - europe
+    - north_africa
+    - west_africa
+    - central_africa
+    - east_africa
+    - southern_africa
+    - near_east
+    - south_asia
+    - east_asia
+    - southeast_asia
+    notes: Cowpea is an Old World African domesticate (Vigna unguiculata, not Phaseolus).
+      It was a food crop across sub-Saharan Africa by the early Iron Age, in Egypt
+      by the 3rd millennium BCE, around the Mediterranean by classical antiquity,
+      and in India by the 2nd millennium BCE, with later Asian vegetable types (yardlong
+      bean). It reached the Americas only after 1492.
+    sources:
+    - Herniter IA, Muñoz-Amatriaín M, Close TJ. 2020. Genetic, textual, and archeological
+      evidence of the historical global spread of cowpea (Vigna unguiculata [L.] Walp.).
+      Legume Science 2:e57. https://doi.org/10.1002/leg3.57
+    - D'Andrea AC, Kahlheber S, Logan AL, Watson DJ. 2007. Early domesticated cowpea
+      (Vigna unguiculata) from Central Ghana. Antiquity 81:686–698.
+    - 'Fuller DQ. 2003. African crops in prehistoric South Asia: a critical review.
+      In Neumann K, Butler A, Kahlheber S (eds), Food, Fuel and Fields. Cologne: Heinrich-Barth-Institut,
+      239–272.'
+  PEA:
+    name: Dry pea
+    scientific_name: Pisum sativum
+    existed_in_1337: true
+    allowed_regions:
+    - europe
+    - north_africa
+    - east_africa
+    - near_east
+    - central_asia
+    - south_asia
+    - east_asia
+    notes: Dry pea is a Near Eastern Neolithic founder crop grown for mature dry seed
+      (not early-modern green garden pea). By 1337 it was a staple pulse from Europe
+      and North Africa through the Near East, Central Asia, India, and China, and
+      an ancient highland food in Ethiopia; it is a cool-season plant, so tropical
+      West/Central/southern Africa, Southeast Asia, Oceania, and the Americas lack
+      pre-1337 food cultivation (Americas only after 1492).
+    sources:
+    - Wikipedia, Pea — archaeobotany (Near East/Central Asia ~10,000 BCE; Egypt; Europe;
+      Harappan and later India) and medieval dry-pea food use
+    - PROTA, Pisum sativum — western Asian origin; Ethiopian/East African highlands;
+      hardly grown in West Africa
+    - Laufer, Sino-Iranica (1919) — Chinese wandou/hu tou cultivation by Sui/Tang
+      from Iranian/Central Asian pulse culture
+  GRM:
+    name: Gram
+    scientific_name: Vigna radiata
+    existed_in_1337: true
+    allowed_regions:
+    - east_africa
+    - central_asia
+    - south_asia
+    - east_asia
+    - southeast_asia
+    notes: GAEZ models Gram (GRM) as Vigna radiata (mung bean/green gram), a separate
+      LUT from chickpea (CHK, Cicer arietinum); this is not Bengal gram and not Phaseolus.
+      The cultivated taxon is a South Asian domesticate that had spread as a food
+      pulse through Southeast and East Asia well before 1337, with additional cultivated
+      food use on Madagascar/the Swahili coast and in southern Central Asian oases.
+    sources:
+    - 'FAO/IIASA GAEZ crop list: Gram = Vigna radiata (pulses); chickpea listed separately
+      as Cicer arietinum. https://www.gaez.iiasa.ac.at/docs/GAEZ_User_Guide.pdf'
+    - Wu et al. 2023. Environment as a limiting factor of the historical global spread
+      of mungbean. eLife 12:e85725. https://doi.org/10.7554/eLife.85725
+    - Crowther et al. 2016. Ancient crops provide first archaeological signature of
+      the westward Austronesian expansion. PNAS 113:6635–6640. https://doi.org/10.1073/pnas.1522714113
+  PIG:
+    name: Pigeonpea
+    scientific_name: Cajanus cajan
+    existed_in_1337: true
+    allowed_regions:
+    - east_africa
+    - south_asia
+    - southeast_asia
+    notes: Pigeonpea is an eastern-peninsular Indian domesticate (wild progenitor
+      Cajanus cajanifolius), eaten as dhal by the 2nd millennium BCE and still a South
+      Asian staple in 1337. It had reached mainland Southeast Asia by the late first
+      millennium BCE and is a food pulse at 14th–15th-c. Angkor Thom. East Africa
+      is the accepted secondary centre of diversity after Indian Ocean transfer. 17th-c.
+      Congo/Angola pea names mark later westward African and then American spread;
+      no Old World crop in the Americas before 1492. Southern Chinese feral populations
+      and West/Central African presence remain undated to 1337.
+    sources:
+    - 'Fuller DQ, Murphy C, Kingwell-Banham E, Castillo CC, Naik S (2019). Cajanus
+      cajan (L.) Millsp. origins and domestication: the South and Southeast Asian
+      archaeobotanical evidence. Genet Resour Crop Evol 66:1175–1188.'
+    - 'van der Maesen LJG (2006). Cajanus cajan (L.) Millsp. In: Brink M, Belay G
+      (eds) Plant Resources of Tropical Africa. PROTA, Wageningen.'
+    - 'Castillo CC, Polkinghorne M, Vincent B, Suy TB, Fuller DQ (2018). Life goes
+      on: archaeobotanical investigations of diet and ritual at Angkor Thom (fourteenth
+      to fifteenth centuries CE). The Holocene.'
+  SOY:
+    name: Soybean
+    scientific_name: Glycine max
+    existed_in_1337: true
+    allowed_regions:
+    - east_asia
+    - southeast_asia
+    notes: Glycine max is an Old World East Asian domesticate (from wild G. soja),
+      a Chinese staple by the Shang–Zhou and still a Yuan food crop in 1337 (late
+      Yuan, just before Ming 1368), with deep archaeobotanical and textual records
+      in China, Korea, and Japan. It had reached Java by the 12th–13th centuries (kadele
+      in Serat Sri Tanjung) but not Europe until the 18th century, not Africa until
+      the 19th, and not the Americas until after 1492. Traditional Himalayan-hill
+      soy in India/Nepal is undated for 1337 and is therefore excluded.
+    sources:
+    - 'Hymowitz, T. 1970. On the domestication of the soybean. Economic Botany 24:
+      408–421.'
+    - 'Lee, G.-A., Crawford, G.W., Liu, L., Sasaki, Y. & Chen, X. 2011. Archaeological
+      soybean (Glycine max) in East Asia: Does size matter? PLoS ONE 6(11): e26720.'
+    - Shurtleff, W. & Aoyagi, A. 2010. History of Soybeans and Soyfoods in Southeast
+      Asia (13th Century to 2010). Soyinfo Center (Sri Tanjung/Java); cf. their Europe
+      and Indian Subcontinent chronologies.
+  RSD:
+    name: Rapeseed
+    scientific_name: Brassica napus / Brassica rapa
+    existed_in_1337: true
+    allowed_regions:
+    - europe
+    - south_asia
+    - east_asia
+    notes: 'GAEZ RSD is oleiferous Brassica napus and B. rapa (turnip rape, sarson,
+      toria), not vegetable turnip, cabbage, or Indian mustard (B. juncea). It is
+      an Old World cool-season oilseed: food oil for millennia in South and East Asia,
+      and a 14th-century lamp-oil crop in northwestern Europe. Traditional European
+      oil was pungent and little eaten; canola is 20th-century. B. napus oilseed is
+      largely post-medieval. Not a Columbian Exchange crop, so the Americas and Oceania
+      are false.'
+    sources:
+    - 'PROSEA / PlantUse, Brassica (oils and fats): B. rapa/juncea oilseeds domesticated
+      >4000 years ago in South and East Asia; B. rapa a major Netherlands crop by
+      the 14th century for lamp oil. https://plantuse.plantnet.org/en/Brassica_(PROSEA_Oils_and_fats)'
+    - 'Lu et al. 2025, Plants 14(15):2311: Han-dynasty culinary rapeseed oil in China;
+      13th–14th c. winter-fallow expansion. https://doi.org/10.3390/plants14152311'
+    - 'Wikipedia, Rapeseed: cultivated in India by c. 4000 BCE; spread to China and
+      Japan c. 2000 years ago. https://en.wikipedia.org/wiki/Rapeseed'
+  SFL:
+    name: Sunflower seed
+    scientific_name: Helianthus annuus
+    existed_in_1337: true
+    allowed_regions:
+    - north_america
+    notes: Helianthus annuus is a New World oilseed domesticated in eastern North
+      America and eaten as seed, flour, and oil by Indigenous farmers of the Mississippi–Ohio
+      valleys, Plains, and Southwest well before 1337. Spanish explorers took it to
+      Europe around 1510 as an ornamental; Russian oilseed agriculture is 18th–19th
+      century. Independent Mexican domestication remains contested, so Mesoamerica
+      is scored absent. No pre-1492 Afro-Eurasian, Caribbean, Andean, or South American
+      food cultivation.
+    sources:
+    - Harter, A.V., Gardner, K.A., Falush, D., Lentz, D.L., Bye, R.A., and Rieseberg,
+      L.H. 2004. Origin of extant domesticated sunflowers in eastern North America.
+      Nature 430:201–205. https://www.nature.com/articles/nature02710
+    - Wales, N., Akman, M., Watson, R.H.B., et al. 2018. Ancient DNA reveals the timing
+      and persistence of organellar genetic bottlenecks over 3,000 years of sunflower
+      domestication and improvement. Evolutionary Applications 12:38–53. https://doi.org/10.1111/eva.12594
+    - 'van der Vossen, H.A.M. and Mkamilo, G.S. Helianthus annuus L. Plant Resources
+      of Tropical Africa (PROTA): eastern North American domestication; Europe via
+      Spain ~1510 as ornamental; Russian oil crop from the 18th century. https://plantuse.plantnet.org/en/Helianthus_annuus_(PROTA)'
+  GRD:
+    name: Groundnut
+    scientific_name: Arachis hypogaea
+    existed_in_1337: true
+    allowed_regions:
+    - mesoamerica
+    - caribbean
+    - andes
+    - tropical_south_america
+    - southern_cone
+    notes: Arachis hypogaea is a New World allotetraploid formed in SE Bolivia/NW
+      Argentina and cultivated as food in the Andes by the mid-Holocene. By 1337 it
+      was grown across tropical–subtropical South America, as Taíno maní in the Caribbean,
+      and as a minor cultigen in Mesoamerica; it reached Africa, Asia, Europe, Oceania,
+      and North America only after 1492.
+    sources:
+    - de Blas, F.J. et al. (2025). A single hybrid origin of cultivated peanut. The
+      Plant Journal 124:e70619.
+    - Dillehay, T.D. et al. (2007). Preceramic adoption of peanut, squash, and cotton
+      in northern Peru. Science 316:1890–1893.
+    - 'Hammons, R.O., Herman, D. & Stalker, H.T. (2016). Origin and early history
+      of the peanut. In Peanuts: Genetics, Processing, and Utilization. AOCS Press.'
+  SES:
+    name: Sesame seed
+    scientific_name: Sesamum indicum
+    existed_in_1337: true
+    allowed_regions:
+    - europe
+    - north_africa
+    - west_africa
+    - east_africa
+    - near_east
+    - central_asia
+    - south_asia
+    - east_asia
+    - southeast_asia
+    notes: Sesamum indicum is an Old World oilseed domesticated in South Asia and
+      already a food and cooking-oil crop from India through Mesopotamia, Egypt, and
+      China long before 1337; medieval agronomy and archaeobotany also place it in
+      Iberia and Sicily, Central Asian oases, the Horn and Swahili coast, 12th-century
+      West Africa, and Bagan Myanmar. It was not a Columbian-Exchange American crop
+      and reached the New World mainly in the 17th century.
+    sources:
+    - 'Bedigian, D. and Harlan, J.R. 1986. Evidence for cultivation of sesame in the
+      ancient world. Economic Botany 40: 137–154.'
+    - 'van der Vossen, H.A.M. and Mkamilo, G.S. (eds). 2007. Sesamum indicum L. In:
+      Plant Resources of Tropical Africa 14. Vegetable oils. PROTA, Wageningen.'
+    - Blench, R. 2009 / Boivin et al. summaries in Champion et al. 2018. Worldwide
+      interconnections of Africa using crops as historical and cultural markers (Swahili
+      sesame by late 1st millennium CE; West African sesame by the 12th century).
+  OLP:
+    name: Oil palm fruit
+    scientific_name: Elaeis guineensis
+    existed_in_1337: true
+    allowed_regions:
+    - west_africa
+    - central_africa
+    notes: GAEZ OLP is African oil palm (Elaeis guineensis), native to the West and
+      western-Central African rainforest from Guinea to northern Angola and used there
+      as food (red mesocarp oil, kernels, palm wine, fruit soup) via managed semi-wild
+      groves long before 1337. Portuguese accounts of the 1450s–1500s describe already-mature
+      groves, consistent with centuries of prior use. It is not the American oil palm
+      Elaeis oleifera. E. guineensis reached Brazil and the Caribbean only with the
+      Atlantic slave trade after 1492 and Southeast Asia only from Bogor in 1848;
+      East African and Malagasy groves are isolated and undated for 1337, so they
+      are scored absent.
+    sources:
+    - Poku, K. 2002. Small-scale palm oil processing in Africa. FAO Agricultural Services
+      Bulletin 148. https://www.fao.org/4/y4355e/y4355e03.htm
+    - S.C. D’Andrea, A.L. Logan, and D.J. Watson. 2006. Oil palm, arboriculture, and
+      changing subsistence practices during Kintampo times (3600–3200 BP, Ghana).
+      Quaternary International 151.
+    - PROTA. Elaeis guineensis Jacq. Plant Resources of Tropical Africa. https://plantuse.plantnet.org/en/Elaeis_guineensis_(PROTA)
+  OLV:
+    name: Olive
+    scientific_name: Olea europaea
+    existed_in_1337: true
+    allowed_regions:
+    - europe
+    - north_africa
+    - near_east
+    notes: The cultivated olive (Olea europaea subsp. europaea) was already a core
+      Mediterranean food and oil tree by 1337, from Iberia and Italy through Greece
+      to the Levant and across Maghrebi–Egyptian North Africa. Wild African and Asian
+      subspecies (especially cuspidata) range into the Horn, southern Africa, Arabia
+      and southwest China but were not orchard food olives. Spanish colonists carried
+      the crop to the Americas only after 1492 (Mexico c.1531, Peru/Chile 1560, California
+      1769); Australia c.1800, the Cape 1661, China 1964, and India 2008.
+    sources:
+    - 'Besnard G, Terral J-F, Cornille A. 2018. On the origins and domestication of
+      the olive: a review and perspectives. Ann Bot 121:385–403. https://doi.org/10.1093/aob/mcx145'
+    - Barazani O, Waitz Y, Tugendhaft Y, et al. 2023. The history of olive cultivation
+      in the southern Levant. Front Plant Sci 14:1131557. https://doi.org/10.3389/fpls.2023.1131557
+    - Valérian D. 1997. Produits agricoles et commerce maritime en Ifrīqiya aux XIIe–XVe
+      siècles. Médiévales 33:89–101; Grubben GJH, Denton OA (eds). Olea europaea (PROTA).
+  FLX:
+    name: Flax
+    scientific_name: Linum usitatissimum
+    existed_in_1337: true
+    allowed_regions:
+    - europe
+    - north_africa
+    - east_africa
+    - near_east
+    - central_asia
+    - south_asia
+    - east_asia
+    notes: Linum usitatissimum is an Old World Fertile Crescent founder crop grown
+      for bast fibre and linseed oil/food from the Neolithic; by 1337 it was established
+      from Atlantic Europe through the Maghreb, Near East, and Central Asian oases
+      to India, China, and the Ethiopian highlands. It did not reach Oceania, Southeast
+      Asia, the Americas, or tropical Africa outside the Horn before the Columbian
+      Exchange and later colonial plantings. Seed remains at Saharan trade towns are
+      treated as imports, not proof of West African cultivation.
+    sources:
+    - Zohary, D., Hopf, M. & Weiss, E. (2012). Domestication of Plants in the Old
+      World. 4th ed. Oxford University Press.
+    - 'Liu, F.-H., Chen, X., Long, B., Shuai, R.-Y. & Long, C.-L. (2011). Historical
+      and botanical evidence of distribution, cultivation and utilization of Linum
+      usitatissimum L. (flax) in China. Vegetation History and Archaeobotany 20: 561–566.'
+    - Brink, M. Linum usitatissimum L. Plant Resources of Tropical Africa (PROTA).
+      https://plantuse.plantnet.org/en/Linum_usitatissimum_(PROTA)
+  CON:
+    name: Coconut
+    scientific_name: Cocos nucifera
+    existed_in_1337: true
+    allowed_regions:
+    - east_africa
+    - near_east
+    - south_asia
+    - east_asia
+    - southeast_asia
+    - oceania
+    notes: Cocos nucifera is an Old World/Pacific food palm with two prehistoric cultivation
+      centres—Island Southeast Asia (Pacific niu vai types) and the southern Indian
+      Ocean (Indo-Atlantic talls)—already feeding people across ISEA, South Asia,
+      Pacific Oceania, Hainan, Madagascar and the Swahili corridor by 1337, plus Ibn
+      Battuta’s Dhofar groves. West and Atlantic Africa and the Americas received
+      it only with Portuguese and Spanish shipping after 1492; a possible pre-Columbian
+      Panama stand remains contested and is not treated as cultivated food.
+    sources:
+    - 'Gunn BF, Baudouin L, Olsen KM. 2011. Independent origins of cultivated coconut
+      (Cocos nucifera L.) in the Old World tropics. PLoS ONE 6(6): e21143.'
+    - 'Walshaw SC. 2010. Converting to rice: urbanization, Islamization and crops
+      on Pemba Island, Tanzania, AD 700–1500. World Archaeology 42(1): 108–122; Perera
+      L et al. 2011. Coconut palms on the edge of the desert (Dhofar/Ibn Battuta 1330).
+      CORD 27(1).'
+    - 'Clement CR, Zizumbo-Villarreal D, Brown CH, Ward RG, Alves-Pereira A, Harries
+      HC. 2013. Coconuts in the Americas. Botanical Review 79: 342–370 (Panama pre-1492
+      claim not consensus).'
+  BAN:
+    name: Banana and plantain
+    scientific_name: Musa spp.
+    existed_in_1337: true
+    allowed_regions:
+    - europe
+    - north_africa
+    - west_africa
+    - central_africa
+    - east_africa
+    - near_east
+    - south_asia
+    - east_asia
+    - southeast_asia
+    - oceania
+    notes: Edible bananas and plantains (sterile Musa cultivars) originated in New
+      Guinea–Island Southeast Asia and were ancient food plants across South/Southeast
+      Asia, southern China, and the Pacific. They reached tropical Africa well before
+      1337 (AAB plantains in the west-central rainforest; AAA highland bananas around
+      the Great Lakes; Swahili and Malagasy cultivation). Islamic trade carried dessert
+      types to Egypt, the Maghreb, southern Arabia, the Levant, and irrigated Al-Andalus.
+      They were not a temperate or Central Asian crop, and they were absent from UN
+      Southern Africa and the Americas until after 1492 (Canaries to Hispaniola 1516).
+    sources:
+    - 'Perrier X, De Langhe E, Donohue M, et al. (2011). Multidisciplinary perspectives
+      on banana (Musa spp.) domestication. PNAS 108(28): 11311–11318.'
+    - 'Watson AM (1983). Agricultural Innovation in the Early Islamic World: The Diffusion
+      of Crops and Farming Techniques, 700–1100. Cambridge University Press (banana
+      and plantain).'
+    - 'Ferrero L, Rivera D, Obón C, Alcaraz F, Valera J (2022). The dispersal of bananas
+      (Musa spp.) to the Americas in the sixteenth century. Economic Botany 76: 354–367.'
+  CAB:
+    name: Cabbage
+    scientific_name: Brassica oleracea
+    existed_in_1337: true
+    allowed_regions:
+    - europe
+    - north_africa
+    - near_east
+    notes: Brassica oleracea is an Old World Mediterranean cole crop. Leafy coleworts
+      were a European peasant staple by the High Middle Ages, and heading cabbage
+      is documented in 14th-century Europe; Islamic filāḥa and karanb texts put garden
+      cabbage in North Africa and the Near East by 1337. Worldwide spread of headed
+      cabbage is early modern (from the 16th century). Do not confuse with East Asian
+      B. rapa (napa/bok choy) or Ethiopian B. carinata. Americas, Oceania, sub-Saharan
+      Africa, South/Southeast Asia, and (on present evidence) Central and East Asia
+      are post-1337 introductions.
+    sources:
+    - Mabry ME, Turner-Hissong SD, Gallagher EY, et al. 2021. The Evolutionary History
+      of Wild, Domesticated, and Feral Brassica oleracea (Brassicaceae). Mol Biol
+      Evol 38:4419–4434. https://doi.org/10.1093/molbev/msab183
+    - Grubben GJH. Brassica oleracea L. (headed cabbage). PROTA/Pl@ntUse; Maggioni
+      L. 2015. Domestication of Brassica oleracea L. (PhD, SLU).
+    - Cabbage. Wikipedia (medieval Europe; Portuguese India; Cartier 1541–42; First
+      Fleet 1788); Ibn Bassāl, Dīwān al-filāḥa, ch. 14 (garden cabbage/cauliflower).
+  CAR:
+    name: Carrot
+    scientific_name: Daucus carota
+    existed_in_1337: true
+    allowed_regions:
+    - europe
+    - north_africa
+    - near_east
+    - central_asia
+    - south_asia
+    - east_asia
+    notes: The medieval food carrot was the eastern purple/yellow (anthocyanin) type
+      domesticated by about the 10th century on the Afghan–Iranian plateau, then carried
+      west through the Islamic world to North Africa and Spain (12th c.) and continental
+      Europe by the 14th, and east to Yuan China; the familiar orange Dutch carrot
+      is a 16th–17th-c. selection and does not affect 1337 presence. Wild carrot seed/leaf
+      use in Greco-Roman medicine is not swollen-root food cultivation. India is weakly
+      documented before the 15th c., but Afghanistan and Iran sit in south_asia. Not
+      in the Americas until after 1492.
+    sources:
+    - 'Banga, O. 1957. Origin of the European cultivated carrot. Euphytica 6: 54–63.'
+    - 'Stolarczyk, J. and Janick, J. 2011. Carrot: History and iconography. Chronica
+      Horticulturae 51(2): 13–18.'
+    - Alam, H. 1990. Carrot. Encyclopaedia Iranica; Laufer, B. 1919. Sino-Iranica
+      (Yuan China).
+  ONI:
+    name: Onion
+    scientific_name: Allium cepa
+    existed_in_1337: true
+    allowed_regions:
+    - europe
+    - north_africa
+    - west_africa
+    - near_east
+    - central_asia
+    - south_asia
+    notes: 'Allium cepa is an Old World bulb crop domesticated in Central/SW Asia
+      and eaten for millennia in Egypt, Mesopotamia, India, and medieval Europe; Arabic
+      sources already place it in Sahelian West Africa by 1145. It is not American:
+      Columbus planted it in the Caribbean in 1494. East Asia’s 1337 onions were other
+      Allium species; common onion reached China/Japan only in the 17th–19th centuries.
+      Shallot (A. cepa Aggregatum) counts as the same taxon but lacks dated 1337 records
+      outside the Old World core, so Horn, Congo, and Southeast Asia stay false where
+      evidence is only traditional or modern.'
+    sources:
+    - 'Fritsch RM, Friesen N. 2002. Evolution, domestication and taxonomy. In: Rabinowitch
+      HD, Currah L (eds), Allium Crop Science: Recent Advances. CABI.'
+    - 'Grubben GJH, Denton OA (eds). 2004. Plant Resources of Tropical Africa 2. Vegetables:
+      Allium cepa. PROTA.'
+    - 'Lewicki T. 1974. West African Food in the Middle Ages: According to Arabic
+      Sources. Cambridge University Press.'
+  OKRA:
+    name: Okra
+    scientific_name: Abelmoschus esculentus
+    existed_in_1337: true
+    allowed_regions:
+    - north_africa
+    - west_africa
+    - east_africa
+    - near_east
+    notes: Abelmoschus esculentus is an Old World cultigen, almost certainly African
+      (Ethiopia–upper Nile and/or the West African Sahel) rather than Indian despite
+      modern production. It was a documented Egyptian food (bamiya) by 1216 and is
+      inferred in Arabia and West Africa from Arabic and Niger-Congo names plus A.
+      caillei. Sanskrit claims and a 12th–16th-century Indian arrival window are too
+      weak for 1337. Americas only after the slave trade (Brazil 1658).
+    sources:
+    - 'National Research Council. 2006. Lost Crops of Africa: Volume II: Vegetables,
+      ch. 16 Okra. Washington, DC: National Academies Press.'
+    - 'Ibn al-Baytar, Kitab al-Jamiʿ li-Mufradat al-Adwiya wa-l-Aghdhiya (citing Abu
+      al-Abbas al-Nabati on Egyptian bamiya, 1216); Plant Humanities Lab, Okra: An
+      Enduring Kitchen Staple.'
+    - Siemonsma, J.S. and Kouamé, C. Abelmoschus esculentus (L.) Moench. Plant Resources
+      of Tropical Africa (PROTA); Boswell, V.R., Okra, or Gumbo, from Africa (TAMU
+      Vegetable Travelers) for 1658 Brazil / 1686 Surinam.
+  TOM:
+    name: Tomato
+    scientific_name: Solanum lycopersicum
+    existed_in_1337: true
+    allowed_regions:
+    - mesoamerica
+    notes: 'Solanum lycopersicum is a New World plant: wild red-fruited ancestors
+      are Andean, but the large-fruited food tomato was improved in Mesoamerica and
+      is documented as Aztec market produce at contact, implying cultivation by 1337.
+      It did not exist as a crop in Afro-Eurasia, Oceania, or extra-Mesoamerican America
+      until the Columbian Exchange (Europe from the 1540s). Andean wild/weedy cherry
+      tomatoes are not scored as a cultivated food crop because archaeology and Inca-era
+      sources do not demonstrate pre-Hispanic Andean cultivation.'
+    sources:
+    - 'Jenkins, J.A. 1948. The origin of the cultivated tomato. Economic Botany 2:
+      379–392.'
+    - 'Razifard, H. et al. 2020. Genomic evidence for complex domestication history
+      of the cultivated tomato in Latin America. Molecular Biology and Evolution 37:
+      1118–1132.'
+    - Long, J. 2000. Tomatoes. In Kiple, K.F. and Ornelas, K.C. (eds.), The Cambridge
+      World History of Food, Vol. 1. Cambridge University Press.

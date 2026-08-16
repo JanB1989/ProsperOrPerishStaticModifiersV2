@@ -1,0 +1,111 @@
+code: PIG
+name: Pigeonpea
+scientific_name: Cajanus cajan
+existed_in_1337: true
+allowed_regions:
+- east_africa
+- south_asia
+- southeast_asia
+region_verdicts:
+  europe:
+    present: false
+    confidence: high
+    reason: Tropical Indian pulse; never adopted as a medieval European food crop.
+  north_africa:
+    present: false
+    confidence: medium
+    reason: A single ~2200 BCE Egyptian tomb seed is a disputed identification (Nene);
+      not a Maghreb or medieval Nile food pulse.
+  west_africa:
+    present: false
+    confidence: low
+    reason: Hausa names mean 'Egyptian/foreigner bean'; the 2000 BCE West Africa claim
+      tracks the dubious Egypt seed; presence by 1337 is undated.
+  central_africa:
+    present: false
+    confidence: low
+    reason: Congo/Angola pea and Kikongo wandu show an African crop by the 16th–17th-c.
+      slave trade, not demonstrated for 1337.
+  east_africa:
+    present: true
+    confidence: medium
+    reason: 'PROTA: reached Africa ~2000 BCE with a secondary diversity centre in
+      East Africa; distinct long-duration landraces (Swahili mbaazi) and 14th-c. Indian
+      Ocean trade imply food cultivation by 1337.'
+  southern_africa:
+    present: false
+    confidence: low
+    reason: Traditional nandolo cultivation is Malawi/Mozambique (UN Eastern Africa);
+      no 1337 food-crop record in UN Southern Africa (RSA/Namibia/Botswana).
+  near_east:
+    present: false
+    confidence: low
+    reason: Modern Oman mountain plots are undated Indian-Ocean diffusion; no medieval
+      Levant or Mesopotamian food-crop record.
+  central_asia:
+    present: false
+    confidence: high
+    reason: Does not cross the Himalayas (Fuller et al. 2019); no temperate Central
+      Asian cultivation.
+  south_asia:
+    present: true
+    confidence: high
+    reason: Indian domesticate from C. cajanifolius; Neolithic–early historic archaeobotany
+      (Sanganakallu, Gopalpur, Paithan) and staple arhar/tuar dhal long before 1337.
+  east_asia:
+    present: false
+    confidence: low
+    reason: Southern China/Taiwan feral stands imply abandoned cultivation of unknown
+      date; no Yuan-era food-crop citation.
+  southeast_asia:
+    present: true
+    confidence: high
+    reason: Iron Age Thai-Malay ports (Khao Sam Kaeo, Phu Khao Thong) and Angkor Thom
+      (14th–15th c.) attest food use around 1337.
+  oceania:
+    present: false
+    confidence: high
+    reason: Cultivated C. cajan reached Guam in 1772 and Hawaiʻi in 1824; Australian
+      wild Cajanus species are not the crop.
+  north_america:
+    present: false
+    confidence: high
+    reason: Old World pulse; Americas via 17th-c. transatlantic slave trade, not pre-1492.
+  mesoamerica:
+    present: false
+    confidence: high
+    reason: Old World pulse; no pre-1492 Mexican or Central American cultivation.
+  caribbean:
+    present: false
+    confidence: high
+    reason: Named pigeonpea in Barbados from 17th-c. slave-trade introduction (Congo/gungo
+      pea).
+  andes:
+    present: false
+    confidence: high
+    reason: Old World pulse; Andean introduction is post-1492.
+  tropical_south_america:
+    present: false
+    confidence: high
+    reason: Reached Brazil/Guianas from Africa with the slave trade, not before 1492.
+  southern_cone:
+    present: false
+    confidence: high
+    reason: Old World pulse; no pre-1492 southern South American cultivation.
+notes: Pigeonpea is an eastern-peninsular Indian domesticate (wild progenitor Cajanus
+  cajanifolius), eaten as dhal by the 2nd millennium BCE and still a South Asian staple
+  in 1337. It had reached mainland Southeast Asia by the late first millennium BCE
+  and is a food pulse at 14th–15th-c. Angkor Thom. East Africa is the accepted secondary
+  centre of diversity after Indian Ocean transfer. 17th-c. Congo/Angola pea names
+  mark later westward African and then American spread; no Old World crop in the Americas
+  before 1492. Southern Chinese feral populations and West/Central African presence
+  remain undated to 1337.
+sources:
+- 'Fuller DQ, Murphy C, Kingwell-Banham E, Castillo CC, Naik S (2019). Cajanus cajan
+  (L.) Millsp. origins and domestication: the South and Southeast Asian archaeobotanical
+  evidence. Genet Resour Crop Evol 66:1175–1188.'
+- 'van der Maesen LJG (2006). Cajanus cajan (L.) Millsp. In: Brink M, Belay G (eds)
+  Plant Resources of Tropical Africa. PROTA, Wageningen.'
+- 'Castillo CC, Polkinghorne M, Vincent B, Suy TB, Fuller DQ (2018). Life goes on:
+  archaeobotanical investigations of diet and ritual at Angkor Thom (fourteenth to
+  fifteenth centuries CE). The Holocene.'

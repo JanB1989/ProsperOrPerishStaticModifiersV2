@@ -1,0 +1,115 @@
+code: SPO
+name: Sweet potato
+scientific_name: Ipomoea batatas
+existed_in_1337: true
+allowed_regions:
+- oceania
+- mesoamerica
+- caribbean
+- andes
+- tropical_south_america
+- southern_cone
+region_verdicts:
+  europe:
+    present: false
+    confidence: high
+    reason: New World cultigen; Columbus took batata to Spain in 1493; English recipes
+      only from 1604.
+  north_africa:
+    present: false
+    confidence: high
+    reason: Afro-Eurasian mainland received I. batatas only after 1492 via the Columbian
+      Exchange.
+  west_africa:
+    present: false
+    confidence: high
+    reason: Portuguese introduction (São Tomé c. 1520–40; Angola 1571); not a 14th-century
+      West African crop.
+  central_africa:
+    present: false
+    confidence: high
+    reason: No pre-1492 African cultivation; post-Columbian Portuguese spread.
+  east_africa:
+    present: false
+    confidence: high
+    reason: Indian Ocean Portuguese trade (e.g. cheap at Sofala before 1586); absent
+      from the Horn/East Africa in 1337.
+  southern_africa:
+    present: false
+    confidence: high
+    reason: Post-1492 introduction; no 14th-century food-crop record.
+  near_east:
+    present: false
+    confidence: high
+    reason: Not in the Islamic Near East until after the Columbian Exchange.
+  central_asia:
+    present: false
+    confidence: high
+    reason: No medieval Central Asian cultivation; Old World arrival is 16th-century+.
+  south_asia:
+    present: false
+    confidence: high
+    reason: Portuguese-era names (batata) mark 16th-century introduction; not a 1337
+      Indian crop.
+  east_asia:
+    present: false
+    confidence: high
+    reason: Fujian introduction from Luzon c. 1594; Japan/Ryukyu 1600s; Korea 1764.
+  southeast_asia:
+    present: false
+    confidence: high
+    reason: Manila galleon/Portuguese 16th-century spread (Philippines from 1521);
+      not pre-1492.
+  oceania:
+    present: true
+    confidence: high
+    reason: Cited pre-1492 Polynesian food crop (kumara/ʻuala); Cook Islands remains
+      1210–1400 CE, Hawaii 1290–1430, Aotearoa 14th-century starch; Australia lacked
+      it, but Polynesia is in-region.
+  north_america:
+    present: false
+    confidence: high
+    reason: No pre-Columbian I. batatas north of Mexico; Virginia planting 1648; wild
+      I. pandurata is a different species.
+  mesoamerica:
+    present: true
+    confidence: high
+    reason: Northern domestication genepool (Mexico–Central America); cultigen present
+      ≥5000 years; Nahuatl camotli; Maya food crop.
+  caribbean:
+    present: true
+    confidence: high
+    reason: Taíno staple batata at 1492 contact; starch at St. John (Trinidad) from
+      the mid-Holocene; Caribbean/CA genepool.
+  andes:
+    present: true
+    confidence: high
+    reason: Chilca Canyon (Peru) remains to 8080±170 BC; Quechua apichu/kumar; Ecuadorian
+      Amazon starch ~5.6 ka; Atacama (N Chile) cultivation including 1100–1300 CE.
+  tropical_south_america:
+    present: true
+    confidence: high
+    reason: NW South America southern genepool; Colombian Amazon ADE pollen from ~790
+      CE; Brazilian Amazon pollen (e.g. Lake Caranã ~3.3 ka) and late-Holocene starch;
+      Orinoco/Venezuela in the origin belt.
+  southern_cone:
+    present: true
+    confidence: medium
+    reason: Guaraní food crop (jety) in Paraguay and NE Argentina; pre-Hispanic starch
+      at Yacaratiá (Misiones; 540±50 BP) plus a long Guaraní horticultural package;
+      Pampas/Uruguay too cool, but PY/Misiones suffice.
+notes: Ipomoea batatas is a Neotropical hexaploid food crop (Central America/Caribbean
+  and northwestern South America genepools) already cultivated across tropical America
+  by 1337. The only well-cited extra-American exception is Polynesia, reached by late
+  pre-Columbian voyaging (radiocarbon-dated kūmara before 1492). Afro-Eurasia and
+  temperate North America received the crop only after 1492 (Spain 1493; Portuguese
+  Africa/Asia in the 1500s; China 1590s).
+sources:
+- 'Roullier C, Duputié A, Wennekes P, et al. 2013. Disentangling the Origins of Cultivated
+  Sweet Potato (Ipomoea batatas (L.) Lam.). PLoS ONE 8(5): e62707. https://doi.org/10.1371/journal.pone.0062707'
+- 'Iriarte J, Elliott S, Maezumi SY, et al. 2020. The origins of Amazonian landscapes:
+  Plant cultivation, domestication and the spread of food production in tropical South
+  America. Quaternary Science Reviews 227: 106582.'
+- 'Barber IG, Higham TFG. 2021. Archaeological science meets Māori knowledge to model
+  pre-Columbian sweet potato (Ipomoea batatas) dispersal to Polynesia''s southernmost
+  habitable margins. PLoS ONE 16(4): e0247643. https://doi.org/10.1371/journal.pone.0247643'

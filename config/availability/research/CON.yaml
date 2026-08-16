@@ -1,0 +1,122 @@
+code: CON
+name: Coconut
+scientific_name: Cocos nucifera
+existed_in_1337: true
+allowed_regions:
+- east_africa
+- near_east
+- south_asia
+- east_asia
+- southeast_asia
+- oceania
+region_verdicts:
+  europe:
+    present: false
+    confidence: high
+    reason: Tropical palm; medieval Europe knew only imported nuts as luxury cups,
+      never cultivated groves.
+  north_africa:
+    present: false
+    confidence: high
+    reason: Egypt imported Indian Ocean nuts for food and medicine; Maghreb/Nile agriculture
+      did not grow the palm.
+  west_africa:
+    present: false
+    confidence: high
+    reason: Portuguese carried Indo-Atlantic stock to Cape Verde from 1499 and then
+      the Guinea coast; no pre-colonial cultivation.
+  central_africa:
+    present: false
+    confidence: high
+    reason: Interior Congo basin has no medieval coconut horticulture; Atlantic African
+      planting follows 16th-century Portuguese introductions.
+  east_africa:
+    present: true
+    confidence: high
+    reason: Pemba archaeobotany shows coconut as food c. 700–1500 CE; Austronesians
+      planted it on Madagascar/Comoros centuries earlier; Swahili–Arab trade furthered
+      coastal groves (Horn highlands excepted).
+  southern_africa:
+    present: false
+    confidence: high
+    reason: UN southern Africa (RSA, Namibia, Botswana, Lesotho, Eswatini) is too
+      cool; Natal/Cape plantings are colonial. Mozambique is eastern, not southern,
+      Africa.
+  near_east:
+    present: true
+    confidence: high
+    reason: Ibn Battuta in 1330 recorded cultivated coco-palms at Dhofar (Oman), used
+      for milk, sap-honey, oil and green nut; an Arabian climatic outlier, not a Maghreb
+      or Levant crop.
+  central_asia:
+    present: false
+    confidence: high
+    reason: Frost-limited continental interior; coconut never a food crop here.
+  south_asia:
+    present: true
+    confidence: high
+    reason: Independent Indo-Atlantic domestication on the southern Indian seaboard,
+      Sri Lanka, Maldives and Laccadives; 14th-c. Kerala texts (e.g. Sukasandesam,
+      Wang Dayuan) describe coconut as food and trade.
+  east_asia:
+    present: true
+    confidence: high
+    reason: Hainan groves are recorded from the Tang (Lingbiao luyi fruit and shell
+      vessels) through Song–Yuan; Yunnan’s Man Shu already notes coconut. Japan/Korea
+      had none.
+  southeast_asia:
+    present: true
+    confidence: high
+    reason: 'Pacific domestication centre (ISEA: Philippines, Malaysia, Indonesia);
+      Austronesian staple food, water and boat fibre long before 1337.'
+  oceania:
+    present: true
+    confidence: high
+    reason: Core Austronesian food tree across Melanesia, Micronesia and Polynesia;
+      mainland Australia had only strand-collected drift nuts, but Pacific cultivation
+      dominates the region.
+  north_america:
+    present: false
+    confidence: high
+    reason: No pre-1492 coconut; climate and Columbian Exchange both rule it out.
+  mesoamerica:
+    present: false
+    confidence: low
+    reason: Pacific Panama presence is debated (Oviedo/Anglería vs post-conquest Spanish/Philippine
+      founder event); Mexico groves date 1539+. Debated, so scored absent.
+  caribbean:
+    present: false
+    confidence: high
+    reason: Indo-Atlantic types arrived via Cape Verde/Portuguese shipping in the
+      1500s; no indigenous name, Portuguese lexeme.
+  andes:
+    present: false
+    confidence: high
+    reason: No consensus pre-1492 food cultivation in Peru, Ecuador, Bolivia or Chile;
+      Pacific-coast claims attach to Panama, not the Andes.
+  tropical_south_america:
+    present: false
+    confidence: high
+    reason: Portuguese introduced coconut to Brazil and the Guianas after da Gama;
+      Colombian Pacific is not a cited pre-1492 cultivation consensus.
+  southern_cone:
+    present: false
+    confidence: high
+    reason: Argentina, Uruguay and Paraguay lie outside the palm’s climate and had
+      no pre-colonial coconut agriculture.
+notes: Cocos nucifera is an Old World/Pacific food palm with two prehistoric cultivation
+  centres—Island Southeast Asia (Pacific niu vai types) and the southern Indian Ocean
+  (Indo-Atlantic talls)—already feeding people across ISEA, South Asia, Pacific Oceania,
+  Hainan, Madagascar and the Swahili corridor by 1337, plus Ibn Battuta’s Dhofar groves.
+  West and Atlantic Africa and the Americas received it only with Portuguese and Spanish
+  shipping after 1492; a possible pre-Columbian Panama stand remains contested and
+  is not treated as cultivated food.
+sources:
+- 'Gunn BF, Baudouin L, Olsen KM. 2011. Independent origins of cultivated coconut
+  (Cocos nucifera L.) in the Old World tropics. PLoS ONE 6(6): e21143.'
+- 'Walshaw SC. 2010. Converting to rice: urbanization, Islamization and crops on Pemba
+  Island, Tanzania, AD 700–1500. World Archaeology 42(1): 108–122; Perera L et al.
+  2011. Coconut palms on the edge of the desert (Dhofar/Ibn Battuta 1330). CORD 27(1).'
+- 'Clement CR, Zizumbo-Villarreal D, Brown CH, Ward RG, Alves-Pereira A, Harries HC.
+  2013. Coconuts in the Americas. Botanical Review 79: 342–370 (Panama pre-1492 claim
+  not consensus).'

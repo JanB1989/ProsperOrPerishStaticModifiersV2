@@ -1,0 +1,116 @@
+code: RCD
+name: Dryland rice
+scientific_name: Oryza sativa (dryland/upland)
+existed_in_1337: true
+allowed_regions:
+- east_africa
+- south_asia
+- east_asia
+- southeast_asia
+- oceania
+region_verdicts:
+  europe:
+    present: false
+    confidence: high
+    reason: Medieval Iberian and Italian rice was irrigated wetland paddy, not dryland/upland
+      O. sativa.
+  north_africa:
+    present: false
+    confidence: high
+    reason: Any medieval Egyptian or Maghreb rice was canal-irrigated wetland cultivation,
+      not rainfed dryland rice.
+  west_africa:
+    present: false
+    confidence: high
+    reason: Fourteenth-century West African rice was indigenous O. glaberrima; Asian
+      O. sativa arrived with the Portuguese in the sixteenth century.
+  central_africa:
+    present: false
+    confidence: high
+    reason: No evidence of cultivated dryland O. sativa; rice in the wider region
+      if present was African O. glaberrima, a West African crop.
+  east_africa:
+    present: true
+    confidence: high
+    reason: Austronesian settlers grew slash-and-burn upland O. sativa (tavy) on Madagascar
+      well before 1337, and Swahili sites show Asian rice as food by the eleventh–fifteenth
+      centuries.
+  southern_africa:
+    present: false
+    confidence: high
+    reason: No archaeobotanical or historical evidence of O. sativa cultivation before
+      European colonialism.
+  near_east:
+    present: false
+    confidence: high
+    reason: Islamic-era rice in Mesopotamia and Iran was irrigated paddy in river
+      oases, not rainfed dryland rice.
+  central_asia:
+    present: false
+    confidence: high
+    reason: Silk Road oasis rice was irrigated; the arid climate did not support dryland/upland
+      rice as a food crop.
+  south_asia:
+    present: true
+    confidence: high
+    reason: Archaeobotany shows rainfed/dry O. sativa in South India from the Iron
+      Age, and aus/upland rice remained a medieval food crop across the subcontinent.
+  east_asia:
+    present: true
+    confidence: high
+    reason: China had dryland rice (lu dao) in agronomic texts and hillside Champa
+      types by the Song–Yuan era; Japan records upland rice fields (noine) by 1229.
+  southeast_asia:
+    present: true
+    confidence: high
+    reason: Tropical japonica upland/rainfed rice was established in mainland and
+      island Southeast Asia millennia before 1337 and remained the hill and swidden
+      staple.
+  oceania:
+    present: true
+    confidence: medium
+    reason: Chamorros in the Marianas grew dry-land O. sativa as food (feasts and
+      trade) at Spanish contact, implying continuity around 1337; Australia and Polynesia
+      did not.
+  north_america:
+    present: false
+    confidence: high
+    reason: O. sativa reached the Americas only after 1492 as part of the Columbian
+      Exchange.
+  mesoamerica:
+    present: false
+    confidence: high
+    reason: No pre-1492 O. sativa; Asian rice arrived with colonial introduction after
+      the Columbian Exchange.
+  caribbean:
+    present: false
+    confidence: high
+    reason: Caribbean rice cultivation begins in the colonial era; there is no pre-1492
+      O. sativa.
+  andes:
+    present: false
+    confidence: high
+    reason: No pre-Columbian O. sativa in the Andes; Asian rice is a post-1492 introduction.
+  tropical_south_america:
+    present: false
+    confidence: high
+    reason: Pre-Columbian Amazonian rice is native O. glumaepatula, not O. sativa,
+      which arrived after 1492.
+  southern_cone:
+    present: false
+    confidence: high
+    reason: No pre-1492 O. sativa cultivation in Argentina, Uruguay, or Paraguay.
+notes: RCD is Asian dryland/upland Oryza sativa (aerobic rainfed fields), not wetland
+  paddy and not African O. glaberrima. By ~1337 it was a food crop across monsoon
+  Asia and, via Austronesian dispersal, as upland tavy rice on Madagascar and dry-land
+  rice in the Marianas. West Africa grew only glaberrima until the sixteenth century.
+  Medieval rice in Europe, North Africa, the Near East, and Central Asia was irrigated
+  wetland and so is not this taxon. The Americas lack O. sativa until the Columbian
+  Exchange.
+sources:
+- 'Gutaker RM et al. 2020. Genomic history and ecology of the geographic spread of
+  rice. Nature Plants 6: 492–502.'
+- 'Linares OF. 2002. African rice (Oryza glaberrima): History and future potential.
+  PNAS 99: 16360–16365.'
+- 'Crowther A et al. 2016. Ancient crops provide first archaeological signature of
+  the westward Austronesian expansion. PNAS 113: 6635–6640.'

@@ -1,0 +1,117 @@
+code: GRD
+name: Groundnut
+scientific_name: Arachis hypogaea
+existed_in_1337: true
+allowed_regions:
+- mesoamerica
+- caribbean
+- andes
+- tropical_south_america
+- southern_cone
+region_verdicts:
+  europe:
+    present: false
+    confidence: high
+    reason: New World taxon; no pre-1492 cultivation in Europe; arrived only after
+      the Columbian Exchange.
+  north_africa:
+    present: false
+    confidence: high
+    reason: New World taxon; Portuguese/Spanish spread to Africa after 1492; no cited
+      pre-Columbian exception.
+  west_africa:
+    present: false
+    confidence: high
+    reason: Portuguese carried peanut from Brazil to West Africa in the 16th century;
+      1337 Africa grew Bambara groundnut (Vigna subterranea), not Arachis.
+  central_africa:
+    present: false
+    confidence: high
+    reason: Post-1492 Portuguese introduction from Brazil; no pre-Columbian Arachis
+      hypogaea in Central Africa.
+  east_africa:
+    present: false
+    confidence: high
+    reason: Reached East Africa via 16th-century Portuguese and later Asian routes;
+      absent before 1492.
+  southern_africa:
+    present: false
+    confidence: high
+    reason: New World crop established in Africa only after 16th-century Portuguese
+      introduction; not present by 1337.
+  near_east:
+    present: false
+    confidence: high
+    reason: New World taxon; no pre-1492 Near Eastern cultivation.
+  central_asia:
+    present: false
+    confidence: high
+    reason: New World taxon; no pre-1492 Central Asian cultivation.
+  south_asia:
+    present: false
+    confidence: high
+    reason: Portuguese introduced peanut from Brazil/Africa to India in the 16th century;
+      not a pre-1492 South Asian crop.
+  east_asia:
+    present: false
+    confidence: high
+    reason: Spanish Manila-galleon and later routes brought peanut to China in the
+      16th century; absent by 1337.
+  southeast_asia:
+    present: false
+    confidence: high
+    reason: Spanish carried Peruvian types to the Philippines and SE Asia after 1492;
+      no pre-Columbian cultivation.
+  oceania:
+    present: false
+    confidence: high
+    reason: 16th-century Spanish Pacific transfers and much later colonial plantings
+      in Australia/NZ; not cultivated as food by 1337.
+  north_america:
+    present: false
+    confidence: high
+    reason: Did not reach mainland North America in pre-Columbian times; entered the
+      SE United States via the African slave trade after peanuts were established
+      in West Africa.
+  mesoamerica:
+    present: true
+    confidence: high
+    reason: Domesticated peanut remains from Coxcatlán Cave, Tehuacán Valley (~2200
+      BP) show a pre-Columbian Mexican cultigen (Nahuatl tlalcacahuatl); a minor food
+      crop, not a maize/bean staple, but present well before 1337.
+  caribbean:
+    present: true
+    confidence: high
+    reason: Taíno name maní; Bartolomé de las Casas recorded indigenous food use on
+      Hispaniola in 1502, too early for a Spanish introduction, so cultivation was
+      already established by contact.
+  andes:
+    present: true
+    confidence: high
+    reason: Coastal Peru has Arachis food remains from ~8000–5000 BP (Nanchoc/Zaña;
+      later A. hypogaea var. hirsuta pods); Inca ynchic; origin includes Bolivia;
+      reticulated archaeological pods also in Chile.
+  tropical_south_america:
+    present: true
+    confidence: high
+    reason: Domestication zone includes western Mato Grosso (Brazil); Portuguese found
+      indigenous cultivation in Brazil c. 1500; pre-Columbian spread to Atlantic and
+      Pacific lowlands of northern South America.
+  southern_cone:
+    present: true
+    confidence: high
+    reason: Primary origin in SE Bolivia/NW Argentina (and adjacent Paraguay); archaeological
+      hirsuta-type pods in Argentina; wild progenitors in the Andean foothills and
+      Chaco.
+notes: Arachis hypogaea is a New World allotetraploid formed in SE Bolivia/NW Argentina
+  and cultivated as food in the Andes by the mid-Holocene. By 1337 it was grown across
+  tropical–subtropical South America, as Taíno maní in the Caribbean, and as a minor
+  cultigen in Mesoamerica; it reached Africa, Asia, Europe, Oceania, and North America
+  only after 1492.
+sources:
+- de Blas, F.J. et al. (2025). A single hybrid origin of cultivated peanut. The Plant
+  Journal 124:e70619.
+- Dillehay, T.D. et al. (2007). Preceramic adoption of peanut, squash, and cotton
+  in northern Peru. Science 316:1890–1893.
+- 'Hammons, R.O., Herman, D. & Stalker, H.T. (2016). Origin and early history of the
+  peanut. In Peanuts: Genetics, Processing, and Utilization. AOCS Press.'

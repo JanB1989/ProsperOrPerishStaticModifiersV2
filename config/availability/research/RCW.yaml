@@ -1,0 +1,117 @@
+code: RCW
+name: Wetland rice
+scientific_name: Oryza sativa (wetland/paddy)
+existed_in_1337: true
+allowed_regions:
+- europe
+- north_africa
+- east_africa
+- near_east
+- central_asia
+- south_asia
+- east_asia
+- southeast_asia
+- oceania
+region_verdicts:
+  europe:
+    present: true
+    confidence: high
+    reason: Irrigated paddy rice was already a food crop in Islamic Iberia and was
+      well established in Valencia and Castellón by the early fourteenth century.
+  north_africa:
+    present: true
+    confidence: high
+    reason: Mamluk Egypt grew irrigated summer rice as food in the Fayyum and Nile
+      Delta through the twelfth to fourteenth centuries.
+  west_africa:
+    present: false
+    confidence: high
+    reason: Fourteenth-century West African rice was indigenous Oryza glaberrima;
+      Asian O. sativa arrived only with Portuguese contact in the sixteenth century.
+  central_africa:
+    present: false
+    confidence: high
+    reason: O. sativa reached the Congo basin only after about 1500 via East African
+      and Atlantic routes, so it was not a 1337 food crop.
+  east_africa:
+    present: true
+    confidence: medium
+    reason: Archaeobotany shows O. sativa as a staple on the Swahili islands and Madagascar
+      by 1000–1200 CE, with wetland and irrigated techniques in Madagascar by the
+      fourteenth century.
+  southern_africa:
+    present: false
+    confidence: high
+    reason: Asian wetland rice was not cultivated in southern Africa until the colonial
+      era.
+  near_east:
+    present: true
+    confidence: high
+    reason: Irrigated wetland rice was a long-established food crop in Iraq, western
+      Iran, and the Levant and was taxed in Mamluk Palestine.
+  central_asia:
+    present: true
+    confidence: high
+    reason: Irrigated rice was grown as food in Central Asian oases such as Ferghana
+      and Bukhara well before and during the medieval period.
+  south_asia:
+    present: true
+    confidence: high
+    reason: Wetland and irrigated O. sativa had been a staple food crop across the
+      Indian subcontinent for many centuries before 1337.
+  east_asia:
+    present: true
+    confidence: high
+    reason: Paddy O. sativa was domesticated in the Yangtze basin and remained East
+      Asia's principal wetland cereal by the fourteenth century.
+  southeast_asia:
+    present: true
+    confidence: high
+    reason: Fourteenth-century archaeobotany at Angkor Thom and related sites shows
+      domesticated paddy rice as a staple across mainland and island Southeast Asia.
+  oceania:
+    present: true
+    confidence: medium
+    reason: Chamorro farmers grew O. sativa in Mariana wetlands by the Latte Period,
+      with rice-impressed pottery dated to the mid-1300s and historic use as food.
+  north_america:
+    present: false
+    confidence: high
+    reason: O. sativa reached the Americas only after 1492; indigenous North American
+      wild rice is Zizania, not Asian paddy rice.
+  mesoamerica:
+    present: false
+    confidence: high
+    reason: No pre-1492 O. sativa cultivation is documented in Mexico or Central America;
+      Asian rice arrived with the Columbian Exchange.
+  caribbean:
+    present: false
+    confidence: high
+    reason: Caribbean rice cultivation began in the colonial era after 1492.
+  andes:
+    present: false
+    confidence: high
+    reason: Andean O. sativa is a post-1492 introduction; no pre-Columbian Asian rice
+      is attested.
+  tropical_south_america:
+    present: false
+    confidence: high
+    reason: Pre-Columbian Amazonian rice management involved native wild Oryza, not
+      O. sativa, which arrived after 1492.
+  southern_cone:
+    present: false
+    confidence: high
+    reason: O. sativa was not grown in Argentina, Uruguay, or Paraguay before the
+      Columbian Exchange.
+notes: Asian wetland rice was the Old World paddy staple from East, South, and Southeast
+  Asia westward through irrigated Islamic lands (Near East, Egypt, Iberia, Central
+  Asian oases) and, via Indian Ocean settlement, the Swahili coast and Madagascar.
+  West Africa in 1337 grew only African rice (O. glaberrima); Remote Oceania had food
+  rice only in the Marianas; and the Americas received O. sativa only after 1492.
+sources:
+- 'Linares OF. 2002. African rice (Oryza glaberrima): History and future potential.
+  PNAS 99:16360–16365.'
+- Crowther A et al. 2016. Ancient crops provide first archaeological signature of
+  the westward Austronesian expansion. PNAS 113:6635–6640.
+- 'Spengler RN et al. 2021. A Journey to the West: The Ancient Dispersal of Rice Out
+  of East Asia. Rice 14:83.'

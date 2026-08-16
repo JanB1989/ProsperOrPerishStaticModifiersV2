@@ -1,0 +1,120 @@
+code: TANN
+name: Tannia
+scientific_name: Xanthosoma sagittifolium
+existed_in_1337: true
+allowed_regions:
+- mesoamerica
+- caribbean
+- andes
+- tropical_south_america
+region_verdicts:
+  europe:
+    present: false
+    confidence: high
+    reason: New World aroid; no Afro-Eurasian cultivation until after 1492. Do not
+      confuse with Colocasia taro.
+  north_africa:
+    present: false
+    confidence: high
+    reason: New World crop; African introductions are post-Columbian (slave-trade
+      era), not Maghrebi by 1337.
+  west_africa:
+    present: false
+    confidence: high
+    reason: Called 'new cocoyam' vs older Colocasia; Portuguese/slave-trade introduction
+      16th–17th c. (Ghana often cited 1843); absent in 1337.
+  central_africa:
+    present: false
+    confidence: high
+    reason: Taken from tropical America to São Tomé then West/Central Africa in the
+      slave-trading era; not present in 1337.
+  east_africa:
+    present: false
+    confidence: high
+    reason: New World crop; no pre-1492 Horn/East African Xanthosoma (Colocasia taro
+      is a different taxon).
+  southern_africa:
+    present: false
+    confidence: high
+    reason: Post-Columbian African introduction; frost-intolerant tropical crop, no
+      1337 cultivation.
+  near_east:
+    present: false
+    confidence: high
+    reason: New World crop; no pre-1492 Near Eastern cultivation.
+  central_asia:
+    present: false
+    confidence: high
+    reason: New World tropical aroid; climatically and historically absent in 1337.
+  south_asia:
+    present: false
+    confidence: high
+    reason: 19th–early 20th c. Asian spread (PROSEA); Colocasia is the pre-1492 South
+      Asian aroid.
+  east_asia:
+    present: false
+    confidence: high
+    reason: Post-1492 introduction; not a 14th-century East Asian food crop.
+  southeast_asia:
+    present: false
+    confidence: high
+    reason: 'PROSEA: 19th–early 20th c. into Asia; talas/gabi in 1337 is Colocasia,
+      not Xanthosoma.'
+  oceania:
+    present: false
+    confidence: high
+    reason: Pacific taro is Colocasia (and Alocasia/Cyrtosperma); Xanthosoma reached
+      Oceania in the 19th–20th c. (e.g. Hawaiʻi 1920s as ʻape).
+  north_america:
+    present: false
+    confidence: high
+    reason: Frost-intolerant; Florida/Gulf naturalization and patches are post-contact.
+      No pre-Columbian US/Canada cultivation.
+  mesoamerica:
+    present: true
+    confidence: high
+    reason: Maya malanga/macal starch and charred corms; plaster-filled Xanthosoma
+      cavities at Joya de Cerén; native Mexican/CA species and contact-era Yucatán–Panama
+      cultivation.
+  caribbean:
+    present: true
+    confidence: high
+    reason: Late precolonial Xanthosoma starch on griddles and in human dental calculus
+      across the Antilles; Taíno yautía/tannia already a food crop by 1337.
+  andes:
+    present: true
+    confidence: high
+    reason: Native to Ecuador, Peru, and Bolivia (uncucha, gualuza/walusa); NW South
+      American domestication includes Andean-country lowlands; contact-era range south
+      to Bolivia. Region is PE/EC/BO/CL.
+  tropical_south_america:
+    present: true
+    confidence: high
+    reason: Domestication centre in northern lowland South America; Xanthosoma starch
+      ~10.2–7.5 ka; staple taioba/ocumo/malangay in Amazonia, Orinoco, Guianas, and
+      Colombia.
+  southern_cone:
+    present: false
+    confidence: low
+    reason: Contact-era cultivated range cited southern Mexico–Bolivia, not AR/UY/PY.
+      Wild Xanthosoma occurs in Paraguay/NW Argentina, but food cultivation by 1337
+      is uncited.
+notes: 'Xanthosoma sagittifolium (tannia/malanga/yautía) is a New World aroid domesticated
+  in northern lowland South America and cultivated as food from Amazonia through the
+  Andes lowlands, Mesoamerica, and the Caribbean well before 1337; archaeobotany includes
+  early Holocene starch in tropical SA, Maya macal remains, and precolonial Antillean
+  dental/griddle starch. It must not be conflated with Old World Colocasia taro. No
+  pre-1492 Afro-Eurasian or Oceanian exception: slave-trade era to Africa, 19th–early
+  20th centuries to Asia and the Pacific.'
+sources:
+- 'Iriarte, J. et al. 2020. The origins of Amazonian landscapes: plant cultivation,
+  domestication and the spread of food production in tropical South America. Quaternary
+  Science Reviews 232:106209. https://eprints.bournemouth.ac.uk/34592/1/Iriarte%20Elliott%20et%20al%202020.pdf'
+- Jansen, P.C.M. & Premchand, V. Xanthosoma Schott. Plant Resources of South-East
+  Asia (PROSEA). Tropical American cultivation since ancient times; Africa via the
+  slave trade; Oceania/Asia 19th–early 20th c. https://plantuse.plantnet.org/en/Xanthosoma_Schott_(PROSEA)
+- Mickleburgh, H.L. & Pagán-Jiménez, J.R. 2012. New insights into the consumption
+  of maize and other food plants in the pre-Columbian Caribbean from starch grains
+  trapped in human dental calculus. J. Archaeol. Sci. 39:2465–2473; Morell-Hart, S.
+  et al. 2023. Agriculture in the Ancient Maya Lowlands (Part 1). J. Archaeol. Res.
+  (Xanthosoma starch/macroremains, Joya de Cerén).

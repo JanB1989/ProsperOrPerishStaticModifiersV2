@@ -1,0 +1,120 @@
+code: OKRA
+name: Okra
+scientific_name: Abelmoschus esculentus
+existed_in_1337: true
+allowed_regions:
+- north_africa
+- west_africa
+- east_africa
+- near_east
+region_verdicts:
+  europe:
+    present: false
+    confidence: high
+    reason: Al-Nabati in 1216 compared Egyptian bamiya to Andalusian hibiscus, not
+      to a Spanish food crop; later botanists still treated okra as an Egyptian plant,
+      and it was not a medieval European kitchen vegetable.
+  north_africa:
+    present: true
+    confidence: high
+    reason: Abu al-Abbas al-Nabati recorded Egyptians cultivating okra in 1216 and
+      eating young pods with meat and spices (Ibn al-Baytar, bamiya); that Nile-valley
+      food use predates 1337.
+  west_africa:
+    present: true
+    confidence: medium
+    reason: A leading origin is the Sahel from Mali to Ethiopia; indigenous names
+      (Igbo ọ́kwụ̀rụ̀, Akan nkruma) are not Arabic loans, and West African okra (A.
+      caillei) is an amphipolyploid of A. esculentus, implying long food use.
+  central_africa:
+    present: false
+    confidence: low
+    reason: Kimbundu/Kikongo names (kingombo) prove pre-colonial food use by Portuguese
+      contact, but the date it reached the Congo basin is unknown, so 1337 cultivation
+      is not established.
+  east_africa:
+    present: true
+    confidence: high
+    reason: Primitive types and wild relatives concentrate in Ethiopia, Eritrea, and
+      the upper Nile (Abyssinian/Vavilov centre); the Horn is the strongest origin
+      for this African food cultigen well before 1337.
+  southern_africa:
+    present: false
+    confidence: medium
+    reason: Diversity is centred on Ethiopia–Sudan, not the Cape or Zambezian south;
+      no dated pre-1337 food cultivation in southern Africa.
+  near_east:
+    present: true
+    confidence: medium
+    reason: The Arabic name bamya was already used in the 12th–13th centuries, and
+      the standard route is Ethiopia across the Red Sea into Arabia before Egypt;
+      Arabia is scored as food cultivation by 1337.
+  central_asia:
+    present: false
+    confidence: medium
+    reason: Modern bamya in Afghanistan/Tajikistan is later; no medieval evidence
+      of okra as a 14th-century Central Asian food crop.
+  south_asia:
+    present: false
+    confidence: medium
+    reason: Kew notes no names in classical Indo-Persian languages; claimed Sanskrit
+      tindisha/gandhamula is unsourced, and a 12th–16th-century arrival window leaves
+      1337 Indian cultivation unproven.
+  east_asia:
+    present: false
+    confidence: high
+    reason: Classical Chinese qiu kui is native mallow, not A. esculentus; edible
+      okra reached China in the late Qing or later, not the Yuan era.
+  southeast_asia:
+    present: false
+    confidence: medium
+    reason: The genus Abelmoschus is Southeast Asian (A. manihot as a leaf crop),
+      but A. esculentus as a pod vegetable there is later; no 1337 food-crop record.
+  oceania:
+    present: false
+    confidence: high
+    reason: Pacific leaf hibiscus is A. manihot, not common okra; A. esculentus was
+      not an Australian, New Zealand, or Pacific food crop in 1337.
+  north_america:
+    present: false
+    confidence: high
+    reason: Columbian Exchange crop; reached southeastern North America only in the
+      18th century via the Atlantic slave trade.
+  mesoamerica:
+    present: false
+    confidence: high
+    reason: New World absence until after 1492; no pre-Columbian Mexican or Central
+      American cultivation.
+  caribbean:
+    present: false
+    confidence: high
+    reason: Documented in Jamaica and the West Indies only in the 17th–18th centuries
+      among enslaved Africans, not by 1337.
+  andes:
+    present: false
+    confidence: high
+    reason: Andean food systems had no okra before the Columbian Exchange.
+  tropical_south_america:
+    present: false
+    confidence: high
+    reason: First New World record is Willem Piso in Brazil, 1658, from Africa; Surinam
+      1686. Absent in 1337.
+  southern_cone:
+    present: false
+    confidence: high
+    reason: No pre-Columbian or 14th-century presence in Argentina, Uruguay, or Paraguay.
+notes: Abelmoschus esculentus is an Old World cultigen, almost certainly African (Ethiopia–upper
+  Nile and/or the West African Sahel) rather than Indian despite modern production.
+  It was a documented Egyptian food (bamiya) by 1216 and is inferred in Arabia and
+  West Africa from Arabic and Niger-Congo names plus A. caillei. Sanskrit claims and
+  a 12th–16th-century Indian arrival window are too weak for 1337. Americas only after
+  the slave trade (Brazil 1658).
+sources:
+- 'National Research Council. 2006. Lost Crops of Africa: Volume II: Vegetables, ch.
+  16 Okra. Washington, DC: National Academies Press.'
+- 'Ibn al-Baytar, Kitab al-Jamiʿ li-Mufradat al-Adwiya wa-l-Aghdhiya (citing Abu al-Abbas
+  al-Nabati on Egyptian bamiya, 1216); Plant Humanities Lab, Okra: An Enduring Kitchen
+  Staple.'
+- Siemonsma, J.S. and Kouamé, C. Abelmoschus esculentus (L.) Moench. Plant Resources
+  of Tropical Africa (PROTA); Boswell, V.R., Okra, or Gumbo, from Africa (TAMU Vegetable
+  Travelers) for 1658 Brazil / 1686 Surinam.
