@@ -1,0 +1,7 @@
+# cocoa: Cocoa.
+eu5_good: cocoa
+category: crops
+output_dir: data/output_data/trade_goods/crops/cocoa
+
+gaez_crops:
+  - COC  # Cocoa

@@ -1,0 +1,11 @@
+# wheat: Old-World cereals owned by the EU5 wheat umbrella (bread wheat plus barley, rye, oats, triticale).
+eu5_good: wheat
+category: crops
+output_dir: data/output_data/trade_goods/crops/wheat
+
+gaez_crops:
+  - WHE  # Wheat
+  - BRL  # Barley
+  - RYE  # Rye
+  - OAT  # Oat
+  - TRI  # Triticale

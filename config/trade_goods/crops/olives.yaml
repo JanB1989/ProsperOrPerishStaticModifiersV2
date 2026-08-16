@@ -1,0 +1,7 @@
+# olives: Olive.
+eu5_good: olives
+category: crops
+output_dir: data/output_data/trade_goods/crops/olives
+
+gaez_crops:
+  - OLV  # Olive

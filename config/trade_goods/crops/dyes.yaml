@@ -1,0 +1,8 @@
+﻿# dyes: GAEZ has no indigo, woad, madder, or safflower layer. Leftover Brassicas
+# are camelina and carinata (oilseeds), not dye plants.
+eu5_good: dyes
+category: crops
+output_dir: data/output_data/trade_goods/crops/dyes
+
+gaez_crops:
+  []

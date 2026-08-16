@@ -1,0 +1,8 @@
+﻿# pepper: GAEZ has no Piper / ginger / cardamom layer. Leftover sesame is an
+# oilseed, not a pungent spice.
+eu5_good: pepper
+category: crops
+output_dir: data/output_data/trade_goods/crops/pepper
+
+gaez_crops:
+  []

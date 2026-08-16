@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import argparse
 from pathlib import Path
@@ -114,8 +114,8 @@ def main_pfy(argv: list[str] | None = None) -> None:
     crops_path = args.crops
     if crops_path is not None and not crops_path.is_absolute():
         crops_path = root / crops_path
-    config = PfyConfig.load(config_path, root, crops_path=crops_path)
-    run(config, dry_run=args.dry_run)
+    for config in PfyConfig.load(config_path, root, crops_path=crops_path):
+        run(config, dry_run=args.dry_run)
 
 
 if __name__ == "__main__":

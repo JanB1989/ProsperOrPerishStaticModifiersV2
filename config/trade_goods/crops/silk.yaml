@@ -1,0 +1,7 @@
+﻿# silk: GAEZ has no mulberry / sericulture layer.
+eu5_good: silk
+category: crops
+output_dir: data/output_data/trade_goods/crops/silk
+
+gaez_crops:
+  []

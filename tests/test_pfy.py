@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import numpy as np
 from rasterio.transform import Affine
@@ -20,6 +20,7 @@ from popsm.pfy import (
     run_output_dir,
     stretch_limits,
     viridis_items,
+    water_management_list,
     write_crop_qml,
     write_viridis_qml,
 )
@@ -135,6 +136,41 @@ def test_plan_layers_uses_lrlm_and_reports_missing(tmp_path) -> None:
     assert plan.used[0].water_management == "LRLM"
     assert [crop.code for crop in plan.missing] == ["MZE"]
     assert plan.skipped == ["BAN"]
+
+
+def test_water_management_list_accepts_string_or_list() -> None:
+    assert water_management_list("lrlm") == ["LRLM"]
+    assert water_management_list(["LRLM", "HRLM", "lrlm", "LILM"]) == [
+        "LRLM",
+        "HRLM",
+        "LILM",
+    ]
+    assert water_management_list(None) == ["LRLM"]
+
+
+def test_pfy_config_load_expands_water_list(tmp_path) -> None:
+    crops = tmp_path / "crops.yaml"
+    crops.write_text("crops:\n  - {code: WHE, name: Wheat, kcal_per_100g: 377}\n")
+    config_path = tmp_path / "pfy.yaml"
+    config_path.write_text(
+        "\n".join(
+            [
+                f"gaez_root: {tmp_path.as_posix()}",
+                f"output_dir: {(tmp_path / 'out').as_posix()}",
+                f"crops: {crops.as_posix()}",
+                "time_period: HP0120",
+                "climate_model: AGERA5",
+                "scenario: HIST",
+                "water_management: [LRLM, HILM]",
+                "cropland_raster: lc02.tif",
+            ]
+        )
+        + "\n"
+    )
+    configs = PfyConfig.load(config_path, tmp_path)
+    assert [config.water_management for config in configs] == ["LRLM", "HILM"]
+    assert configs[0].output_dir.name == "LRLM"
+    assert configs[1].output_dir.name == "HILM"
 
 
 def test_run_output_dir_nests_period_model_scenario_water(tmp_path) -> None:

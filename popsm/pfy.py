@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import json
 import math
@@ -96,47 +96,53 @@ class PfyConfig:
         root: Path,
         *,
         crops_path: Path | None = None,
-    ) -> PfyConfig:
+    ) -> list[PfyConfig]:
         raw = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
         crops_file = crops_path or resolve_path(root, raw.get("crops", "config/crops.yaml"))
         time_period = str(raw.get("time_period", "HP0120"))
         climate_model = str(raw.get("climate_model", "AGERA5"))
         scenario = str(raw.get("scenario", "HIST"))
-        water_management = str(raw.get("water_management", "LRLM")).upper()
-        return cls(
-            gaez_root=resolve_path(root, raw.get("gaez_root", "data/input_data/gaez")),
-            output_dir=run_output_dir(
-                resolve_path(
-                    root,
-                    raw.get(
-                        "output_dir",
-                        "data/output_data/people_fed_yearly/attainable/calorie_optimal",
-                    ),
+        waters = water_management_list(raw.get("water_management", "LRLM"))
+        gaez_root = resolve_path(root, raw.get("gaez_root", "data/input_data/gaez"))
+        output_base = resolve_path(
+            root,
+            raw.get(
+                "output_dir",
+                "data/output_data/people_fed_yearly/attainable/calorie_optimal",
+            ),
+        )
+        fallback = _optional_upper(raw.get("fallback_water_management"))
+        cropland = resolve_path(
+            gaez_root,
+            raw.get(
+                "cropland_raster",
+                "DATA/GAEZ-V5/MAPSET/LR-LCC/GAEZ-V5.LR-LCC.LC02.tif",
+            ),
+        )
+        crops = load_crops(crops_file)
+        return [
+            cls(
+                gaez_root=gaez_root,
+                output_dir=run_output_dir(
+                    output_base,
+                    time_period=time_period,
+                    climate_model=climate_model,
+                    scenario=scenario,
+                    water_management=water,
                 ),
+                crops_path=crops_file,
                 time_period=time_period,
                 climate_model=climate_model,
                 scenario=scenario,
-                water_management=water_management,
-            ),
-            crops_path=crops_file,
-            time_period=time_period,
-            climate_model=climate_model,
-            scenario=scenario,
-            water_management=water_management,
-            fallback_water_management=_optional_upper(
-                raw.get("fallback_water_management")
-            ),
-            kcal_per_person_per_day=float(raw.get("kcal_per_person_per_day", 2000)),
-            min_cropland_share=float(raw.get("min_cropland_share", 0)),
-            cropland_raster=resolve_path(
-                resolve_path(root, raw.get("gaez_root", "data/input_data/gaez")),
-                raw.get(
-                    "cropland_raster",
-                    "DATA/GAEZ-V5/MAPSET/LR-LCC/GAEZ-V5.LR-LCC.LC02.tif",
-                ),
-            ),
-            crops=load_crops(crops_file),
-        )
+                water_management=water,
+                fallback_water_management=fallback,
+                kcal_per_person_per_day=float(raw.get("kcal_per_person_per_day", 2000)),
+                min_cropland_share=float(raw.get("min_cropland_share", 0)),
+                cropland_raster=cropland,
+                crops=crops,
+            )
+            for water in waters
+        ]
 
     @property
     def included_crops(self) -> list[CropSpec]:
@@ -155,6 +161,29 @@ class Plan:
     used: list[ResolvedLayer] = field(default_factory=list)
     missing: list[CropSpec] = field(default_factory=list)
     skipped: list[str] = field(default_factory=list)
+
+
+def water_management_list(value: Any, default: str = "LRLM") -> list[str]:
+    """Accept a single GAEZ water code or a YAML list of them."""
+    if value is None or value == "":
+        items = [default]
+    elif isinstance(value, str):
+        items = [value]
+    elif isinstance(value, list):
+        items = value
+    else:
+        raise SystemExit(f"water_management must be a string or list, got {type(value).__name__}")
+    waters: list[str] = []
+    seen: set[str] = set()
+    for item in items:
+        code = str(item).strip().upper()
+        if not code or code in seen:
+            continue
+        seen.add(code)
+        waters.append(code)
+    if not waters:
+        raise SystemExit("water_management must not be empty")
+    return waters
 
 
 def kcal_per_kg(kcal_per_100g: float) -> float:
