@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import argparse
 from pathlib import Path
@@ -8,6 +8,12 @@ import httpx
 from popsm.availability import build_region_raster, default_availability_dir
 from popsm.eu5_map import Eu5MapConfig, collect_pfy_rasters, default_config_path as eu5_map_config_path, run as run_eu5_map
 from popsm.gaez import GaezConfig, download_objects, repo_root, resolve_objects
+from popsm.location_stats import (
+    DEFAULT_GROUP,
+    default_location_raster,
+    format_stats_table,
+    location_stats,
+)
 from popsm.pfy import PfyConfig, default_config_path, run, water_management_list
 from popsm.trade_goods import load_climate, load_crop_config, run as run_trade_good
 
@@ -82,8 +88,8 @@ def build_pfy_parser() -> argparse.ArgumentParser:
     return argparse.ArgumentParser(
         prog="compute-pfy",
         description=(
-            "Build calorie-optimal People Fed Yearly rasters from GAEZ RES05-YCX "
-            "attainable yields (max crop per cell, not CADI's harvested-area mix)."
+            "Build People Fed Yearly rasters from GAEZ RES05-YCX attainable yields. "
+            "Default aggregation is CADI's harvested-area mix; argmax remains a setting."
         ),
     )
 
@@ -275,6 +281,95 @@ def build_availability_parser() -> argparse.ArgumentParser:
             "and write config/availability/regions.tif."
         ),
     )
+
+
+def build_pfy_stats_parser() -> argparse.ArgumentParser:
+    return argparse.ArgumentParser(
+        prog="pfy-stats",
+        description=(
+            "Print min, max, mean, median, count, and sum of a location-painted "
+            "PFY raster, grouped by a labeling-baseline column (default: macro_region)."
+        ),
+    )
+
+
+def main_pfy_stats(argv: list[str] | None = None) -> None:
+    parser = build_pfy_stats_parser()
+    parser.add_argument(
+        "raster",
+        nargs="?",
+        type=Path,
+        default=None,
+        help="Painted location GeoTIFF (default: population_capacity.tif from config/pfy.yaml)",
+    )
+    parser.add_argument(
+        "--by",
+        default=DEFAULT_GROUP,
+        metavar="COLUMN",
+        help="Parquet column to group by (default: macro_region)",
+    )
+    parser.add_argument(
+        "--locations",
+        type=Path,
+        default=None,
+        help="locations.png (default: from config/eu5_map.yaml)",
+    )
+    parser.add_argument(
+        "--baseline",
+        type=Path,
+        default=None,
+        help="Ownable-location parquet (default: labeling_baseline in config/eu5_map.yaml)",
+    )
+    parser.add_argument(
+        "--map-config",
+        type=Path,
+        default=None,
+        help="EU5 map YAML (default: config/eu5_map.yaml)",
+    )
+    args = parser.parse_args(argv)
+
+    root = repo_root()
+    raster = args.raster
+    if raster is not None and not raster.is_absolute():
+        raster = root / raster
+    if raster is None:
+        raster = default_location_raster(root)
+    if not raster.exists():
+        raise SystemExit(f"raster not found: {raster} (run compute-pfy first)")
+
+    if args.locations is not None and args.baseline is not None:
+        locations_png = args.locations if args.locations.is_absolute() else root / args.locations
+        baseline = args.baseline if args.baseline.is_absolute() else root / args.baseline
+        scale = 1.0
+    else:
+        map_path = args.map_config or eu5_map_config_path(root)
+        if not map_path.exists():
+            raise SystemExit(f"EU5 map config not found: {map_path}")
+        config = Eu5MapConfig.load(map_path, root)
+        locations_png = args.locations or config.locations_png
+        if args.locations is not None and not locations_png.is_absolute():
+            locations_png = root / args.locations
+        baseline = args.baseline or config.labeling_baseline
+        if args.baseline is not None and not baseline.is_absolute():
+            baseline = root / args.baseline
+        scale = config.scale
+
+    if not locations_png.exists():
+        raise SystemExit(f"EU5 locations.png not found: {locations_png}")
+    if not baseline.exists():
+        raise SystemExit(f"labeling baseline not found: {baseline}")
+
+    try:
+        table = location_stats(
+            raster,
+            baseline=baseline,
+            locations_png=locations_png,
+            by=args.by,
+            scale=scale,
+        )
+    except ValueError as exc:
+        raise SystemExit(str(exc)) from exc
+    print(format_stats_table(table, by=args.by), end="")
 
 
 def main_availability_regions(argv: list[str] | None = None) -> None:

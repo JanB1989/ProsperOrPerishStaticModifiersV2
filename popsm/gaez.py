@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -324,6 +324,24 @@ def parse_res05_filename(filename: str) -> Res05Name | None:
         scenario=parts[4],
         crop=parts[5].upper(),
         water_management=parts[6].upper(),
+    )
+
+
+@dataclass(frozen=True)
+class Res06Name:
+    variable: str
+    crop: str
+    water_supply: str
+
+
+def parse_res06_filename(filename: str) -> Res06Name | None:
+    parts = Path(filename).name.split(".")
+    if not _looks_like_res06(parts):
+        return None
+    return Res06Name(
+        variable=parts[1],
+        crop=parts[2].upper(),
+        water_supply=parts[3].upper(),
     )
 
 

@@ -4,11 +4,12 @@ from pathlib import Path
 
 import numpy as np
 import polars as pl
+import pytest
 import rasterio
 from rasterio.transform import Affine, from_origin
 
 from popsm.eu5_map import EU5_MAP_CRS, Eu5CylindricalTransform, Eu5MapConfig
-from popsm.gaez import parse_res05_filename, repo_root
+from popsm.gaez import parse_res05_filename, parse_res06_filename, repo_root
 from popsm.pfy import (
     DAYS_PER_YEAR,
     CropSpec,
@@ -16,8 +17,13 @@ from popsm.pfy import (
     PfyConfig,
     apply_cropland_mask,
     default_config_path,
+    har_code_for,
+    harvested_area_water,
     kcal_per_kg,
     load_crops,
+    mix_allowed_ha,
+    mix_total_kcal,
+    reassign_mix_kcal,
     normalize_cropland_share,
     pfy_from_kcal_ha,
     plan_layers,
@@ -33,6 +39,7 @@ from popsm.pfy import (
     write_viridis_qml,
     argmax_crop_shares,
     qualitative_colors,
+    _load_harvested_ha,
 )
 
 
@@ -104,6 +111,21 @@ def test_parse_res05_filename() -> None:
     assert parse_res05_filename("not-a-gaez-file.tif") is None
 
 
+def test_parse_res06_filename() -> None:
+    parsed = parse_res06_filename("GAEZ-V5.RES06-HAR.WHE.WSR.tif")
+    assert parsed is not None
+    assert parsed.crop == "WHE"
+    assert parsed.water_supply == "WSR"
+    assert parse_res06_filename("GAEZ-V5.RES05-YCX.HP0120.AGERA5.HIST.WHE.LRLM.tif") is None
+
+
+def test_harvested_area_water_maps_rain_fed_and_irrigated() -> None:
+    assert harvested_area_water("LRLM") == "WSR"
+    assert harvested_area_water("HRLM") == "WSR"
+    assert harvested_area_water("LILM") == "WSI"
+    assert harvested_area_water("HILM") == "WSI"
+
+
 def test_load_crops_assigns_ids_only_to_included_caloric_crops() -> None:
     crops = load_crops(repo_root() / "config" / "crops.yaml")
     included = [crop for crop in crops if crop.include and crop.kcal_per_100g > 0]
@@ -114,6 +136,11 @@ def test_load_crops_assigns_ids_only_to_included_caloric_crops() -> None:
     wheat = next(crop for crop in crops if crop.code == "WHE")
     assert wheat.kcal_per_100g == 377
     assert wheat.include
+    assert wheat.har_code == "WHE"
+    millet = next(crop for crop in crops if crop.code == "PML")
+    assert millet.har_code == "MLT"
+    rice_dry = next(crop for crop in crops if crop.code == "RCD")
+    assert rice_dry.har_code == "RCW"
 
 
 def test_plan_layers_uses_lrlm_and_reports_missing(tmp_path) -> None:
@@ -184,6 +211,9 @@ def test_pfy_config_load_is_flat_like_coffee(tmp_path) -> None:
     )
     config = PfyConfig.load(config_path, tmp_path)
     assert config.water_management == ("LRLM", "HILM")
+    assert config.aggregation == "mix"
+    assert config.reassign == "renormalize"
+    assert config.reassign_area == "all_but_fodder"
     assert config.output_dir == tmp_path / "out"
     assert len(config.steps) == 1
     assert config.steps[0].output == "population_capacity.tif"
@@ -198,6 +228,9 @@ def test_water_raster_path_dumps_into_one_folder(tmp_path) -> None:
 def test_repo_pfy_job_uses_lrlm_and_population_capacity() -> None:
     config = PfyConfig.load(default_config_path(), repo_root())
     assert config.water_management == ("LRLM",)
+    assert config.aggregation == "mix"
+    assert config.reassign == "renormalize"
+    assert config.reassign_area == "all_but_fodder"
     assert config.output_dir.name == "people_fed_yearly"
     assert config.availability is not None
     assert config.availability.year == 1337
@@ -416,3 +449,327 @@ def test_run_dumps_flat_rasters_and_population_capacity(tmp_path: Path) -> None:
     assert np.all(np.isfinite(data))
     assert float(np.nanmax(data)) > 0
     assert capacity.with_suffix(".qml").exists()
+
+
+def test_mix_total_kcal_sums_groups_and_skips_nan() -> None:
+    kcal = {
+        "WHE": np.array([[3.77e6, np.nan]], dtype=np.float32),
+        "MZE": np.array([[2.035e6, 1.0e6]], dtype=np.float32),
+    }
+    har = {
+        "WHE": np.array([[2.0, 9.0]], dtype=np.float64),
+        "MZE": np.array([[3.0, 4.0]], dtype=np.float64),
+    }
+    total = mix_total_kcal(kcal, har)
+    np.testing.assert_allclose(total, [[3.77e6 * 2.0 + 2.035e6 * 3.0, 1.0e6 * 4.0]])
+
+
+def test_reassign_mix_kcal_doubles_when_half_empty() -> None:
+    allowed_kcal = np.array([[10.0, 0.0]], dtype=np.float64)
+    allowed_ha = np.array([[2.0, 0.0]], dtype=np.float64)
+    total_ha = np.array([[4.0, 5.0]], dtype=np.float64)
+    argmax_kcal = np.array([[3.0, 8.0]], dtype=np.float64)
+    filled = reassign_mix_kcal(allowed_kcal, allowed_ha, total_ha, argmax_kcal)
+    np.testing.assert_allclose(filled, [[20.0, 40.0]])
+
+
+def test_mix_allowed_ha_skips_masked_groups() -> None:
+    kcal = {
+        "WHE": np.array([[1.0, np.nan]], dtype=np.float32),
+        "MZE": np.array([[np.nan, 1.0]], dtype=np.float32),
+    }
+    har = {
+        "WHE": np.array([[2.0, 9.0]], dtype=np.float64),
+        "MZE": np.array([[3.0, 4.0]], dtype=np.float64),
+    }
+    np.testing.assert_allclose(mix_allowed_ha(kcal, har), [[2.0, 4.0]])
+
+
+def test_har_code_for_uses_module_vi_group() -> None:
+    assert har_code_for(CropSpec("PML", "Pearl millet", 413, True, 1)) == "MLT"
+    assert har_code_for(CropSpec("WHE", "Wheat", 377, True, 1, har_code="WHE")) == "WHE"
+
+
+def _mix_config(
+    tmp_path: Path,
+    crops: list[CropSpec],
+    *,
+    water: str = "LRLM",
+    reassign: str = "none",
+    reassign_area: str = "caloric",
+) -> PfyConfig:
+    return PfyConfig(
+        gaez_root=tmp_path,
+        output_dir=tmp_path / "out",
+        crops_path=tmp_path / "crops.yaml",
+        time_period="HP0120",
+        climate_model="AGERA5",
+        scenario="HIST",
+        water_management=(water,),
+        fallback_water_management=None,
+        kcal_per_person_per_day=2000,
+        min_cropland_share=0,
+        cropland_raster=tmp_path / "lc02.tif",
+        crops=crops,
+        aggregation="mix",
+        reassign=reassign,
+        reassign_area=reassign_area,
+    )
+
+
+def test_mix_sums_harvested_area_calories(tmp_path: Path) -> None:
+    ycx = tmp_path / "DATA" / "GAEZ-V5" / "MAPSET" / "RES05-YCX"
+    har = tmp_path / "DATA" / "GAEZ-V5" / "MAPSET" / "RES06-HAR"
+    _write_tif(
+        ycx / "GAEZ-V5.RES05-YCX.HP0120.AGERA5.HIST.WHE.LRLM.tif",
+        np.array([[1000.0]], dtype=np.float32),
+    )
+    _write_tif(
+        ycx / "GAEZ-V5.RES05-YCX.HP0120.AGERA5.HIST.MZE.LRLM.tif",
+        np.array([[500.0]], dtype=np.float32),
+    )
+    _write_tif(
+        har / "GAEZ-V5.RES06-HAR.WHE.WSR.tif",
+        np.array([[2.0]], dtype=np.float32),
+    )
+    _write_tif(
+        har / "GAEZ-V5.RES06-HAR.MZE.WSR.tif",
+        np.array([[3.0]], dtype=np.float32),
+    )
+    _write_tif(tmp_path / "lc02.tif", np.array([[1.0]], dtype=np.float32))
+    config = _mix_config(
+        tmp_path,
+        [
+            CropSpec("WHE", "Wheat", 377, True, 1),
+            CropSpec("MZE", "Maize", 407, True, 2),
+        ],
+    )
+    run(config, dry_run=False)
+    expected = (1000.0 * 3770.0 * 2.0 + 500.0 * 4070.0 * 3.0) / (2000.0 * DAYS_PER_YEAR)
+    with rasterio.open(tmp_path / "out" / "pfy_cell_LRLM.tif") as src:
+        np.testing.assert_allclose(src.read(1), [[expected]], rtol=1e-5)
+    with rasterio.open(tmp_path / "out" / "argmax_crop_LRLM.tif") as src:
+        np.testing.assert_array_equal(src.read(1), [[1]])
+    metadata = (tmp_path / "out" / "metadata_LRLM.json").read_text(encoding="utf-8")
+    assert '"aggregation": "mix"' in metadata
+
+
+def test_mix_group_uses_nanmax_yield(tmp_path: Path) -> None:
+    ycx = tmp_path / "DATA" / "GAEZ-V5" / "MAPSET" / "RES05-YCX"
+    har = tmp_path / "DATA" / "GAEZ-V5" / "MAPSET" / "RES06-HAR"
+    _write_tif(
+        ycx / "GAEZ-V5.RES05-YCX.HP0120.AGERA5.HIST.PML.LRLM.tif",
+        np.array([[2000.0, 500.0]], dtype=np.float32),
+    )
+    _write_tif(
+        ycx / "GAEZ-V5.RES05-YCX.HP0120.AGERA5.HIST.FML.LRLM.tif",
+        np.array([[1000.0, 3000.0]], dtype=np.float32),
+    )
+    _write_tif(
+        har / "GAEZ-V5.RES06-HAR.MLT.WSR.tif",
+        np.array([[4.0, 4.0]], dtype=np.float32),
+    )
+    _write_tif(tmp_path / "lc02.tif", np.array([[1.0, 1.0]], dtype=np.float32))
+    config = _mix_config(
+        tmp_path,
+        [
+            CropSpec("PML", "Pearl millet", 413, True, 1, har_code="MLT"),
+            CropSpec("FML", "Foxtail millet", 413, True, 2, har_code="MLT"),
+        ],
+    )
+    run(config, dry_run=False)
+    denom = 2000.0 * DAYS_PER_YEAR
+    expected = np.array([[2000.0 * 4130.0 * 4.0, 3000.0 * 4130.0 * 4.0]]) / denom
+    with rasterio.open(tmp_path / "out" / "pfy_cell_LRLM.tif") as src:
+        np.testing.assert_allclose(src.read(1), expected, rtol=1e-5)
+
+
+def test_mix_ignores_masked_crop_harvested_area(tmp_path: Path) -> None:
+    from popsm.availability import REGION_ID_BY_KEY, load_availability
+
+    ycx = tmp_path / "DATA" / "GAEZ-V5" / "MAPSET" / "RES05-YCX"
+    har = tmp_path / "DATA" / "GAEZ-V5" / "MAPSET" / "RES06-HAR"
+    _write_tif(
+        ycx / "GAEZ-V5.RES05-YCX.HP0120.AGERA5.HIST.RCW.LRLM.tif",
+        np.array([[5000.0, 5000.0]], dtype=np.float32),
+    )
+    _write_tif(
+        ycx / "GAEZ-V5.RES05-YCX.HP0120.AGERA5.HIST.MZE.LRLM.tif",
+        np.array([[1000.0, 1000.0]], dtype=np.float32),
+    )
+    _write_tif(
+        har / "GAEZ-V5.RES06-HAR.RCW.WSR.tif",
+        np.array([[2.0, 2.0]], dtype=np.float32),
+    )
+    _write_tif(
+        har / "GAEZ-V5.RES06-HAR.MZE.WSR.tif",
+        np.array([[3.0, 3.0]], dtype=np.float32),
+    )
+    _write_tif(tmp_path / "lc02.tif", np.array([[1.0, 1.0]], dtype=np.float32))
+    regions = tmp_path / "availability" / "regions.tif"
+    regions.parent.mkdir(parents=True, exist_ok=True)
+    profile = {
+        "driver": "GTiff",
+        "width": 2,
+        "height": 1,
+        "count": 1,
+        "dtype": "uint8",
+        "crs": "EPSG:4326",
+        "transform": from_origin(100.0, 50.0, 1.0, 1.0),
+        "nodata": 0,
+        "compress": "lzw",
+    }
+    with rasterio.open(regions, "w", **profile) as dest:
+        dest.write(
+            np.array(
+                [[REGION_ID_BY_KEY["europe"], REGION_ID_BY_KEY["north_america"]]],
+                dtype=np.uint8,
+            ),
+            1,
+        )
+    (tmp_path / "availability" / "regions.yaml").write_text(
+        Path("config/availability/regions.yaml").read_text(encoding="utf-8"),
+        encoding="utf-8",
+    )
+    (tmp_path / "availability" / "crops.yaml").write_text(
+        "\n".join(
+            [
+                "year: 1337",
+                "crops:",
+                "  RCW:",
+                "    name: Wetland rice",
+                "    existed_in_1337: true",
+                "    allowed_regions: [europe]",
+                "    notes: test",
+                "    sources: ['test']",
+                "  MZE:",
+                "    name: Maize",
+                "    existed_in_1337: true",
+                "    allowed_regions: [north_america]",
+                "    notes: test",
+                "    sources: ['test']",
+            ]
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    availability = load_availability(
+        tmp_path / "availability", required_codes=["RCW", "MZE"]
+    )
+    config = _mix_config(
+        tmp_path,
+        [
+            CropSpec("RCW", "Wetland rice", 413, True, 1),
+            CropSpec("MZE", "Maize", 407, True, 2),
+        ],
+    )
+    config.availability = availability
+    run(config, dry_run=False)
+    denom = 2000.0 * DAYS_PER_YEAR
+    expected = np.array(
+        [[5000.0 * 4130.0 * 2.0, 1000.0 * 4070.0 * 3.0]]
+    ) / denom
+    with rasterio.open(tmp_path / "out" / "pfy_cell_LRLM.tif") as src:
+        np.testing.assert_allclose(src.read(1), expected, rtol=1e-5)
+    with rasterio.open(tmp_path / "out" / "argmax_crop_LRLM.tif") as src:
+        np.testing.assert_array_equal(src.read(1), [[1, 2]])
+
+
+def test_mix_missing_harvested_area_fails(tmp_path: Path) -> None:
+    ycx = tmp_path / "DATA" / "GAEZ-V5" / "MAPSET" / "RES05-YCX"
+    _write_tif(
+        ycx / "GAEZ-V5.RES05-YCX.HP0120.AGERA5.HIST.WHE.LRLM.tif",
+        np.array([[1000.0]], dtype=np.float32),
+    )
+    _write_tif(tmp_path / "lc02.tif", np.array([[1.0]], dtype=np.float32))
+    config = _mix_config(tmp_path, [CropSpec("WHE", "Wheat", 377, True, 1)])
+    with pytest.raises(SystemExit, match="harvested-area"):
+        run(config, dry_run=False)
+
+
+def test_mix_renormalize_scales_empty_caloric_area(tmp_path: Path) -> None:
+    ycx = tmp_path / "DATA" / "GAEZ-V5" / "MAPSET" / "RES05-YCX"
+    har = tmp_path / "DATA" / "GAEZ-V5" / "MAPSET" / "RES06-HAR"
+    _write_tif(
+        ycx / "GAEZ-V5.RES05-YCX.HP0120.AGERA5.HIST.WHE.LRLM.tif",
+        np.array([[1000.0]], dtype=np.float32),
+    )
+    _write_tif(
+        ycx / "GAEZ-V5.RES05-YCX.HP0120.AGERA5.HIST.MZE.LRLM.tif",
+        np.array([[0.0]], dtype=np.float32),
+    )
+    _write_tif(
+        har / "GAEZ-V5.RES06-HAR.WHE.WSR.tif",
+        np.array([[2.0]], dtype=np.float32),
+    )
+    _write_tif(
+        har / "GAEZ-V5.RES06-HAR.MZE.WSR.tif",
+        np.array([[2.0]], dtype=np.float32),
+    )
+    _write_tif(tmp_path / "lc02.tif", np.array([[1.0]], dtype=np.float32))
+    config = _mix_config(
+        tmp_path,
+        [
+            CropSpec("WHE", "Wheat", 377, True, 1),
+            CropSpec("MZE", "Maize", 407, True, 2),
+        ],
+        reassign="renormalize",
+        reassign_area="caloric",
+    )
+    run(config, dry_run=False)
+    expected = (1000.0 * 3770.0 * 2.0 * 2.0) / (2000.0 * DAYS_PER_YEAR)
+    with rasterio.open(tmp_path / "out" / "pfy_cell_LRLM.tif") as src:
+        np.testing.assert_allclose(src.read(1), [[expected]], rtol=1e-5)
+
+
+def test_mix_renormalize_argmax_fills_coffee_only_cell(tmp_path: Path) -> None:
+    ycx = tmp_path / "DATA" / "GAEZ-V5" / "MAPSET" / "RES05-YCX"
+    har = tmp_path / "DATA" / "GAEZ-V5" / "MAPSET" / "RES06-HAR"
+    _write_tif(
+        ycx / "GAEZ-V5.RES05-YCX.HP0120.AGERA5.HIST.WHE.LRLM.tif",
+        np.array([[1000.0]], dtype=np.float32),
+    )
+    _write_tif(
+        har / "GAEZ-V5.RES06-HAR.WHE.WSR.tif",
+        np.array([[0.0]], dtype=np.float32),
+    )
+    _write_tif(
+        har / "GAEZ-V5.RES06-HAR.ALL.WSR.tif",
+        np.array([[5.0]], dtype=np.float32),
+    )
+    _write_tif(
+        har / "GAEZ-V5.RES06-HAR.FDD.WSR.tif",
+        np.array([[1.0]], dtype=np.float32),
+    )
+    _write_tif(tmp_path / "lc02.tif", np.array([[1.0]], dtype=np.float32))
+    config = _mix_config(
+        tmp_path,
+        [CropSpec("WHE", "Wheat", 377, True, 1)],
+        reassign="renormalize",
+        reassign_area="all_but_fodder",
+    )
+    run(config, dry_run=False)
+    expected = (1000.0 * 3770.0 * 4.0) / (2000.0 * DAYS_PER_YEAR)
+    with rasterio.open(tmp_path / "out" / "pfy_cell_LRLM.tif") as src:
+        np.testing.assert_allclose(src.read(1), [[expected]], rtol=1e-5)
+
+
+def test_harvested_area_applies_geotiff_scale(tmp_path: Path) -> None:
+    path = tmp_path / "GAEZ-V5.RES06-HAR.WHE.WSR.tif"
+    values = np.array([[2.0, 0.0]], dtype=np.float32)
+    transform = from_origin(100.0, 50.0, 1.0, 1.0)
+    profile = {
+        "driver": "GTiff",
+        "width": 2,
+        "height": 1,
+        "count": 1,
+        "dtype": "float32",
+        "crs": "EPSG:4326",
+        "transform": transform,
+        "nodata": 0.0,
+    }
+    with rasterio.open(path, "w", **profile) as dest:
+        dest.write(values, 1)
+        dest.scales = (1000.0,)
+    hectares = _load_harvested_ha(path, (1, 2), transform, "EPSG:4326")
+    np.testing.assert_allclose(hectares, [[2000.0, 0.0]])

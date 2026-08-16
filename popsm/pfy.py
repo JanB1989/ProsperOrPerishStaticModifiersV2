@@ -17,10 +17,15 @@ from rasterio.warp import reproject
 from tqdm import tqdm
 
 from popsm.availability import Availability, load_availability, resolve_availability_dir
-from popsm.gaez import parse_res05_filename, repo_root, resolve_path
+from popsm.gaez import parse_res05_filename, parse_res06_filename, repo_root, resolve_path
 
-STEP_KINDS = frozenset({"location_mean"})
+STEP_KINDS = frozenset({"location_mean", "location_sum"})
 STATISTICS = frozenset({"mean", "sum"})
+AGGREGATIONS = frozenset({"mix", "argmax"})
+REASSIGNS = frozenset({"none", "renormalize"})
+REASSIGN_AREAS = frozenset({"caloric", "all_but_fodder", "all"})
+FODDER_HAR_CODE = "FDD"
+ALL_HAR_CODE = "ALL"
 PFY_POPULATION_STEM = "pfy_cell"
 PFY_RASTER_STEMS = (
     "max_kcal_ha",
@@ -33,7 +38,60 @@ EARTH_RADIUS_M = 6_371_008.8
 KCAL_PER_KG_FROM_100G = 10.0
 DAYS_PER_YEAR = 365
 YCX_RELATIVE = Path("DATA/GAEZ-V5/MAPSET/RES05-YCX")
+HAR_RELATIVE = Path("DATA/GAEZ-V5/MAPSET/RES06-HAR")
 NODATA_CROP_ID = 0
+RAIN_FED_WATERS = frozenset({"LRLM", "HRLM"})
+IRRIGATED_WATERS = frozenset({"LILM", "HILM"})
+
+# Module V crop → CADI Module VI harvested-area group (technical report Table 1).
+DEFAULT_HAR_CODE: dict[str, str] = {
+    "WHE": "WHE",
+    "RCW": "RCW",
+    "RCD": "RCW",
+    "MZE": "MZE",
+    "MZS": "MZE",
+    "SRG": "SRG",
+    "PML": "MLT",
+    "FML": "MLT",
+    "FIML": "MLT",
+    "FONIO": "MLT",
+    "TEF": "MLT",
+    "BRL": "BRL",
+    "OAT": "OCE",
+    "RYE": "OCE",
+    "BCK": "OCE",
+    "TRI": "OCE",
+    "WPO": "POT",
+    "SPO": "POT",
+    "CSV": "CSV",
+    "YAM": "ORT",
+    "TANN": "ORT",
+    "TAROD": "ORT",
+    "TAROW": "ORT",
+    "SUB": "SUB",
+    "SUC": "SUC",
+    "PHB": "PLS",
+    "CHK": "PLS",
+    "COW": "PLS",
+    "PEA": "PLS",
+    "GRM": "PLS",
+    "PIG": "PLS",
+    "SOY": "SOY",
+    "RSD": "RSD",
+    "SFL": "SFL",
+    "GRD": "GRD",
+    "SES": "SES",
+    "OLP": "OLP",
+    "OLV": "OOC",
+    "FLX": "OOC",
+    "CON": "CON",
+    "BAN": "BAN",
+    "CAB": "OVG",
+    "CAR": "OVG",
+    "ONI": "OVG",
+    "OKRA": "OVG",
+    "TOM": "TOM",
+}
 
 # matplotlib viridis, 9 stops. Perceptually uniform and colorblind-safer than rainbow.
 VIRIDIS_STOPS: tuple[tuple[float, str], ...] = (
@@ -90,6 +148,7 @@ class CropSpec:
     kcal_per_100g: float
     include: bool
     crop_id: int = 0
+    har_code: str = ""
 
     @property
     def kcal_per_kg(self) -> float:
@@ -112,6 +171,9 @@ class PfyConfig:
     crops: list[CropSpec]
     steps: tuple[PipelineStep, ...] = ()
     availability: Availability | None = None
+    aggregation: str = "argmax"
+    reassign: str = "none"
+    reassign_area: str = "caloric"
 
     @classmethod
     def load(
@@ -132,6 +194,21 @@ class PfyConfig:
                 crop.code for crop in crops if crop.include and crop.kcal_per_100g > 0
             ]
             availability = load_availability(availability_dir, required_codes=required)
+        aggregation = str(raw.get("aggregation", "mix")).strip().lower()
+        if aggregation not in AGGREGATIONS:
+            options = ", ".join(sorted(AGGREGATIONS))
+            raise SystemExit(f"{path}: aggregation must be one of {options}, got {aggregation!r}")
+        reassign_default = "renormalize" if aggregation == "mix" else "none"
+        reassign = str(raw.get("reassign", reassign_default)).strip().lower()
+        if reassign not in REASSIGNS:
+            options = ", ".join(sorted(REASSIGNS))
+            raise SystemExit(f"{path}: reassign must be one of {options}, got {reassign!r}")
+        reassign_area = str(raw.get("reassign_area", "all_but_fodder")).strip().lower()
+        if reassign_area not in REASSIGN_AREAS:
+            options = ", ".join(sorted(REASSIGN_AREAS))
+            raise SystemExit(
+                f"{path}: reassign_area must be one of {options}, got {reassign_area!r}"
+            )
         return cls(
             gaez_root=gaez_root,
             output_dir=resolve_path(
@@ -158,6 +235,9 @@ class PfyConfig:
             crops=crops,
             steps=load_pipeline_steps(path, raw.get("steps") or []),
             availability=availability,
+            aggregation=aggregation,
+            reassign=reassign,
+            reassign_area=reassign_area,
         )
 
     @property
@@ -177,6 +257,8 @@ class Plan:
     used: list[ResolvedLayer] = field(default_factory=list)
     missing: list[CropSpec] = field(default_factory=list)
     skipped: list[str] = field(default_factory=list)
+    har_used: list[tuple[str, Path]] = field(default_factory=list)
+    har_missing: list[str] = field(default_factory=list)
 
 
 def water_management_list(value: Any, default: str = "LRLM") -> list[str]:
@@ -212,10 +294,11 @@ def load_pipeline_steps(path: Path, raw: Any) -> tuple[PipelineStep, ...]:
         if not isinstance(item, dict):
             raise ValueError(f"{path}: steps[{index}] must be a mapping")
         kind = _pipeline_choice(path, f"steps[{index}].kind", item.get("kind"), STEP_KINDS)
+        default_statistic = "sum" if kind == "location_sum" else "mean"
         statistic = _pipeline_choice(
             path,
             f"steps[{index}].statistic",
-            item.get("statistic", "mean"),
+            item.get("statistic", default_statistic),
             STATISTICS,
         )
         output = str(item.get("output") or "output_modifier.tif").strip()
@@ -297,6 +380,101 @@ def pfy_from_kcal_ha(
     return np.asarray(max_kcal_ha, dtype=np.float32) / np.float32(denom)
 
 
+def har_code_for(crop: CropSpec) -> str:
+    return (crop.har_code or DEFAULT_HAR_CODE.get(crop.code, crop.code)).upper()
+
+
+def harvested_area_water(water_management: str) -> str:
+    code = water_management.upper()
+    if code in RAIN_FED_WATERS:
+        return "WSR"
+    if code in IRRIGATED_WATERS:
+        return "WSI"
+    raise SystemExit(f"No harvested-area water supply (WSR/WSI) for {water_management}")
+
+
+def mix_total_kcal(
+    group_kcal_ha: Mapping[str, np.ndarray],
+    group_har_ha: Mapping[str, np.ndarray],
+) -> np.ndarray:
+    """CADI cell calories: sum_g(kcal/ha_g × harvested_ha_g). Masked kcal does not contribute."""
+    total: np.ndarray | None = None
+    for code, kcal in group_kcal_ha.items():
+        if code not in group_har_ha:
+            raise KeyError(f"missing harvested area for mix group {code}")
+        kcal_arr = np.asarray(kcal, dtype=np.float64)
+        har = np.asarray(group_har_ha[code], dtype=np.float64)
+        contrib = np.where(np.isfinite(kcal_arr), kcal_arr * har, 0.0)
+        total = contrib if total is None else total + contrib
+    if total is None:
+        raise ValueError("mix_total_kcal needs at least one crop group")
+    return total.astype(np.float32, copy=False)
+
+
+def mix_allowed_ha(
+    group_kcal_ha: Mapping[str, np.ndarray],
+    group_har_ha: Mapping[str, np.ndarray],
+) -> np.ndarray:
+    """Harvested hectares whose crop group still has a legal caloric yield."""
+    total: np.ndarray | None = None
+    for code, kcal in group_kcal_ha.items():
+        if code not in group_har_ha:
+            raise KeyError(f"missing harvested area for mix group {code}")
+        kcal_arr = np.asarray(kcal, dtype=np.float64)
+        har = np.asarray(group_har_ha[code], dtype=np.float64)
+        contrib = np.where(np.isfinite(kcal_arr), har, 0.0)
+        total = contrib if total is None else total + contrib
+    if total is None:
+        raise ValueError("mix_allowed_ha needs at least one crop group")
+    return total
+
+
+def mix_caloric_ha(group_har_ha: Mapping[str, np.ndarray]) -> np.ndarray:
+    """Sum of caloric harvested hectares, including masked groups."""
+    total: np.ndarray | None = None
+    for har in group_har_ha.values():
+        values = np.asarray(har, dtype=np.float64)
+        total = values if total is None else total + values
+    if total is None:
+        raise ValueError("mix_caloric_ha needs at least one crop group")
+    return total
+
+
+def reassign_mix_kcal(
+    allowed_kcal: np.ndarray,
+    allowed_ha: np.ndarray,
+    total_ha: np.ndarray,
+    argmax_kcal_ha: np.ndarray,
+) -> np.ndarray:
+    """Fill empty harvested area with the remaining mix, or argmax if the mix is gone.
+
+    Scale remaining calories by max(total_ha, allowed_ha) / allowed_ha so 50% empty
+    doubles output. Cells with no legal mix but leftover area use argmax kcal/ha.
+    """
+    allowed_kcal = np.asarray(allowed_kcal, dtype=np.float64)
+    allowed_ha = np.asarray(allowed_ha, dtype=np.float64)
+    total_ha = np.asarray(total_ha, dtype=np.float64)
+    argmax_kcal_ha = np.asarray(argmax_kcal_ha, dtype=np.float64)
+    fill_ha = np.maximum(total_ha, allowed_ha)
+    out = np.zeros(allowed_kcal.shape, dtype=np.float64)
+    has_mix = allowed_ha > 0
+    np.divide(fill_ha, allowed_ha, out=out, where=has_mix)
+    out[has_mix] *= allowed_kcal[has_mix]
+    empty = (~has_mix) & (fill_ha > 0) & np.isfinite(argmax_kcal_ha) & (argmax_kcal_ha > 0)
+    out[empty] = argmax_kcal_ha[empty] * fill_ha[empty]
+    return out.astype(np.float32, copy=False)
+
+
+def reassign_area_codes(reassign: str, reassign_area: str) -> tuple[str, ...]:
+    if reassign == "none":
+        return ()
+    if reassign_area == "all":
+        return (ALL_HAR_CODE,)
+    if reassign_area == "all_but_fodder":
+        return (ALL_HAR_CODE, FODDER_HAR_CODE)
+    return ()
+
+
 def row_cell_area_ha(transform: Affine, height: int) -> np.ndarray:
     """Hectares per grid cell for each raster row (latitude-correct)."""
     rows = np.arange(height, dtype=np.float64)
@@ -361,6 +539,7 @@ def load_crops(path: Path) -> list[CropSpec]:
                 kcal_per_100g=kcal,
                 include=include,
                 crop_id=crop_id,
+                har_code=str(item.get("har_code") or DEFAULT_HAR_CODE.get(code, code)).upper(),
             )
         )
     return crops
@@ -387,6 +566,20 @@ def discover_ycx_rasters(gaez_root: Path) -> dict[tuple[str, str, str, str, str]
     return index
 
 
+def discover_har_rasters(gaez_root: Path) -> dict[tuple[str, str], Path]:
+    """Index local RES06-HAR GeoTIFFs by (crop group, water supply)."""
+    folder = gaez_root / HAR_RELATIVE
+    index: dict[tuple[str, str], Path] = {}
+    if not folder.exists():
+        return index
+    for path in folder.glob("GAEZ-V5.RES06-HAR.*.tif"):
+        parsed = parse_res06_filename(path.name)
+        if parsed is None or parsed.variable != "RES06-HAR":
+            continue
+        index[(parsed.crop, parsed.water_supply)] = path
+    return index
+
+
 def plan_layers(config: PfyConfig, water: str | None = None) -> Plan:
     current = _current_water(config, water)
     index = discover_ycx_rasters(config.gaez_root)
@@ -407,6 +600,28 @@ def plan_layers(config: PfyConfig, water: str | None = None) -> Plan:
             plan.missing.append(crop)
             continue
         plan.used.append(ResolvedLayer(crop=crop, path=path, water_management=actual))
+    if config.aggregation == "mix":
+        har_index = discover_har_rasters(config.gaez_root)
+        supply = harvested_area_water(current)
+        groups = sorted({har_code_for(layer.crop) for layer in plan.used})
+        for group in groups:
+            path = har_index.get((group, supply))
+            if path is None:
+                plan.har_missing.append(f"{group}.{supply}")
+            else:
+                plan.har_used.append((group, path))
+        if config.reassign != "none":
+            extra = reassign_area_codes(config.reassign, config.reassign_area)
+            used = {group for group, _path in plan.har_used}
+            missing = set(plan.har_missing)
+            for group in extra:
+                if group in used or f"{group}.{supply}" in missing:
+                    continue
+                path = har_index.get((group, supply))
+                if path is None:
+                    plan.har_missing.append(f"{group}.{supply}")
+                else:
+                    plan.har_used.append((group, path))
     return plan
 
 
@@ -428,6 +643,7 @@ def compute_pfy(config: PfyConfig, plan: Plan, water: str | None = None) -> dict
 
     max_kcal = np.full((height, width), np.nan, dtype=np.float32)
     argmax = np.zeros((height, width), dtype=np.uint16)
+    group_kcal: dict[str, np.ndarray] = {}
     region_ids = None
     if config.availability is not None:
         region_ids = config.availability.region_ids_for(
@@ -448,19 +664,87 @@ def compute_pfy(config: PfyConfig, plan: Plan, water: str | None = None) -> dict
                 data, layer.crop.kcal_per_100g, nodata=src.nodata
             )
         update_running_max(max_kcal, argmax, kcal, layer.crop.crop_id)
+        if config.aggregation == "mix":
+            group = har_code_for(layer.crop)
+            if group not in group_kcal:
+                group_kcal[group] = np.full((height, width), np.nan, dtype=np.float32)
+            current_group = group_kcal[group]
+            better = np.isfinite(kcal) & (
+                np.isnan(current_group) | (kcal > current_group)
+            )
+            current_group[better] = kcal[better]
 
     share = _load_cropland_share(
         config.cropland_raster, (height, width), transform, crs
     )
-    keep = apply_cropland_mask(
-        (max_kcal, argmax),
+    keep = np.isfinite(share) & (share > config.min_cropland_share)
+    area_ha = row_cell_area_ha(transform, height).astype(np.float32)[:, None]
+    cropland_ha = np.where(keep, share * area_ha, np.nan).astype(np.float32)
+
+    if config.aggregation == "mix":
+        if plan.har_missing:
+            missing = ", ".join(plan.har_missing)
+            raise SystemExit(
+                f"Missing harvested-area rasters for mix aggregation: {missing}. "
+                "Run setup-gaez --only harvested-area-water."
+            )
+        group_har = {
+            group: _load_harvested_ha(path, (height, width), transform, crs)
+            for group, path in plan.har_used
+        }
+        caloric_har = {
+            group: har
+            for group, har in group_har.items()
+            if group not in {ALL_HAR_CODE, FODDER_HAR_CODE}
+        }
+        total_kcal = mix_total_kcal(group_kcal, caloric_har).astype(np.float64)
+        if config.reassign == "renormalize":
+            allowed_ha = mix_allowed_ha(group_kcal, caloric_har)
+            if config.reassign_area == "caloric":
+                total_ha = mix_caloric_ha(caloric_har)
+            elif config.reassign_area == "all":
+                total_ha = group_har[ALL_HAR_CODE]
+            else:
+                total_ha = np.clip(
+                    group_har[ALL_HAR_CODE] - group_har[FODDER_HAR_CODE],
+                    0.0,
+                    None,
+                )
+            total_kcal = reassign_mix_kcal(
+                total_kcal, allowed_ha, total_ha, max_kcal
+            ).astype(np.float64)
+            formula = (
+                "reassign remaining mix (or argmax if empty) over "
+                f"{config.reassign_area} harvested area / "
+                "(kcal_per_person_per_day * 365)"
+            )
+        else:
+            formula = (
+                "sum_g(max_{c in g}(yield_kg_ha_c * kcal_per_100g_c * 10) "
+                "* harvested_ha_g) / (kcal_per_person_per_day * 365)"
+            )
+        with np.errstate(invalid="ignore", divide="ignore"):
+            kcal_ha = np.where(
+                cropland_ha > 0, total_kcal / cropland_ha, np.nan
+            ).astype(np.float32)
+        denom = float(config.kcal_per_person_per_day) * DAYS_PER_YEAR
+        pfy_cell = (total_kcal / denom).astype(np.float32)
+        pfy_ha = pfy_from_kcal_ha(kcal_ha, config.kcal_per_person_per_day)
+        kcal_title = "Caloric yield"
+        kcal_description = "Mix caloric yield (kcal/ha cropland/year)"
+    else:
+        kcal_ha = max_kcal
+        pfy_ha = pfy_from_kcal_ha(kcal_ha, config.kcal_per_person_per_day)
+        pfy_cell = (pfy_ha * cropland_ha).astype(np.float32)
+        formula = "max_c(yield_kg_ha_c * kcal_per_100g_c * 10)"
+        kcal_title = "Maximum caloric yield"
+        kcal_description = "Maximum caloric yield (kcal/ha/year)"
+
+    apply_cropland_mask(
+        (kcal_ha, pfy_ha, pfy_cell, argmax),
         share,
         config.min_cropland_share,
     )
-    pfy_ha = pfy_from_kcal_ha(max_kcal, config.kcal_per_person_per_day)
-    area_ha = row_cell_area_ha(transform, height).astype(np.float32)[:, None]
-    cropland_ha = np.where(keep, share * area_ha, np.nan).astype(np.float32)
-    pfy_cell = (pfy_ha * cropland_ha).astype(np.float32)
 
     config.output_dir.mkdir(parents=True, exist_ok=True)
     float_profile = _output_profile(profile, "float32", np.nan)
@@ -471,9 +755,9 @@ def compute_pfy(config: PfyConfig, plan: Plan, water: str | None = None) -> dict
     }
     _write_raster(
         paths["max_kcal_ha"],
-        max_kcal,
+        kcal_ha,
         float_profile,
-        description="Maximum caloric yield (kcal/ha/year)",
+        description=kcal_description,
     )
     _write_raster(
         paths["pfy_per_ha"],
@@ -495,9 +779,9 @@ def compute_pfy(config: PfyConfig, plan: Plan, water: str | None = None) -> dict
     )
     write_viridis_qml(
         paths["max_kcal_ha"],
-        max_kcal,
+        kcal_ha,
         unit="kcal/ha/year",
-        title="Maximum caloric yield",
+        title=kcal_title,
     )
     write_viridis_qml(
         paths["pfy_per_ha"],
@@ -536,7 +820,13 @@ def compute_pfy(config: PfyConfig, plan: Plan, water: str | None = None) -> dict
         "kcal_per_person_per_day": config.kcal_per_person_per_day,
         "days_per_year": DAYS_PER_YEAR,
         "min_cropland_share": config.min_cropland_share,
-        "formula": "max_c(yield_kg_ha_c * kcal_per_100g_c * 10)",
+        "aggregation": config.aggregation,
+        "reassign": config.reassign,
+        "reassign_area": config.reassign_area,
+        "formula": formula,
+        "harvested_area_water": (
+            harvested_area_water(current) if config.aggregation == "mix" else None
+        ),
         "crops_used": [
             {
                 "id": layer.crop.crop_id,
@@ -548,6 +838,10 @@ def compute_pfy(config: PfyConfig, plan: Plan, water: str | None = None) -> dict
         ],
         "crops_missing": [crop.code for crop in plan.missing],
         "unknown_on_disk": plan.skipped,
+        "harvested_area_used": [
+            {"code": group, "path": str(path)} for group, path in plan.har_used
+        ],
+        "harvested_area_missing": plan.har_missing,
         "availability": (
             config.availability.metadata() if config.availability is not None else None
         ),
@@ -563,10 +857,20 @@ def print_plan(config: PfyConfig, plan: Plan, water: str | None = None) -> None:
     print(
         f"{len(plan.used)} crop raster(s)  "
         f"{config.time_period}/{config.climate_model}/{config.scenario}  "
-        f"water={current}"
+        f"water={current}  aggregation={config.aggregation}"
         + (
             f" fallback={config.fallback_water_management}"
             if config.fallback_water_management
+            else ""
+        )
+        + (
+            f" har={harvested_area_water(current)}"
+            if config.aggregation == "mix"
+            else ""
+        )
+        + (
+            f" reassign={config.reassign}/{config.reassign_area}"
+            if config.aggregation == "mix"
             else ""
         )
     )
@@ -583,6 +887,12 @@ def print_plan(config: PfyConfig, plan: Plan, water: str | None = None) -> None:
     if plan.missing:
         missing = ", ".join(crop.code for crop in plan.missing)
         print(f"missing {current} rasters: {missing}")
+    if plan.har_used:
+        print("harvested area:")
+        for group, path in plan.har_used:
+            print(f"  {group:<8}  {path.name}")
+    if plan.har_missing:
+        print(f"missing harvested-area rasters: {', '.join(plan.har_missing)}")
     if plan.skipped:
         print(f"on disk but not in crops.yaml: {', '.join(plan.skipped)}")
     print(f"cropland: {config.cropland_raster}")
@@ -614,6 +924,12 @@ def run(
             continue
         if not config.cropland_raster.exists():
             raise SystemExit(f"Cropland raster not found: {config.cropland_raster}")
+        if config.aggregation == "mix" and plan.har_missing:
+            missing = ", ".join(plan.har_missing)
+            raise SystemExit(
+                f"Missing harvested-area rasters for mix aggregation: {missing}. "
+                "Run setup-gaez --only harvested-area-water."
+            )
         if not plan.used:
             continue
         compute_pfy(config, plan, water)
@@ -694,7 +1010,7 @@ def _run_steps(
             continue
         if not source.exists():
             raise SystemExit(f"step {step.kind} missing input {source}")
-        if step.kind != "location_mean":
+        if step.kind not in {"location_mean", "location_sum"}:
             raise SystemExit(f"unknown step {step.kind}")
         if loaded_map is None:
             root = repo_root()
@@ -767,6 +1083,60 @@ def _load_cropland_share(
             dst_nodata=np.nan,
         )
     return normalize_cropland_share(dest)
+
+
+def _load_harvested_ha(
+    path: Path,
+    shape: tuple[int, int],
+    transform: Affine,
+    crs: Any,
+) -> np.ndarray:
+    """Harvested area in hectares, aligned to the yield grid. Invalid cells are 0.
+
+    GAEZ RES06-HAR stores 1000 ha in the GeoTIFF scale tag; rasterio.read does
+    not apply it, so this multiplies it in.
+    """
+    dest = np.full(shape, np.nan, dtype=np.float32)
+    with rasterio.open(path) as src:
+        nodata = src.nodata
+        scale = _harvested_area_scale(src)
+        same_grid = (
+            src.height == shape[0]
+            and src.width == shape[1]
+            and src.transform == transform
+        )
+        if same_grid:
+            data = src.read(1).astype(np.float32, copy=False)
+        else:
+            reproject(
+                source=rasterio.band(src, 1),
+                destination=dest,
+                src_transform=src.transform,
+                src_crs=src.crs,
+                dst_transform=transform,
+                dst_crs=crs,
+                resampling=Resampling.nearest,
+                src_nodata=src.nodata,
+                dst_nodata=np.nan,
+            )
+            data = dest
+            nodata = np.nan
+    out = np.asarray(data, dtype=np.float64)
+    invalid = ~np.isfinite(out) | (out < 0)
+    if nodata is not None and np.isfinite(nodata):
+        invalid |= out == nodata
+    out[invalid] = 0.0
+    return out * scale
+
+
+def _harvested_area_scale(src: Any) -> float:
+    scales = src.scales
+    if not scales:
+        return 1.0
+    scale = scales[0]
+    if scale is None or not np.isfinite(scale) or scale == 0:
+        return 1.0
+    return float(scale)
 
 
 def stretch_limits(data: np.ndarray, low: float = 2.0, high: float = 98.0) -> tuple[float, float]:

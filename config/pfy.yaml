@@ -1,6 +1,7 @@
-# People Fed Yearly Attainable (calorie-optimal crop per cell).
-# Yields come from GAEZ v5 RES05-YCX (kg/ha on current cropland).
-# This is not CADI's harvested-area mix: each cell keeps max_c(yield_c × kcal/kg_c).
+# People Fed Yearly from GAEZ v5 RES05-YCX yields (kg/ha) and RES06-HAR mix.
+# aggregation: mix = CADI harvested-area weighted sum (default);
+#              argmax = calorie-optimal crop per cell.
+# 1337 availability masks still zero disallowed crops before either path.
 #
 # Trade-good jobs inherit period / model / scenario / GAEZ root from this file.
 
@@ -21,6 +22,17 @@ fallback_water_management: null
 
 kcal_per_person_per_day: 2000
 min_cropland_share: 0
+
+# mix = CADI: PFY_cell = sum_g(kcal/ha_g × harvested_ha_g) / (2000 × 365)
+# argmax = max crop kcal/ha × cropland hectares. Argmax crop map is always written.
+aggregation: mix
+# none = leave masked / cash-crop hectares empty
+# renormalize = scale remaining mix over empty area; argmax-fill if no legal mix
+reassign: renormalize
+# caloric = CADI food groups only
+# all_but_fodder = RES06-HAR ALL minus fodder (includes coffee/cocoa/fruit)
+# all = RES06-HAR ALL (includes fodder)
+reassign_area: all_but_fodder
 
 # 30 arc-second cropland share of the grid cell; resampled onto the 5' yield grid.
 cropland_raster: DATA/GAEZ-V5/MAPSET/LR-LCC/GAEZ-V5.LR-LCC.LC02.tif

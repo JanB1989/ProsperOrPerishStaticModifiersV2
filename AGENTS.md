@@ -1,4 +1,4 @@
-# Prosper or Perish static modifiers
+﻿# Prosper or Perish static modifiers
 
 Python 3.12 project (`uv`). Package: `popsm`. Do not commit `data/` or `.venv/`.
 
@@ -31,6 +31,8 @@ uv run compute-trade-good coffee --water HRLM
 uv run map-to-eu5 --dry-run
 uv run map-to-eu5 --pfy
 uv run map-to-eu5 data/output_data/people_fed_yearly
+uv run pfy-stats
+uv run pfy-stats --by region
 uv run build-availability-regions
 uv run pytest
 ```
@@ -41,12 +43,12 @@ Add new GAEZ layers in `config/gaez.yaml`, not as one-off download scripts.
 
 - `yc` → GAEZ v5 `RES05-YCX` (attainable yield, current cropland, kg/ha)
 - Cropland shares → `LR-LCC` LC02/LC12 + `LR-IRR`
-- Module VI water split → `RES06-HAR` (`WSR` rain-fed, `WSI` irrigated, `WST` total)
-- PFY attainable is **max calorie crop per cell**, not CADI's observed harvested-area mix:
-  `kcal/ha_c = yield_kg/ha_c × kcal_per_100g_c × 10`, then `c_max = argmax_c(kcal/ha_c)`
-- Default water/input layer in `config/pfy.yaml` is `HILM` (string or list; each writes `{layer}_{water}.tif` in one folder)
-- PFY applies 1337 availability masks from `config/availability` **before** calorie argmax (disallowed GAEZ yields become NaN). `availability: null` in a job YAML disables this. Rebuild `regions.tif` with `build-availability-regions` (Natural Earth 50m countries on the 5′ grid).
-- `compute-pfy` `steps.location_mean` maps `pfy_cell` onto ownable EU5 locations (`statistic: sum` → `population_capacity.tif`)
+- Module VI harvested area → `RES06-HAR` (`WSR` rain-fed, `WSI` irrigated, `WST` total). Pixel values are **1000 ha** (GeoTIFF scale tag); PFY multiplies by that scale.
+- PFY default is CADI mix plus empty-area fill: remaining legal mix is scaled over `reassign_area` harvested hectares (`none` / `renormalize`; area `caloric` / `all_but_fodder` / `all`). Cells with no legal mix use argmax of allowed crops. Set `aggregation: argmax` for calorie-optimal crop per cell. The `argmax_crop` map is always written.
+- Default water/input layer in `config/pfy.yaml` is `LRLM` (string or list; each writes `{layer}_{water}.tif` in one folder)
+- PFY applies 1337 availability masks from `config/availability` **before** mix/argmax (disallowed GAEZ yields become NaN). With `reassign: none` that harvested area is dropped; with `renormalize` it is filled from the remaining mix. `availability: null` in a job YAML disables this. Rebuild `regions.tif` with `build-availability-regions` (Natural Earth 50m countries on the 5′ grid).
+- `compute-pfy` `steps.location_mean` maps `pfy_cell` onto ownable EU5 locations (`statistic: mean` → `population_capacity.tif`)
+- `pfy-stats` prints min/max/mean/median/count/sum of that painted raster per `macro_region` (or `--by region` / `area` / `super_region` / `province`)
 - QGIS: each GeoTIFF is written with a same-name `.qml` (Viridis for PFY, paletted crops for `argmax_crop`)
 - QGIS EU5 overlay: `map-to-eu5` warps geographic rasters onto `locations.png` using the Constructor cylindrical calibration (lon linear in x, lat cubic in y). Open `data/output_data/eu5_map/eu5_map.qgs`. All layers share a local pixel CRS so they stack on the game map. Use `--scale 0.25` for a lighter QGIS project. Point `config/eu5_map.yaml` at the EU5 install if `locations.png` is not at the default Steam path.
 - Ownable locations: `config/eu5_map.yaml` `labeling_baseline` defaults to the v1 parquet (`../ProsperOrPerishLabelingPipeline/base_data/locations_with_raw_material.parquet`). `location_mean` paints only rows with `raw_material`; other PNG colors stay nodata.

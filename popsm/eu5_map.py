@@ -180,8 +180,8 @@ def hex_to_rgb_int(value: str) -> int:
     return int(text.zfill(6), 16)
 
 
-def ownable_location_colors(baseline_path: Path) -> np.ndarray:
-    """Packed RGB ids for locations that have a raw_material in the v1 parquet."""
+def ownable_location_frame(baseline_path: Path) -> pl.DataFrame:
+    """Ownable parquet rows with a packed RGB ``color_id`` column."""
 
     if not baseline_path.exists():
         raise FileNotFoundError(f"labeling baseline not found: {baseline_path}")
@@ -194,12 +194,31 @@ def ownable_location_colors(baseline_path: Path) -> np.ndarray:
     )
     hex_col = next((name for name in LOCATION_HEX_ALIASES if name in owned.columns), None)
     if hex_col is not None:
-        values = owned.get_column(hex_col).drop_nulls().unique().to_list()
-        return np.array([hex_to_rgb_int(str(value)) for value in values], dtype=np.uint32)
-    if "map_color_int" in owned.columns:
-        return owned.get_column("map_color_int").drop_nulls().unique().to_numpy().astype(np.uint32)
-    raise ValueError(
-        f"{baseline_path}: need one of {LOCATION_HEX_ALIASES} or map_color_int"
+        color_ids: list[int | None] = []
+        for value in owned.get_column(hex_col).to_list():
+            if value is None or str(value).strip() == "":
+                color_ids.append(None)
+            else:
+                color_ids.append(hex_to_rgb_int(str(value)))
+        owned = owned.with_columns(pl.Series("color_id", color_ids, dtype=pl.UInt32))
+    elif "map_color_int" in owned.columns:
+        owned = owned.with_columns(pl.col("map_color_int").cast(pl.UInt32).alias("color_id"))
+    else:
+        raise ValueError(
+            f"{baseline_path}: need one of {LOCATION_HEX_ALIASES} or map_color_int"
+        )
+    return owned.filter(pl.col("color_id").is_not_null())
+
+
+def ownable_location_colors(baseline_path: Path) -> np.ndarray:
+    """Packed RGB ids for locations that have a raw_material in the v1 parquet."""
+
+    return (
+        ownable_location_frame(baseline_path)
+        .get_column("color_id")
+        .unique()
+        .to_numpy()
+        .astype(np.uint32)
     )
 
 

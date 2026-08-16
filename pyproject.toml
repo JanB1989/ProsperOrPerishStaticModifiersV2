@@ -18,6 +18,7 @@ setup-gaez = "popsm.cli:main"
 compute-pfy = "popsm.cli:main_pfy"
 compute-trade-good = "popsm.cli:main_trade_good"
 map-to-eu5 = "popsm.cli:main_eu5_map"
+pfy-stats = "popsm.cli:main_pfy_stats"
 build-availability-regions = "popsm.cli:main_availability_regions"
 
 [dependency-groups]

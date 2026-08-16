@@ -1,4 +1,4 @@
-# GAEZ v5 download config.
+﻿# GAEZ v5 download config.
 # Objects are stored under gaez_root using the official FAO GCS layout:
 #   DATA/GAEZ-V5/MAPSET/<VARIABLE>/...
 #   DATA/GAEZ-V5/MAP/...
@@ -45,15 +45,40 @@ datasets:
       - DATA/GAEZ-V5/MAP/GAEZ-V5.LR-IRR.tif
       - DATA/GAEZ-V5/MAP/GAEZ-V5.LR-IRR.json
 
-  # Module VI harvested area for all crops, split by water supply.
-  # WSR = rain-fed, WSI = irrigated, WST = total. Small 5 arc-min rasters.
+  # Module VI harvested area for CADI caloric crop groups, split by water supply.
+  # WSR = rain-fed, WSI = irrigated. Used to weight PFY mix.
   - id: harvested-area-water
     enabled: true
     kind: mapset
     prefix: DATA/GAEZ-V5/MAPSET/RES06-HAR/
     filters:
-      crops: [ALL]
+      crops:
+        - WHE
+        - RCW
+        - MZE
+        - SRG
+        - MLT
+        - BRL
+        - OCE
+        - POT
+        - CSV
+        - ORT
+        - SUB
+        - SUC
+        - PLS
+        - SOY
+        - RSD
+        - SFL
+        - GRD
+        - SES
+        - OLP
+        - OOC
+        - CON
+        - BAN
+        - OVG
+        - TOM
+        - ALL
+        - FDD
       water_supply:
         - WSR
         - WSI
-        - WST
