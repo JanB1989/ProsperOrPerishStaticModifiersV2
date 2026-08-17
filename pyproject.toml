@@ -16,6 +16,7 @@ dependencies = [
 [project.scripts]
 setup-gaez = "popsm.cli:main"
 setup-hyde = "popsm.cli:main_hyde"
+compute-hyde = "popsm.cli:main_hyde_maps"
 compute-pfy = "popsm.cli:main_pfy"
 compute-trade-good = "popsm.cli:main_trade_good"
 map-to-eu5 = "popsm.cli:main_eu5_map"

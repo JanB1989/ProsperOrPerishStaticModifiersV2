@@ -15,6 +15,11 @@ from popsm.hyde import (
     http_client as hyde_http_client,
     resolve_objects as resolve_hyde_objects,
 )
+from popsm.hyde_maps import (
+    HydeMapsConfig,
+    default_config_path as hyde_maps_config_path,
+    run as run_hyde_maps,
+)
 from popsm.location_stats import (
     DEFAULT_GROUP,
     default_location_raster,
@@ -163,6 +168,60 @@ def main_hyde(argv: list[str] | None = None) -> None:
             )
         except RuntimeError as exc:
             raise SystemExit(str(exc)) from exc
+
+
+def build_hyde_maps_parser() -> argparse.ArgumentParser:
+    return argparse.ArgumentParser(
+        prog="compute-hyde",
+        description=(
+            "Slice HYDE 3.5 yearly NetCDF stacks into GeoTIFFs for selected years "
+            "and maps (nearest HYDE time step, Viridis QML)."
+        ),
+    )
+
+
+def main_hyde_maps(argv: list[str] | None = None) -> None:
+    parser = build_hyde_maps_parser()
+    parser.add_argument(
+        "--config",
+        type=Path,
+        default=None,
+        help="YAML config path (default: config/hyde_maps.yaml next to pyproject.toml)",
+    )
+    parser.add_argument(
+        "--year",
+        action="append",
+        dest="years",
+        type=int,
+        metavar="YEAR",
+        help="Only these years (repeatable). Default: the years list in the config.",
+    )
+    parser.add_argument(
+        "--map",
+        action="append",
+        dest="maps",
+        metavar="LAYER",
+        help="Only these HYDE layers (repeatable), e.g. cropland or cropland.nc",
+    )
+    parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="List output GeoTIFFs without writing",
+    )
+    args = parser.parse_args(argv)
+
+    root = repo_root()
+    config_path = args.config or hyde_maps_config_path(root)
+    if not config_path.exists():
+        raise SystemExit(f"Config not found: {config_path}")
+
+    config = HydeMapsConfig.load(config_path, root)
+    run_hyde_maps(
+        config,
+        dry_run=args.dry_run,
+        years=args.years,
+        maps=args.maps,
+    )
 
 
 def build_pfy_parser() -> argparse.ArgumentParser:

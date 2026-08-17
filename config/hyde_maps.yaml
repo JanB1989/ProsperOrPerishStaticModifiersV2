@@ -1,0 +1,29 @@
+# Slice HYDE 3.5 yearly NetCDF onto GeoTIFFs (GAEZ 5′ grid, Viridis QML).
+# Each listed year snaps to the nearest HYDE time step (100 yr until 1700,
+# 10 yr until 2000, annual from 1950). 1337 → 1300 CE.
+# Empty maps = every file listed in config/hyde.yaml.
+
+hyde_root: data/input_data/hyde
+output_dir: data/output_data/hyde_3_5
+download_config: config/hyde.yaml
+
+years:
+  - 1337
+
+maps:
+  - cropland
+  - pasture
+  - rangeland
+  - grazing_land
+  - urban_area
+  - total_irrigated
+  - total_rainfed
+  - total_rice
+  - irrigated_rice
+  - rainfed_rice
+  - irrigated_not_rice
+  - rainfed_not_rice
+  - population
+  - population_density
+  - rural_population
+  - urban_population
