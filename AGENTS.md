@@ -5,7 +5,7 @@ Python 3.12 project (`uv`). Package: `popsm`. Do not commit `data/` or `.venv/`.
 ## Layout
 
 - `data/input_data/gaez/` — GAEZ rasters, **keep FAO's `DATA/GAEZ-V5/...` paths**
-- `data/output_data/people_fed_yearly/` — PFY rasters (`{layer}_{water}.tif`) plus optional `population_capacity.tif`
+- `data/output_data/people_fed_yearly/` — PFY rasters (`{layer}_{water}.tif`) plus optional `population_capacity.tif`, `source_kcal_{water}.tif`, `gaez_cell_mapping.tif`, and `unmapped_gaez_land.tif`
 - `data/output_data/trade_goods/{category}/{good}/` — per-good maps (`{good}_{water}.tif`, optional `output_modifier.tif`)
 - `data/output_data/eu5_map/` — QGIS overlay: georeferenced `locations.tif` + warped rasters in `layers/`
 - `config/gaez.yaml` — which GAEZ layers to download (empty filter lists = all)
@@ -33,6 +33,8 @@ uv run map-to-eu5 --pfy
 uv run map-to-eu5 data/output_data/people_fed_yearly
 uv run pfy-stats
 uv run pfy-stats --by region
+uv run pfy-stats --sources
+uv run pfy-stats --sources --by region
 uv run build-availability-regions
 uv run pytest
 ```
@@ -47,8 +49,8 @@ Add new GAEZ layers in `config/gaez.yaml`, not as one-off download scripts.
 - PFY default is CADI mix plus empty-area fill: remaining legal mix is scaled over `reassign_area` harvested hectares (`none` / `renormalize`; area `caloric` / `all_but_fodder` / `all`). Cells with no legal mix use argmax of allowed crops. Set `aggregation: argmax` for calorie-optimal crop per cell. The `argmax_crop` map is always written.
 - Default water/input layer in `config/pfy.yaml` is `LRLM` (string or list; each writes `{layer}_{water}.tif` in one folder)
 - PFY applies 1337 availability masks from `config/availability` **before** mix/argmax (disallowed GAEZ yields become NaN). With `reassign: none` that harvested area is dropped; with `renormalize` it is filled from the remaining mix. `availability: null` in a job YAML disables this. Rebuild `regions.tif` with `build-availability-regions` (Natural Earth 50m countries on the 5′ grid).
-- `compute-pfy` `steps.location_mean` maps `pfy_cell` onto ownable EU5 locations (`statistic: mean` → `population_capacity.tif`)
-- `pfy-stats` prints min/max/mean/median/count/sum of that painted raster per `macro_region` (or `--by region` / `area` / `super_region` / `province`)
+- `compute-pfy` `steps.location_mean` first aggregates `pfy_cell` onto ownable EU5 locations (`statistic: overlap` splits each GAEZ cell by overlapping map pixels). `per: location_size` then divides those totals by the EU5 `location_size` attribute (density); omit or `per: none` to keep people/year totals. Land GAEZ cells that hit no ownable location are written to `unmapped_gaez_land.tif` / `.json`. Also writes `gaez_cell_mapping.tif` (RGB mosaic of GAEZ cells on the game map).
+- `pfy-stats` prints min/max/mean/median/count/sum of that painted raster per `macro_region` (or `--by region` / `area` / `super_region` / `province`). `pfy-stats --sources` prints each group's share of PFY calories by crop group (CADI HAR group after 1337 availability and reassign; overlap-allocated like location totals). Needs `source_kcal_{water}.tif` from `compute-pfy`. `--min-share PCT` folds smaller global sources into `other`.
 - QGIS: each GeoTIFF is written with a same-name `.qml` (Viridis for PFY, paletted crops for `argmax_crop`)
 - QGIS EU5 overlay: `map-to-eu5` warps geographic rasters onto `locations.png` using the Constructor cylindrical calibration (lon linear in x, lat cubic in y). Open `data/output_data/eu5_map/eu5_map.qgs`. All layers share a local pixel CRS so they stack on the game map. Use `--scale 0.25` for a lighter QGIS project. Point `config/eu5_map.yaml` at the EU5 install if `locations.png` is not at the default Steam path.
 - Ownable locations: `config/eu5_map.yaml` `labeling_baseline` defaults to the v1 parquet (`../ProsperOrPerishLabelingPipeline/base_data/locations_with_raw_material.parquet`). `location_mean` paints only rows with `raw_material`; other PNG colors stay nodata.

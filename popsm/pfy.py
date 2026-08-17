@@ -2,6 +2,7 @@
 
 import json
 import math
+import shutil
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -20,13 +21,15 @@ from popsm.availability import Availability, load_availability, resolve_availabi
 from popsm.gaez import parse_res05_filename, parse_res06_filename, repo_root, resolve_path
 
 STEP_KINDS = frozenset({"location_mean", "location_sum"})
-STATISTICS = frozenset({"mean", "sum"})
+STATISTICS = frozenset({"mean", "sum", "overlap"})
+PER_MODES = frozenset({"none", "location_size"})
 AGGREGATIONS = frozenset({"mix", "argmax"})
 REASSIGNS = frozenset({"none", "renormalize"})
 REASSIGN_AREAS = frozenset({"caloric", "all_but_fodder", "all"})
 FODDER_HAR_CODE = "FDD"
 ALL_HAR_CODE = "ALL"
 PFY_POPULATION_STEM = "pfy_cell"
+SOURCE_KCAL_STEM = "source_kcal"
 PFY_RASTER_STEMS = (
     "max_kcal_ha",
     "pfy_per_ha",
@@ -137,6 +140,7 @@ class PipelineStep:
     input: str
     output: str
     statistic: str = "mean"
+    per: str = "none"
     unit: str = ""
     title: str = ""
 
@@ -301,6 +305,12 @@ def load_pipeline_steps(path: Path, raw: Any) -> tuple[PipelineStep, ...]:
             item.get("statistic", default_statistic),
             STATISTICS,
         )
+        per = _pipeline_choice(
+            path,
+            f"steps[{index}].per",
+            item.get("per", "none"),
+            PER_MODES,
+        )
         output = str(item.get("output") or "output_modifier.tif").strip()
         if not output:
             raise ValueError(f"{path}: steps[{index}].output must not be empty")
@@ -317,6 +327,7 @@ def load_pipeline_steps(path: Path, raw: Any) -> tuple[PipelineStep, ...]:
                 input=source,
                 output=output,
                 statistic=statistic,
+                per=per,
                 unit=str(item.get("unit") or "").strip(),
                 title=str(item.get("title") or "").strip(),
             )
@@ -393,18 +404,30 @@ def harvested_area_water(water_management: str) -> str:
     raise SystemExit(f"No harvested-area water supply (WSR/WSI) for {water_management}")
 
 
+def mix_group_kcal(
+    group_kcal_ha: Mapping[str, np.ndarray],
+    group_har_ha: Mapping[str, np.ndarray],
+) -> dict[str, np.ndarray]:
+    """Per-group CADI cell calories. Masked kcal does not contribute."""
+    out: dict[str, np.ndarray] = {}
+    for code, kcal in group_kcal_ha.items():
+        if code not in group_har_ha:
+            raise KeyError(f"missing harvested area for mix group {code}")
+        kcal_arr = np.asarray(kcal, dtype=np.float64)
+        har = np.asarray(group_har_ha[code], dtype=np.float64)
+        out[code] = np.where(np.isfinite(kcal_arr), kcal_arr * har, 0.0)
+    if not out:
+        raise ValueError("mix_group_kcal needs at least one crop group")
+    return out
+
+
 def mix_total_kcal(
     group_kcal_ha: Mapping[str, np.ndarray],
     group_har_ha: Mapping[str, np.ndarray],
 ) -> np.ndarray:
     """CADI cell calories: sum_g(kcal/ha_g × harvested_ha_g). Masked kcal does not contribute."""
     total: np.ndarray | None = None
-    for code, kcal in group_kcal_ha.items():
-        if code not in group_har_ha:
-            raise KeyError(f"missing harvested area for mix group {code}")
-        kcal_arr = np.asarray(kcal, dtype=np.float64)
-        har = np.asarray(group_har_ha[code], dtype=np.float64)
-        contrib = np.where(np.isfinite(kcal_arr), kcal_arr * har, 0.0)
+    for contrib in mix_group_kcal(group_kcal_ha, group_har_ha).values():
         total = contrib if total is None else total + contrib
     if total is None:
         raise ValueError("mix_total_kcal needs at least one crop group")
@@ -463,6 +486,76 @@ def reassign_mix_kcal(
     empty = (~has_mix) & (fill_ha > 0) & np.isfinite(argmax_kcal_ha) & (argmax_kcal_ha > 0)
     out[empty] = argmax_kcal_ha[empty] * fill_ha[empty]
     return out.astype(np.float32, copy=False)
+
+
+def crop_har_groups(crops: Iterable[CropSpec]) -> dict[int, str]:
+    """Map calorie-bearing crop ids to their Module VI harvested-area group."""
+    return {crop.crop_id: har_code_for(crop) for crop in crops if crop.crop_id}
+
+
+def reassign_group_kcal(
+    group_kcal: Mapping[str, np.ndarray],
+    allowed_ha: np.ndarray,
+    total_ha: np.ndarray,
+    argmax_kcal_ha: np.ndarray,
+    argmax: np.ndarray,
+    crop_id_to_group: Mapping[int, str],
+) -> dict[str, np.ndarray]:
+    """Same fill as ``reassign_mix_kcal``, split across remaining mix groups.
+
+    Cells with a legal mix keep each group's share and are scaled over leftover
+    harvested area. Cells with no mix get argmax kcal on the winning crop's group.
+    """
+    allowed_ha = np.asarray(allowed_ha, dtype=np.float64)
+    total_ha = np.asarray(total_ha, dtype=np.float64)
+    argmax_kcal_ha = np.asarray(argmax_kcal_ha, dtype=np.float64)
+    fill_ha = np.maximum(total_ha, allowed_ha)
+    scale = np.zeros(allowed_ha.shape, dtype=np.float64)
+    has_mix = allowed_ha > 0
+    np.divide(fill_ha, allowed_ha, out=scale, where=has_mix)
+    out = {
+        code: np.asarray(kcal, dtype=np.float64) * scale
+        for code, kcal in group_kcal.items()
+    }
+    empty = (~has_mix) & (fill_ha > 0) & np.isfinite(argmax_kcal_ha) & (argmax_kcal_ha > 0)
+    if not np.any(empty):
+        return out
+    fill_kcal = argmax_kcal_ha * fill_ha
+    argmax_ids = np.asarray(argmax)
+    shape = fill_kcal.shape
+    for crop_id, group in crop_id_to_group.items():
+        hit = empty & (argmax_ids == crop_id)
+        if not np.any(hit):
+            continue
+        if group not in out:
+            out[group] = np.zeros(shape, dtype=np.float64)
+        out[group][hit] += fill_kcal[hit]
+    return out
+
+
+def argmax_source_kcal(
+    max_kcal_ha: np.ndarray,
+    cropland_ha: np.ndarray,
+    argmax: np.ndarray,
+    crops: Iterable[CropSpec],
+) -> dict[str, np.ndarray]:
+    """Cell calories from the calorie-optimal crop (argmax aggregation)."""
+    kcal_cell = np.asarray(max_kcal_ha, dtype=np.float64) * np.asarray(
+        cropland_ha, dtype=np.float64
+    )
+    kcal_cell = np.where(np.isfinite(kcal_cell) & (kcal_cell > 0), kcal_cell, 0.0)
+    argmax_ids = np.asarray(argmax)
+    out: dict[str, np.ndarray] = {}
+    for crop in crops:
+        if not crop.crop_id:
+            continue
+        hit = argmax_ids == crop.crop_id
+        if not np.any(hit):
+            continue
+        band = np.zeros(kcal_cell.shape, dtype=np.float64)
+        band[hit] = kcal_cell[hit]
+        out[crop.code] = band
+    return out
 
 
 def reassign_area_codes(reassign: str, reassign_area: str) -> tuple[str, ...]:
@@ -697,7 +790,8 @@ def compute_pfy(config: PfyConfig, plan: Plan, water: str | None = None) -> dict
             for group, har in group_har.items()
             if group not in {ALL_HAR_CODE, FODDER_HAR_CODE}
         }
-        total_kcal = mix_total_kcal(group_kcal, caloric_har).astype(np.float64)
+        source_kcal = mix_group_kcal(group_kcal, caloric_har)
+        total_kcal = sum(source_kcal.values(), np.zeros((height, width), dtype=np.float64))
         if config.reassign == "renormalize":
             allowed_ha = mix_allowed_ha(group_kcal, caloric_har)
             if config.reassign_area == "caloric":
@@ -710,9 +804,17 @@ def compute_pfy(config: PfyConfig, plan: Plan, water: str | None = None) -> dict
                     0.0,
                     None,
                 )
-            total_kcal = reassign_mix_kcal(
-                total_kcal, allowed_ha, total_ha, max_kcal
-            ).astype(np.float64)
+            source_kcal = reassign_group_kcal(
+                source_kcal,
+                allowed_ha,
+                total_ha,
+                max_kcal,
+                argmax,
+                crop_har_groups(config.crops),
+            )
+            total_kcal = sum(
+                source_kcal.values(), np.zeros((height, width), dtype=np.float64)
+            )
             formula = (
                 "reassign remaining mix (or argmax if empty) over "
                 f"{config.reassign_area} harvested area / "
@@ -736,6 +838,9 @@ def compute_pfy(config: PfyConfig, plan: Plan, water: str | None = None) -> dict
         kcal_ha = max_kcal
         pfy_ha = pfy_from_kcal_ha(kcal_ha, config.kcal_per_person_per_day)
         pfy_cell = (pfy_ha * cropland_ha).astype(np.float32)
+        source_kcal = argmax_source_kcal(
+            max_kcal, cropland_ha, argmax, config.included_crops
+        )
         formula = "max_c(yield_kg_ha_c * kcal_per_100g_c * 10)"
         kcal_title = "Maximum caloric yield"
         kcal_description = "Maximum caloric yield (kcal/ha/year)"
@@ -745,6 +850,8 @@ def compute_pfy(config: PfyConfig, plan: Plan, water: str | None = None) -> dict
         share,
         config.min_cropland_share,
     )
+    for band in source_kcal.values():
+        apply_cropland_mask((band,), share, config.min_cropland_share, fill=0.0)
 
     config.output_dir.mkdir(parents=True, exist_ok=True)
     float_profile = _output_profile(profile, "float32", np.nan)
@@ -776,6 +883,14 @@ def compute_pfy(config: PfyConfig, plan: Plan, water: str | None = None) -> dict
         argmax,
         crop_profile,
         description="Calorie-optimal crop",
+    )
+    source_path = write_source_kcal_raster(
+        water_raster_path(config.output_dir, SOURCE_KCAL_STEM, current),
+        source_kcal,
+        float_profile,
+        crops=config.crops,
+        aggregation=config.aggregation,
+        water=current,
     )
     write_viridis_qml(
         paths["max_kcal_ha"],
@@ -842,6 +957,7 @@ def compute_pfy(config: PfyConfig, plan: Plan, water: str | None = None) -> dict
             {"code": group, "path": str(path)} for group, path in plan.har_used
         ],
         "harvested_area_missing": plan.har_missing,
+        "source_kcal": str(source_path) if source_path else None,
         "availability": (
             config.availability.metadata() if config.availability is not None else None
         ),
@@ -906,6 +1022,7 @@ def print_plan(config: PfyConfig, plan: Plan, water: str | None = None) -> None:
     print(f"output:   {config.output_dir}")
     for stem in PFY_RASTER_STEMS:
         print(f"  {water_raster_path(config.output_dir, stem, current).name}")
+    print(f"  {water_raster_path(config.output_dir, SOURCE_KCAL_STEM, current).name}")
 
 
 def run(
@@ -937,6 +1054,9 @@ def run(
             water_raster_path(config.output_dir, stem, water)
             for stem in PFY_RASTER_STEMS
         )
+        source_path = water_raster_path(config.output_dir, SOURCE_KCAL_STEM, water)
+        if source_path.exists():
+            written.append(source_path)
         print(f"wrote {config.output_dir}")
     written.extend(_run_steps(config, dry_run=dry_run, eu5_map=eu5_map))
     return written
@@ -989,8 +1109,12 @@ def _run_steps(
     eu5_map: Any,
 ) -> list[Path]:
     from popsm.eu5_map import (
+        GAEZ_CELL_MAPPING_NAME,
+        UNMAPPED_GAEZ_LAND_AUDIT,
+        UNMAPPED_GAEZ_LAND_NAME,
         Eu5MapConfig,
         default_config_path as eu5_map_config_path,
+        divide_painted_by_location_size,
         location_ids,
         location_mean_from_georaster,
         ownable_location_colors,
@@ -1003,7 +1127,8 @@ def _run_steps(
         source = _step_input_path(config, step)
         dest = config.output_dir / step.output
         print(
-            f"pfy  step {step.kind}  input={source.name}  statistic={step.statistic}"
+            f"pfy  step {step.kind}  input={source.name}  "
+            f"statistic={step.statistic}  per={step.per}"
         )
         print(f"  output: {dest}")
         if dry_run:
@@ -1026,13 +1151,27 @@ def _run_steps(
             )
         ids = location_ids(loaded_map.locations_png, scale=1.0)
         ownable = ownable_location_colors(loaded_map.labeling_baseline)
+        mapping_path = config.output_dir / GAEZ_CELL_MAPPING_NAME
+        overlap = step.statistic == "overlap"
+        unmapped_path = config.output_dir / UNMAPPED_GAEZ_LAND_NAME if overlap else None
+        audit_path = config.output_dir / UNMAPPED_GAEZ_LAND_AUDIT if overlap else None
         painted = location_mean_from_georaster(
             source,
             ids,
             loaded_map.transform,
             ownable_ids=ownable,
             statistic=step.statistic,
+            mapping_path=mapping_path,
+            unmapped_path=unmapped_path,
+            audit_path=audit_path,
         )
+        if step.per == "location_size":
+            painted = divide_painted_by_location_size(
+                painted,
+                ids,
+                loaded_map.labeling_baseline,
+            )
+            print("  density: location totals / location_size")
         write_map_raster(
             dest,
             painted,
@@ -1041,11 +1180,42 @@ def _run_steps(
         write_viridis_qml(
             dest,
             painted,
-            unit=step.unit or ("people/year" if step.statistic == "sum" else ""),
+            unit=step.unit
+            or (
+                "people/year/size"
+                if step.per == "location_size"
+                else "people/year"
+                if step.statistic in {"sum", "overlap"}
+                else ""
+            ),
             title=step.title or f"EU5 location {step.statistic}",
         )
         written.append(dest)
         print(f"  wrote {dest}")
+        if mapping_path.exists():
+            written.append(mapping_path)
+            print(f"  wrote {mapping_path}")
+            eu5_mapping = loaded_map.output_dir / GAEZ_CELL_MAPPING_NAME
+            if eu5_mapping.resolve() != mapping_path.resolve():
+                loaded_map.output_dir.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(mapping_path, eu5_mapping)
+                qml = mapping_path.with_suffix(".qml")
+                if qml.exists():
+                    shutil.copy2(qml, eu5_mapping.with_suffix(".qml"))
+                print(f"  wrote {eu5_mapping}")
+        if audit_path is not None and audit_path.exists():
+            written.append(audit_path)
+            audit = json.loads(audit_path.read_text(encoding="utf-8"))
+            print(
+                "  unmapped land GAEZ cells: "
+                f"{audit['unmapped_land_cells']} of {audit['land_cells']} "
+                f"({float(audit['unmapped_share_of_land']):.2%} of land); "
+                f"{audit['unmapped_land_with_value']} with PFY>0, "
+                f"lost={float(audit['unmapped_value_sum']):.4g}"
+            )
+        if unmapped_path is not None and unmapped_path.exists():
+            written.append(unmapped_path)
+            print(f"  wrote {unmapped_path}")
     return written
 
 
@@ -1428,6 +1598,103 @@ def _write_raster(
         dest.write(data, 1)
         if description:
             dest.set_band_description(1, description)
+
+
+def source_label(code: str, crops: Iterable[CropSpec]) -> str:
+    """Human name for a mix HAR group or an argmax crop code."""
+    code = code.upper()
+    for crop in crops:
+        if crop.code == code:
+            return crop.name
+    for crop in crops:
+        if crop.crop_id and har_code_for(crop) == code:
+            return crop.name
+    return code
+
+
+def write_source_kcal_raster(
+    path: Path,
+    sources: Mapping[str, np.ndarray],
+    profile: dict[str, Any],
+    *,
+    crops: Iterable[CropSpec],
+    aggregation: str,
+    water: str,
+) -> Path | None:
+    """Write per-source cell calories (kcal/year) as a multi-band GeoTIFF."""
+    ranked = sorted(
+        (
+            (code, np.asarray(values, dtype=np.float32))
+            for code, values in sources.items()
+            if np.isfinite(values).any()
+            and float(np.nanmax(np.where(np.isfinite(values), values, 0.0))) > 0
+        ),
+        key=lambda item: float(np.nansum(item[1])),
+        reverse=True,
+    )
+    if not ranked:
+        if path.exists():
+            path.unlink()
+        json_path = path.with_suffix(".json")
+        if json_path.exists():
+            json_path.unlink()
+        return None
+    crop_list = list(crops)
+    out_profile = dict(profile)
+    out_profile.update(count=len(ranked), nodata=0.0)
+    with rasterio.open(path, "w", **out_profile) as dest:
+        dest.update_tags(
+            aggregation=aggregation,
+            water_management=water,
+            unit="kcal/year",
+        )
+        for index, (code, values) in enumerate(ranked, start=1):
+            band = np.where(np.isfinite(values) & (values > 0), values, 0.0).astype(
+                np.float32, copy=False
+            )
+            dest.write(band, index)
+            dest.set_band_description(index, code)
+    payload = {
+        "water_management": water,
+        "aggregation": aggregation,
+        "unit": "kcal/year",
+        "sources": [
+            {
+                "code": code,
+                "name": source_label(code, crop_list),
+                "band": index,
+            }
+            for index, (code, _values) in enumerate(ranked, start=1)
+        ],
+    }
+    path.with_suffix(".json").write_text(
+        json.dumps(payload, indent=2) + "\n", encoding="utf-8"
+    )
+    return path
+
+
+def load_source_kcal(path: Path) -> tuple[list[str], list[str], np.ndarray]:
+    """Return (codes, names, stack[n,h,w]) of source calories."""
+    if not path.exists():
+        raise FileNotFoundError(path)
+    names_by_code: dict[str, str] = {}
+    json_path = path.with_suffix(".json")
+    if json_path.exists():
+        raw = json.loads(json_path.read_text(encoding="utf-8"))
+        for item in raw.get("sources") or []:
+            code = str(item.get("code", "")).upper()
+            if code:
+                names_by_code[code] = str(item.get("name") or code)
+    with rasterio.open(path) as src:
+        stack = src.read().astype(np.float64, copy=False)
+        codes = [
+            (src.descriptions[i] or f"band{i + 1}").upper()
+            for i in range(src.count)
+        ]
+    names = [names_by_code.get(code, code) for code in codes]
+    if stack.ndim == 2:
+        stack = stack[np.newaxis, ...]
+    return codes, names, stack
 
 
 def _optional_upper(value: Any) -> str | None:

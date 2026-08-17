@@ -1,4 +1,4 @@
-# People Fed Yearly from GAEZ v5 RES05-YCX yields (kg/ha) and RES06-HAR mix.
+﻿# People Fed Yearly from GAEZ v5 RES05-YCX yields (kg/ha) and RES06-HAR mix.
 # aggregation: mix = CADI harvested-area weighted sum (default);
 #              argmax = calorie-optimal crop per cell.
 # 1337 availability masks still zero disallowed crops before either path.
@@ -37,12 +37,15 @@ reassign_area: all_but_fodder
 # 30 arc-second cropland share of the grid cell; resampled onto the 5' yield grid.
 cropland_raster: DATA/GAEZ-V5/MAPSET/LR-LCC/GAEZ-V5.LR-LCC.LC02.tif
 
-# Extra maps after the PFY layer(s). input: first = first water_management.
-# location_mean maps pfy_cell (people/cell) onto ownable EU5 locations.
+# location_mean first aggregates GAEZ cell people onto ownable locations
+# (statistic: overlap = split partial cells by pixel share). Then per:
+# none = leave the location total; location_size = divide by EU5 location_size
+# (density). Also writes gaez_cell_mapping.tif and unmapped_gaez_land.tif / .json.
 steps:
   - kind: location_mean
     input: first
     output: population_capacity.tif
-    statistic: mean
-    unit: people/cell/year
+    statistic: overlap
+    per: location_size
+    unit: people/year/size
     title: Population capacity

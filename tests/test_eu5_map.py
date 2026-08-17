@@ -1,5 +1,6 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
+import json
 from pathlib import Path
 
 import numpy as np
@@ -13,6 +14,9 @@ from popsm.eu5_map import (
     EU5_MAP_CRS,
     Eu5CylindricalTransform,
     Eu5MapConfig,
+    allocate_cells_to_locations,
+    allocate_stack_to_locations,
+    cell_mosaic_rgb,
     hex_to_rgb_int,
     layer_output_path,
     location_ids,
@@ -20,6 +24,8 @@ from popsm.eu5_map import (
     map_affine,
     map_size,
     ownable_location_colors,
+    divide_painted_by_location_size,
+    source_cells_for_map,
     warp_raster,
     write_basemap,
     write_qgis_project,
@@ -33,22 +39,26 @@ GREEN = 0x00FF00
 
 
 def _write_rgb_png(path: Path) -> None:
-    rgb = np.stack(
-        [
-            np.array([[255, 0], [255, 0]], dtype=np.uint8),
-            np.array([[0, 255], [0, 255]], dtype=np.uint8),
-            np.zeros((2, 2), dtype=np.uint8),
-        ]
+    _write_rgb_ids(
+        path,
+        np.array([[RED, GREEN], [RED, GREEN]], dtype=np.uint32),
     )
+
+
+def _write_rgb_ids(path: Path, ids: np.ndarray) -> None:
+    red = ((ids >> 16) & 0xFF).astype(np.uint8)
+    green = ((ids >> 8) & 0xFF).astype(np.uint8)
+    blue = (ids & 0xFF).astype(np.uint8)
+    height, width = ids.shape
     profile = {
         "driver": "PNG",
-        "width": 2,
-        "height": 2,
+        "width": width,
+        "height": height,
         "count": 3,
         "dtype": "uint8",
     }
     with rasterio.open(path, "w", **profile) as dest:
-        dest.write(rgb)
+        dest.write(np.stack([red, green, blue]))
 
 
 def _write_baseline(
@@ -455,6 +465,220 @@ def test_location_mean_ignores_colors_without_raw_material(tmp_path: Path) -> No
     )
     np.testing.assert_allclose(painted[:, 0], [20.0, 20.0])
     assert np.all(np.isnan(painted[:, 1]))
+
+
+def test_location_mean_covers_location_that_misses_cell_centre(tmp_path: Path) -> None:
+    """A GAEZ cell overlapping RED still counts even if its centre sits in GREEN."""
+
+    source = tmp_path / "yield.tif"
+    values = np.array([[10.0]], dtype=np.float32)
+    profile = {
+        "driver": "GTiff",
+        "width": 1,
+        "height": 1,
+        "count": 1,
+        "dtype": "float32",
+        "crs": "EPSG:4326",
+        "transform": from_origin(100.0, 50.0, 2.0, 2.0),
+        "nodata": np.nan,
+    }
+    with rasterio.open(source, "w", **profile) as dest:
+        dest.write(values, 1)
+    png = tmp_path / "locations.png"
+    _write_rgb_png(png)
+    painted = location_mean_from_georaster(
+        source,
+        location_ids(png),
+        _offset_transform(),
+        ownable_ids=np.array([RED, GREEN], dtype=np.uint32),
+    )
+    np.testing.assert_allclose(painted, np.full((2, 2), 10.0))
+
+
+def test_cell_mosaic_gives_each_gaez_cell_a_distinct_color(tmp_path: Path) -> None:
+    source = tmp_path / "yield.tif"
+    values = np.array([[10.0, 20.0], [30.0, 40.0]], dtype=np.float32)
+    _write_source(source, values, dtype="float32", nodata=np.nan)
+    png = tmp_path / "locations.png"
+    _write_rgb_png(png)
+    ids = location_ids(png)
+    rows, cols = source_cells_for_map(source, _offset_transform(), ids.shape[1], ids.shape[0])
+    rgb = cell_mosaic_rgb(rows, cols, mask=ids != 0)
+    colors = {tuple(int(v) for v in rgb[:, r, c]) for r in range(2) for c in range(2)}
+    assert len(colors) == 4
+    assert (0, 0, 0) not in colors
+    mapping = tmp_path / "gaez_cell_mapping.tif"
+    painted = location_mean_from_georaster(
+        source,
+        ids,
+        _offset_transform(),
+        ownable_ids=np.array([RED, GREEN], dtype=np.uint32),
+        mapping_path=mapping,
+    )
+    np.testing.assert_allclose(painted[:, 0], [20.0, 20.0])
+    with rasterio.open(mapping) as src:
+        assert src.count == 3
+        assert src.read().shape == (3, 2, 2)
+    assert mapping.with_suffix(".qml").exists()
+
+
+def test_allocate_splits_shared_cell_by_pixel_count() -> None:
+    ids = np.array([[RED, GREEN], [GREEN, GREEN]], dtype=np.uint32)
+    src_rows = np.zeros((2, 2), dtype=np.int32)
+    src_cols = np.zeros((2, 2), dtype=np.int32)
+    values = np.array([[10.0]], dtype=np.float64)
+    unique, allocated, unmapped, audit = allocate_cells_to_locations(
+        ids,
+        src_rows,
+        src_cols,
+        values,
+        ownable_ids=np.array([RED, GREEN], dtype=np.uint32),
+    )
+    lookup = dict(zip(unique.tolist(), allocated.tolist()))
+    assert lookup[RED] == 2.5
+    assert lookup[GREEN] == 7.5
+    assert audit["allocated_sum"] == 10.0
+    assert audit["mapped_value_sum"] == 10.0
+    assert audit["unmapped_land_cells"] == 0
+    assert unmapped.shape == (1, 1)
+    assert not bool(unmapped[0, 0])
+    stacked = allocate_stack_to_locations(
+        ids,
+        src_rows,
+        src_cols,
+        np.array([[[10.0]], [[4.0]]], dtype=np.float64),
+        ownable_ids=np.array([RED, GREEN], dtype=np.uint32),
+    )
+    wheat = {
+        int(row["color_id"]): row["value"]
+        for row in stacked.filter(pl.col("source_index") == 0).to_dicts()
+    }
+    maize = {
+        int(row["color_id"]): row["value"]
+        for row in stacked.filter(pl.col("source_index") == 1).to_dicts()
+    }
+    assert wheat[RED] == 2.5
+    assert wheat[GREEN] == 7.5
+    assert maize[RED] == 1.0
+    assert maize[GREEN] == 3.0
+
+
+def test_allocate_reports_land_cells_with_no_location() -> None:
+    ids = np.array([[RED, 0], [RED, 0]], dtype=np.uint32)
+    src_rows = np.array([[0, 0], [1, 1]], dtype=np.int32)
+    src_cols = np.array([[0, 1], [0, 1]], dtype=np.int32)
+    values = np.array([[10.0, 20.0], [30.0, np.nan]], dtype=np.float64)
+    unique, allocated, unmapped, audit = allocate_cells_to_locations(
+        ids,
+        src_rows,
+        src_cols,
+        values,
+        ownable_ids=np.array([RED, GREEN], dtype=np.uint32),
+    )
+    np.testing.assert_allclose(allocated, [40.0])
+    np.testing.assert_array_equal(unique, [RED])
+    np.testing.assert_array_equal(unmapped, [[False, True], [False, False]])
+    assert audit["land_cells"] == 3
+    assert audit["mapped_land_cells"] == 2
+    assert audit["unmapped_land_cells"] == 1
+    assert audit["unmapped_land_with_value"] == 1
+    assert audit["unmapped_value_sum"] == 20.0
+    assert audit["mapped_value_sum"] == 40.0
+    assert audit["allocated_sum"] == 40.0
+
+
+def test_location_overlap_splits_shared_cell(tmp_path: Path) -> None:
+    source = tmp_path / "people.tif"
+    values = np.array([[10.0]], dtype=np.float32)
+    profile = {
+        "driver": "GTiff",
+        "width": 1,
+        "height": 1,
+        "count": 1,
+        "dtype": "float32",
+        "crs": "EPSG:4326",
+        "transform": from_origin(100.0, 50.0, 2.0, 2.0),
+        "nodata": np.nan,
+    }
+    with rasterio.open(source, "w", **profile) as dest:
+        dest.write(values, 1)
+    png = tmp_path / "locations.png"
+    _write_rgb_ids(png, np.array([[RED, GREEN], [GREEN, GREEN]], dtype=np.uint32))
+    painted = location_mean_from_georaster(
+        source,
+        location_ids(png),
+        _offset_transform(),
+        ownable_ids=np.array([RED, GREEN], dtype=np.uint32),
+        statistic="overlap",
+    )
+    np.testing.assert_allclose(painted[0, 0], 2.5)
+    np.testing.assert_allclose(painted[0, 1], 7.5)
+    np.testing.assert_allclose(painted[1], [7.5, 7.5])
+
+
+def test_location_overlap_aligned_keeps_whole_cells(tmp_path: Path) -> None:
+    source = tmp_path / "people.tif"
+    values = np.array([[10.0, 20.0], [30.0, 40.0]], dtype=np.float32)
+    _write_source(source, values, dtype="float32", nodata=np.nan)
+    png = tmp_path / "locations.png"
+    _write_rgb_png(png)
+    painted = location_mean_from_georaster(
+        source,
+        location_ids(png),
+        _offset_transform(),
+        ownable_ids=np.array([RED, GREEN], dtype=np.uint32),
+        statistic="overlap",
+    )
+    np.testing.assert_allclose(painted[:, 0], [40.0, 40.0])
+    np.testing.assert_allclose(painted[:, 1], [60.0, 60.0])
+
+
+def test_location_overlap_writes_unmapped_land_audit(tmp_path: Path) -> None:
+    source = tmp_path / "people.tif"
+    values = np.array([[10.0, 20.0], [30.0, 0.0]], dtype=np.float32)
+    _write_source(source, values, dtype="float32", nodata=np.nan)
+    png = tmp_path / "locations.png"
+    _write_rgb_ids(png, np.array([[RED, 0], [RED, 0]], dtype=np.uint32))
+    unmapped_path = tmp_path / "unmapped_gaez_land.tif"
+    audit_path = tmp_path / "unmapped_gaez_land.json"
+    painted = location_mean_from_georaster(
+        source,
+        location_ids(png),
+        _offset_transform(),
+        ownable_ids=np.array([RED, GREEN], dtype=np.uint32),
+        statistic="overlap",
+        unmapped_path=unmapped_path,
+        audit_path=audit_path,
+    )
+    np.testing.assert_allclose(painted[:, 0], [40.0, 40.0])
+    assert np.all(np.isnan(painted[:, 1]))
+    with rasterio.open(unmapped_path) as src:
+        np.testing.assert_array_equal(src.read(1), [[0, 1], [0, 1]])
+    assert unmapped_path.with_suffix(".qml").exists()
+    audit = json.loads(audit_path.read_text(encoding="utf-8"))
+    assert audit["land_cells"] == 4
+    assert audit["mapped_land_cells"] == 2
+    assert audit["unmapped_land_cells"] == 2
+    assert audit["unmapped_land_with_value"] == 1
+    assert audit["unmapped_value_sum"] == 20.0
+    assert audit["allocated_sum"] == 40.0
+
+
+def test_divide_painted_by_location_size(tmp_path: Path) -> None:
+    path = tmp_path / "baseline.parquet"
+    pl.DataFrame(
+        {
+            "location_tag": ["a", "b"],
+            "map_color_int": [RED, GREEN],
+            "raw_material": ["coffee", "wheat"],
+            "location_size": [2, 4],
+        }
+    ).write_parquet(path)
+    ids = np.array([[RED, GREEN], [RED, GREEN]], dtype=np.uint32)
+    painted = np.array([[40.0, 60.0], [40.0, 60.0]], dtype=np.float32)
+    out = divide_painted_by_location_size(painted, ids, path)
+    np.testing.assert_allclose(out[:, 0], [20.0, 20.0])
+    np.testing.assert_allclose(out[:, 1], [15.0, 15.0])
 
 
 def test_ownable_location_colors_skips_empty_raw_material(tmp_path: Path) -> None:

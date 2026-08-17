@@ -10,9 +10,12 @@ from popsm.cli import main_pfy_stats
 from popsm.eu5_map import hex_to_rgb_int, location_ids, ownable_location_frame
 from popsm.location_stats import (
     DEFAULT_GROUP,
+    OTHER_LABEL,
     TOTAL_LABEL,
+    format_source_table,
     format_stats_table,
     group_location_stats,
+    group_source_shares,
     location_stats,
     painted_location_values,
 )
@@ -175,3 +178,124 @@ def test_pfy_stats_cli_prints_table(tmp_path: Path, capsys) -> None:
     assert "europe" in text
     assert "africa" in text
     assert DEFAULT_GROUP in text.splitlines()[0]
+
+
+def test_group_source_shares_percent_and_other_bucket() -> None:
+    locations = pl.DataFrame(
+        {
+            "color_id": np.array([RED, GREEN, BLUE], dtype=np.uint32),
+            "macro_region": ["europe", "europe", "africa"],
+        }
+    )
+    values = pl.DataFrame(
+        {
+            "color_id": np.array([RED, GREEN, BLUE], dtype=np.uint32),
+            "source": ["Wheat", "Wheat", "Maize"],
+            "value": [90.0, 90.0, 20.0],
+        }
+    )
+    shares = group_source_shares(locations, values, by="macro_region")
+    rows = {
+        (row["macro_region"], row["source"]): row
+        for row in shares.to_dicts()
+    }
+    assert rows[("europe", "Wheat")]["pct"] == 100.0
+    assert rows[("africa", "Maize")]["pct"] == 100.0
+    assert rows[(TOTAL_LABEL, "Wheat")]["kcal"] == 180.0
+    assert rows[(TOTAL_LABEL, "Maize")]["kcal"] == 20.0
+    folded = group_source_shares(locations, values, by="macro_region", min_share=20)
+    folded_rows = {
+        (row["macro_region"], row["source"]): row
+        for row in folded.to_dicts()
+    }
+    assert ("africa", OTHER_LABEL) in folded_rows
+    assert ("europe", "Wheat") in folded_rows
+    assert abs(folded_rows[(TOTAL_LABEL, "Wheat")]["pct"] - 90.0) < 1e-9
+    text = format_source_table(shares, by="macro_region", denom=10.0)
+    assert "Wheat" in text.splitlines()[0]
+    assert "Maize" in text
+    assert TOTAL_LABEL in text
+    assert "100.0%" in text
+
+
+def test_pfy_stats_sources_cli(tmp_path: Path, capsys) -> None:
+    from rasterio.transform import from_origin
+
+    import yaml
+
+    from popsm.pfy import CropSpec, write_source_kcal_raster
+
+    png = _write_rgb_png(
+        tmp_path / "locations.png",
+        np.array([[RED, GREEN], [BLUE, 0]], dtype=np.uint32),
+    )
+    baseline = _write_baseline(tmp_path / "baseline.parquet")
+    profile = {
+        "driver": "GTiff",
+        "width": 1,
+        "height": 1,
+        "count": 1,
+        "dtype": "float32",
+        "crs": "EPSG:4326",
+        "transform": from_origin(100.0, 50.0, 2.0, 2.0),
+        "nodata": np.nan,
+        "compress": "lzw",
+    }
+    source = write_source_kcal_raster(
+        tmp_path / "source_kcal_LRLM.tif",
+        {
+            "WHE": np.array([[80.0]], dtype=np.float32),
+            "MZE": np.array([[20.0]], dtype=np.float32),
+        },
+        profile,
+        crops=[
+            CropSpec("WHE", "Wheat", 377, True, 1),
+            CropSpec("MZE", "Maize", 407, True, 2),
+        ],
+        aggregation="mix",
+        water="LRLM",
+    )
+    assert source is not None
+    map_yaml = tmp_path / "eu5_map.yaml"
+    map_yaml.write_text(
+        yaml.safe_dump(
+            {
+                "vanilla_root": str(tmp_path),
+                "locations_png": "locations.png",
+                "labeling_baseline": str(baseline),
+                "output_dir": "eu5_map",
+                "scale": 1.0,
+                "transform": {
+                    "model": "separable_cylindrical_lon_linear_lat_cubic_huber_v1",
+                    "calibration_source_sha256": "a" * 64,
+                    "lon_coefficients": [100.0, 1.0],
+                    "lat_coefficients": [50.0, -1.0, 0.0, 0.0],
+                    "x_mean": 0.0,
+                    "x_scale": 1.0,
+                    "y_mean": 0.0,
+                    "y_scale": 1.0,
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
+    main_pfy_stats(
+        [
+            "--sources",
+            str(source),
+            "--by",
+            "macro_region",
+            "--locations",
+            str(png),
+            "--baseline",
+            str(baseline),
+            "--map-config",
+            str(map_yaml),
+        ]
+    )
+    text = capsys.readouterr().out
+    assert "Wheat" in text
+    assert "Maize" in text
+    assert "europe" in text
+    assert "africa" in text
+    assert TOTAL_LABEL in text

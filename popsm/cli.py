@@ -11,7 +11,10 @@ from popsm.gaez import GaezConfig, download_objects, repo_root, resolve_objects
 from popsm.location_stats import (
     DEFAULT_GROUP,
     default_location_raster,
+    default_source_raster,
+    format_source_table,
     format_stats_table,
+    location_source_stats,
     location_stats,
 )
 from popsm.pfy import PfyConfig, default_config_path, run, water_management_list
@@ -287,8 +290,9 @@ def build_pfy_stats_parser() -> argparse.ArgumentParser:
     return argparse.ArgumentParser(
         prog="pfy-stats",
         description=(
-            "Print min, max, mean, median, count, and sum of a location-painted "
-            "PFY raster, grouped by a labeling-baseline column (default: macro_region)."
+            "Print stats of a location-painted PFY raster, grouped by a "
+            "labeling-baseline column (default: macro_region). "
+            "With --sources, print each region's share of calories by crop group."
         ),
     )
 
@@ -300,13 +304,31 @@ def main_pfy_stats(argv: list[str] | None = None) -> None:
         nargs="?",
         type=Path,
         default=None,
-        help="Painted location GeoTIFF (default: population_capacity.tif from config/pfy.yaml)",
+        help=(
+            "Painted location GeoTIFF (default: population_capacity.tif), or "
+            "source_kcal GeoTIFF when --sources is set"
+        ),
     )
     parser.add_argument(
         "--by",
         default=DEFAULT_GROUP,
         metavar="COLUMN",
         help="Parquet column to group by (default: macro_region)",
+    )
+    parser.add_argument(
+        "--sources",
+        action="store_true",
+        help=(
+            "Share of PFY calories by crop group after 1337 availability and "
+            "reassign, grouped like the default table"
+        ),
+    )
+    parser.add_argument(
+        "--min-share",
+        type=float,
+        default=0.0,
+        metavar="PCT",
+        help="With --sources, fold sources below this percent of ALL calories into other",
     )
     parser.add_argument(
         "--locations",
@@ -333,16 +355,22 @@ def main_pfy_stats(argv: list[str] | None = None) -> None:
     if raster is not None and not raster.is_absolute():
         raster = root / raster
     if raster is None:
-        raster = default_location_raster(root)
+        raster = default_source_raster(root) if args.sources else default_location_raster(root)
     if not raster.exists():
-        raise SystemExit(f"raster not found: {raster} (run compute-pfy first)")
+        hint = "run compute-pfy first"
+        raise SystemExit(f"raster not found: {raster} ({hint})")
 
-    if args.locations is not None and args.baseline is not None:
+    from popsm.pfy import DAYS_PER_YEAR, PfyConfig, default_config_path as pfy_config_path
+
+    if args.locations is not None and args.baseline is not None and not args.sources:
         locations_png = args.locations if args.locations.is_absolute() else root / args.locations
         baseline = args.baseline if args.baseline.is_absolute() else root / args.baseline
         scale = 1.0
+        transform = None
     else:
         map_path = args.map_config or eu5_map_config_path(root)
+        if map_path is not None and not map_path.is_absolute():
+            map_path = root / map_path
         if not map_path.exists():
             raise SystemExit(f"EU5 map config not found: {map_path}")
         config = Eu5MapConfig.load(map_path, root)
@@ -353,6 +381,7 @@ def main_pfy_stats(argv: list[str] | None = None) -> None:
         if args.baseline is not None and not baseline.is_absolute():
             baseline = root / args.baseline
         scale = config.scale
+        transform = config.transform
 
     if not locations_png.exists():
         raise SystemExit(f"EU5 locations.png not found: {locations_png}")
@@ -360,16 +389,31 @@ def main_pfy_stats(argv: list[str] | None = None) -> None:
         raise SystemExit(f"labeling baseline not found: {baseline}")
 
     try:
-        table = location_stats(
-            raster,
-            baseline=baseline,
-            locations_png=locations_png,
-            by=args.by,
-            scale=scale,
-        )
+        if args.sources:
+            if transform is None:
+                raise SystemExit("--sources needs config/eu5_map.yaml (map transform)")
+            table = location_source_stats(
+                raster,
+                baseline=baseline,
+                locations_png=locations_png,
+                transform=transform,
+                by=args.by,
+                min_share=args.min_share,
+            )
+            pfy = PfyConfig.load(pfy_config_path(), root)
+            denom = float(pfy.kcal_per_person_per_day) * DAYS_PER_YEAR
+            print(format_source_table(table, by=args.by, denom=denom), end="")
+        else:
+            table = location_stats(
+                raster,
+                baseline=baseline,
+                locations_png=locations_png,
+                by=args.by,
+                scale=scale,
+            )
+            print(format_stats_table(table, by=args.by), end="")
     except ValueError as exc:
         raise SystemExit(str(exc)) from exc
-    print(format_stats_table(table, by=args.by), end="")
 
 
 def main_availability_regions(argv: list[str] | None = None) -> None:

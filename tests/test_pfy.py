@@ -16,13 +16,16 @@ from popsm.pfy import (
     PipelineStep,
     PfyConfig,
     apply_cropland_mask,
+    crop_har_groups,
     default_config_path,
     har_code_for,
     harvested_area_water,
     kcal_per_kg,
     load_crops,
     mix_allowed_ha,
+    mix_group_kcal,
     mix_total_kcal,
+    reassign_group_kcal,
     reassign_mix_kcal,
     normalize_cropland_share,
     pfy_from_kcal_ha,
@@ -239,7 +242,9 @@ def test_repo_pfy_job_uses_lrlm_and_population_capacity() -> None:
     assert step.kind == "location_mean"
     assert step.input == "first"
     assert step.output == "population_capacity.tif"
-    assert step.statistic == "mean"
+    assert step.statistic == "overlap"
+    assert step.per == "location_size"
+    assert step.unit == "people/year/size"
 
 
 def test_stretch_limits_use_percentiles() -> None:
@@ -462,6 +467,9 @@ def test_mix_total_kcal_sums_groups_and_skips_nan() -> None:
     }
     total = mix_total_kcal(kcal, har)
     np.testing.assert_allclose(total, [[3.77e6 * 2.0 + 2.035e6 * 3.0, 1.0e6 * 4.0]])
+    groups = mix_group_kcal(kcal, har)
+    np.testing.assert_allclose(groups["WHE"], [[3.77e6 * 2.0, 0.0]])
+    np.testing.assert_allclose(groups["MZE"], [[2.035e6 * 3.0, 1.0e6 * 4.0]])
 
 
 def test_reassign_mix_kcal_doubles_when_half_empty() -> None:
@@ -471,6 +479,37 @@ def test_reassign_mix_kcal_doubles_when_half_empty() -> None:
     argmax_kcal = np.array([[3.0, 8.0]], dtype=np.float64)
     filled = reassign_mix_kcal(allowed_kcal, allowed_ha, total_ha, argmax_kcal)
     np.testing.assert_allclose(filled, [[20.0, 40.0]])
+
+
+def test_reassign_group_kcal_keeps_mix_shares_and_argmax_fill() -> None:
+    group_kcal = {
+        "WHE": np.array([[8.0, 0.0]], dtype=np.float64),
+        "MZE": np.array([[2.0, 0.0]], dtype=np.float64),
+    }
+    allowed_ha = np.array([[2.0, 0.0]], dtype=np.float64)
+    total_ha = np.array([[4.0, 5.0]], dtype=np.float64)
+    argmax_kcal = np.array([[3.0, 8.0]], dtype=np.float64)
+    argmax = np.array([[1, 2]], dtype=np.uint16)
+    filled = reassign_group_kcal(
+        group_kcal,
+        allowed_ha,
+        total_ha,
+        argmax_kcal,
+        argmax,
+        {1: "WHE", 2: "MZE"},
+    )
+    np.testing.assert_allclose(filled["WHE"], [[16.0, 0.0]])
+    np.testing.assert_allclose(filled["MZE"], [[4.0, 40.0]])
+    np.testing.assert_allclose(
+        filled["WHE"] + filled["MZE"],
+        reassign_mix_kcal(
+            np.array([[10.0, 0.0]]),
+            allowed_ha,
+            total_ha,
+            argmax_kcal,
+        ),
+    )
+    assert crop_har_groups([CropSpec("WHE", "Wheat", 377, True, 1)]) == {1: "WHE"}
 
 
 def test_mix_allowed_ha_skips_masked_groups() -> None:
@@ -548,6 +587,15 @@ def test_mix_sums_harvested_area_calories(tmp_path: Path) -> None:
     expected = (1000.0 * 3770.0 * 2.0 + 500.0 * 4070.0 * 3.0) / (2000.0 * DAYS_PER_YEAR)
     with rasterio.open(tmp_path / "out" / "pfy_cell_LRLM.tif") as src:
         np.testing.assert_allclose(src.read(1), [[expected]], rtol=1e-5)
+    with rasterio.open(tmp_path / "out" / "source_kcal_LRLM.tif") as src:
+        assert src.count == 2
+        codes = [src.descriptions[i] for i in range(src.count)]
+        assert set(codes) == {"WHE", "MZE"}
+        np.testing.assert_allclose(
+            src.read().sum(axis=0),
+            [[expected * 2000.0 * DAYS_PER_YEAR]],
+            rtol=1e-5,
+        )
     with rasterio.open(tmp_path / "out" / "argmax_crop_LRLM.tif") as src:
         np.testing.assert_array_equal(src.read(1), [[1]])
     metadata = (tmp_path / "out" / "metadata_LRLM.json").read_text(encoding="utf-8")
