@@ -1,14 +1,16 @@
-﻿# Prosper or Perish static modifiers
+# Prosper or Perish static modifiers
 
 Python 3.12 project (`uv`). Package: `popsm`. Do not commit `data/` or `.venv/`.
 
 ## Layout
 
 - `data/input_data/gaez/` — GAEZ rasters, **keep FAO's `DATA/GAEZ-V5/...` paths**
+- `data/input_data/hyde/` — HYDE 3.5 yearly NetCDF (`cropland.nc`, `pasture.nc`, `population.nc`, …)
 - `data/output_data/people_fed_yearly/` — PFY rasters (`{layer}_{water}.tif`) plus optional `population_capacity.tif`, `source_kcal_{water}.tif`, `gaez_cell_mapping.tif`, and `unmapped_gaez_land.tif`
 - `data/output_data/trade_goods/{category}/{good}/` — per-good maps (`{good}_{water}.tif`, optional `output_modifier.tif`)
 - `data/output_data/eu5_map/` — QGIS overlay: georeferenced `locations.tif` + warped rasters in `layers/`
 - `config/gaez.yaml` — which GAEZ layers to download (empty filter lists = all)
+- `config/hyde.yaml` — which HYDE 3.5 yearly NetCDF files to download
 - `config/pfy.yaml` — People Fed Yearly job spec (climate, water × input, optional `steps`)
 - `config/crops.yaml` — Module V crop codes, CADI kcal/100g, include flags
 - `config/trade_goods/crops/{good}.yaml` — EU5 crop job spec (GAEZ codes, water × input, optional `steps`)
@@ -22,6 +24,10 @@ uv sync
 uv run setup-gaez --dry-run
 uv run setup-gaez
 uv run setup-gaez --only yc
+uv run setup-hyde --dry-run
+uv run setup-hyde
+uv run setup-hyde --only land-use
+uv run setup-hyde --only cropland.nc
 uv run compute-pfy --dry-run
 uv run compute-pfy
 uv run compute-pfy --water HILM
@@ -40,9 +46,11 @@ uv run pytest
 ```
 
 Add new GAEZ layers in `config/gaez.yaml`, not as one-off download scripts.
+Add HYDE NetCDF layers in `config/hyde.yaml`.
 
 ## Data notes
 
+- HYDE 3.5 yearly NetCDF (GCB 2025, DOI `10.24416/uu01-f45d44`) → `data/input_data/hyde/{file}.nc`. 5′ grids, 10 000 BCE–2025 CE. Land use is km²/cell; `grazing_land` is pasture + rangeland. Utrecht's vault may serve an HTML bot-check; retry from a browser or drop files in by hand.
 - `yc` → GAEZ v5 `RES05-YCX` (attainable yield, current cropland, kg/ha)
 - Cropland shares → `LR-LCC` LC02/LC12 + `LR-IRR`
 - Module VI harvested area → `RES06-HAR` (`WSR` rain-fed, `WSI` irrigated, `WST` total). Pixel values are **1000 ha** (GeoTIFF scale tag); PFY multiplies by that scale.

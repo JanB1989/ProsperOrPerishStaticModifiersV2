@@ -1,4 +1,4 @@
-﻿from __future__ import annotations
+from __future__ import annotations
 
 import argparse
 from pathlib import Path
@@ -8,6 +8,13 @@ import httpx
 from popsm.availability import build_region_raster, default_availability_dir
 from popsm.eu5_map import Eu5MapConfig, collect_pfy_rasters, default_config_path as eu5_map_config_path, run as run_eu5_map
 from popsm.gaez import GaezConfig, download_objects, repo_root, resolve_objects
+from popsm.hyde import (
+    HydeConfig,
+    default_config_path as hyde_config_path,
+    download_objects as download_hyde_objects,
+    http_client as hyde_http_client,
+    resolve_objects as resolve_hyde_objects,
+)
 from popsm.location_stats import (
     DEFAULT_GROUP,
     default_location_raster,
@@ -85,6 +92,77 @@ def main(argv: list[str] | None = None) -> None:
             force=args.force,
             dry_run=args.dry_run,
         )
+
+
+def build_hyde_parser() -> argparse.ArgumentParser:
+    return argparse.ArgumentParser(
+        prog="setup-hyde",
+        description=(
+            "Download HYDE 3.5 yearly NetCDF files into data/input_data/hyde "
+            "(cropland, grazing, irrigation, and population stacks)."
+        ),
+    )
+
+
+def main_hyde(argv: list[str] | None = None) -> None:
+    parser = build_hyde_parser()
+    parser.add_argument(
+        "--config",
+        type=Path,
+        default=None,
+        help="YAML config path (default: config/hyde.yaml next to pyproject.toml)",
+    )
+    parser.add_argument(
+        "--root",
+        type=Path,
+        default=None,
+        help="Override hyde_root from the config",
+    )
+    parser.add_argument(
+        "--only",
+        default=None,
+        metavar="DATASET",
+        help="Dataset id or filename from config/hyde.yaml (e.g. land-use, cropland.nc)",
+    )
+    parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="List matching files and sizes without downloading",
+    )
+    parser.add_argument(
+        "--force",
+        action="store_true",
+        help="Re-download files even if a complete local copy exists",
+    )
+    args = parser.parse_args(argv)
+
+    root = repo_root()
+    config_path = args.config or hyde_config_path(root)
+    if not config_path.exists():
+        raise SystemExit(f"Config not found: {config_path}")
+
+    config = HydeConfig.load(config_path, root)
+    if args.root is not None:
+        config.hyde_root = args.root if args.root.is_absolute() else root / args.root
+
+    datasets = config.selected(args.only)
+    with hyde_http_client() as client:
+        try:
+            objects = resolve_hyde_objects(client, config, datasets)
+        except RuntimeError as exc:
+            raise SystemExit(str(exc)) from exc
+        if not objects:
+            raise SystemExit("No HYDE files matched the current config.")
+        try:
+            download_hyde_objects(
+                client,
+                config,
+                objects,
+                force=args.force,
+                dry_run=args.dry_run,
+            )
+        except RuntimeError as exc:
+            raise SystemExit(str(exc)) from exc
 
 
 def build_pfy_parser() -> argparse.ArgumentParser:
