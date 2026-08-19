@@ -143,6 +143,7 @@ class PipelineStep:
     per: str = "none"
     unit: str = ""
     title: str = ""
+    inputs: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)

@@ -1,4 +1,4 @@
-# Slice HYDE 3.5 yearly NetCDF onto GeoTIFFs (GAEZ 5′ grid, Viridis QML).
+﻿# Slice HYDE 3.5 yearly NetCDF onto GeoTIFFs (GAEZ 5′ grid, Viridis QML).
 # Each listed year snaps to the nearest HYDE time step (100 yr until 1700,
 # 10 yr until 2000, annual from 1950). 1337 → 1300 CE.
 # Empty maps = every file listed in config/hyde.yaml.
@@ -27,3 +27,28 @@ maps:
   - population_density
   - rural_population
   - urban_population
+
+# Paint HYDE cell totals onto ownable EU5 locations (same mapping as PFY).
+# statistic: sum = each location gets the full value of every overlapping HYDE cell.
+# {year} is the requested config year (1337), not the snapped HYDE step (1300).
+#
+# location_argmax colors each location by the exclusive land class with the most
+# hectares (overlap-split). Use subsets, not parents: pasture + rangeland, not
+# grazing_land; cropland as a whole, not its irrigation/rice splits.
+steps:
+  - kind: location_mean
+    input: population
+    output: population_locations_{year}.tif
+    statistic: sum
+    per: none
+    unit: people
+    title: HYDE population
+  - kind: location_argmax
+    inputs:
+      - cropland
+      - pasture
+      - rangeland
+      - urban_area
+    output: dominant_land_locations_{year}.tif
+    statistic: overlap
+    title: Dominant HYDE land use

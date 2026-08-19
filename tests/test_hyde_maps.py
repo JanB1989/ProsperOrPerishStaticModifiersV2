@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 from pathlib import Path
 
@@ -13,10 +13,14 @@ from popsm.hyde_maps import (
     default_config_path,
     format_year_label,
     hyde_years_from_tags,
+    land_class_argmax,
     layer_unit,
+    overlapping_land_parents,
     output_name,
     plan_slices,
     sanitize_band,
+    step_output_path,
+    write_land_class_qml,
     year_from_days,
     year_token,
 )
@@ -75,6 +79,19 @@ def test_committed_maps_config_lists_1337_and_all_layers() -> None:
     assert config.maps[0] == "cropland"
     assert "population_density" in config.maps
     assert len(config.maps) == 16
+    assert len(config.steps) == 2
+    step = config.steps[0]
+    assert step.kind == "location_mean"
+    assert step.input == "population"
+    assert step.statistic == "sum"
+    assert step.per == "none"
+    assert step.output == "population_locations_{year}.tif"
+    land = config.steps[1]
+    assert land.kind == "location_argmax"
+    assert land.inputs == ("cropland", "pasture", "rangeland", "urban_area")
+    assert land.statistic == "overlap"
+    assert land.output == "dominant_land_locations_{year}.tif"
+    assert overlapping_land_parents(land.inputs) is None
 
 
 def test_empty_maps_uses_download_config(tmp_path: Path) -> None:
@@ -124,3 +141,84 @@ def test_plan_slices_uses_real_hyde_time_axis() -> None:
     assert item.hyde_year == 1300
     assert item.band == 24
     assert item.output.name == "cropland_1337.tif"
+
+
+def test_step_output_path_inserts_requested_year(tmp_path: Path) -> None:
+    assert (
+        step_output_path(tmp_path, "population_locations_{year}.tif", 1337).name
+        == "population_locations_1337.tif"
+    )
+    assert (
+        step_output_path(tmp_path, "population_locations.tif", 1337).name
+        == "population_locations_1337.tif"
+    )
+    assert (
+        step_output_path(tmp_path, "population_locations_{year}.tif", -10000).name
+        == "population_locations_10000bce.tif"
+    )
+
+
+def test_land_class_argmax_picks_first_on_ties() -> None:
+    table = np.array(
+        [
+            [10.0, 1.0, 0.0, 0.0],
+            [0.0, 8.0, 3.0, 0.0],
+            [0.0, 0.0, 0.0, 0.0],
+            [2.0, 2.0, 0.0, 0.0],
+            [np.nan, np.nan, np.nan, np.nan],
+        ]
+    )
+    assert land_class_argmax(table).tolist() == [1, 2, 0, 1, 0]
+
+
+def test_overlapping_land_parents_rejects_grazing_with_pasture() -> None:
+    assert overlapping_land_parents(("cropland", "pasture", "rangeland")) is None
+    assert overlapping_land_parents(("grazing_land", "pasture")) == (
+        "grazing_land",
+        "pasture",
+    )
+    assert overlapping_land_parents(("cropland", "total_rainfed")) == (
+        "cropland",
+        "total_rainfed",
+    )
+
+
+def test_location_argmax_step_rejects_parent_with_subset(tmp_path: Path) -> None:
+    config_path = tmp_path / "hyde_maps.yaml"
+    config_path.write_text(
+        yaml.safe_dump(
+            {
+                "hyde_root": str(tmp_path / "hyde"),
+                "output_dir": str(tmp_path / "out"),
+                "years": [1337],
+                "maps": ["cropland", "grazing_land", "pasture"],
+                "steps": [
+                    {
+                        "kind": "location_argmax",
+                        "inputs": ["grazing_land", "pasture"],
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="subset"):
+        HydeMapsConfig.load(config_path, tmp_path)
+
+
+def test_write_land_class_qml_is_paletted(tmp_path: Path) -> None:
+    tif = tmp_path / "dominant.tif"
+    tif.write_bytes(b"")
+    qml = write_land_class_qml(
+        tif,
+        ("cropland", "pasture", "rangeland", "urban_area"),
+        np.array([[1.0, 2.0, 0.0]], dtype=np.float32),
+    )
+    text = qml.read_text(encoding="utf-8")
+    assert 'type="paletted"' in text
+    assert "Cropland" in text
+    assert "Pasture" in text
+    assert "Rangeland" in text
+    assert "Urban" in text
+    assert "#e1c233" in text
+
