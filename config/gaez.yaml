@@ -14,6 +14,63 @@ extensions:
   - json
 
 datasets:
+  # Module V: maximum attainable yield of the best suitability class (kg/ha).
+  # This is the canonical physical-yield input for farmed-good efficiency.
+  - id: yxx
+    enabled: true
+    kind: mapset
+    prefix: DATA/GAEZ-V5/MAPSET/RES05-YXX/
+    filters:
+      time_periods: [HP0120]
+      climate_models: [AGERA5]
+      scenarios: [HIST]
+      crops: []
+      water_management:
+        - LRLM
+        - LILM
+
+  # Module V irrigation/water-delivery diagnostic used only by the costed LILM
+  # branch. The runtime records upstream units before enabling the dynamic term.
+  - id: wdl
+    enabled: true
+    kind: mapset
+    prefix: DATA/GAEZ-V5/MAPSET/RES05-WDL/
+    filters:
+      time_periods: [HP0120]
+      climate_models: [AGERA5]
+      scenarios: [HIST]
+      crops: []
+      water_management:
+        - LILM
+
+  # Average suitability index and suitable-area share. These produce separate
+  # diagnostics and never enter the conditional efficiency numerator.
+  - id: sxx
+    enabled: true
+    kind: mapset
+    prefix: DATA/GAEZ-V5/MAPSET/RES05-SXX/
+    filters:
+      time_periods: [HP0120]
+      climate_models: [AGERA5]
+      scenarios: [HIST]
+      crops: []
+      water_management:
+        - LRLM
+        - LILM
+
+  - id: sx3
+    enabled: true
+    kind: mapset
+    prefix: DATA/GAEZ-V5/MAPSET/RES05-SX3/
+    filters:
+      time_periods: [HP0120]
+      climate_models: [AGERA5]
+      scenarios: [HIST]
+      crops: []
+      water_management:
+        - LRLM
+        - LILM
+
   # Module V / Theme 4: average attainable yield on current cropland (kg/ha).
   # GAEZ v4 code yc → GAEZ v5 mapset RES05-YCX (~5 arc-min).
   - id: yc

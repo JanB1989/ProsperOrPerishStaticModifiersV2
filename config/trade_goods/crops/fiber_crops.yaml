@@ -1,7 +1,362 @@
-# fiber_crops: Flax. Coconut fruit is assigned to fruit (GAEZ yield is the fruit, not coir).
+schema_version: 2
 eu5_good: fiber_crops
 category: crops
 output_dir: data/output_data/trade_goods/crops/fiber_crops
-
-gaez_crops:
-  - FLX  # Flax
+metric: labor_output_efficiency
+output_unit: kg_retted_fiber_equivalent
+aggregation: maximum_component_efficiency
+location_statistic: geodesic_area_weighted_p75_positive
+normalization:
+  method: log1p_quantile
+  anchors: config/normalization_anchors.yaml
+  anchor_fields:
+  - log_q05
+  - log_q95
+  log_lower_quantile: 0.05
+  log_upper_quantile: 0.95
+modifier_preview:
+  minimum: -0.3
+  maximum: 0.3
+diagnostics:
+- gaez_sxx
+- gaez_sx3
+- hyde_1300_for_1337_audit
+- historical_availability_audit
+components:
+- id: flax_fiber
+  scientific_names:
+  - Linum usitatissimum
+  output_form: retted_fiber
+  yield_provider: gaez_yxx
+  gaez_crop: FLX
+  relationship: proxy
+  regimes:
+  - LRLM
+  - LILM
+  output_conversion: 0.2
+  output_conversion_note: GAEZ harvested yield to the declared merchantable output unit; provisional pending
+    crop-specific trial calibration.
+  source_ids:
+  - gaez_yxx
+  evidence_ids: []
+  output_unit: kg_retted_fiber_equivalent
+  labor:
+    fixed_days_per_ha: 60.0
+    harvest_days_per_output_unit: 0.06
+    irrigation_days_per_ha: 15.0
+    terrain_days_per_ha: 0.0
+  calibration_status: provisional_prior
+  confidence: medium
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+- id: coir_fiber
+  scientific_names:
+  - Cocos nucifera
+  output_form: coir_fiber
+  yield_provider: gaez_yxx
+  gaez_crop: CON
+  relationship: direct
+  regimes:
+  - LRLM
+  output_conversion: 0.1
+  output_conversion_note: GAEZ harvested yield to the declared merchantable output unit; provisional pending
+    crop-specific trial calibration.
+  source_ids:
+  - gaez_yxx
+  evidence_ids: []
+  output_unit: kg_retted_fiber_equivalent
+  labor:
+    fixed_days_per_ha: 60.0
+    harvest_days_per_output_unit: 0.06
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  calibration_status: provisional_prior
+  confidence: medium
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+- id: hemp_fiber
+  scientific_names:
+  - Cannabis sativa
+  output_form: raw_hemp_fiber
+  yield_provider: ecocrop
+  relationship: direct
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  output_conversion_note: Custom provider output is already expressed in the good's declared merchantable-equivalent
+    unit; provisional until field-trial calibration.
+  source_ids:
+  - fao_ecocrop
+  - agera5
+  - gaez_hwsd
+  evidence_ids:
+  - ev_hemp
+  output_unit: kg_retted_fiber_equivalent
+  labor:
+    fixed_days_per_ha: 60.0
+    harvest_days_per_output_unit: 0.06
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  calibration_status: provisional_prior
+  confidence: low
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+- id: jute_fiber
+  scientific_names:
+  - Corchorus olitorius
+  output_form: raw_jute_fiber
+  yield_provider: ecocrop
+  relationship: direct
+  regimes:
+  - LRLM
+  - LILM
+  output_conversion: 1.0
+  output_conversion_note: Custom provider output is already expressed in the good's declared merchantable-equivalent
+    unit; provisional until field-trial calibration.
+  source_ids:
+  - fao_ecocrop
+  - agera5
+  - gaez_hwsd
+  evidence_ids:
+  - ev_jute
+  output_unit: kg_retted_fiber_equivalent
+  labor:
+    fixed_days_per_ha: 60.0
+    harvest_days_per_output_unit: 0.06
+    irrigation_days_per_ha: 15.0
+    terrain_days_per_ha: 0.0
+  calibration_status: provisional_prior
+  confidence: low
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+- id: ramie_fiber
+  scientific_names:
+  - Boehmeria nivea
+  output_form: raw_ramie_fiber
+  yield_provider: ecocrop
+  relationship: direct
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  output_conversion_note: Custom provider output is already expressed in the good's declared merchantable-equivalent
+    unit; provisional until field-trial calibration.
+  source_ids:
+  - fao_ecocrop
+  - agera5
+  - gaez_hwsd
+  evidence_ids:
+  - ev_ramie
+  output_unit: kg_retted_fiber_equivalent
+  labor:
+    fixed_days_per_ha: 60.0
+    harvest_days_per_output_unit: 0.06
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  calibration_status: provisional_prior
+  confidence: low
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+- id: kenaf_fiber
+  scientific_names:
+  - Hibiscus cannabinus
+  output_form: raw_kenaf_fiber
+  yield_provider: ecocrop
+  relationship: direct
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  output_conversion_note: Custom provider output is already expressed in the good's declared merchantable-equivalent
+    unit; provisional until field-trial calibration.
+  source_ids:
+  - fao_ecocrop
+  - agera5
+  - gaez_hwsd
+  evidence_ids:
+  - ev_kenaf
+  output_unit: kg_retted_fiber_equivalent
+  labor:
+    fixed_days_per_ha: 60.0
+    harvest_days_per_output_unit: 0.06
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  calibration_status: provisional_prior
+  confidence: low
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+- id: abaca_fiber
+  scientific_names:
+  - Musa textilis
+  output_form: raw_abaca_fiber
+  yield_provider: ecocrop
+  relationship: direct
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  output_conversion_note: Custom provider output is already expressed in the good's declared merchantable-equivalent
+    unit; provisional until field-trial calibration.
+  source_ids:
+  - fao_ecocrop
+  - agera5
+  - gaez_hwsd
+  evidence_ids:
+  - ev_abaca
+  output_unit: kg_retted_fiber_equivalent
+  labor:
+    fixed_days_per_ha: 60.0
+    harvest_days_per_output_unit: 0.06
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  calibration_status: provisional_prior
+  confidence: low
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+- id: agave_fiber
+  scientific_names:
+  - Agave sisalana
+  - Agave fourcroydes
+  output_form: raw_agave_fiber
+  yield_provider: ecocrop
+  relationship: direct
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  output_conversion_note: Custom provider output is already expressed in the good's declared merchantable-equivalent
+    unit; provisional until field-trial calibration.
+  source_ids:
+  - fao_ecocrop
+  - agera5
+  - gaez_hwsd
+  evidence_ids:
+  - ev_agave
+  output_unit: kg_retted_fiber_equivalent
+  labor:
+    fixed_days_per_ha: 60.0
+    harvest_days_per_output_unit: 0.06
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  calibration_status: provisional_prior
+  confidence: low
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+- id: esparto_fiber
+  scientific_names:
+  - Macrochloa tenacissima
+  - Stipa tenacissima
+  output_form: raw_esparto_fiber
+  yield_provider: ecocrop
+  relationship: direct
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  output_conversion_note: Custom provider output is already expressed in the good's declared merchantable-equivalent
+    unit; provisional until field-trial calibration.
+  source_ids:
+  - fao_ecocrop
+  - agera5
+  - gaez_hwsd
+  evidence_ids:
+  - ev_esparto
+  output_unit: kg_retted_fiber_equivalent
+  labor:
+    fixed_days_per_ha: 60.0
+    harvest_days_per_output_unit: 0.06
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  calibration_status: provisional_prior
+  confidence: low
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+- id: nettle_fiber
+  scientific_names:
+  - Urtica dioica
+  output_form: raw_nettle_fiber
+  yield_provider: ecocrop
+  relationship: direct
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  output_conversion_note: Custom provider output is already expressed in the good's declared merchantable-equivalent
+    unit; provisional until field-trial calibration.
+  source_ids:
+  - fao_ecocrop
+  - agera5
+  - gaez_hwsd
+  evidence_ids:
+  - ev_nettle
+  output_unit: kg_retted_fiber_equivalent
+  labor:
+    fixed_days_per_ha: 60.0
+    harvest_days_per_output_unit: 0.06
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  calibration_status: provisional_prior
+  confidence: low
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+- id: papyrus_fiber
+  scientific_names:
+  - Cyperus papyrus
+  output_form: raw_papyrus_fiber
+  yield_provider: ecocrop
+  relationship: direct
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  output_conversion_note: Custom provider output is already expressed in the good's declared merchantable-equivalent
+    unit; provisional until field-trial calibration.
+  source_ids:
+  - fao_ecocrop
+  - agera5
+  - gaez_hwsd
+  evidence_ids:
+  - ev_papyrus
+  output_unit: kg_retted_fiber_equivalent
+  labor:
+    fixed_days_per_ha: 60.0
+    harvest_days_per_output_unit: 0.06
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  calibration_status: provisional_prior
+  confidence: low
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+- id: new_zealand_flax_fiber
+  scientific_names:
+  - Phormium tenax
+  output_form: raw_phormium_fiber
+  yield_provider: ecocrop
+  relationship: direct
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  output_conversion_note: Custom provider output is already expressed in the good's declared merchantable-equivalent
+    unit; provisional until field-trial calibration.
+  source_ids:
+  - fao_ecocrop
+  - agera5
+  - gaez_hwsd
+  evidence_ids:
+  - ev_phormium
+  output_unit: kg_retted_fiber_equivalent
+  labor:
+    fixed_days_per_ha: 60.0
+    harvest_days_per_output_unit: 0.06
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  calibration_status: provisional_prior
+  confidence: low
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+- id: kapok_fiber
+  scientific_names:
+  - Ceiba pentandra
+  output_form: raw_kapok_fiber
+  yield_provider: ecocrop
+  relationship: direct
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  output_conversion_note: Custom provider output is already expressed in the good's declared merchantable-equivalent
+    unit; provisional until field-trial calibration.
+  source_ids:
+  - fao_ecocrop
+  - agera5
+  - gaez_hwsd
+  evidence_ids: []
+  output_unit: kg_retted_fiber_equivalent
+  labor:
+    fixed_days_per_ha: 60.0
+    harvest_days_per_output_unit: 0.06
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  calibration_status: provisional_prior
+  confidence: low
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration

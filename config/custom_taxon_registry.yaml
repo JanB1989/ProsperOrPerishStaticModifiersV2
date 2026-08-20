@@ -1,0 +1,2416 @@
+schema_version: 1
+description: Frozen disposition inventory for every V1 farmed-good mapping and its taxa, plus V2 taxonomy
+  additions. Runtime never reads the sibling V1 repository.
+source_snapshot:
+  repository: ProsperOrPerishStaticModifiers
+  commit: 8b47b3a715751c69420d4e6b4092ee45d13ea44a
+  runtime_dependency: none
+  files:
+  - good: chili
+    path: research/goods/chili/mapping.toml
+    sha256: 1892d6789bc6282d973189d16b8ebb398db9d27001aed651f22ca360ee3cf06b
+    mapping_count: 5
+    scientific_name_occurrences: 5
+  - good: cloves
+    path: research/goods/cloves/mapping.toml
+    sha256: fc89fddecef1a753b1ed8c6b9b6d486e7fb7cedf19a11712dc3e99e9b98455c2
+    mapping_count: 6
+    scientific_name_occurrences: 6
+  - good: cocoa
+    path: research/goods/cocoa/mapping.toml
+    sha256: 243db21951c019a1ea0e0343d1f8e03b9d0b4a27479e82bfe6b0f19c1208814c
+    mapping_count: 1
+    scientific_name_occurrences: 1
+  - good: coffee
+    path: research/goods/coffee/mapping.toml
+    sha256: c2b08bc09e608f26870ce93d698779b5792c574cc34a554450e407949616916b
+    mapping_count: 1
+    scientific_name_occurrences: 1
+  - good: cotton
+    path: research/goods/cotton/mapping.toml
+    sha256: b5e7fe2ab36a6cc6f03e28b1e1eca4db3a038b3efd2bf76d3d889cb5de727343
+    mapping_count: 3
+    scientific_name_occurrences: 4
+  - good: dyes
+    path: research/goods/dyes/mapping.toml
+    sha256: 83af4239333d44e2d719f862b23b50d7207f1e3054fad74d4fa84f46aada3c70
+    mapping_count: 14
+    scientific_name_occurrences: 14
+  - good: fiber_crops
+    path: research/goods/fiber_crops/mapping.toml
+    sha256: 747093cbe79f08a874b4ceea8c027e4ab628d634cade0f347cac8eeb6489b7c5
+    mapping_count: 12
+    scientific_name_occurrences: 14
+  - good: fruit
+    path: research/goods/fruit/mapping.toml
+    sha256: bca7fa25afe0aa744f038cec71cdf31db2391b40545e911ad67c285a7ce6fee0
+    mapping_count: 6
+    scientific_name_occurrences: 29
+  - good: incense
+    path: research/goods/incense/mapping.toml
+    sha256: f15ee8e0e7252ef9f68115b5e94ad7261d0f00832abaadf230377c9ab5f4046a
+    mapping_count: 9
+    scientific_name_occurrences: 9
+  - good: legumes
+    path: research/goods/legumes/mapping.toml
+    sha256: 40e063211f8738f3d77a28d6153a796ddb1f2ff14658e2029486c25ece14896b
+    mapping_count: 11
+    scientific_name_occurrences: 15
+  - good: lumber
+    path: research/goods/lumber/mapping.toml
+    sha256: 2044f046e791032da19bbe07454c45b1123e2fd2f6a148ab50a68c2865a62a30
+    mapping_count: 5
+    scientific_name_occurrences: 8
+  - good: maize
+    path: research/goods/maize/mapping.toml
+    sha256: a3e2d84b629a0ddd5a2073251950fa3978f145e7cd0ce0e6b178b9d7956cd69d
+    mapping_count: 2
+    scientific_name_occurrences: 2
+  - good: medicaments
+    path: research/goods/medicaments/mapping.toml
+    sha256: 051d6ad9fff46328894f4bff1e2e0dac3a95e4c7ce2ffb75ca7c49ca7bd7dcde
+    mapping_count: 14
+    scientific_name_occurrences: 14
+  - good: millet
+    path: research/goods/millet/mapping.toml
+    sha256: 85fd7f65f93ca2d0255173a1c2831502c8cb4fe3b13699f55de26240d9c86187
+    mapping_count: 10
+    scientific_name_occurrences: 16
+  - good: olives
+    path: research/goods/olives/mapping.toml
+    sha256: 211c167229611ad59e62c01fff7c215f2e16ae8337e37b84e954f4618613379b
+    mapping_count: 1
+    scientific_name_occurrences: 1
+  - good: pepper
+    path: research/goods/pepper/mapping.toml
+    sha256: 7446f2f8c71e0838fa97fb9eb475c48a0eda7c0d00d567519cb0c04ac2de4a18
+    mapping_count: 8
+    scientific_name_occurrences: 8
+  - good: potato
+    path: research/goods/potato/mapping.toml
+    sha256: e7465fe87ec9643dff1563465c0b576feb89e00df6bb1563dd50d4426a82fd90
+    mapping_count: 5
+    scientific_name_occurrences: 6
+  - good: rice
+    path: research/goods/rice/mapping.toml
+    sha256: 6461fd9625d430ca57cdcebcd9e684d0bfb90837b267a335172b20ac4f653bce
+    mapping_count: 4
+    scientific_name_occurrences: 4
+  - good: saffron
+    path: research/goods/saffron/mapping.toml
+    sha256: 9544ca6fb181cdbdc13872ee5096e45844c5d674cab671a26cb8ada054138f3d
+    mapping_count: 1
+    scientific_name_occurrences: 1
+  - good: silk
+    path: research/goods/silk/mapping.toml
+    sha256: 123c2ecdb509f569611b623d17e822bb384181d86afcc3bbf970952c12851002
+    mapping_count: 4
+    scientific_name_occurrences: 5
+  - good: sugar
+    path: research/goods/sugar/mapping.toml
+    sha256: 591f3da1af7bbb11fcfca235e1bf5b845fd53c55f4796fc4d010581a80cdfcde
+    mapping_count: 5
+    scientific_name_occurrences: 7
+  - good: tea
+    path: research/goods/tea/mapping.toml
+    sha256: eb4cbac3e74fdd3debe966141ff60def5b85c24ca8dd08b95e7b398c32a94894
+    mapping_count: 5
+    scientific_name_occurrences: 5
+  - good: tobacco
+    path: research/goods/tobacco/mapping.toml
+    sha256: 198945f9307c07650d3c8ad3600ba18e4fa9bbc80a9cb2f768e238dc15b775ae
+    mapping_count: 2
+    scientific_name_occurrences: 3
+  - good: wheat
+    path: research/goods/wheat/mapping.toml
+    sha256: a1432955adc8fc2bdcc1bc0682b6bea3d44454b576a94734c8d323f4103f082a
+    mapping_count: 8
+    scientific_name_occurrences: 8
+  - good: wine
+    path: research/goods/wine/mapping.toml
+    sha256: 66db2d3704caaedbab069bc5c063106e4ca167bcf9bf25fed51a0742a4056ae1
+    mapping_count: 3
+    scientific_name_occurrences: 6
+  mapping_payload_sha256: 34a3cdbfc5457e4c08070e6e6d4f6bc2b192731a8198720d43c9e49bf1c589aa
+allowed_dispositions:
+- included
+- proxy
+- diagnostic
+- excluded
+summary:
+  goods: 25
+  v1_mappings: 145
+  v1_taxon_occurrences: 192
+  v1_plant_taxon_occurrences: 179
+  v2_additions: 13
+v1_mappings:
+- id: v1:chili:capsicum_annuum_fruit
+  good: chili
+  source_mapping_id: capsicum_annuum_fruit
+  output_form: raw_chili_fruit
+  source_relationship: direct
+  taxa:
+  - scientific_name: Capsicum annuum
+    canonical_name: Capsicum annuum
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_annuum
+  - ev_chili_archaeology
+- id: v1:chili:capsicum_baccatum_fruit
+  good: chili
+  source_mapping_id: capsicum_baccatum_fruit
+  output_form: raw_chili_fruit
+  source_relationship: direct
+  taxa:
+  - scientific_name: Capsicum baccatum
+    canonical_name: Capsicum baccatum
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_baccatum
+  - ev_chili_archaeology
+- id: v1:chili:capsicum_chinense_fruit
+  good: chili
+  source_mapping_id: capsicum_chinense_fruit
+  output_form: raw_chili_fruit
+  source_relationship: direct
+  taxa:
+  - scientific_name: Capsicum chinense
+    canonical_name: Capsicum chinense
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_chinense
+  - ev_chili_archaeology
+- id: v1:chili:capsicum_frutescens_fruit
+  good: chili
+  source_mapping_id: capsicum_frutescens_fruit
+  output_form: raw_chili_fruit
+  source_relationship: direct
+  taxa:
+  - scientific_name: Capsicum frutescens
+    canonical_name: Capsicum frutescens
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_frutescens
+  - ev_chili_archaeology
+- id: v1:chili:capsicum_pubescens_fruit
+  good: chili
+  source_mapping_id: capsicum_pubescens_fruit
+  output_form: raw_chili_fruit
+  source_relationship: direct
+  taxa:
+  - scientific_name: Capsicum pubescens
+    canonical_name: Capsicum pubescens
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_pubescens
+  - ev_chili_archaeology
+- id: v1:cloves:clove_bud_direct
+  good: cloves
+  source_mapping_id: clove_bud_direct
+  output_form: dried_clove_buds
+  source_relationship: direct
+  taxa:
+  - scientific_name: Syzygium aromaticum
+    canonical_name: Syzygium aromaticum
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_clove_origin
+- id: v1:cloves:nutmeg_seed_proxy
+  good: cloves
+  source_mapping_id: nutmeg_seed_proxy
+  output_form: dried_nutmeg_seed
+  source_relationship: proxy
+  taxa:
+  - scientific_name: Myristica fragrans
+    canonical_name: Myristica fragrans
+    taxon_kind: plant
+  disposition: proxy
+  rationale: V1 plant proxy/umbrella taxonomy is retained as a declared component proxy in the V2 good
+    basket.
+  evidence_ids:
+  - ev_nutmeg_origin
+- id: v1:cloves:mace_aril_proxy
+  good: cloves
+  source_mapping_id: mace_aril_proxy
+  output_form: dried_mace_aril
+  source_relationship: proxy
+  taxa:
+  - scientific_name: Myristica fragrans
+    canonical_name: Myristica fragrans
+    taxon_kind: plant
+  disposition: proxy
+  rationale: V1 plant proxy/umbrella taxonomy is retained as a declared component proxy in the V2 good
+    basket.
+  evidence_ids:
+  - ev_nutmeg_origin
+- id: v1:cloves:true_cinnamon_bark_proxy
+  good: cloves
+  source_mapping_id: true_cinnamon_bark_proxy
+  output_form: dried_true_cinnamon_bark
+  source_relationship: proxy
+  taxa:
+  - scientific_name: Cinnamomum verum
+    canonical_name: Cinnamomum verum
+    taxon_kind: plant
+  disposition: proxy
+  rationale: V1 plant proxy/umbrella taxonomy is retained as a declared component proxy in the V2 good
+    basket.
+  evidence_ids:
+  - ev_cinnamon_history
+- id: v1:cloves:star_anise_fruit_proxy
+  good: cloves
+  source_mapping_id: star_anise_fruit_proxy
+  output_form: dried_star_anise_fruit
+  source_relationship: proxy
+  taxa:
+  - scientific_name: Illicium verum
+    canonical_name: Illicium verum
+    taxon_kind: plant
+  disposition: proxy
+  rationale: V1 plant proxy/umbrella taxonomy is retained as a declared component proxy in the V2 good
+    basket.
+  evidence_ids:
+  - ev_star_anise_range
+- id: v1:cloves:vanilla_pod_proxy
+  good: cloves
+  source_mapping_id: vanilla_pod_proxy
+  output_form: dried_vanilla_pods
+  source_relationship: proxy
+  taxa:
+  - scientific_name: Vanilla planifolia
+    canonical_name: Vanilla planifolia
+    taxon_kind: plant
+  disposition: proxy
+  rationale: V1 plant proxy/umbrella taxonomy is retained as a declared component proxy in the V2 good
+    basket.
+  evidence_ids:
+  - ev_vanilla_origin
+- id: v1:cocoa:cacao_beans_direct
+  good: cocoa
+  source_mapping_id: cacao_beans_direct
+  output_form: cacao_beans
+  source_relationship: direct
+  taxa:
+  - scientific_name: Theobroma cacao
+    canonical_name: Theobroma cacao
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_cacao_amazon
+  - ev_cacao_mesoamerica
+  - ev_cacao_africa_boundary
+  - ev_cacao_species
+- id: v1:coffee:arabica_coffee_bean
+  good: coffee
+  source_mapping_id: arabica_coffee_bean
+  output_form: green_bean
+  source_relationship: direct
+  taxa:
+  - scientific_name: Coffea arabica
+    canonical_name: Coffea arabica
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_coffee_oup
+  - ev_coffee_cambridge
+  - ev_coffee_kew
+  - ev_coffee_fao_diffusion
+- id: v1:cotton:old_world_cotton_fiber
+  good: cotton
+  source_mapping_id: old_world_cotton_fiber
+  output_form: raw_cotton_fiber
+  source_relationship: direct
+  taxa:
+  - scientific_name: Gossypium arboreum
+    canonical_name: Gossypium arboreum
+    taxon_kind: plant
+  - scientific_name: Gossypium herbaceum
+    canonical_name: Gossypium herbaceum
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_old_world_archaeology
+  - ev_old_world_medieval
+- id: v1:cotton:american_upland_cotton_fiber
+  good: cotton
+  source_mapping_id: american_upland_cotton_fiber
+  output_form: raw_cotton_fiber
+  source_relationship: direct
+  taxa:
+  - scientific_name: Gossypium hirsutum
+    canonical_name: Gossypium hirsutum
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_new_world_hirsutum
+- id: v1:cotton:american_pima_cotton_fiber
+  good: cotton
+  source_mapping_id: american_pima_cotton_fiber
+  output_form: raw_cotton_fiber
+  source_relationship: direct
+  taxa:
+  - scientific_name: Gossypium barbadense
+    canonical_name: Gossypium barbadense
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_new_world_barbadense
+- id: v1:dyes:indigo_dye
+  good: dyes
+  source_mapping_id: indigo_dye
+  output_form: natural_indigo_dyestuff
+  source_relationship: direct
+  taxa:
+  - scientific_name: Indigofera tinctoria
+    canonical_name: Indigofera tinctoria
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_indigo
+- id: v1:dyes:woad_dye
+  good: dyes
+  source_mapping_id: woad_dye
+  output_form: woad_dyestuff
+  source_relationship: direct
+  taxa:
+  - scientific_name: Isatis tinctoria
+    canonical_name: Isatis tinctoria
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_woad
+- id: v1:dyes:madder_dye
+  good: dyes
+  source_mapping_id: madder_dye
+  output_form: madder_root_dyestuff
+  source_relationship: direct
+  taxa:
+  - scientific_name: Rubia tinctorum
+    canonical_name: Rubia tinctorum
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_madder
+- id: v1:dyes:brazilwood_dye
+  good: dyes
+  source_mapping_id: brazilwood_dye
+  output_form: brazilwood_dyewood
+  source_relationship: direct
+  taxa:
+  - scientific_name: Paubrasilia echinata
+    canonical_name: Paubrasilia echinata
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_brazilwood
+- id: v1:dyes:logwood_dye
+  good: dyes
+  source_mapping_id: logwood_dye
+  output_form: logwood_dyewood
+  source_relationship: direct
+  taxa:
+  - scientific_name: Haematoxylum campechianum
+    canonical_name: Haematoxylum campechianum
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_logwood
+- id: v1:dyes:cochineal_dye
+  good: dyes
+  source_mapping_id: cochineal_dye
+  output_form: cochineal_insect_dyestuff
+  source_relationship: direct
+  taxa:
+  - scientific_name: Dactylopius coccus
+    canonical_name: Dactylopius coccus
+    taxon_kind: insect
+  disposition: excluded
+  rationale: Non-plant taxon lies outside the farmed-plant canonical scope and is not a required silk
+    rearing insect.
+  evidence_ids:
+  - ev_cochineal
+- id: v1:dyes:kermes_dye
+  good: dyes
+  source_mapping_id: kermes_dye
+  output_form: kermes_insect_dyestuff
+  source_relationship: direct
+  taxa:
+  - scientific_name: Kermes vermilio
+    canonical_name: Kermes vermilio
+    taxon_kind: insect
+  disposition: excluded
+  rationale: Non-plant taxon lies outside the farmed-plant canonical scope and is not a required silk
+    rearing insect.
+  evidence_ids:
+  - ev_kermes
+- id: v1:dyes:lac_dye
+  good: dyes
+  source_mapping_id: lac_dye
+  output_form: lac_insect_dyestuff
+  source_relationship: direct
+  taxa:
+  - scientific_name: Kerria lacca
+    canonical_name: Kerria lacca
+    taxon_kind: insect
+  disposition: excluded
+  rationale: Non-plant taxon lies outside the farmed-plant canonical scope and is not a required silk
+    rearing insect.
+  evidence_ids:
+  - ev_lac
+- id: v1:dyes:annatto_dye
+  good: dyes
+  source_mapping_id: annatto_dye
+  output_form: annatto_seed_dyestuff
+  source_relationship: direct
+  taxa:
+  - scientific_name: Bixa orellana
+    canonical_name: Bixa orellana
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_annatto
+- id: v1:dyes:weld_dye
+  good: dyes
+  source_mapping_id: weld_dye
+  output_form: weld_leaf_dyestuff
+  source_relationship: direct
+  taxa:
+  - scientific_name: Reseda luteola
+    canonical_name: Reseda luteola
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_weld
+- id: v1:dyes:orchil_dye
+  good: dyes
+  source_mapping_id: orchil_dye
+  output_form: orchil_lichen_dyestuff
+  source_relationship: direct
+  taxa:
+  - scientific_name: Roccella tinctoria
+    canonical_name: Roccella tinctoria
+    taxon_kind: lichen
+  disposition: excluded
+  rationale: Non-plant taxon lies outside the farmed-plant canonical scope and is not a required silk
+    rearing insect.
+  evidence_ids:
+  - ev_orchil
+- id: v1:dyes:safflower_dye
+  good: dyes
+  source_mapping_id: safflower_dye
+  output_form: safflower_flower_dyestuff
+  source_relationship: direct
+  taxa:
+  - scientific_name: Carthamus tinctorius
+    canonical_name: Carthamus tinctorius
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_safflower
+- id: v1:dyes:turmeric_dye
+  good: dyes
+  source_mapping_id: turmeric_dye
+  output_form: turmeric_rhizome_dyestuff
+  source_relationship: direct
+  taxa:
+  - scientific_name: Curcuma longa
+    canonical_name: Curcuma longa
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_turmeric
+- id: v1:dyes:murex_purple_dye
+  good: dyes
+  source_mapping_id: murex_purple_dye
+  output_form: murex_shellfish_dyestuff
+  source_relationship: direct
+  taxa:
+  - scientific_name: Bolinus brandaris
+    canonical_name: Bolinus brandaris
+    taxon_kind: mollusc
+  disposition: excluded
+  rationale: Non-plant taxon lies outside the farmed-plant canonical scope and is not a required silk
+    rearing insect.
+  evidence_ids:
+  - ev_murex
+- id: v1:fiber_crops:flax_fiber
+  good: fiber_crops
+  source_mapping_id: flax_fiber
+  output_form: raw_flax_fiber
+  source_relationship: direct
+  taxa:
+  - scientific_name: Linum usitatissimum
+    canonical_name: Linum usitatissimum
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_flax
+- id: v1:fiber_crops:hemp_fiber
+  good: fiber_crops
+  source_mapping_id: hemp_fiber
+  output_form: raw_hemp_fiber
+  source_relationship: direct
+  taxa:
+  - scientific_name: Cannabis sativa
+    canonical_name: Cannabis sativa
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_hemp
+- id: v1:fiber_crops:jute_fiber
+  good: fiber_crops
+  source_mapping_id: jute_fiber
+  output_form: raw_jute_fiber
+  source_relationship: direct
+  taxa:
+  - scientific_name: Corchorus olitorius
+    canonical_name: Corchorus olitorius
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_jute
+- id: v1:fiber_crops:ramie_fiber
+  good: fiber_crops
+  source_mapping_id: ramie_fiber
+  output_form: raw_ramie_fiber
+  source_relationship: direct
+  taxa:
+  - scientific_name: Boehmeria nivea
+    canonical_name: Boehmeria nivea
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_ramie
+- id: v1:fiber_crops:kenaf_fiber
+  good: fiber_crops
+  source_mapping_id: kenaf_fiber
+  output_form: raw_kenaf_fiber
+  source_relationship: direct
+  taxa:
+  - scientific_name: Hibiscus cannabinus
+    canonical_name: Hibiscus cannabinus
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_kenaf
+- id: v1:fiber_crops:abaca_fiber
+  good: fiber_crops
+  source_mapping_id: abaca_fiber
+  output_form: raw_abaca_fiber
+  source_relationship: direct
+  taxa:
+  - scientific_name: Musa textilis
+    canonical_name: Musa textilis
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_abaca
+- id: v1:fiber_crops:agave_fiber
+  good: fiber_crops
+  source_mapping_id: agave_fiber
+  output_form: raw_agave_fiber
+  source_relationship: direct
+  taxa:
+  - scientific_name: Agave sisalana
+    canonical_name: Agave sisalana
+    taxon_kind: plant
+  - scientific_name: Agave fourcroydes
+    canonical_name: Agave fourcroydes
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_agave
+- id: v1:fiber_crops:coir_fiber
+  good: fiber_crops
+  source_mapping_id: coir_fiber
+  output_form: raw_coir_fiber
+  source_relationship: direct
+  taxa:
+  - scientific_name: Cocos nucifera
+    canonical_name: Cocos nucifera
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_coir
+- id: v1:fiber_crops:esparto_fiber
+  good: fiber_crops
+  source_mapping_id: esparto_fiber
+  output_form: raw_esparto_fiber
+  source_relationship: direct
+  taxa:
+  - scientific_name: Macrochloa tenacissima
+    canonical_name: Macrochloa tenacissima
+    taxon_kind: plant
+  - scientific_name: Stipa tenacissima
+    canonical_name: Stipa tenacissima
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_esparto
+- id: v1:fiber_crops:nettle_fiber
+  good: fiber_crops
+  source_mapping_id: nettle_fiber
+  output_form: raw_nettle_fiber
+  source_relationship: direct
+  taxa:
+  - scientific_name: Urtica dioica
+    canonical_name: Urtica dioica
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_nettle
+- id: v1:fiber_crops:papyrus_fiber
+  good: fiber_crops
+  source_mapping_id: papyrus_fiber
+  output_form: raw_papyrus_fiber
+  source_relationship: direct
+  taxa:
+  - scientific_name: Cyperus papyrus
+    canonical_name: Cyperus papyrus
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_papyrus
+- id: v1:fiber_crops:new_zealand_flax_fiber
+  good: fiber_crops
+  source_mapping_id: new_zealand_flax_fiber
+  output_form: raw_phormium_fiber
+  source_relationship: direct
+  taxa:
+  - scientific_name: Phormium tenax
+    canonical_name: Phormium tenax
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_phormium
+- id: v1:fruit:pome_fruit_market
+  good: fruit
+  source_mapping_id: pome_fruit_market
+  output_form: fresh_market_fruit
+  source_relationship: direct
+  taxa:
+  - scientific_name: Malus domestica
+    canonical_name: Malus domestica
+    taxon_kind: plant
+  - scientific_name: Pyrus communis
+    canonical_name: Pyrus communis
+    taxon_kind: plant
+  - scientific_name: Cydonia oblonga
+    canonical_name: Cydonia oblonga
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_fruit_pome
+- id: v1:fruit:stone_fruit_market
+  good: fruit
+  source_mapping_id: stone_fruit_market
+  output_form: fresh_market_fruit
+  source_relationship: direct
+  taxa:
+  - scientific_name: Prunus persica
+    canonical_name: Prunus persica
+    taxon_kind: plant
+  - scientific_name: Prunus domestica
+    canonical_name: Prunus domestica
+    taxon_kind: plant
+  - scientific_name: Prunus armeniaca
+    canonical_name: Prunus armeniaca
+    taxon_kind: plant
+  - scientific_name: Prunus avium
+    canonical_name: Prunus avium
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_fruit_stone
+- id: v1:fruit:citrus_fruit_market
+  good: fruit
+  source_mapping_id: citrus_fruit_market
+  output_form: fresh_market_fruit
+  source_relationship: direct
+  taxa:
+  - scientific_name: Citrus reticulata
+    canonical_name: Citrus reticulata
+    taxon_kind: plant
+  - scientific_name: Citrus sinensis
+    canonical_name: Citrus sinensis
+    taxon_kind: plant
+  - scientific_name: Citrus medica
+    canonical_name: Citrus medica
+    taxon_kind: plant
+  - scientific_name: Citrus aurantium
+    canonical_name: Citrus aurantium
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_fruit_citrus
+- id: v1:fruit:old_world_tropical_fruit_market
+  good: fruit
+  source_mapping_id: old_world_tropical_fruit_market
+  output_form: fresh_market_fruit
+  source_relationship: direct
+  taxa:
+  - scientific_name: Musa acuminata
+    canonical_name: Musa acuminata
+    taxon_kind: plant
+  - scientific_name: Musa balbisiana
+    canonical_name: Musa balbisiana
+    taxon_kind: plant
+  - scientific_name: Mangifera indica
+    canonical_name: Mangifera indica
+    taxon_kind: plant
+  - scientific_name: Cocos nucifera
+    canonical_name: Cocos nucifera
+    taxon_kind: plant
+  - scientific_name: Artocarpus altilis
+    canonical_name: Artocarpus altilis
+    taxon_kind: plant
+  - scientific_name: Phoenix dactylifera
+    canonical_name: Phoenix dactylifera
+    taxon_kind: plant
+  - scientific_name: Ficus carica
+    canonical_name: Ficus carica
+    taxon_kind: plant
+  - scientific_name: Punica granatum
+    canonical_name: Punica granatum
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_fruit_tropical_old
+- id: v1:fruit:american_tropical_fruit_market
+  good: fruit
+  source_mapping_id: american_tropical_fruit_market
+  output_form: fresh_market_fruit
+  source_relationship: direct
+  taxa:
+  - scientific_name: Ananas comosus
+    canonical_name: Ananas comosus
+    taxon_kind: plant
+  - scientific_name: Carica papaya
+    canonical_name: Carica papaya
+    taxon_kind: plant
+  - scientific_name: Psidium guajava
+    canonical_name: Psidium guajava
+    taxon_kind: plant
+  - scientific_name: Persea americana
+    canonical_name: Persea americana
+    taxon_kind: plant
+  - scientific_name: Passiflora edulis
+    canonical_name: Passiflora edulis
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_fruit_tropical_americas
+- id: v1:fruit:tree_nut_market
+  good: fruit
+  source_mapping_id: tree_nut_market
+  output_form: tree_nut
+  source_relationship: direct
+  taxa:
+  - scientific_name: Prunus dulcis
+    canonical_name: Prunus dulcis
+    taxon_kind: plant
+  - scientific_name: Juglans regia
+    canonical_name: Juglans regia
+    taxon_kind: plant
+  - scientific_name: Corylus avellana
+    canonical_name: Corylus avellana
+    taxon_kind: plant
+  - scientific_name: Pistacia vera
+    canonical_name: Pistacia vera
+    taxon_kind: plant
+  - scientific_name: Carya illinoinensis
+    canonical_name: Carya illinoinensis
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_fruit_tree_nut
+- id: v1:incense:frankincense_direct
+  good: incense
+  source_mapping_id: frankincense_direct
+  output_form: frankincense_oleogum_resin
+  source_relationship: direct
+  taxa:
+  - scientific_name: Boswellia sacra
+    canonical_name: Boswellia sacra
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_frankincense
+- id: v1:incense:myrrh_resin_proxy
+  good: incense
+  source_mapping_id: myrrh_resin_proxy
+  output_form: myrrh_resin
+  source_relationship: proxy
+  taxa:
+  - scientific_name: Commiphora myrrha
+    canonical_name: Commiphora myrrha
+    taxon_kind: plant
+  disposition: proxy
+  rationale: V1 plant proxy/umbrella taxonomy is retained as a declared component proxy in the V2 good
+    basket.
+  evidence_ids:
+  - ev_myrrh
+- id: v1:incense:agarwood_resinous_wood_proxy
+  good: incense
+  source_mapping_id: agarwood_resinous_wood_proxy
+  output_form: agarwood_resinous_heartwood
+  source_relationship: proxy
+  taxa:
+  - scientific_name: Aquilaria malaccensis
+    canonical_name: Aquilaria malaccensis
+    taxon_kind: plant
+  disposition: proxy
+  rationale: V1 plant proxy/umbrella taxonomy is retained as a declared component proxy in the V2 good
+    basket.
+  evidence_ids:
+  - ev_agarwood
+- id: v1:incense:sandalwood_heartwood_proxy
+  good: incense
+  source_mapping_id: sandalwood_heartwood_proxy
+  output_form: sandalwood_aromatic_heartwood
+  source_relationship: proxy
+  taxa:
+  - scientific_name: Santalum album
+    canonical_name: Santalum album
+    taxon_kind: plant
+  disposition: proxy
+  rationale: V1 plant proxy/umbrella taxonomy is retained as a declared component proxy in the V2 good
+    basket.
+  evidence_ids:
+  - ev_sandalwood
+- id: v1:incense:benzoin_resin_proxy
+  good: incense
+  source_mapping_id: benzoin_resin_proxy
+  output_form: benzoin_gum_resin
+  source_relationship: proxy
+  taxa:
+  - scientific_name: Styrax benzoin
+    canonical_name: Styrax benzoin
+    taxon_kind: plant
+  disposition: proxy
+  rationale: V1 plant proxy/umbrella taxonomy is retained as a declared component proxy in the V2 good
+    basket.
+  evidence_ids:
+  - ev_benzoin
+- id: v1:incense:storax_balsam_proxy
+  good: incense
+  source_mapping_id: storax_balsam_proxy
+  output_form: storax_balsam_resin
+  source_relationship: proxy
+  taxa:
+  - scientific_name: Liquidambar orientalis
+    canonical_name: Liquidambar orientalis
+    taxon_kind: plant
+  disposition: proxy
+  rationale: V1 plant proxy/umbrella taxonomy is retained as a declared component proxy in the V2 good
+    basket.
+  evidence_ids:
+  - ev_storax
+- id: v1:incense:mastic_resin_proxy
+  good: incense
+  source_mapping_id: mastic_resin_proxy
+  output_form: mastic_resin
+  source_relationship: proxy
+  taxa:
+  - scientific_name: Pistacia lentiscus
+    canonical_name: Pistacia lentiscus
+    taxon_kind: plant
+  disposition: proxy
+  rationale: V1 plant proxy/umbrella taxonomy is retained as a declared component proxy in the V2 good
+    basket.
+  evidence_ids:
+  - ev_mastic
+- id: v1:incense:copal_resin_proxy
+  good: incense
+  source_mapping_id: copal_resin_proxy
+  output_form: copal_dammar_resin
+  source_relationship: proxy
+  taxa:
+  - scientific_name: Bursera copallifera
+    canonical_name: Bursera copallifera
+    taxon_kind: plant
+  disposition: proxy
+  rationale: V1 plant proxy/umbrella taxonomy is retained as a declared component proxy in the V2 good
+    basket.
+  evidence_ids:
+  - ev_copal
+- id: v1:incense:dragons_blood_resin_proxy
+  good: incense
+  source_mapping_id: dragons_blood_resin_proxy
+  output_form: dragons_blood_resin
+  source_relationship: proxy
+  taxa:
+  - scientific_name: Dracaena cinnabari
+    canonical_name: Dracaena cinnabari
+    taxon_kind: plant
+  disposition: proxy
+  rationale: V1 plant proxy/umbrella taxonomy is retained as a declared component proxy in the V2 good
+    basket.
+  evidence_ids:
+  - ev_dragons_blood
+- id: v1:legumes:faba_bean
+  good: legumes
+  source_mapping_id: faba_bean
+  output_form: faba_beans
+  source_relationship: direct
+  taxa:
+  - scientific_name: Vicia faba
+    canonical_name: Vicia faba
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_zohary_pulses
+  - ev_fao_pulses
+- id: v1:legumes:pea
+  good: legumes
+  source_mapping_id: pea
+  output_form: peas
+  source_relationship: direct
+  taxa:
+  - scientific_name: Pisum sativum
+    canonical_name: Pisum sativum
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_zohary_pulses
+  - ev_fao_pulses
+- id: v1:legumes:lentil
+  good: legumes
+  source_mapping_id: lentil
+  output_form: lentils
+  source_relationship: direct
+  taxa:
+  - scientific_name: Lens culinaris
+    canonical_name: Lens culinaris
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_zohary_pulses
+  - ev_fao_pulses
+- id: v1:legumes:chickpea
+  good: legumes
+  source_mapping_id: chickpea
+  output_form: chickpeas
+  source_relationship: direct
+  taxa:
+  - scientific_name: Cicer arietinum
+    canonical_name: Cicer arietinum
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_zohary_pulses
+  - ev_fao_tropical_legumes
+- id: v1:legumes:common_bean
+  good: legumes
+  source_mapping_id: common_bean
+  output_form: common_beans
+  source_relationship: direct
+  taxa:
+  - scientific_name: Phaseolus vulgaris
+    canonical_name: Phaseolus vulgaris
+    taxon_kind: plant
+  - scientific_name: Phaseolus lunatus
+    canonical_name: Phaseolus lunatus
+    taxon_kind: plant
+  - scientific_name: Phaseolus coccineus
+    canonical_name: Phaseolus coccineus
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_fao_phaseolus
+  - ev_fao_pulse_origins
+- id: v1:legumes:cowpea
+  good: legumes
+  source_mapping_id: cowpea
+  output_form: cowpeas
+  source_relationship: direct
+  taxa:
+  - scientific_name: Vigna unguiculata
+    canonical_name: Vigna unguiculata
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_fao_tropical_legumes
+  - ev_fao_pulses
+- id: v1:legumes:pigeon_pea
+  good: legumes
+  source_mapping_id: pigeon_pea
+  output_form: pigeon_peas
+  source_relationship: direct
+  taxa:
+  - scientific_name: Cajanus cajan
+    canonical_name: Cajanus cajan
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_fao_tropical_legumes
+  - ev_fao_pulse_origins
+- id: v1:legumes:mung_bean
+  good: legumes
+  source_mapping_id: mung_bean
+  output_form: mung_beans
+  source_relationship: direct
+  taxa:
+  - scientific_name: Vigna radiata
+    canonical_name: Vigna radiata
+    taxon_kind: plant
+  - scientific_name: Vigna mungo
+    canonical_name: Vigna mungo
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_fao_pulses
+  - ev_fao_tropical_legumes
+- id: v1:legumes:soybean
+  good: legumes
+  source_mapping_id: soybean
+  output_form: soybeans
+  source_relationship: direct
+  taxa:
+  - scientific_name: Glycine max
+    canonical_name: Glycine max
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_fao_pulses
+  - ev_fao_pulse_origins
+- id: v1:legumes:groundnut
+  good: legumes
+  source_mapping_id: groundnut
+  output_form: groundnuts
+  source_relationship: direct
+  taxa:
+  - scientific_name: Arachis hypogaea
+    canonical_name: Arachis hypogaea
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_fao_phaseolus
+  - ev_fao_pulse_origins
+- id: v1:legumes:lupin
+  good: legumes
+  source_mapping_id: lupin
+  output_form: lupins
+  source_relationship: direct
+  taxa:
+  - scientific_name: Lupinus albus
+    canonical_name: Lupinus albus
+    taxon_kind: plant
+  - scientific_name: Lupinus mutabilis
+    canonical_name: Lupinus mutabilis
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_zohary_pulses
+  - ev_fao_pulse_origins
+- id: v1:lumber:sawn_timber
+  good: lumber
+  source_mapping_id: sawn_timber
+  output_form: sawn_timber
+  source_relationship: direct
+  taxa:
+  - scientific_name: Quercus robur
+    canonical_name: Quercus robur
+    taxon_kind: plant
+  - scientific_name: Pinus sylvestris
+    canonical_name: Pinus sylvestris
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_williams_forest_history
+  - ev_rackham_woodland
+- id: v1:lumber:fuelwood
+  good: lumber
+  source_mapping_id: fuelwood
+  output_form: fuelwood
+  source_relationship: direct
+  taxa:
+  - scientific_name: Quercus robur
+    canonical_name: Quercus robur
+    taxon_kind: plant
+  - scientific_name: Pinus sylvestris
+    canonical_name: Pinus sylvestris
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_williams_forest_history
+  - ev_fao_forest_resources
+- id: v1:lumber:bamboo_cane
+  good: lumber
+  source_mapping_id: bamboo_cane
+  output_form: bamboo_cane
+  source_relationship: direct
+  taxa:
+  - scientific_name: Bambusa vulgaris
+    canonical_name: Bambusa vulgaris
+    taxon_kind: plant
+  - scientific_name: Calamus rotang
+    canonical_name: Calamus rotang
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_fao_forest_resources
+  - ev_williams_forest_history
+- id: v1:lumber:cork
+  good: lumber
+  source_mapping_id: cork
+  output_form: cork
+  source_relationship: direct
+  taxa:
+  - scientific_name: Quercus suber
+    canonical_name: Quercus suber
+    taxon_kind: plant
+  disposition: excluded
+  rationale: Cork is a non-wood forest product outside canonical hardwood, softwood, fuelwood, and bamboo
+    lumber. Quercus suber remains recorded so removal is auditable.
+  evidence_ids:
+  - ev_fao_forest_resources
+  - ev_williams_forest_history
+- id: v1:lumber:forest_resin_proxy
+  good: lumber
+  source_mapping_id: forest_resin_proxy
+  output_form: forest_resin
+  source_relationship: proxy
+  taxa:
+  - scientific_name: Pinus pinaster
+    canonical_name: Pinus pinaster
+    taxon_kind: plant
+  disposition: excluded
+  rationale: Forest resin is a non-wood product outside canonical lumber. Pinus pinaster remains recorded
+    so removal is auditable.
+  evidence_ids:
+  - ev_williams_forest_history
+  - ev_fao_forest_resources
+- id: v1:maize:maize-grain-rainfed
+  good: maize
+  source_mapping_id: maize-grain-rainfed
+  output_form: grain_rainfed
+  source_relationship: direct
+  taxa:
+  - scientific_name: Zea mays
+    canonical_name: Zea mays
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - maize-americas
+  - maize-diffusion
+- id: v1:maize:maize-grain-irrigated
+  good: maize
+  source_mapping_id: maize-grain-irrigated
+  output_form: grain_irrigated
+  source_relationship: direct
+  taxa:
+  - scientific_name: Zea mays
+    canonical_name: Zea mays
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - maize-americas
+  - maize-diffusion
+- id: v1:medicaments:cinchona_bark_direct
+  good: medicaments
+  source_mapping_id: cinchona_bark_direct
+  output_form: cinchona_medicinal_bark
+  source_relationship: direct
+  taxa:
+  - scientific_name: Cinchona officinalis
+    canonical_name: Cinchona officinalis
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_cinchona
+- id: v1:medicaments:opium_poppy_direct
+  good: medicaments
+  source_mapping_id: opium_poppy_direct
+  output_form: opium_poppy_latex
+  source_relationship: direct
+  taxa:
+  - scientific_name: Papaver somniferum
+    canonical_name: Papaver somniferum
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_opium
+- id: v1:medicaments:coca_leaf_direct
+  good: medicaments
+  source_mapping_id: coca_leaf_direct
+  output_form: coca_medicinal_leaf
+  source_relationship: direct
+  taxa:
+  - scientific_name: Erythroxylum coca
+    canonical_name: Erythroxylum coca
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_coca
+- id: v1:medicaments:ginseng_root_proxy
+  good: medicaments
+  source_mapping_id: ginseng_root_proxy
+  output_form: ginseng_medicinal_root
+  source_relationship: proxy
+  taxa:
+  - scientific_name: Panax ginseng
+    canonical_name: Panax ginseng
+    taxon_kind: plant
+  disposition: proxy
+  rationale: V1 plant proxy/umbrella taxonomy is retained as a declared component proxy in the V2 good
+    basket.
+  evidence_ids:
+  - ev_ginseng
+- id: v1:medicaments:rhubarb_root_proxy
+  good: medicaments
+  source_mapping_id: rhubarb_root_proxy
+  output_form: rhubarb_medicinal_root
+  source_relationship: proxy
+  taxa:
+  - scientific_name: Rheum palmatum
+    canonical_name: Rheum palmatum
+    taxon_kind: plant
+  disposition: proxy
+  rationale: V1 plant proxy/umbrella taxonomy is retained as a declared component proxy in the V2 good
+    basket.
+  evidence_ids:
+  - ev_rhubarb
+- id: v1:medicaments:senna_leaf_proxy
+  good: medicaments
+  source_mapping_id: senna_leaf_proxy
+  output_form: senna_medicinal_leaf
+  source_relationship: proxy
+  taxa:
+  - scientific_name: Senna alexandrina
+    canonical_name: Senna alexandrina
+    taxon_kind: plant
+  disposition: proxy
+  rationale: V1 plant proxy/umbrella taxonomy is retained as a declared component proxy in the V2 good
+    basket.
+  evidence_ids:
+  - ev_senna
+- id: v1:medicaments:aloe_resin_proxy
+  good: medicaments
+  source_mapping_id: aloe_resin_proxy
+  output_form: aloe_medicinal_latex
+  source_relationship: proxy
+  taxa:
+  - scientific_name: Aloe ferox
+    canonical_name: Aloe ferox
+    taxon_kind: plant
+  disposition: proxy
+  rationale: V1 plant proxy/umbrella taxonomy is retained as a declared component proxy in the V2 good
+    basket.
+  evidence_ids:
+  - ev_aloe
+- id: v1:medicaments:camphor_wood_proxy
+  good: medicaments
+  source_mapping_id: camphor_wood_proxy
+  output_form: camphor_medicinal_wood
+  source_relationship: proxy
+  taxa:
+  - scientific_name: Cinnamomum camphora
+    canonical_name: Cinnamomum camphora
+    taxon_kind: plant
+  disposition: proxy
+  rationale: V1 plant proxy/umbrella taxonomy is retained as a declared component proxy in the V2 good
+    basket.
+  evidence_ids:
+  - ev_camphor
+- id: v1:medicaments:liquorice_root_proxy
+  good: medicaments
+  source_mapping_id: liquorice_root_proxy
+  output_form: liquorice_medicinal_root
+  source_relationship: proxy
+  taxa:
+  - scientific_name: Glycyrrhiza glabra
+    canonical_name: Glycyrrhiza glabra
+    taxon_kind: plant
+  disposition: proxy
+  rationale: V1 plant proxy/umbrella taxonomy is retained as a declared component proxy in the V2 good
+    basket.
+  evidence_ids:
+  - ev_liquorice
+- id: v1:medicaments:castoreum_direct
+  good: medicaments
+  source_mapping_id: castoreum_direct
+  output_form: castoreum_glandular_medicament
+  source_relationship: direct
+  taxa:
+  - scientific_name: Castor fiber
+    canonical_name: Castor fiber
+    taxon_kind: mammal
+  disposition: excluded
+  rationale: Non-plant taxon lies outside the farmed-plant canonical scope and is not a required silk
+    rearing insect.
+  evidence_ids:
+  - ev_castoreum
+- id: v1:medicaments:musk_direct
+  good: medicaments
+  source_mapping_id: musk_direct
+  output_form: musk_glandular_medicament
+  source_relationship: direct
+  taxa:
+  - scientific_name: Moschus moschiferus
+    canonical_name: Moschus moschiferus
+    taxon_kind: mammal
+  disposition: excluded
+  rationale: Non-plant taxon lies outside the farmed-plant canonical scope and is not a required silk
+    rearing insect.
+  evidence_ids:
+  - ev_musk
+- id: v1:medicaments:rhino_horn_direct
+  good: medicaments
+  source_mapping_id: rhino_horn_direct
+  output_form: rhinoceros_medicinal_horn
+  source_relationship: direct
+  taxa:
+  - scientific_name: Rhinoceros unicornis
+    canonical_name: Rhinoceros unicornis
+    taxon_kind: mammal
+  disposition: excluded
+  rationale: Non-plant taxon lies outside the farmed-plant canonical scope and is not a required silk
+    rearing insect.
+  evidence_ids:
+  - ev_rhino
+- id: v1:medicaments:betel_leaf_proxy
+  good: medicaments
+  source_mapping_id: betel_leaf_proxy
+  output_form: betel_medicinal_leaf
+  source_relationship: proxy
+  taxa:
+  - scientific_name: Piper betle
+    canonical_name: Piper betle
+    taxon_kind: plant
+  disposition: proxy
+  rationale: V1 plant proxy/umbrella taxonomy is retained as a declared component proxy in the V2 good
+    basket.
+  evidence_ids:
+  - ev_betel
+- id: v1:medicaments:kola_nut_proxy
+  good: medicaments
+  source_mapping_id: kola_nut_proxy
+  output_form: kola_medicinal_nut
+  source_relationship: proxy
+  taxa:
+  - scientific_name: Cola nitida
+    canonical_name: Cola nitida
+    taxon_kind: plant
+  disposition: proxy
+  rationale: V1 plant proxy/umbrella taxonomy is retained as a declared component proxy in the V2 good
+    basket.
+  evidence_ids:
+  - ev_kola
+- id: v1:millet:foxtail_millet_grain
+  good: millet
+  source_mapping_id: foxtail_millet_grain
+  output_form: grain
+  source_relationship: direct
+  taxa:
+  - scientific_name: Setaria italica
+    canonical_name: Setaria italica
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_fao_millet
+  - ev_lost_crops
+- id: v1:millet:pearl_millet_grain
+  good: millet
+  source_mapping_id: pearl_millet_grain
+  output_form: grain
+  source_relationship: direct
+  taxa:
+  - scientific_name: Pennisetum glaucum
+    canonical_name: Pennisetum glaucum
+    taxon_kind: plant
+  - scientific_name: Cenchrus americanus
+    canonical_name: Cenchrus americanus
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_fao_millet
+  - ev_lost_crops
+- id: v1:millet:proso_millet_grain
+  good: millet
+  source_mapping_id: proso_millet_grain
+  output_form: grain
+  source_relationship: direct
+  taxa:
+  - scientific_name: Panicum miliaceum
+    canonical_name: Panicum miliaceum
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_fao_millet
+  - ev_lost_crops
+- id: v1:millet:finger_millet_grain
+  good: millet
+  source_mapping_id: finger_millet_grain
+  output_form: grain
+  source_relationship: direct
+  taxa:
+  - scientific_name: Eleusine coracana
+    canonical_name: Eleusine coracana
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_fao_millet
+  - ev_lost_crops
+- id: v1:millet:barnyard_millet_grain
+  good: millet
+  source_mapping_id: barnyard_millet_grain
+  output_form: grain
+  source_relationship: direct
+  taxa:
+  - scientific_name: Echinochloa esculenta
+    canonical_name: Echinochloa esculenta
+    taxon_kind: plant
+  - scientific_name: Echinochloa frumentacea
+    canonical_name: Echinochloa frumentacea
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_fao_millet
+  - ev_lost_crops
+- id: v1:millet:kodo_little_millet_grain
+  good: millet
+  source_mapping_id: kodo_little_millet_grain
+  output_form: grain
+  source_relationship: umbrella
+  taxa:
+  - scientific_name: Paspalum scrobiculatum
+    canonical_name: Paspalum scrobiculatum
+    taxon_kind: plant
+  - scientific_name: Panicum sumatrense
+    canonical_name: Panicum sumatrense
+    taxon_kind: plant
+  disposition: proxy
+  rationale: V1 plant proxy/umbrella taxonomy is retained as a declared component proxy in the V2 good
+    basket.
+  evidence_ids:
+  - ev_fao_millet
+  - ev_lost_crops
+- id: v1:millet:sorghum_grain
+  good: millet
+  source_mapping_id: sorghum_grain
+  output_form: grain
+  source_relationship: umbrella
+  taxa:
+  - scientific_name: Sorghum bicolor
+    canonical_name: Sorghum bicolor
+    taxon_kind: plant
+  disposition: proxy
+  rationale: V1 plant proxy/umbrella taxonomy is retained as a declared component proxy in the V2 good
+    basket.
+  evidence_ids:
+  - ev_fao_millet
+  - ev_lost_crops
+- id: v1:millet:buckwheat_grain
+  good: millet
+  source_mapping_id: buckwheat_grain
+  output_form: grain
+  source_relationship: proxy
+  taxa:
+  - scientific_name: Fagopyrum esculentum
+    canonical_name: Fagopyrum esculentum
+    taxon_kind: plant
+  - scientific_name: Fagopyrum tataricum
+    canonical_name: Fagopyrum tataricum
+    taxon_kind: plant
+  disposition: proxy
+  rationale: V1 plant proxy/umbrella taxonomy is retained as a declared component proxy in the V2 good
+    basket.
+  evidence_ids:
+  - ev_buckwheat
+- id: v1:millet:quinoa_grain
+  good: millet
+  source_mapping_id: quinoa_grain
+  output_form: grain
+  source_relationship: proxy
+  taxa:
+  - scientific_name: Chenopodium quinoa
+    canonical_name: Chenopodium quinoa
+    taxon_kind: plant
+  disposition: proxy
+  rationale: V1 plant proxy/umbrella taxonomy is retained as a declared component proxy in the V2 good
+    basket.
+  evidence_ids:
+  - ev_quinoa
+- id: v1:millet:grain_amaranth_grain
+  good: millet
+  source_mapping_id: grain_amaranth_grain
+  output_form: grain
+  source_relationship: proxy
+  taxa:
+  - scientific_name: Amaranthus caudatus
+    canonical_name: Amaranthus caudatus
+    taxon_kind: plant
+  - scientific_name: Amaranthus cruentus
+    canonical_name: Amaranthus cruentus
+    taxon_kind: plant
+  - scientific_name: Amaranthus hypochondriacus
+    canonical_name: Amaranthus hypochondriacus
+    taxon_kind: plant
+  disposition: proxy
+  rationale: V1 plant proxy/umbrella taxonomy is retained as a declared component proxy in the V2 good
+    basket.
+  evidence_ids:
+  - ev_amaranth
+- id: v1:olives:olives_fruit
+  good: olives
+  source_mapping_id: olives_fruit
+  output_form: fruit
+  source_relationship: direct
+  taxa:
+  - scientific_name: Olea europaea
+    canonical_name: Olea europaea
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_olive_ioc
+  - ev_olive_horticulture
+- id: v1:pepper:black_pepper_direct
+  good: pepper
+  source_mapping_id: black_pepper_direct
+  output_form: dried_piper_nigrum_fruit
+  source_relationship: direct
+  taxa:
+  - scientific_name: Piper nigrum
+    canonical_name: Piper nigrum
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_black_pepper
+- id: v1:pepper:long_pepper_direct
+  good: pepper
+  source_mapping_id: long_pepper_direct
+  output_form: dried_piper_longum_fruit
+  source_relationship: direct
+  taxa:
+  - scientific_name: Piper longum
+    canonical_name: Piper longum
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_long_pepper
+- id: v1:pepper:cubeb_direct
+  good: pepper
+  source_mapping_id: cubeb_direct
+  output_form: dried_piper_cubeba_fruit
+  source_relationship: direct
+  taxa:
+  - scientific_name: Piper cubeba
+    canonical_name: Piper cubeba
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_cubeb
+- id: v1:pepper:sichuan_pepper_direct
+  good: pepper
+  source_mapping_id: sichuan_pepper_direct
+  output_form: dried_zanthoxylum_pericarp
+  source_relationship: direct
+  taxa:
+  - scientific_name: Zanthoxylum bungeanum
+    canonical_name: Zanthoxylum bungeanum
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_sichuan_pepper
+- id: v1:pepper:grains_paradise_direct
+  good: pepper
+  source_mapping_id: grains_paradise_direct
+  output_form: dried_aframomum_seed
+  source_relationship: direct
+  taxa:
+  - scientific_name: Aframomum melegueta
+    canonical_name: Aframomum melegueta
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_grains_paradise
+- id: v1:pepper:ginger_proxy
+  good: pepper
+  source_mapping_id: ginger_proxy
+  output_form: dried_zingiber_rhizome
+  source_relationship: proxy
+  taxa:
+  - scientific_name: Zingiber officinale
+    canonical_name: Zingiber officinale
+    taxon_kind: plant
+  disposition: proxy
+  rationale: V1 plant proxy/umbrella taxonomy is retained as a declared component proxy in the V2 good
+    basket.
+  evidence_ids:
+  - ev_ginger
+- id: v1:pepper:cardamom_proxy
+  good: pepper
+  source_mapping_id: cardamom_proxy
+  output_form: dried_elettaria_seed
+  source_relationship: proxy
+  taxa:
+  - scientific_name: Elettaria cardamomum
+    canonical_name: Elettaria cardamomum
+    taxon_kind: plant
+  disposition: proxy
+  rationale: V1 plant proxy/umbrella taxonomy is retained as a declared component proxy in the V2 good
+    basket.
+  evidence_ids:
+  - ev_cardamom
+- id: v1:pepper:cumin_proxy
+  good: pepper
+  source_mapping_id: cumin_proxy
+  output_form: dried_cuminum_seed
+  source_relationship: proxy
+  taxa:
+  - scientific_name: Cuminum cyminum
+    canonical_name: Cuminum cyminum
+    taxon_kind: plant
+  disposition: proxy
+  rationale: V1 plant proxy/umbrella taxonomy is retained as a declared component proxy in the V2 good
+    basket.
+  evidence_ids:
+  - ev_cumin
+- id: v1:potato:white_potato_tuber
+  good: potato
+  source_mapping_id: white_potato_tuber
+  output_form: potato_tuber
+  source_relationship: direct
+  taxa:
+  - scientific_name: Solanum tuberosum
+    canonical_name: Solanum tuberosum
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_potato_andes
+- id: v1:potato:sweet_potato_proxy
+  good: potato
+  source_mapping_id: sweet_potato_proxy
+  output_form: sweet_potato_tuber
+  source_relationship: proxy
+  taxa:
+  - scientific_name: Ipomoea batatas
+    canonical_name: Ipomoea batatas
+    taxon_kind: plant
+  disposition: proxy
+  rationale: V1 plant proxy/umbrella taxonomy is retained as a declared component proxy in the V2 good
+    basket.
+  evidence_ids:
+  - ev_sweet_potato_history
+- id: v1:potato:cassava_proxy
+  good: potato
+  source_mapping_id: cassava_proxy
+  output_form: cassava_root
+  source_relationship: proxy
+  taxa:
+  - scientific_name: Manihot esculenta
+    canonical_name: Manihot esculenta
+    taxon_kind: plant
+  disposition: proxy
+  rationale: V1 plant proxy/umbrella taxonomy is retained as a declared component proxy in the V2 good
+    basket.
+  evidence_ids:
+  - ev_cassava_origin
+- id: v1:potato:yam_proxy
+  good: potato
+  source_mapping_id: yam_proxy
+  output_form: yam_root
+  source_relationship: proxy
+  taxa:
+  - scientific_name: Dioscorea cayenensis
+    canonical_name: Dioscorea cayenensis
+    taxon_kind: plant
+  - scientific_name: Dioscorea rotundata
+    canonical_name: Dioscorea rotundata
+    taxon_kind: plant
+  disposition: proxy
+  rationale: V1 plant proxy/umbrella taxonomy is retained as a declared component proxy in the V2 good
+    basket.
+  evidence_ids:
+  - ev_yam_history
+- id: v1:potato:taro_proxy
+  good: potato
+  source_mapping_id: taro_proxy
+  output_form: taro_corm
+  source_relationship: proxy
+  taxa:
+  - scientific_name: Colocasia esculenta
+    canonical_name: Colocasia esculenta
+    taxon_kind: plant
+  disposition: proxy
+  rationale: V1 plant proxy/umbrella taxonomy is retained as a declared component proxy in the V2 good
+    basket.
+  evidence_ids:
+  - ev_taro_history
+- id: v1:rice:asian_wet_rice_grain
+  good: rice
+  source_mapping_id: asian_wet_rice_grain
+  output_form: wet_paddy_grain
+  source_relationship: direct
+  taxa:
+  - scientific_name: Oryza sativa
+    canonical_name: Oryza sativa
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_rice_asia_history
+  - ev_rice_water_management
+  - ev_rice_gbif_sativa
+- id: v1:rice:asian_dry_rice_grain
+  good: rice
+  source_mapping_id: asian_dry_rice_grain
+  output_form: dryland_rice_grain
+  source_relationship: direct
+  taxa:
+  - scientific_name: Oryza sativa
+    canonical_name: Oryza sativa
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_rice_asia_history
+  - ev_rice_water_management
+  - ev_rice_gbif_sativa
+- id: v1:rice:african_wet_rice_grain
+  good: rice
+  source_mapping_id: african_wet_rice_grain
+  output_form: wet_floodplain_rice_grain
+  source_relationship: direct
+  taxa:
+  - scientific_name: Oryza glaberrima
+    canonical_name: Oryza glaberrima
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_rice_africa_history
+  - ev_rice_gbif_glaberrima
+- id: v1:rice:african_dry_rice_grain
+  good: rice
+  source_mapping_id: african_dry_rice_grain
+  output_form: dryland_rice_grain
+  source_relationship: direct
+  taxa:
+  - scientific_name: Oryza glaberrima
+    canonical_name: Oryza glaberrima
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_rice_africa_history
+  - ev_rice_gbif_glaberrima
+- id: v1:saffron:saffron_stigma_direct
+  good: saffron
+  source_mapping_id: saffron_stigma_direct
+  output_form: dried_crocus_stigmas
+  source_relationship: direct
+  taxa:
+  - scientific_name: Crocus sativus
+    canonical_name: Crocus sativus
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_saffron_history
+  - ev_saffron_kew
+  - ev_saffron_spain
+  - ev_safflower_distinction
+- id: v1:silk:mulberry_silk_direct
+  good: silk
+  source_mapping_id: mulberry_silk_direct
+  output_form: reeled_mulberry_raw_silk
+  source_relationship: direct
+  taxa:
+  - scientific_name: Bombyx mori
+    canonical_name: Bombyx mori
+    taxon_kind: insect
+  disposition: included
+  rationale: The rearing insect is an explicit production-chain actor required alongside its host plants
+    for raw-silk efficiency.
+  evidence_ids:
+  - ev_mulberry
+- id: v1:silk:tasar_silk_direct
+  good: silk
+  source_mapping_id: tasar_silk_direct
+  output_form: tussar_tasar_raw_silk
+  source_relationship: direct
+  taxa:
+  - scientific_name: Antheraea mylitta
+    canonical_name: Antheraea mylitta
+    taxon_kind: insect
+  disposition: included
+  rationale: The rearing insect is an explicit production-chain actor required alongside its host plants
+    for raw-silk efficiency.
+  evidence_ids:
+  - ev_tasar
+- id: v1:silk:eri_silk_direct
+  good: silk
+  source_mapping_id: eri_silk_direct
+  output_form: eri_spun_raw_silk
+  source_relationship: direct
+  taxa:
+  - scientific_name: Samia ricini
+    canonical_name: Samia ricini
+    taxon_kind: insect
+  - scientific_name: Samia cynthia ricini
+    canonical_name: Samia cynthia ricini
+    taxon_kind: insect
+  disposition: included
+  rationale: The rearing insect is an explicit production-chain actor required alongside its host plants
+    for raw-silk efficiency.
+  evidence_ids:
+  - ev_eri
+- id: v1:silk:muga_silk_direct
+  good: silk
+  source_mapping_id: muga_silk_direct
+  output_form: muga_raw_silk
+  source_relationship: direct
+  taxa:
+  - scientific_name: Antheraea assamensis
+    canonical_name: Antheraea assamensis
+    taxon_kind: insect
+  disposition: included
+  rationale: The rearing insect is an explicit production-chain actor required alongside its host plants
+    for raw-silk efficiency.
+  evidence_ids:
+  - ev_muga
+- id: v1:sugar:sugarcane_direct
+  good: sugar
+  source_mapping_id: sugarcane_direct
+  output_form: cane_sugar
+  source_relationship: direct
+  taxa:
+  - scientific_name: Saccharum officinarum
+    canonical_name: Saccharum officinarum
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_sugarcane_history
+  - ev_sugar_new_world
+- id: v1:sugar:sugar_beet_late_proxy
+  good: sugar
+  source_mapping_id: sugar_beet_late_proxy
+  output_form: beet_sugar
+  source_relationship: proxy
+  taxa:
+  - scientific_name: Beta vulgaris var. altissima
+    canonical_name: Beta vulgaris var. altissima
+    taxon_kind: plant
+  disposition: proxy
+  rationale: V1 plant proxy/umbrella taxonomy is retained as a declared component proxy in the V2 good
+    basket.
+  evidence_ids:
+  - ev_sugarbeet_history
+- id: v1:sugar:date_palm_sweetener_proxy
+  good: sugar
+  source_mapping_id: date_palm_sweetener_proxy
+  output_form: date_sugar
+  source_relationship: proxy
+  taxa:
+  - scientific_name: Phoenix dactylifera (date-sugar use)
+    canonical_name: Phoenix dactylifera
+    taxon_kind: plant
+  disposition: proxy
+  rationale: V1 plant proxy/umbrella taxonomy is retained as a declared component proxy in the V2 good
+    basket.
+  evidence_ids:
+  - ev_date_palm
+- id: v1:sugar:palm_sap_sweetener_proxy
+  good: sugar
+  source_mapping_id: palm_sap_sweetener_proxy
+  output_form: palm_sugar
+  source_relationship: proxy
+  taxa:
+  - scientific_name: Borassus flabellifer
+    canonical_name: Borassus flabellifer
+    taxon_kind: plant
+  - scientific_name: Cocos nucifera (sap-sugar use)
+    canonical_name: Cocos nucifera
+    taxon_kind: plant
+  - scientific_name: Nypa fruticans
+    canonical_name: Nypa fruticans
+    taxon_kind: plant
+  disposition: proxy
+  rationale: V1 plant proxy/umbrella taxonomy is retained as a declared component proxy in the V2 good
+    basket.
+  evidence_ids:
+  - ev_palmyra
+  - ev_coconut
+- id: v1:sugar:maple_sugar_proxy
+  good: sugar
+  source_mapping_id: maple_sugar_proxy
+  output_form: maple_sugar
+  source_relationship: proxy
+  taxa:
+  - scientific_name: Acer saccharum
+    canonical_name: Acer saccharum
+    taxon_kind: plant
+  disposition: proxy
+  rationale: V1 plant proxy/umbrella taxonomy is retained as a declared component proxy in the V2 good
+    basket.
+  evidence_ids:
+  - ev_maple_history
+- id: v1:tea:tea_green_leaf
+  good: tea
+  source_mapping_id: tea_green_leaf
+  output_form: green_tea_leaf
+  source_relationship: direct
+  taxa:
+  - scientific_name: Camellia sinensis
+    canonical_name: Camellia sinensis
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_tea_history
+- id: v1:tea:tea_fermented_leaf
+  good: tea
+  source_mapping_id: tea_fermented_leaf
+  output_form: fermented_tea_leaf
+  source_relationship: direct
+  taxa:
+  - scientific_name: Camellia sinensis
+    canonical_name: Camellia sinensis
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_tea_history
+- id: v1:tea:mate_leaf_proxy
+  good: tea
+  source_mapping_id: mate_leaf_proxy
+  output_form: yerba_mate_leaf
+  source_relationship: proxy
+  taxa:
+  - scientific_name: Ilex paraguariensis
+    canonical_name: Ilex paraguariensis
+    taxon_kind: plant
+  disposition: proxy
+  rationale: V1 plant proxy/umbrella taxonomy is retained as a declared component proxy in the V2 good
+    basket.
+  evidence_ids:
+  - ev_mate_origin
+- id: v1:tea:yaupon_leaf_proxy
+  good: tea
+  source_mapping_id: yaupon_leaf_proxy
+  output_form: yaupon_leaf
+  source_relationship: proxy
+  taxa:
+  - scientific_name: Ilex vomitoria
+    canonical_name: Ilex vomitoria
+    taxon_kind: plant
+  disposition: proxy
+  rationale: V1 plant proxy/umbrella taxonomy is retained as a declared component proxy in the V2 good
+    basket.
+  evidence_ids:
+  - ev_yaupon
+- id: v1:tea:guayusa_leaf_proxy
+  good: tea
+  source_mapping_id: guayusa_leaf_proxy
+  output_form: guayusa_leaf
+  source_relationship: proxy
+  taxa:
+  - scientific_name: Ilex guayusa
+    canonical_name: Ilex guayusa
+    taxon_kind: plant
+  disposition: proxy
+  rationale: V1 plant proxy/umbrella taxonomy is retained as a declared component proxy in the V2 good
+    basket.
+  evidence_ids:
+  - ev_guayusa
+- id: v1:tobacco:cultivated_tobacco_leaf
+  good: tobacco
+  source_mapping_id: cultivated_tobacco_leaf
+  output_form: cured_tobacco_leaf
+  source_relationship: direct
+  taxa:
+  - scientific_name: Nicotiana tabacum
+    canonical_name: Nicotiana tabacum
+    taxon_kind: plant
+  - scientific_name: Nicotiana rustica
+    canonical_name: Nicotiana rustica
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_tobacco_antiquity
+  - ev_tobacco_iarc
+  - ev_tobacco_tabacum
+  - ev_tobacco_rustica
+- id: v1:tobacco:cultivated_tobacco_rustica_leaf
+  good: tobacco
+  source_mapping_id: cultivated_tobacco_rustica_leaf
+  output_form: rustica_leaf
+  source_relationship: direct
+  taxa:
+  - scientific_name: Nicotiana rustica
+    canonical_name: Nicotiana rustica
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_tobacco_rustica
+  - ev_tobacco_iarc
+- id: v1:wheat:wheat_bread_grain
+  good: wheat
+  source_mapping_id: wheat_bread_grain
+  output_form: grain
+  source_relationship: direct
+  taxa:
+  - scientific_name: Triticum aestivum
+    canonical_name: Triticum aestivum
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_zohary_cereals
+  - ev_watson_cereals
+- id: v1:wheat:wheat_durum_grain
+  good: wheat
+  source_mapping_id: wheat_durum_grain
+  output_form: grain
+  source_relationship: direct
+  taxa:
+  - scientific_name: Triticum durum
+    canonical_name: Triticum durum
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_zohary_cereals
+  - ev_watson_cereals
+- id: v1:wheat:wheat_spelt_grain
+  good: wheat
+  source_mapping_id: wheat_spelt_grain
+  output_form: grain
+  source_relationship: direct
+  taxa:
+  - scientific_name: Triticum spelta
+    canonical_name: Triticum spelta
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_zohary_cereals
+  - ev_archaeobotany_diffusion
+- id: v1:wheat:wheat_emmer_grain
+  good: wheat
+  source_mapping_id: wheat_emmer_grain
+  output_form: grain
+  source_relationship: direct
+  taxa:
+  - scientific_name: Triticum dicoccum
+    canonical_name: Triticum dicoccum
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_zohary_cereals
+  - ev_archaeobotany_diffusion
+- id: v1:wheat:wheat_einkorn_grain
+  good: wheat
+  source_mapping_id: wheat_einkorn_grain
+  output_form: grain
+  source_relationship: direct
+  taxa:
+  - scientific_name: Triticum monococcum
+    canonical_name: Triticum monococcum
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_zohary_cereals
+  - ev_archaeobotany_diffusion
+- id: v1:wheat:wheat_barley_grain
+  good: wheat
+  source_mapping_id: wheat_barley_grain
+  output_form: grain
+  source_relationship: direct
+  taxa:
+  - scientific_name: Hordeum vulgare
+    canonical_name: Hordeum vulgare
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_watson_cereals
+  - ev_harlan_cereals
+- id: v1:wheat:wheat_rye_grain
+  good: wheat
+  source_mapping_id: wheat_rye_grain
+  output_form: grain
+  source_relationship: direct
+  taxa:
+  - scientific_name: Secale cereale
+    canonical_name: Secale cereale
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_harlan_cereals
+  - ev_archaeobotany_diffusion
+- id: v1:wheat:wheat_oat_grain
+  good: wheat
+  source_mapping_id: wheat_oat_grain
+  output_form: grain
+  source_relationship: direct
+  taxa:
+  - scientific_name: Avena sativa
+    canonical_name: Avena sativa
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_harlan_cereals
+  - ev_archaeobotany_diffusion
+- id: v1:wine:grape_feedstock
+  good: wine
+  source_mapping_id: grape_feedstock
+  output_form: fresh_fruit
+  source_relationship: direct
+  taxa:
+  - scientific_name: Vitis vinifera
+    canonical_name: Vitis vinifera
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_viticulture
+  - ev_medieval_wine
+- id: v1:wine:grape_wine
+  good: wine
+  source_mapping_id: grape_wine
+  output_form: fermented_beverage
+  source_relationship: direct
+  taxa:
+  - scientific_name: Vitis vinifera
+    canonical_name: Vitis vinifera
+    taxon_kind: plant
+  disposition: included
+  rationale: V1 direct plant taxonomy is retained in the V2 good basket.
+  evidence_ids:
+  - ev_viticulture
+  - ev_medieval_wine
+- id: v1:wine:non_grape_fruit_wine
+  good: wine
+  source_mapping_id: non_grape_fruit_wine
+  output_form: fermented_beverage
+  source_relationship: proxy
+  taxa:
+  - scientific_name: Prunus domestica (fruit wine)
+    canonical_name: Prunus domestica
+    taxon_kind: plant
+  - scientific_name: Prunus avium (fruit wine)
+    canonical_name: Prunus avium
+    taxon_kind: plant
+  - scientific_name: Punica granatum (fruit wine)
+    canonical_name: Punica granatum
+    taxon_kind: plant
+  - scientific_name: Morus alba (fruit wine)
+    canonical_name: Morus alba
+    taxon_kind: plant
+  disposition: proxy
+  rationale: V1 plant proxy/umbrella taxonomy is retained as a declared component proxy in the V2 good
+    basket.
+  evidence_ids:
+  - ev_fermented_fruit
+  - ev_medieval_wine
+v2_additions:
+- id: v2:cloves:true_cinnamon_bark_proxy:Cinnamomum cassia
+  good: cloves
+  component_id: true_cinnamon_bark_proxy
+  scientific_name: Cinnamomum cassia
+  taxon_kind: plant
+  disposition: proxy
+  rationale: Commercial cinnamon-complex addition required by the V2 plan. The tracked C. verum citation
+    is not claimed as species-specific evidence for C. cassia; taxonomy remains provisional.
+  evidence_ids: []
+- id: v2:cloves:true_cinnamon_bark_proxy:Cinnamomum aromaticum
+  good: cloves
+  component_id: true_cinnamon_bark_proxy
+  scientific_name: Cinnamomum aromaticum
+  taxon_kind: plant
+  disposition: proxy
+  rationale: Commercial cinnamon-complex synonym/addition required by the V2 plan. The tracked C. verum
+    citation is not claimed as species-specific evidence for C. aromaticum; taxonomy remains provisional.
+  evidence_ids: []
+- id: v2:cloves:true_cinnamon_bark_proxy:Cinnamomum burmannii
+  good: cloves
+  component_id: true_cinnamon_bark_proxy
+  scientific_name: Cinnamomum burmannii
+  taxon_kind: plant
+  disposition: proxy
+  rationale: Commercial cinnamon-complex addition required by the V2 plan. The tracked C. verum citation
+    is not claimed as species-specific evidence for C. burmannii; taxonomy remains provisional.
+  evidence_ids: []
+- id: v2:cloves:true_cinnamon_bark_proxy:Cinnamomum loureiroi
+  good: cloves
+  component_id: true_cinnamon_bark_proxy
+  scientific_name: Cinnamomum loureiroi
+  taxon_kind: plant
+  disposition: proxy
+  rationale: Commercial cinnamon-complex addition required by the V2 plan. The tracked C. verum citation
+    is not claimed as species-specific evidence for C. loureiroi; taxonomy remains provisional.
+  evidence_ids: []
+- id: v2:fiber_crops:kapok_fiber:Ceiba pentandra
+  good: fiber_crops
+  component_id: kapok_fiber
+  scientific_name: Ceiba pentandra
+  taxon_kind: plant
+  disposition: included
+  rationale: V2 plan addition not present in the frozen V1 mapping snapshot; retained with the component's
+    provisional evidence status.
+  evidence_ids: []
+- id: v2:legumes:pea_family_proxy:Lathyrus sativus
+  good: legumes
+  component_id: pea_family_proxy
+  scientific_name: Lathyrus sativus
+  taxon_kind: plant
+  disposition: proxy
+  rationale: V2 plan addition not present in the frozen V1 mapping snapshot; retained with the component's
+    provisional evidence status.
+  evidence_ids: []
+- id: v2:silk:mulberry_silk:Morus alba
+  good: silk
+  component_id: mulberry_silk
+  scientific_name: Morus alba
+  taxon_kind: plant
+  disposition: included
+  rationale: V2 plan addition not present in the frozen V1 mapping snapshot; retained with the component's
+    provisional evidence status.
+  evidence_ids:
+  - ev_mulberry
+- id: v2:silk:tasar_silk:Terminalia arjuna
+  good: silk
+  component_id: tasar_silk
+  scientific_name: Terminalia arjuna
+  taxon_kind: plant
+  disposition: included
+  rationale: V2 plan addition not present in the frozen V1 mapping snapshot; retained with the component's
+    provisional evidence status.
+  evidence_ids:
+  - ev_tasar
+- id: v2:silk:tasar_silk:Shorea robusta
+  good: silk
+  component_id: tasar_silk
+  scientific_name: Shorea robusta
+  taxon_kind: plant
+  disposition: included
+  rationale: V2 plan addition not present in the frozen V1 mapping snapshot; retained with the component's
+    provisional evidence status.
+  evidence_ids:
+  - ev_tasar
+- id: v2:silk:eri_silk:Ricinus communis
+  good: silk
+  component_id: eri_silk
+  scientific_name: Ricinus communis
+  taxon_kind: plant
+  disposition: included
+  rationale: V2 plan addition not present in the frozen V1 mapping snapshot; retained with the component's
+    provisional evidence status.
+  evidence_ids:
+  - ev_eri
+- id: v2:silk:eri_silk:Manihot esculenta
+  good: silk
+  component_id: eri_silk
+  scientific_name: Manihot esculenta
+  taxon_kind: plant
+  disposition: included
+  rationale: V2 plan addition not present in the frozen V1 mapping snapshot; retained with the component's
+    provisional evidence status.
+  evidence_ids:
+  - ev_eri
+- id: v2:silk:muga_silk:Persea bombycina
+  good: silk
+  component_id: muga_silk
+  scientific_name: Persea bombycina
+  taxon_kind: plant
+  disposition: included
+  rationale: V2 plan addition not present in the frozen V1 mapping snapshot; retained with the component's
+    provisional evidence status.
+  evidence_ids:
+  - ev_muga
+- id: v2:silk:muga_silk:Litsea polyantha
+  good: silk
+  component_id: muga_silk
+  scientific_name: Litsea polyantha
+  taxon_kind: plant
+  disposition: included
+  rationale: V2 plan addition not present in the frozen V1 mapping snapshot; retained with the component's
+    provisional evidence status.
+  evidence_ids:
+  - ev_muga

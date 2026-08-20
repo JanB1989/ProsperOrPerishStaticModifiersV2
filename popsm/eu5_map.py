@@ -183,8 +183,61 @@ def hex_to_rgb_int(value: str) -> int:
     return int(text.zfill(6), 16)
 
 
+def _location_frame_with_colors(
+    baseline_path: Path,
+    frame: pl.DataFrame,
+) -> pl.DataFrame:
+    """Attach the map RGB id without consulting economic/RGO columns."""
+
+    hex_col = next((name for name in LOCATION_HEX_ALIASES if name in frame.columns), None)
+    if hex_col is not None:
+        color_ids: list[int | None] = []
+        for value in frame.get_column(hex_col).to_list():
+            if value is None or str(value).strip() == "":
+                color_ids.append(None)
+            else:
+                color_ids.append(hex_to_rgb_int(str(value)))
+        frame = frame.with_columns(pl.Series("color_id", color_ids, dtype=pl.UInt32))
+    elif "map_color_int" in frame.columns:
+        frame = frame.with_columns(
+            pl.col("map_color_int").cast(pl.UInt32).alias("color_id")
+        )
+    else:
+        raise ValueError(
+            f"{baseline_path}: need one of {LOCATION_HEX_ALIASES} or map_color_int"
+        )
+    return frame.filter(pl.col("color_id").is_not_null())
+
+
+def reference_location_frame(baseline_path: Path) -> pl.DataFrame:
+    """All locations in the map reference, independent of current RGOs.
+
+    The configured baseline is already an ownable-location table.  Canonical
+    farmed-good scoring must not inspect ``raw_material`` merely to recover
+    tags and map colors, because doing so would make the result depend on the
+    current RGO assignment.
+    """
+
+    if not baseline_path.exists():
+        raise FileNotFoundError(f"labeling baseline not found: {baseline_path}")
+    frame = pl.read_parquet(baseline_path)
+    return _location_frame_with_colors(baseline_path, frame)
+
+
+def reference_location_colors(baseline_path: Path) -> np.ndarray:
+    """Packed RGB ids from the RGO-independent location reference."""
+
+    return (
+        reference_location_frame(baseline_path)
+        .get_column("color_id")
+        .unique()
+        .to_numpy()
+        .astype(np.uint32)
+    )
+
+
 def ownable_location_frame(baseline_path: Path) -> pl.DataFrame:
-    """Ownable parquet rows with a packed RGB ``color_id`` column."""
+    """Legacy current-RGO-filtered rows with a packed RGB ``color_id``."""
 
     if not baseline_path.exists():
         raise FileNotFoundError(f"labeling baseline not found: {baseline_path}")
@@ -195,22 +248,7 @@ def ownable_location_frame(baseline_path: Path) -> pl.DataFrame:
         pl.col("raw_material").is_not_null()
         & (pl.col("raw_material").cast(pl.Utf8).str.strip_chars() != "")
     )
-    hex_col = next((name for name in LOCATION_HEX_ALIASES if name in owned.columns), None)
-    if hex_col is not None:
-        color_ids: list[int | None] = []
-        for value in owned.get_column(hex_col).to_list():
-            if value is None or str(value).strip() == "":
-                color_ids.append(None)
-            else:
-                color_ids.append(hex_to_rgb_int(str(value)))
-        owned = owned.with_columns(pl.Series("color_id", color_ids, dtype=pl.UInt32))
-    elif "map_color_int" in owned.columns:
-        owned = owned.with_columns(pl.col("map_color_int").cast(pl.UInt32).alias("color_id"))
-    else:
-        raise ValueError(
-            f"{baseline_path}: need one of {LOCATION_HEX_ALIASES} or map_color_int"
-        )
-    return owned.filter(pl.col("color_id").is_not_null())
+    return _location_frame_with_colors(baseline_path, owned)
 
 
 def ownable_location_colors(baseline_path: Path) -> np.ndarray:

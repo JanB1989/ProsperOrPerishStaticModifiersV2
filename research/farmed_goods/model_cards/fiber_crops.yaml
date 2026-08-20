@@ -1,0 +1,922 @@
+schema_version: 1
+good: fiber_crops
+canonical_question: If this good were deliberately produced here using the declared low-technology regime,
+  how much merchantable output could be obtained per worker-day?
+normalization:
+  method: log1p_quantile
+  anchors: config/normalization_anchors.yaml
+  anchor_fields:
+  - log_q05
+  - log_q95
+aggregation: Maximum component/regime efficiency, then geodesic-area-weighted P75 across positive viable
+  cells.
+calibration_status: provisional
+coefficient_provenance: Numeric labor and conversion values are explicit modeling priors. They are not
+  attributed to the taxonomy sources and must be replaced or accepted through documented calibration.
+historical_access_role: audit_only
+extent_role: separate_diagnostic_only
+component_cards:
+- id: flax_fiber
+  scientific_names:
+  - Linum usitatissimum
+  output_form: retted_fiber
+  yield_provider: gaez_yxx
+  regimes:
+  - LRLM
+  - LILM
+  output_conversion: 0.2
+  labor:
+    fixed_days_per_ha: 60.0
+    harvest_days_per_output_unit: 0.06
+    irrigation_days_per_ha: 15.0
+    terrain_days_per_ha: 0.0
+  confidence: medium
+  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
+    analysis.
+  evidence_ids: []
+  output_unit: kg_retted_fiber_equivalent
+  management_branches:
+  - regime: LRLM
+    dynamic_irrigation_labor: false
+    status: provisional
+  - regime: LILM
+    dynamic_irrigation_labor: true
+    status: provisional
+  labor_coefficients:
+    fixed_days_per_ha: 60.0
+    harvest_days_per_output_unit: 0.06
+    irrigation_days_per_ha: 15.0
+    terrain_days_per_ha: 0.0
+  labor_evidence_status: provisional_prior_not_empirically_calibrated
+  conversion_factors:
+    yield_to_declared_output: 0.2
+    note: GAEZ harvested yield to the declared merchantable output unit; provisional pending crop-specific
+      trial calibration.
+    status: provisional_prior_not_empirically_calibrated
+  evidence_resolution: provider_method_only
+  unresolved_evidence_ids: []
+  evidence_resolution_reason: No component-specific citation is claimed; only provider and accounting
+    methods are cited while coefficients remain provisional.
+  evidence_citations:
+  - id: gaez_v5_module_v
+    citation: FAO/IIASA, Global Agro-Ecological Zones v5, Module V (integration of climatic and edaphic
+      evaluation)
+    locator: RES05-YXX, SXX, and SX3 variable definitions and suitability-class integration
+    url: https://github.com/un-fao/gaezv5/wiki/07.-Module-V-%28Integration-of-climatic-and-edaphic-evaluation%29
+    evidence_role: yield_provider_method_only
+  - id: fao_farm_business_school_method
+    citation: Food and Agriculture Organization, Farm Business School Handbook
+    locator: Operation-level farm labor and enterprise accounting method
+    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
+    evidence_role: labor_accounting_method_only
+  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
+    none is claimed to validate the provisional labor or conversion values.
+  validation_regions: []
+  validation_status: provisional_tbd
+  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
+    geographies are not relabeled as physical validation regions.
+  exclusion_notes:
+  - linseed oil
+  - linen cloth
+  - linen yarn
+  - flax seed
+- id: coir_fiber
+  scientific_names:
+  - Cocos nucifera
+  output_form: coir_fiber
+  yield_provider: gaez_yxx
+  regimes:
+  - LRLM
+  output_conversion: 0.1
+  labor:
+    fixed_days_per_ha: 60.0
+    harvest_days_per_output_unit: 0.06
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  confidence: medium
+  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
+    analysis.
+  evidence_ids: []
+  output_unit: kg_retted_fiber_equivalent
+  management_branches:
+  - regime: LRLM
+    dynamic_irrigation_labor: false
+    status: provisional
+  labor_coefficients:
+    fixed_days_per_ha: 60.0
+    harvest_days_per_output_unit: 0.06
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  labor_evidence_status: provisional_prior_not_empirically_calibrated
+  conversion_factors:
+    yield_to_declared_output: 0.1
+    note: GAEZ harvested yield to the declared merchantable output unit; provisional pending crop-specific
+      trial calibration.
+    status: provisional_prior_not_empirically_calibrated
+  evidence_resolution: provider_method_only
+  unresolved_evidence_ids: []
+  evidence_resolution_reason: No component-specific citation is claimed; only provider and accounting
+    methods are cited while coefficients remain provisional.
+  evidence_citations:
+  - id: gaez_v5_module_v
+    citation: FAO/IIASA, Global Agro-Ecological Zones v5, Module V (integration of climatic and edaphic
+      evaluation)
+    locator: RES05-YXX, SXX, and SX3 variable definitions and suitability-class integration
+    url: https://github.com/un-fao/gaezv5/wiki/07.-Module-V-%28Integration-of-climatic-and-edaphic-evaluation%29
+    evidence_role: yield_provider_method_only
+  - id: fao_farm_business_school_method
+    citation: Food and Agriculture Organization, Farm Business School Handbook
+    locator: Operation-level farm labor and enterprise accounting method
+    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
+    evidence_role: labor_accounting_method_only
+  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
+    none is claimed to validate the provisional labor or conversion values.
+  validation_regions: []
+  validation_status: provisional_tbd
+  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
+    geographies are not relabeled as physical validation regions.
+  exclusion_notes:
+  - coconut fruit
+  - coconut oil
+  - coconut sugar
+  - coconut timber
+- id: hemp_fiber
+  scientific_names:
+  - Cannabis sativa
+  output_form: raw_hemp_fiber
+  yield_provider: ecocrop
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  labor:
+    fixed_days_per_ha: 60.0
+    harvest_days_per_output_unit: 0.06
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  confidence: low
+  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
+    analysis.
+  evidence_ids:
+  - ev_hemp
+  output_unit: kg_retted_fiber_equivalent
+  management_branches:
+  - regime: LRLM
+    dynamic_irrigation_labor: false
+    status: provisional
+  labor_coefficients:
+    fixed_days_per_ha: 60.0
+    harvest_days_per_output_unit: 0.06
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  labor_evidence_status: provisional_prior_not_empirically_calibrated
+  conversion_factors:
+    yield_to_declared_output: 1.0
+    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
+      provisional until field-trial calibration.
+    status: provisional_prior_not_empirically_calibrated
+  evidence_resolution: resolved
+  unresolved_evidence_ids: []
+  evidence_resolution_reason: All component and provider evidence IDs resolve in the tracked catalog.
+  evidence_citations:
+  - id: ev_hemp
+    citation: Royal Botanic Gardens, Kew, Plants of the World Online, Cannabis sativa L.
+    locator: POWO General Information, Eurasian distribution and material-use records
+    url: https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:306087-2/general-information
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  - id: fao_ecocrop_database
+    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
+    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
+    url: https://gaez.fao.org/pages/ecocrop
+    evidence_role: ecological_provider_method_only
+  - id: fao_farm_business_school_method
+    citation: Food and Agriculture Organization, Farm Business School Handbook
+    locator: Operation-level farm labor and enterprise accounting method
+    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
+    evidence_role: labor_accounting_method_only
+  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
+    none is claimed to validate the provisional labor or conversion values.
+  validation_regions: []
+  validation_status: provisional_tbd
+  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
+    geographies are not relabeled as physical validation regions.
+  exclusion_notes:
+  - cannabis resin
+  - hemp seed
+  - hemp oil
+  - rope products
+  - hemp cloth
+- id: jute_fiber
+  scientific_names:
+  - Corchorus olitorius
+  output_form: raw_jute_fiber
+  yield_provider: ecocrop
+  regimes:
+  - LRLM
+  - LILM
+  output_conversion: 1.0
+  labor:
+    fixed_days_per_ha: 60.0
+    harvest_days_per_output_unit: 0.06
+    irrigation_days_per_ha: 15.0
+    terrain_days_per_ha: 0.0
+  confidence: low
+  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
+    analysis.
+  evidence_ids:
+  - ev_jute
+  output_unit: kg_retted_fiber_equivalent
+  management_branches:
+  - regime: LRLM
+    dynamic_irrigation_labor: false
+    status: provisional
+  - regime: LILM
+    dynamic_irrigation_labor: true
+    status: provisional
+  labor_coefficients:
+    fixed_days_per_ha: 60.0
+    harvest_days_per_output_unit: 0.06
+    irrigation_days_per_ha: 15.0
+    terrain_days_per_ha: 0.0
+  labor_evidence_status: provisional_prior_not_empirically_calibrated
+  conversion_factors:
+    yield_to_declared_output: 1.0
+    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
+      provisional until field-trial calibration.
+    status: provisional_prior_not_empirically_calibrated
+  evidence_resolution: resolved
+  unresolved_evidence_ids: []
+  evidence_resolution_reason: All component and provider evidence IDs resolve in the tracked catalog.
+  evidence_citations:
+  - id: ev_jute
+    citation: Royal Botanic Gardens, Kew, Plants of the World Online, Corchorus olitorius L.
+    locator: POWO General Information, jute-fiber use and range records
+    url: https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:320796-2/general-information
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  - id: fao_ecocrop_database
+    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
+    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
+    url: https://gaez.fao.org/pages/ecocrop
+    evidence_role: ecological_provider_method_only
+  - id: fao_farm_business_school_method
+    citation: Food and Agriculture Organization, Farm Business School Handbook
+    locator: Operation-level farm labor and enterprise accounting method
+    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
+    evidence_role: labor_accounting_method_only
+  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
+    none is claimed to validate the provisional labor or conversion values.
+  validation_regions: []
+  validation_status: provisional_tbd
+  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
+    geographies are not relabeled as physical validation regions.
+  exclusion_notes:
+  - jute leaves as food
+  - jute yarn
+  - jute cloth
+  - jute seed oil
+- id: ramie_fiber
+  scientific_names:
+  - Boehmeria nivea
+  output_form: raw_ramie_fiber
+  yield_provider: ecocrop
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  labor:
+    fixed_days_per_ha: 60.0
+    harvest_days_per_output_unit: 0.06
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  confidence: low
+  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
+    analysis.
+  evidence_ids:
+  - ev_ramie
+  output_unit: kg_retted_fiber_equivalent
+  management_branches:
+  - regime: LRLM
+    dynamic_irrigation_labor: false
+    status: provisional
+  labor_coefficients:
+    fixed_days_per_ha: 60.0
+    harvest_days_per_output_unit: 0.06
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  labor_evidence_status: provisional_prior_not_empirically_calibrated
+  conversion_factors:
+    yield_to_declared_output: 1.0
+    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
+      provisional until field-trial calibration.
+    status: provisional_prior_not_empirically_calibrated
+  evidence_resolution: resolved
+  unresolved_evidence_ids: []
+  evidence_resolution_reason: All component and provider evidence IDs resolve in the tracked catalog.
+  evidence_citations:
+  - id: ev_ramie
+    citation: Royal Botanic Gardens, Kew, Plants of the World Online, Boehmeria nivea (L.) Gaudich.
+    locator: POWO General Information, ramie distribution and material-use records
+    url: https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:55676-3/general-information
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  - id: fao_ecocrop_database
+    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
+    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
+    url: https://gaez.fao.org/pages/ecocrop
+    evidence_role: ecological_provider_method_only
+  - id: fao_farm_business_school_method
+    citation: Food and Agriculture Organization, Farm Business School Handbook
+    locator: Operation-level farm labor and enterprise accounting method
+    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
+    evidence_role: labor_accounting_method_only
+  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
+    none is claimed to validate the provisional labor or conversion values.
+  validation_regions: []
+  validation_status: provisional_tbd
+  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
+    geographies are not relabeled as physical validation regions.
+  exclusion_notes:
+  - ramie cloth
+  - ramie yarn
+  - ramie food use
+- id: kenaf_fiber
+  scientific_names:
+  - Hibiscus cannabinus
+  output_form: raw_kenaf_fiber
+  yield_provider: ecocrop
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  labor:
+    fixed_days_per_ha: 60.0
+    harvest_days_per_output_unit: 0.06
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  confidence: low
+  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
+    analysis.
+  evidence_ids:
+  - ev_kenaf
+  output_unit: kg_retted_fiber_equivalent
+  management_branches:
+  - regime: LRLM
+    dynamic_irrigation_labor: false
+    status: provisional
+  labor_coefficients:
+    fixed_days_per_ha: 60.0
+    harvest_days_per_output_unit: 0.06
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  labor_evidence_status: provisional_prior_not_empirically_calibrated
+  conversion_factors:
+    yield_to_declared_output: 1.0
+    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
+      provisional until field-trial calibration.
+    status: provisional_prior_not_empirically_calibrated
+  evidence_resolution: resolved
+  unresolved_evidence_ids: []
+  evidence_resolution_reason: All component and provider evidence IDs resolve in the tracked catalog.
+  evidence_citations:
+  - id: ev_kenaf
+    citation: Royal Botanic Gardens, Kew, Plants of the World Online, Hibiscus cannabinus L.
+    locator: POWO General Information, kenaf/ambari hemp material-use records
+    url: https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:560068-1/general-information
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  - id: fao_ecocrop_database
+    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
+    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
+    url: https://gaez.fao.org/pages/ecocrop
+    evidence_role: ecological_provider_method_only
+  - id: fao_farm_business_school_method
+    citation: Food and Agriculture Organization, Farm Business School Handbook
+    locator: Operation-level farm labor and enterprise accounting method
+    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
+    evidence_role: labor_accounting_method_only
+  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
+    none is claimed to validate the provisional labor or conversion values.
+  validation_regions: []
+  validation_status: provisional_tbd
+  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
+    geographies are not relabeled as physical validation regions.
+  exclusion_notes:
+  - kenaf seed
+  - kenaf oil
+  - kenaf paper
+  - kenaf cloth
+- id: abaca_fiber
+  scientific_names:
+  - Musa textilis
+  output_form: raw_abaca_fiber
+  yield_provider: ecocrop
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  labor:
+    fixed_days_per_ha: 60.0
+    harvest_days_per_output_unit: 0.06
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  confidence: low
+  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
+    analysis.
+  evidence_ids:
+  - ev_abaca
+  output_unit: kg_retted_fiber_equivalent
+  management_branches:
+  - regime: LRLM
+    dynamic_irrigation_labor: false
+    status: provisional
+  labor_coefficients:
+    fixed_days_per_ha: 60.0
+    harvest_days_per_output_unit: 0.06
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  labor_evidence_status: provisional_prior_not_empirically_calibrated
+  conversion_factors:
+    yield_to_declared_output: 1.0
+    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
+      provisional until field-trial calibration.
+    status: provisional_prior_not_empirically_calibrated
+  evidence_resolution: resolved
+  unresolved_evidence_ids: []
+  evidence_resolution_reason: All component and provider evidence IDs resolve in the tracked catalog.
+  evidence_citations:
+  - id: ev_abaca
+    citation: Royal Botanic Gardens, Kew, Plants of the World Online, Musa textilis Née
+    locator: POWO General Information, Philippine abaca/Manila-hemp records
+    url: https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:797617-1/general-information
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  - id: fao_ecocrop_database
+    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
+    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
+    url: https://gaez.fao.org/pages/ecocrop
+    evidence_role: ecological_provider_method_only
+  - id: fao_farm_business_school_method
+    citation: Food and Agriculture Organization, Farm Business School Handbook
+    locator: Operation-level farm labor and enterprise accounting method
+    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
+    evidence_role: labor_accounting_method_only
+  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
+    none is claimed to validate the provisional labor or conversion values.
+  validation_regions: []
+  validation_status: provisional_tbd
+  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
+    geographies are not relabeled as physical validation regions.
+  exclusion_notes:
+  - banana fruit
+  - abaca cloth
+  - abaca pulp
+  - abaca rope products
+- id: agave_fiber
+  scientific_names:
+  - Agave sisalana
+  - Agave fourcroydes
+  output_form: raw_agave_fiber
+  yield_provider: ecocrop
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  labor:
+    fixed_days_per_ha: 60.0
+    harvest_days_per_output_unit: 0.06
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  confidence: low
+  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
+    analysis.
+  evidence_ids:
+  - ev_agave
+  output_unit: kg_retted_fiber_equivalent
+  management_branches:
+  - regime: LRLM
+    dynamic_irrigation_labor: false
+    status: provisional
+  labor_coefficients:
+    fixed_days_per_ha: 60.0
+    harvest_days_per_output_unit: 0.06
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  labor_evidence_status: provisional_prior_not_empirically_calibrated
+  conversion_factors:
+    yield_to_declared_output: 1.0
+    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
+      provisional until field-trial calibration.
+    status: provisional_prior_not_empirically_calibrated
+  evidence_resolution: resolved
+  unresolved_evidence_ids: []
+  evidence_resolution_reason: All component and provider evidence IDs resolve in the tracked catalog.
+  evidence_citations:
+  - id: ev_agave
+    citation: Royal Botanic Gardens, Kew, Plants of the World Online, Agave sisalana and Agave fourcroydes
+    locator: POWO Agave species profiles, native Mexican range and fiber-use records
+    url: https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:325900-2/general-information
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  - id: fao_ecocrop_database
+    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
+    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
+    url: https://gaez.fao.org/pages/ecocrop
+    evidence_role: ecological_provider_method_only
+  - id: fao_farm_business_school_method
+    citation: Food and Agriculture Organization, Farm Business School Handbook
+    locator: Operation-level farm labor and enterprise accounting method
+    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
+    evidence_role: labor_accounting_method_only
+  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
+    none is claimed to validate the provisional labor or conversion values.
+  validation_regions: []
+  validation_status: provisional_tbd
+  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
+    geographies are not relabeled as physical validation regions.
+  exclusion_notes:
+  - pulque
+  - agave syrup
+  - agave spirits
+  - modern sisal plantations
+- id: esparto_fiber
+  scientific_names:
+  - Macrochloa tenacissima
+  - Stipa tenacissima
+  output_form: raw_esparto_fiber
+  yield_provider: ecocrop
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  labor:
+    fixed_days_per_ha: 60.0
+    harvest_days_per_output_unit: 0.06
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  confidence: low
+  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
+    analysis.
+  evidence_ids:
+  - ev_esparto
+  output_unit: kg_retted_fiber_equivalent
+  management_branches:
+  - regime: LRLM
+    dynamic_irrigation_labor: false
+    status: provisional
+  labor_coefficients:
+    fixed_days_per_ha: 60.0
+    harvest_days_per_output_unit: 0.06
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  labor_evidence_status: provisional_prior_not_empirically_calibrated
+  conversion_factors:
+    yield_to_declared_output: 1.0
+    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
+      provisional until field-trial calibration.
+    status: provisional_prior_not_empirically_calibrated
+  evidence_resolution: resolved
+  unresolved_evidence_ids: []
+  evidence_resolution_reason: All component and provider evidence IDs resolve in the tracked catalog.
+  evidence_citations:
+  - id: ev_esparto
+    citation: GBIF species backbone, accepted Macrochloa tenacissima range records
+    locator: GBIF accepted taxon key 4127897 and coordinate occurrence records
+    url: https://api.gbif.org/v1/species/4127897
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  - id: fao_ecocrop_database
+    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
+    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
+    url: https://gaez.fao.org/pages/ecocrop
+    evidence_role: ecological_provider_method_only
+  - id: fao_farm_business_school_method
+    citation: Food and Agriculture Organization, Farm Business School Handbook
+    locator: Operation-level farm labor and enterprise accounting method
+    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
+    evidence_role: labor_accounting_method_only
+  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
+    none is claimed to validate the provisional labor or conversion values.
+  validation_regions: []
+  validation_status: provisional_tbd
+  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
+    geographies are not relabeled as physical validation regions.
+  exclusion_notes:
+  - esparto paper
+  - esparto pulp
+  - grass forage
+- id: nettle_fiber
+  scientific_names:
+  - Urtica dioica
+  output_form: raw_nettle_fiber
+  yield_provider: ecocrop
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  labor:
+    fixed_days_per_ha: 60.0
+    harvest_days_per_output_unit: 0.06
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  confidence: low
+  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
+    analysis.
+  evidence_ids:
+  - ev_nettle
+  output_unit: kg_retted_fiber_equivalent
+  management_branches:
+  - regime: LRLM
+    dynamic_irrigation_labor: false
+    status: provisional
+  labor_coefficients:
+    fixed_days_per_ha: 60.0
+    harvest_days_per_output_unit: 0.06
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  labor_evidence_status: provisional_prior_not_empirically_calibrated
+  conversion_factors:
+    yield_to_declared_output: 1.0
+    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
+      provisional until field-trial calibration.
+    status: provisional_prior_not_empirically_calibrated
+  evidence_resolution: resolved
+  unresolved_evidence_ids: []
+  evidence_resolution_reason: All component and provider evidence IDs resolve in the tracked catalog.
+  evidence_citations:
+  - id: ev_nettle
+    citation: Royal Botanic Gardens, Kew, Plants of the World Online, Urtica dioica L.
+    locator: POWO General Information, Eurasian range and nettle-fiber use records
+    url: https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:856661-1/general-information
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  - id: fao_ecocrop_database
+    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
+    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
+    url: https://gaez.fao.org/pages/ecocrop
+    evidence_role: ecological_provider_method_only
+  - id: fao_farm_business_school_method
+    citation: Food and Agriculture Organization, Farm Business School Handbook
+    locator: Operation-level farm labor and enterprise accounting method
+    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
+    evidence_role: labor_accounting_method_only
+  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
+    none is claimed to validate the provisional labor or conversion values.
+  validation_regions: []
+  validation_status: provisional_tbd
+  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
+    geographies are not relabeled as physical validation regions.
+  exclusion_notes:
+  - nettle food
+  - nettle medicine
+  - nettle cloth
+  - nettle seed
+- id: papyrus_fiber
+  scientific_names:
+  - Cyperus papyrus
+  output_form: raw_papyrus_fiber
+  yield_provider: ecocrop
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  labor:
+    fixed_days_per_ha: 60.0
+    harvest_days_per_output_unit: 0.06
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  confidence: low
+  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
+    analysis.
+  evidence_ids:
+  - ev_papyrus
+  output_unit: kg_retted_fiber_equivalent
+  management_branches:
+  - regime: LRLM
+    dynamic_irrigation_labor: false
+    status: provisional
+  labor_coefficients:
+    fixed_days_per_ha: 60.0
+    harvest_days_per_output_unit: 0.06
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  labor_evidence_status: provisional_prior_not_empirically_calibrated
+  conversion_factors:
+    yield_to_declared_output: 1.0
+    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
+      provisional until field-trial calibration.
+    status: provisional_prior_not_empirically_calibrated
+  evidence_resolution: resolved
+  unresolved_evidence_ids: []
+  evidence_resolution_reason: All component and provider evidence IDs resolve in the tracked catalog.
+  evidence_citations:
+  - id: ev_papyrus
+    citation: Royal Botanic Gardens, Kew, Plants of the World Online, Cyperus papyrus L.
+    locator: POWO General Information, Nile/African wetland and papyrus material-use records
+    url: https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:304739-1/general-information
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  - id: fao_ecocrop_database
+    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
+    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
+    url: https://gaez.fao.org/pages/ecocrop
+    evidence_role: ecological_provider_method_only
+  - id: fao_farm_business_school_method
+    citation: Food and Agriculture Organization, Farm Business School Handbook
+    locator: Operation-level farm labor and enterprise accounting method
+    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
+    evidence_role: labor_accounting_method_only
+  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
+    none is claimed to validate the provisional labor or conversion values.
+  validation_regions: []
+  validation_status: provisional_tbd
+  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
+    geographies are not relabeled as physical validation regions.
+  exclusion_notes:
+  - papyrus paper
+  - papyrus food
+  - papyrus fuel
+  - wetland habitat
+- id: new_zealand_flax_fiber
+  scientific_names:
+  - Phormium tenax
+  output_form: raw_phormium_fiber
+  yield_provider: ecocrop
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  labor:
+    fixed_days_per_ha: 60.0
+    harvest_days_per_output_unit: 0.06
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  confidence: low
+  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
+    analysis.
+  evidence_ids:
+  - ev_phormium
+  output_unit: kg_retted_fiber_equivalent
+  management_branches:
+  - regime: LRLM
+    dynamic_irrigation_labor: false
+    status: provisional
+  labor_coefficients:
+    fixed_days_per_ha: 60.0
+    harvest_days_per_output_unit: 0.06
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  labor_evidence_status: provisional_prior_not_empirically_calibrated
+  conversion_factors:
+    yield_to_declared_output: 1.0
+    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
+      provisional until field-trial calibration.
+    status: provisional_prior_not_empirically_calibrated
+  evidence_resolution: resolved
+  unresolved_evidence_ids: []
+  evidence_resolution_reason: All component and provider evidence IDs resolve in the tracked catalog.
+  evidence_citations:
+  - id: ev_phormium
+    citation: Royal Botanic Gardens, Kew, Plants of the World Online, Phormium tenax J.R.Forst. & G.Forst.
+    locator: POWO General Information, Aotearoa native range and harakeke fiber-use records
+    url: https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:431812-1/general-information
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  - id: fao_ecocrop_database
+    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
+    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
+    url: https://gaez.fao.org/pages/ecocrop
+    evidence_role: ecological_provider_method_only
+  - id: fao_farm_business_school_method
+    citation: Food and Agriculture Organization, Farm Business School Handbook
+    locator: Operation-level farm labor and enterprise accounting method
+    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
+    evidence_role: labor_accounting_method_only
+  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
+    none is claimed to validate the provisional labor or conversion values.
+  validation_regions: []
+  validation_status: provisional_tbd
+  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
+    geographies are not relabeled as physical validation regions.
+  exclusion_notes:
+  - ornamental planting
+  - Phormium seed
+  - modern processed textile
+- id: kapok_fiber
+  scientific_names:
+  - Ceiba pentandra
+  output_form: raw_kapok_fiber
+  yield_provider: ecocrop
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  labor:
+    fixed_days_per_ha: 60.0
+    harvest_days_per_output_unit: 0.06
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  confidence: low
+  uncertainty: No component-specific yield, conversion, labor, or regional validation evidence is yet
+    tracked for kapok; the EcoCrop response remains a provisional proxy.
+  evidence_ids: []
+  output_unit: kg_retted_fiber_equivalent
+  management_branches:
+  - regime: LRLM
+    dynamic_irrigation_labor: false
+    status: provisional
+  labor_coefficients:
+    fixed_days_per_ha: 60.0
+    harvest_days_per_output_unit: 0.06
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  labor_evidence_status: provisional_prior_not_empirically_calibrated
+  conversion_factors:
+    yield_to_declared_output: 1.0
+    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
+      provisional until field-trial calibration.
+    status: provisional_prior_not_empirically_calibrated
+  evidence_resolution: provider_method_only
+  unresolved_evidence_ids: []
+  evidence_resolution_reason: No kapok-specific citation is claimed; only provider and accounting methods
+    are cited while coefficients remain provisional.
+  evidence_citations:
+  - id: fao_ecocrop_database
+    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
+    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
+    url: https://gaez.fao.org/pages/ecocrop
+    evidence_role: ecological_provider_method_only
+  - id: fao_farm_business_school_method
+    citation: Food and Agriculture Organization, Farm Business School Handbook
+    locator: Operation-level farm labor and enterprise accounting method
+    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
+    evidence_role: labor_accounting_method_only
+  evidence_scope_note: Citations support provider semantics or accounting structure only; no citation
+    is claimed to validate kapok-specific provisional values.
+  validation_regions: []
+  validation_status: provisional_tbd
+  validation_note: No calibrated V2 kapok yield-efficiency holdouts are tracked yet.
+  exclusion_notes:
+  - Only merchantable kapok floss is counted; seed oil, timber, and other Ceiba products are excluded.
+  - Historical access, present production, viable extent, prices, and existing RGOs remain audit or diagnostic
+    inputs only.
+taxonomy_evidence:
+- id: ev_hemp
+  citation: Royal Botanic Gardens, Kew, Plants of the World Online, Cannabis sativa L.
+  locator: POWO General Information, Eurasian distribution and material-use records
+  claim: Cannabis sativa has coordinate-bearing GBIF occurrences and a checked Kew bast-fiber record.
+  url: https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:306087-2/general-information
+  confidence: high
+  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+- id: ev_jute
+  citation: Royal Botanic Gardens, Kew, Plants of the World Online, Corchorus olitorius L.
+  locator: POWO General Information, jute-fiber use and range records
+  claim: Corchorus olitorius has coordinate-bearing GBIF occurrences and a checked Kew jute record.
+  url: https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:320796-2/general-information
+  confidence: high
+  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+- id: ev_ramie
+  citation: Royal Botanic Gardens, Kew, Plants of the World Online, Boehmeria nivea (L.) Gaudich.
+  locator: POWO General Information, ramie distribution and material-use records
+  claim: Boehmeria nivea has coordinate-bearing GBIF occurrences and a checked Kew ramie record.
+  url: https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:55676-3/general-information
+  confidence: high
+  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+- id: ev_kenaf
+  citation: Royal Botanic Gardens, Kew, Plants of the World Online, Hibiscus cannabinus L.
+  locator: POWO General Information, kenaf/ambari hemp material-use records
+  claim: Hibiscus cannabinus has coordinate-bearing GBIF occurrences and a checked Kew kenaf record.
+  url: https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:560068-1/general-information
+  confidence: high
+  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+- id: ev_abaca
+  citation: Royal Botanic Gardens, Kew, Plants of the World Online, Musa textilis Née
+  locator: POWO General Information, Philippine abaca/Manila-hemp records
+  claim: Musa textilis has coordinate-bearing GBIF occurrences and a checked Kew abaca record.
+  url: https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:797617-1/general-information
+  confidence: high
+  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+- id: ev_agave
+  citation: Royal Botanic Gardens, Kew, Plants of the World Online, Agave sisalana and Agave fourcroydes
+  locator: POWO Agave species profiles, native Mexican range and fiber-use records
+  claim: Agave sisalana and A. fourcroydes have coordinate-bearing Mexican GBIF occurrences and a checked
+    Kew native-range/fiber record.
+  url: https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:325900-2/general-information
+  confidence: high
+  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+- id: ev_esparto
+  citation: GBIF species backbone, accepted Macrochloa tenacissima range records
+  locator: GBIF accepted taxon key 4127897 and coordinate occurrence records
+  claim: Macrochloa tenacissima has coordinate-bearing GBIF occurrences and a checked Mediterranean fiber-use
+    record.
+  url: https://api.gbif.org/v1/species/4127897
+  confidence: high
+  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+- id: ev_nettle
+  citation: Royal Botanic Gardens, Kew, Plants of the World Online, Urtica dioica L.
+  locator: POWO General Information, Eurasian range and nettle-fiber use records
+  claim: Urtica dioica has coordinate-bearing GBIF occurrences and a checked nettle-fiber record.
+  url: https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:856661-1/general-information
+  confidence: high
+  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+- id: ev_papyrus
+  citation: Royal Botanic Gardens, Kew, Plants of the World Online, Cyperus papyrus L.
+  locator: POWO General Information, Nile/African wetland and papyrus material-use records
+  claim: Cyperus papyrus has coordinate-bearing GBIF occurrences and a checked Nile wetland/fiber record.
+  url: https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:304739-1/general-information
+  confidence: high
+  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+- id: ev_phormium
+  citation: Royal Botanic Gardens, Kew, Plants of the World Online, Phormium tenax J.R.Forst. & G.Forst.
+  locator: POWO General Information, Aotearoa native range and harakeke fiber-use records
+  claim: Phormium tenax has coordinate-bearing GBIF occurrences and a checked New Zealand fiber-use record.
+  url: https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:431812-1/general-information
+  confidence: high
+  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+method_sources:
+- gaez_yxx
+- fao_ecocrop
+- fao_labor_accounting
+model_card_contract_version: 2
+evidence_catalog: research/farmed_goods/evidence_catalog.yaml

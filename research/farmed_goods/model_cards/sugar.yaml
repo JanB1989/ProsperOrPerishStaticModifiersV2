@@ -1,0 +1,391 @@
+schema_version: 1
+good: sugar
+canonical_question: If this good were deliberately produced here using the declared low-technology regime,
+  how much merchantable output could be obtained per worker-day?
+normalization:
+  method: log1p_quantile
+  anchors: config/normalization_anchors.yaml
+  anchor_fields:
+  - log_q05
+  - log_q95
+aggregation: Maximum component/regime efficiency, then geodesic-area-weighted P75 across positive viable
+  cells.
+calibration_status: provisional
+coefficient_provenance: Numeric labor and conversion values are explicit modeling priors. They are not
+  attributed to the taxonomy sources and must be replaced or accepted through documented calibration.
+historical_access_role: audit_only
+extent_role: separate_diagnostic_only
+component_cards:
+- id: sugarcane
+  scientific_names:
+  - Saccharum officinarum
+  output_form: extractable_sugar
+  yield_provider: gaez_yxx
+  regimes:
+  - LRLM
+  - LILM
+  output_conversion: 0.105
+  labor:
+    fixed_days_per_ha: 68.0
+    harvest_days_per_output_unit: 0.035
+    irrigation_days_per_ha: 18.0
+    terrain_days_per_ha: 0.0
+  confidence: medium
+  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
+    analysis.
+  evidence_ids: []
+  output_unit: kg_extractable_sugar
+  management_branches:
+  - regime: LRLM
+    dynamic_irrigation_labor: false
+    status: provisional
+  - regime: LILM
+    dynamic_irrigation_labor: true
+    status: provisional
+  labor_coefficients:
+    fixed_days_per_ha: 68.0
+    harvest_days_per_output_unit: 0.035
+    irrigation_days_per_ha: 18.0
+    terrain_days_per_ha: 0.0
+  labor_evidence_status: provisional_prior_not_empirically_calibrated
+  conversion_factors:
+    yield_to_declared_output: 0.105
+    note: GAEZ harvested yield to the declared merchantable output unit; provisional pending crop-specific
+      trial calibration.
+    status: provisional_prior_not_empirically_calibrated
+  evidence_resolution: provider_method_only
+  unresolved_evidence_ids: []
+  evidence_resolution_reason: No component-specific citation is claimed; only provider and accounting
+    methods are cited while coefficients remain provisional.
+  evidence_citations:
+  - id: gaez_v5_module_v
+    citation: FAO/IIASA, Global Agro-Ecological Zones v5, Module V (integration of climatic and edaphic
+      evaluation)
+    locator: RES05-YXX, SXX, and SX3 variable definitions and suitability-class integration
+    url: https://github.com/un-fao/gaezv5/wiki/07.-Module-V-%28Integration-of-climatic-and-edaphic-evaluation%29
+    evidence_role: yield_provider_method_only
+  - id: fao_farm_business_school_method
+    citation: Food and Agriculture Organization, Farm Business School Handbook
+    locator: Operation-level farm labor and enterprise accounting method
+    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
+    evidence_role: labor_accounting_method_only
+  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
+    none is claimed to validate the provisional labor or conversion values.
+  validation_regions: []
+  validation_status: provisional_tbd
+  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
+    geographies are not relabeled as physical validation regions.
+  exclusion_notes:
+  - Only the declared output form is counted; other products of the same taxon are excluded.
+  - Historical access, present production, viable extent, prices, and existing RGOs are audit or diagnostic
+    inputs only.
+- id: sugar_beet
+  scientific_names:
+  - Beta vulgaris var. altissima
+  output_form: extractable_sugar
+  yield_provider: gaez_yxx
+  regimes:
+  - LRLM
+  - LILM
+  output_conversion: 0.15
+  labor:
+    fixed_days_per_ha: 68.0
+    harvest_days_per_output_unit: 0.035
+    irrigation_days_per_ha: 18.0
+    terrain_days_per_ha: 0.0
+  confidence: medium
+  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
+    analysis.
+  evidence_ids: []
+  output_unit: kg_extractable_sugar
+  management_branches:
+  - regime: LRLM
+    dynamic_irrigation_labor: false
+    status: provisional
+  - regime: LILM
+    dynamic_irrigation_labor: true
+    status: provisional
+  labor_coefficients:
+    fixed_days_per_ha: 68.0
+    harvest_days_per_output_unit: 0.035
+    irrigation_days_per_ha: 18.0
+    terrain_days_per_ha: 0.0
+  labor_evidence_status: provisional_prior_not_empirically_calibrated
+  conversion_factors:
+    yield_to_declared_output: 0.15
+    note: GAEZ harvested yield to the declared merchantable output unit; provisional pending crop-specific
+      trial calibration.
+    status: provisional_prior_not_empirically_calibrated
+  evidence_resolution: provider_method_only
+  unresolved_evidence_ids: []
+  evidence_resolution_reason: No component-specific citation is claimed; only provider and accounting
+    methods are cited while coefficients remain provisional.
+  evidence_citations:
+  - id: gaez_v5_module_v
+    citation: FAO/IIASA, Global Agro-Ecological Zones v5, Module V (integration of climatic and edaphic
+      evaluation)
+    locator: RES05-YXX, SXX, and SX3 variable definitions and suitability-class integration
+    url: https://github.com/un-fao/gaezv5/wiki/07.-Module-V-%28Integration-of-climatic-and-edaphic-evaluation%29
+    evidence_role: yield_provider_method_only
+  - id: fao_farm_business_school_method
+    citation: Food and Agriculture Organization, Farm Business School Handbook
+    locator: Operation-level farm labor and enterprise accounting method
+    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
+    evidence_role: labor_accounting_method_only
+  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
+    none is claimed to validate the provisional labor or conversion values.
+  validation_regions: []
+  validation_status: provisional_tbd
+  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
+    geographies are not relabeled as physical validation regions.
+  exclusion_notes:
+  - Only the declared output form is counted; other products of the same taxon are excluded.
+  - Historical access, present production, viable extent, prices, and existing RGOs are audit or diagnostic
+    inputs only.
+- id: date_palm_sweetener_proxy
+  scientific_names:
+  - Phoenix dactylifera
+  output_form: date_sugar
+  yield_provider: ecocrop
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  labor:
+    fixed_days_per_ha: 68.0
+    harvest_days_per_output_unit: 0.035
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  confidence: low
+  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
+    analysis.
+  evidence_ids:
+  - ev_date_palm
+  output_unit: kg_extractable_sugar
+  management_branches:
+  - regime: LRLM
+    dynamic_irrigation_labor: false
+    status: provisional
+  labor_coefficients:
+    fixed_days_per_ha: 68.0
+    harvest_days_per_output_unit: 0.035
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  labor_evidence_status: provisional_prior_not_empirically_calibrated
+  conversion_factors:
+    yield_to_declared_output: 1.0
+    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
+      provisional until field-trial calibration.
+    status: provisional_prior_not_empirically_calibrated
+  evidence_resolution: resolved
+  unresolved_evidence_ids: []
+  evidence_resolution_reason: All component and provider evidence IDs resolve in the tracked catalog.
+  evidence_citations:
+  - id: ev_date_palm
+    citation: Royal Botanic Gardens, Kew, Plants of the World Online, Phoenix dactylifera L.
+    locator: Species profile, native range from the Arabian Peninsula to southern Pakistan, food and social
+      uses, and date-palm cultivation entry
+    url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A668912-1/general-information
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  - id: fao_ecocrop_database
+    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
+    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
+    url: https://gaez.fao.org/pages/ecocrop
+    evidence_role: ecological_provider_method_only
+  - id: fao_farm_business_school_method
+    citation: Food and Agriculture Organization, Farm Business School Handbook
+    locator: Operation-level farm labor and enterprise accounting method
+    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
+    evidence_role: labor_accounting_method_only
+  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
+    none is claimed to validate the provisional labor or conversion values.
+  validation_regions: []
+  validation_status: provisional_tbd
+  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
+    geographies are not relabeled as physical validation regions.
+  exclusion_notes:
+  - fresh dates
+  - date wine
+  - date syrup as a beverage
+  - date-palm timber
+- id: palm_sap_sweetener_proxy
+  scientific_names:
+  - Borassus flabellifer
+  - Cocos nucifera
+  - Nypa fruticans
+  output_form: palm_sugar
+  yield_provider: ecocrop
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  labor:
+    fixed_days_per_ha: 68.0
+    harvest_days_per_output_unit: 0.035
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  confidence: low
+  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
+    analysis.
+  evidence_ids:
+  - ev_palmyra
+  - ev_coconut
+  output_unit: kg_extractable_sugar
+  management_branches:
+  - regime: LRLM
+    dynamic_irrigation_labor: false
+    status: provisional
+  labor_coefficients:
+    fixed_days_per_ha: 68.0
+    harvest_days_per_output_unit: 0.035
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  labor_evidence_status: provisional_prior_not_empirically_calibrated
+  conversion_factors:
+    yield_to_declared_output: 1.0
+    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
+      provisional until field-trial calibration.
+    status: provisional_prior_not_empirically_calibrated
+  evidence_resolution: resolved
+  unresolved_evidence_ids: []
+  evidence_resolution_reason: All component and provider evidence IDs resolve in the tracked catalog.
+  evidence_citations:
+  - id: ev_palmyra
+    citation: Royal Botanic Gardens, Kew, Plants of the World Online, Borassus flabellifer L.
+    locator: Species profile, South and Southeast Asian distribution, seasonal-rainfall habitat, and widespread
+      cultivation of palmyra palm
+    url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A664873-1/general-information
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  - id: ev_coconut
+    citation: Royal Botanic Gardens, Kew, Plants of the World Online, Cocos nucifera L.
+    locator: Species profile, tropical Indo-Pacific distribution, cultivation, and coconut palm use entry
+    url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A666160-1/general-information
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  - id: fao_ecocrop_database
+    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
+    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
+    url: https://gaez.fao.org/pages/ecocrop
+    evidence_role: ecological_provider_method_only
+  - id: fao_farm_business_school_method
+    citation: Food and Agriculture Organization, Farm Business School Handbook
+    locator: Operation-level farm labor and enterprise accounting method
+    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
+    evidence_role: labor_accounting_method_only
+  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
+    none is claimed to validate the provisional labor or conversion values.
+  validation_regions: []
+  validation_status: provisional_tbd
+  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
+    geographies are not relabeled as physical validation regions.
+  exclusion_notes:
+  - coconut fruit
+  - coconut oil
+  - palm leaves
+  - palm timber
+  - nipa roofing
+- id: maple_sugar_proxy
+  scientific_names:
+  - Acer saccharum
+  output_form: maple_sugar
+  yield_provider: ecocrop
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  labor:
+    fixed_days_per_ha: 68.0
+    harvest_days_per_output_unit: 0.035
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  confidence: low
+  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
+    analysis.
+  evidence_ids:
+  - ev_maple_history
+  output_unit: kg_extractable_sugar
+  management_branches:
+  - regime: LRLM
+    dynamic_irrigation_labor: false
+    status: provisional
+  labor_coefficients:
+    fixed_days_per_ha: 68.0
+    harvest_days_per_output_unit: 0.035
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  labor_evidence_status: provisional_prior_not_empirically_calibrated
+  conversion_factors:
+    yield_to_declared_output: 1.0
+    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
+      provisional until field-trial calibration.
+    status: provisional_prior_not_empirically_calibrated
+  evidence_resolution: resolved
+  unresolved_evidence_ids: []
+  evidence_resolution_reason: All component and provider evidence IDs resolve in the tracked catalog.
+  evidence_citations:
+  - id: ev_maple_history
+    citation: 'United States Forest Service, Timeless and Thoroughly Modern: Maple Syrup Production in
+      the Twenty-first Century'
+    locator: NRS-GTR-P-211, paper 33, pp. 164–167, historical accounts of Indigenous maple-sap and maple-sugar
+      production
+    doi: 10.2737/NRS-GTR-P-211-paper33
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  - id: fao_ecocrop_database
+    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
+    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
+    url: https://gaez.fao.org/pages/ecocrop
+    evidence_role: ecological_provider_method_only
+  - id: fao_farm_business_school_method
+    citation: Food and Agriculture Organization, Farm Business School Handbook
+    locator: Operation-level farm labor and enterprise accounting method
+    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
+    evidence_role: labor_accounting_method_only
+  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
+    none is claimed to validate the provisional labor or conversion values.
+  validation_regions: []
+  validation_status: provisional_tbd
+  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
+    geographies are not relabeled as physical validation regions.
+  exclusion_notes:
+  - maple timber
+  - maple syrup beverage
+  - modern maple yield
+taxonomy_evidence:
+- id: ev_date_palm
+  citation: Royal Botanic Gardens, Kew, Plants of the World Online, Phoenix dactylifera L.
+  locator: Species profile, native range from the Arabian Peninsula to southern Pakistan, food and social
+    uses, and date-palm cultivation entry
+  claim: The date palm has a long cultivated food history across the Arabian Peninsula, Near East, North
+    Africa, and South Asia, supporting a bounded date-sweetener proxy.
+  url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A668912-1/general-information
+  confidence: medium
+  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+- id: ev_palmyra
+  citation: Royal Botanic Gardens, Kew, Plants of the World Online, Borassus flabellifer L.
+  locator: Species profile, South and Southeast Asian distribution, seasonal-rainfall habitat, and widespread
+    cultivation of palmyra palm
+  claim: Palmyra palm is native or long cultivated from western India through Indochina and the Indonesian
+    islands, where sap and sugar products are documented uses.
+  url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A664873-1/general-information
+  confidence: medium
+  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+- id: ev_coconut
+  citation: Royal Botanic Gardens, Kew, Plants of the World Online, Cocos nucifera L.
+  locator: Species profile, tropical Indo-Pacific distribution, cultivation, and coconut palm use entry
+  claim: Coconut palm cultivation supplies a historically established tropical sap-sweetener proxy in
+    South and Southeast Asia and the western Indian Ocean.
+  url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A666160-1/general-information
+  confidence: medium
+  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+- id: ev_maple_history
+  citation: 'United States Forest Service, Timeless and Thoroughly Modern: Maple Syrup Production in the
+    Twenty-first Century'
+  locator: NRS-GTR-P-211, paper 33, pp. 164–167, historical accounts of Indigenous maple-sap and maple-sugar
+    production
+  claim: Historical and Indigenous accounts document maple sap reduction and crystallised maple sugar
+    in northeastern North America before European commercial expansion.
+  doi: 10.2737/NRS-GTR-P-211-paper33
+  confidence: medium
+  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+method_sources:
+- gaez_yxx
+- fao_ecocrop
+- fao_labor_accounting
+model_card_contract_version: 2
+evidence_catalog: research/farmed_goods/evidence_catalog.yaml

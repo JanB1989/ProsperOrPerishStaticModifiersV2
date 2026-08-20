@@ -1,7 +1,52 @@
-# olives: Olive.
+schema_version: 2
 eu5_good: olives
 category: crops
 output_dir: data/output_data/trade_goods/crops/olives
-
-gaez_crops:
-  - OLV  # Olive
+metric: labor_output_efficiency
+output_unit: kg_merchantable_olive_fruit
+aggregation: maximum_component_efficiency
+location_statistic: geodesic_area_weighted_p75_positive
+normalization:
+  method: log1p_quantile
+  anchors: config/normalization_anchors.yaml
+  anchor_fields:
+  - log_q05
+  - log_q95
+  log_lower_quantile: 0.05
+  log_upper_quantile: 0.95
+modifier_preview:
+  minimum: -0.3
+  maximum: 0.3
+diagnostics:
+- gaez_sxx
+- gaez_sx3
+- hyde_1300_for_1337_audit
+- historical_availability_audit
+components:
+- id: olive_fruit
+  scientific_names:
+  - Olea europaea
+  output_form: olive_fruit
+  yield_provider: gaez_yxx
+  gaez_crop: OLV
+  relationship: direct
+  regimes:
+  - LRLM
+  - LILM
+  output_conversion: 1.0
+  output_conversion_note: GAEZ harvested yield to the declared merchantable output unit; provisional pending
+    crop-specific trial calibration.
+  source_ids:
+  - gaez_yxx
+  evidence_ids: []
+  output_unit: kg_merchantable_olive_fruit
+  labor:
+    fixed_days_per_ha: 55.0
+    harvest_days_per_output_unit: 0.035
+    irrigation_days_per_ha: 15.0
+    terrain_days_per_ha: 8.0
+    terrain_labor_raster: data/input_data/terrain_labor/olives/olive_fruit.person_days_per_ha.tif
+    terrain_labor_raster_unit: person_days_per_ha
+  calibration_status: provisional_prior
+  confidence: medium
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration

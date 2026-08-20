@@ -1,16 +1,462 @@
-# fruit: Tree fruit, tropical fruit, tree nuts, coconut fruit, watermelon. Vegetables stay unassigned.
+schema_version: 2
 eu5_good: fruit
 category: crops
 output_dir: data/output_data/trade_goods/crops/fruit
-
-gaez_crops:
-  - BAN  # Banana and plantain
-  - CIT  # Citrus
-  - CSH  # Cashew
-  - MNG  # Mango
-  - AVOC  # Avocado
-  - AVOST  # Avocado subtropical
-  - AVOTH  # Avocado tropical highland
-  - AVOTL  # Avocado tropical lowland
-  - WMEL  # Watermelon
-  - CON  # Coconut
+metric: labor_output_efficiency
+output_unit: kg_merchantable_fruit_or_nut
+aggregation: maximum_component_efficiency
+location_statistic: geodesic_area_weighted_p75_positive
+normalization:
+  method: log1p_quantile
+  anchors: config/normalization_anchors.yaml
+  anchor_fields:
+  - log_q05
+  - log_q95
+  log_lower_quantile: 0.05
+  log_upper_quantile: 0.95
+modifier_preview:
+  minimum: -0.3
+  maximum: 0.3
+diagnostics:
+- gaez_sxx
+- gaez_sx3
+- hyde_1300_for_1337_audit
+- historical_availability_audit
+components:
+- id: banana_plantain
+  scientific_names:
+  - Musa acuminata
+  - Musa balbisiana
+  output_form: fresh_market_fruit
+  yield_provider: gaez_yxx
+  gaez_crop: BAN
+  relationship: direct
+  regimes:
+  - LRLM
+  - LILM
+  output_conversion: 1.0
+  output_conversion_note: GAEZ harvested yield to the declared merchantable output unit; provisional pending
+    crop-specific trial calibration.
+  source_ids:
+  - gaez_yxx
+  evidence_ids: []
+  output_unit: kg_merchantable_fruit_or_nut
+  labor:
+    fixed_days_per_ha: 70.0
+    harvest_days_per_output_unit: 0.025
+    irrigation_days_per_ha: 15.0
+    terrain_days_per_ha: 0.0
+  calibration_status: provisional_prior
+  confidence: medium
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+- id: citrus
+  scientific_names:
+  - Citrus reticulata
+  - Citrus sinensis
+  - Citrus medica
+  - Citrus aurantium
+  output_form: fresh_market_fruit
+  yield_provider: gaez_yxx
+  gaez_crop: CIT
+  relationship: direct
+  regimes:
+  - LRLM
+  - LILM
+  output_conversion: 1.0
+  output_conversion_note: GAEZ harvested yield to the declared merchantable output unit; provisional pending
+    crop-specific trial calibration.
+  source_ids:
+  - gaez_yxx
+  evidence_ids: []
+  output_unit: kg_merchantable_fruit_or_nut
+  labor:
+    fixed_days_per_ha: 70.0
+    harvest_days_per_output_unit: 0.025
+    irrigation_days_per_ha: 15.0
+    terrain_days_per_ha: 0.0
+  calibration_status: provisional_prior
+  confidence: medium
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+- id: cashew
+  scientific_names:
+  - Anacardium occidentale
+  output_form: tree_nut
+  yield_provider: gaez_yxx
+  gaez_crop: CSH
+  relationship: direct
+  regimes:
+  - LRLM
+  output_conversion: 0.25
+  output_conversion_note: GAEZ harvested yield to the declared merchantable output unit; provisional pending
+    crop-specific trial calibration.
+  source_ids:
+  - gaez_yxx
+  evidence_ids: []
+  output_unit: kg_merchantable_fruit_or_nut
+  labor:
+    fixed_days_per_ha: 70.0
+    harvest_days_per_output_unit: 0.025
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  calibration_status: provisional_prior
+  confidence: medium
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+- id: mango
+  scientific_names:
+  - Mangifera indica
+  output_form: fresh_market_fruit
+  yield_provider: gaez_yxx
+  gaez_crop: MNG
+  relationship: direct
+  regimes:
+  - LRLM
+  - LILM
+  output_conversion: 1.0
+  output_conversion_note: GAEZ harvested yield to the declared merchantable output unit; provisional pending
+    crop-specific trial calibration.
+  source_ids:
+  - gaez_yxx
+  evidence_ids: []
+  output_unit: kg_merchantable_fruit_or_nut
+  labor:
+    fixed_days_per_ha: 70.0
+    harvest_days_per_output_unit: 0.025
+    irrigation_days_per_ha: 15.0
+    terrain_days_per_ha: 0.0
+  calibration_status: provisional_prior
+  confidence: medium
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+- id: avocado_general
+  scientific_names:
+  - Persea americana
+  output_form: fresh_market_fruit
+  yield_provider: gaez_yxx
+  gaez_crop: AVOC
+  relationship: direct
+  regimes:
+  - LRLM
+  - LILM
+  output_conversion: 1.0
+  output_conversion_note: GAEZ harvested yield to the declared merchantable output unit; provisional pending
+    crop-specific trial calibration.
+  source_ids:
+  - gaez_yxx
+  evidence_ids: []
+  output_unit: kg_merchantable_fruit_or_nut
+  labor:
+    fixed_days_per_ha: 70.0
+    harvest_days_per_output_unit: 0.025
+    irrigation_days_per_ha: 15.0
+    terrain_days_per_ha: 0.0
+  calibration_status: provisional_prior
+  confidence: medium
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+- id: avocado_subtropical
+  scientific_names:
+  - Persea americana
+  output_form: fresh_market_fruit
+  yield_provider: gaez_yxx
+  gaez_crop: AVOST
+  relationship: direct
+  regimes:
+  - LRLM
+  - LILM
+  output_conversion: 1.0
+  output_conversion_note: GAEZ harvested yield to the declared merchantable output unit; provisional pending
+    crop-specific trial calibration.
+  source_ids:
+  - gaez_yxx
+  evidence_ids: []
+  output_unit: kg_merchantable_fruit_or_nut
+  labor:
+    fixed_days_per_ha: 70.0
+    harvest_days_per_output_unit: 0.025
+    irrigation_days_per_ha: 15.0
+    terrain_days_per_ha: 0.0
+  calibration_status: provisional_prior
+  confidence: medium
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+- id: avocado_tropical_highland
+  scientific_names:
+  - Persea americana
+  output_form: fresh_market_fruit
+  yield_provider: gaez_yxx
+  gaez_crop: AVOTH
+  relationship: direct
+  regimes:
+  - LRLM
+  - LILM
+  output_conversion: 1.0
+  output_conversion_note: GAEZ harvested yield to the declared merchantable output unit; provisional pending
+    crop-specific trial calibration.
+  source_ids:
+  - gaez_yxx
+  evidence_ids: []
+  output_unit: kg_merchantable_fruit_or_nut
+  labor:
+    fixed_days_per_ha: 70.0
+    harvest_days_per_output_unit: 0.025
+    irrigation_days_per_ha: 15.0
+    terrain_days_per_ha: 0.0
+  calibration_status: provisional_prior
+  confidence: medium
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+- id: avocado_tropical_lowland
+  scientific_names:
+  - Persea americana
+  output_form: fresh_market_fruit
+  yield_provider: gaez_yxx
+  gaez_crop: AVOTL
+  relationship: direct
+  regimes:
+  - LRLM
+  - LILM
+  output_conversion: 1.0
+  output_conversion_note: GAEZ harvested yield to the declared merchantable output unit; provisional pending
+    crop-specific trial calibration.
+  source_ids:
+  - gaez_yxx
+  evidence_ids: []
+  output_unit: kg_merchantable_fruit_or_nut
+  labor:
+    fixed_days_per_ha: 70.0
+    harvest_days_per_output_unit: 0.025
+    irrigation_days_per_ha: 15.0
+    terrain_days_per_ha: 0.0
+  calibration_status: provisional_prior
+  confidence: medium
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+- id: watermelon
+  scientific_names:
+  - Citrullus lanatus
+  output_form: fresh_market_fruit
+  yield_provider: gaez_yxx
+  gaez_crop: WMEL
+  relationship: direct
+  regimes:
+  - LRLM
+  - LILM
+  output_conversion: 1.0
+  output_conversion_note: GAEZ harvested yield to the declared merchantable output unit; provisional pending
+    crop-specific trial calibration.
+  source_ids:
+  - gaez_yxx
+  evidence_ids: []
+  output_unit: kg_merchantable_fruit_or_nut
+  labor:
+    fixed_days_per_ha: 70.0
+    harvest_days_per_output_unit: 0.025
+    irrigation_days_per_ha: 15.0
+    terrain_days_per_ha: 0.0
+  calibration_status: provisional_prior
+  confidence: medium
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+- id: coconut_fruit
+  scientific_names:
+  - Cocos nucifera
+  output_form: fresh_market_fruit
+  yield_provider: gaez_yxx
+  gaez_crop: CON
+  relationship: direct
+  regimes:
+  - LRLM
+  output_conversion: 0.65
+  output_conversion_note: GAEZ harvested yield to the declared merchantable output unit; provisional pending
+    crop-specific trial calibration.
+  source_ids:
+  - gaez_yxx
+  evidence_ids: []
+  output_unit: kg_merchantable_fruit_or_nut
+  labor:
+    fixed_days_per_ha: 70.0
+    harvest_days_per_output_unit: 0.025
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  calibration_status: provisional_prior
+  confidence: medium
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+- id: pome_fruit_market
+  scientific_names:
+  - Malus domestica
+  - Pyrus communis
+  - Cydonia oblonga
+  output_form: fresh_market_fruit
+  yield_provider: ecocrop
+  relationship: direct
+  regimes:
+  - LRLM
+  - LILM
+  output_conversion: 1.0
+  output_conversion_note: Custom provider output is already expressed in the good's declared merchantable-equivalent
+    unit; provisional until field-trial calibration.
+  source_ids:
+  - fao_ecocrop
+  - agera5
+  - gaez_hwsd
+  evidence_ids:
+  - ev_fruit_pome
+  output_unit: kg_merchantable_fruit_or_nut
+  labor:
+    fixed_days_per_ha: 70.0
+    harvest_days_per_output_unit: 0.025
+    irrigation_days_per_ha: 15.0
+    terrain_days_per_ha: 0.0
+  calibration_status: provisional_prior
+  confidence: low
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+- id: stone_fruit_market
+  scientific_names:
+  - Prunus persica
+  - Prunus domestica
+  - Prunus armeniaca
+  - Prunus avium
+  output_form: fresh_market_fruit
+  yield_provider: ecocrop
+  relationship: direct
+  regimes:
+  - LRLM
+  - LILM
+  output_conversion: 1.0
+  output_conversion_note: Custom provider output is already expressed in the good's declared merchantable-equivalent
+    unit; provisional until field-trial calibration.
+  source_ids:
+  - fao_ecocrop
+  - agera5
+  - gaez_hwsd
+  evidence_ids:
+  - ev_fruit_stone
+  output_unit: kg_merchantable_fruit_or_nut
+  labor:
+    fixed_days_per_ha: 70.0
+    harvest_days_per_output_unit: 0.025
+    irrigation_days_per_ha: 15.0
+    terrain_days_per_ha: 0.0
+  calibration_status: provisional_prior
+  confidence: low
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+- id: citrus_fruit_market
+  scientific_names:
+  - Citrus reticulata
+  - Citrus sinensis
+  - Citrus medica
+  - Citrus aurantium
+  output_form: fresh_market_fruit
+  yield_provider: ecocrop
+  relationship: direct
+  regimes:
+  - LRLM
+  - LILM
+  output_conversion: 1.0
+  output_conversion_note: Custom provider output is already expressed in the good's declared merchantable-equivalent
+    unit; provisional until field-trial calibration.
+  source_ids:
+  - fao_ecocrop
+  - agera5
+  - gaez_hwsd
+  evidence_ids:
+  - ev_fruit_citrus
+  output_unit: kg_merchantable_fruit_or_nut
+  labor:
+    fixed_days_per_ha: 70.0
+    harvest_days_per_output_unit: 0.025
+    irrigation_days_per_ha: 15.0
+    terrain_days_per_ha: 0.0
+  calibration_status: provisional_prior
+  confidence: low
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+- id: old_world_tropical_fruit_market
+  scientific_names:
+  - Musa acuminata
+  - Musa balbisiana
+  - Mangifera indica
+  - Cocos nucifera
+  - Artocarpus altilis
+  - Phoenix dactylifera
+  - Ficus carica
+  - Punica granatum
+  output_form: fresh_market_fruit
+  yield_provider: ecocrop
+  relationship: direct
+  regimes:
+  - LRLM
+  - LILM
+  output_conversion: 1.0
+  output_conversion_note: Custom provider output is already expressed in the good's declared merchantable-equivalent
+    unit; provisional until field-trial calibration.
+  source_ids:
+  - fao_ecocrop
+  - agera5
+  - gaez_hwsd
+  evidence_ids:
+  - ev_fruit_tropical_old
+  output_unit: kg_merchantable_fruit_or_nut
+  labor:
+    fixed_days_per_ha: 70.0
+    harvest_days_per_output_unit: 0.025
+    irrigation_days_per_ha: 15.0
+    terrain_days_per_ha: 0.0
+  calibration_status: provisional_prior
+  confidence: low
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+- id: american_tropical_fruit_market
+  scientific_names:
+  - Ananas comosus
+  - Carica papaya
+  - Psidium guajava
+  - Persea americana
+  - Passiflora edulis
+  output_form: fresh_market_fruit
+  yield_provider: ecocrop
+  relationship: direct
+  regimes:
+  - LRLM
+  - LILM
+  output_conversion: 1.0
+  output_conversion_note: Custom provider output is already expressed in the good's declared merchantable-equivalent
+    unit; provisional until field-trial calibration.
+  source_ids:
+  - fao_ecocrop
+  - agera5
+  - gaez_hwsd
+  evidence_ids:
+  - ev_fruit_tropical_americas
+  output_unit: kg_merchantable_fruit_or_nut
+  labor:
+    fixed_days_per_ha: 70.0
+    harvest_days_per_output_unit: 0.025
+    irrigation_days_per_ha: 15.0
+    terrain_days_per_ha: 0.0
+  calibration_status: provisional_prior
+  confidence: low
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+- id: tree_nut_market
+  scientific_names:
+  - Prunus dulcis
+  - Juglans regia
+  - Corylus avellana
+  - Pistacia vera
+  - Carya illinoinensis
+  output_form: tree_nut
+  yield_provider: ecocrop
+  relationship: direct
+  regimes:
+  - LRLM
+  - LILM
+  output_conversion: 1.0
+  output_conversion_note: Custom provider output is already expressed in the good's declared merchantable-equivalent
+    unit; provisional until field-trial calibration.
+  source_ids:
+  - fao_ecocrop
+  - agera5
+  - gaez_hwsd
+  evidence_ids:
+  - ev_fruit_tree_nut
+  output_unit: kg_merchantable_fruit_or_nut
+  labor:
+    fixed_days_per_ha: 70.0
+    harvest_days_per_output_unit: 0.025
+    irrigation_days_per_ha: 15.0
+    terrain_days_per_ha: 0.0
+  calibration_status: provisional_prior
+  confidence: low
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration

@@ -1,13 +1,332 @@
-# millet: Sturdy grains: pearl/foxtail/finger millet, fonio, tef, sorghum, buckwheat.
+schema_version: 2
 eu5_good: millet
 category: crops
 output_dir: data/output_data/trade_goods/crops/millet
-
-gaez_crops:
-  - PML  # Pearl millet
-  - FML  # Foxtail millet
-  - FIML  # Finger millet
-  - FONIO  # Fonio
-  - TEF  # Tef
-  - SRG  # Sorghum
-  - BCK  # Buckwheat
+metric: labor_output_efficiency
+output_unit: kg_dry_grain
+aggregation: maximum_component_efficiency
+location_statistic: geodesic_area_weighted_p75_positive
+normalization:
+  method: log1p_quantile
+  anchors: config/normalization_anchors.yaml
+  anchor_fields:
+  - log_q05
+  - log_q95
+  log_lower_quantile: 0.05
+  log_upper_quantile: 0.95
+modifier_preview:
+  minimum: -0.3
+  maximum: 0.3
+diagnostics:
+- gaez_sxx
+- gaez_sx3
+- hyde_1300_for_1337_audit
+- historical_availability_audit
+components:
+- id: pearl_millet
+  scientific_names:
+  - Pennisetum glaucum
+  - Cenchrus americanus
+  output_form: dry_grain
+  yield_provider: gaez_yxx
+  gaez_crop: PML
+  relationship: direct
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  output_conversion_note: GAEZ harvested yield to the declared merchantable output unit; provisional pending
+    crop-specific trial calibration.
+  source_ids:
+  - gaez_yxx
+  evidence_ids: []
+  output_unit: kg_dry_grain
+  labor:
+    fixed_days_per_ha: 32.0
+    harvest_days_per_output_unit: 0.017
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  calibration_status: provisional_prior
+  confidence: medium
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+- id: foxtail_millet
+  scientific_names:
+  - Setaria italica
+  output_form: dry_grain
+  yield_provider: gaez_yxx
+  gaez_crop: FML
+  relationship: direct
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  output_conversion_note: GAEZ harvested yield to the declared merchantable output unit; provisional pending
+    crop-specific trial calibration.
+  source_ids:
+  - gaez_yxx
+  evidence_ids: []
+  output_unit: kg_dry_grain
+  labor:
+    fixed_days_per_ha: 32.0
+    harvest_days_per_output_unit: 0.017
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  calibration_status: provisional_prior
+  confidence: medium
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+- id: finger_millet
+  scientific_names:
+  - Eleusine coracana
+  output_form: dry_grain
+  yield_provider: gaez_yxx
+  gaez_crop: FIML
+  relationship: direct
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  output_conversion_note: GAEZ harvested yield to the declared merchantable output unit; provisional pending
+    crop-specific trial calibration.
+  source_ids:
+  - gaez_yxx
+  evidence_ids: []
+  output_unit: kg_dry_grain
+  labor:
+    fixed_days_per_ha: 32.0
+    harvest_days_per_output_unit: 0.017
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  calibration_status: provisional_prior
+  confidence: medium
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+- id: fonio
+  scientific_names:
+  - Digitaria exilis
+  output_form: dry_grain
+  yield_provider: gaez_yxx
+  gaez_crop: FONIO
+  relationship: direct
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  output_conversion_note: GAEZ harvested yield to the declared merchantable output unit; provisional pending
+    crop-specific trial calibration.
+  source_ids:
+  - gaez_yxx
+  evidence_ids: []
+  output_unit: kg_dry_grain
+  labor:
+    fixed_days_per_ha: 32.0
+    harvest_days_per_output_unit: 0.017
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  calibration_status: provisional_prior
+  confidence: medium
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+- id: tef
+  scientific_names:
+  - Eragrostis tef
+  output_form: dry_grain
+  yield_provider: gaez_yxx
+  gaez_crop: TEF
+  relationship: direct
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  output_conversion_note: GAEZ harvested yield to the declared merchantable output unit; provisional pending
+    crop-specific trial calibration.
+  source_ids:
+  - gaez_yxx
+  evidence_ids: []
+  output_unit: kg_dry_grain
+  labor:
+    fixed_days_per_ha: 32.0
+    harvest_days_per_output_unit: 0.017
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  calibration_status: provisional_prior
+  confidence: medium
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+- id: grain_sorghum
+  scientific_names:
+  - Sorghum bicolor
+  output_form: dry_grain
+  yield_provider: gaez_yxx
+  gaez_crop: SRG
+  relationship: direct
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  output_conversion_note: GAEZ harvested yield to the declared merchantable output unit; provisional pending
+    crop-specific trial calibration.
+  source_ids:
+  - gaez_yxx
+  evidence_ids: []
+  output_unit: kg_dry_grain
+  labor:
+    fixed_days_per_ha: 32.0
+    harvest_days_per_output_unit: 0.017
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  calibration_status: provisional_prior
+  confidence: medium
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+- id: buckwheat
+  scientific_names:
+  - Fagopyrum esculentum
+  - Fagopyrum tataricum
+  output_form: dry_grain
+  yield_provider: gaez_yxx
+  gaez_crop: BCK
+  relationship: direct
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  output_conversion_note: GAEZ harvested yield to the declared merchantable output unit; provisional pending
+    crop-specific trial calibration.
+  source_ids:
+  - gaez_yxx
+  evidence_ids: []
+  output_unit: kg_dry_grain
+  labor:
+    fixed_days_per_ha: 32.0
+    harvest_days_per_output_unit: 0.017
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  calibration_status: provisional_prior
+  confidence: medium
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+- id: proso_millet_grain
+  scientific_names:
+  - Panicum miliaceum
+  output_form: grain
+  yield_provider: ecocrop
+  relationship: direct
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  output_conversion_note: Custom provider output is already expressed in the good's declared merchantable-equivalent
+    unit; provisional until field-trial calibration.
+  source_ids:
+  - fao_ecocrop
+  - agera5
+  - gaez_hwsd
+  evidence_ids:
+  - ev_fao_millet
+  - ev_lost_crops
+  output_unit: kg_dry_grain
+  labor:
+    fixed_days_per_ha: 32.0
+    harvest_days_per_output_unit: 0.017
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  calibration_status: provisional_prior
+  confidence: low
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+- id: barnyard_millet_grain
+  scientific_names:
+  - Echinochloa esculenta
+  - Echinochloa frumentacea
+  output_form: grain
+  yield_provider: ecocrop
+  relationship: direct
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  output_conversion_note: Custom provider output is already expressed in the good's declared merchantable-equivalent
+    unit; provisional until field-trial calibration.
+  source_ids:
+  - fao_ecocrop
+  - agera5
+  - gaez_hwsd
+  evidence_ids:
+  - ev_fao_millet
+  - ev_lost_crops
+  output_unit: kg_dry_grain
+  labor:
+    fixed_days_per_ha: 32.0
+    harvest_days_per_output_unit: 0.017
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  calibration_status: provisional_prior
+  confidence: low
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+- id: kodo_little_millet_grain
+  scientific_names:
+  - Paspalum scrobiculatum
+  - Panicum sumatrense
+  output_form: grain
+  yield_provider: ecocrop
+  relationship: proxy
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  output_conversion_note: Custom provider output is already expressed in the good's declared merchantable-equivalent
+    unit; provisional until field-trial calibration.
+  source_ids:
+  - fao_ecocrop
+  - agera5
+  - gaez_hwsd
+  evidence_ids:
+  - ev_fao_millet
+  - ev_lost_crops
+  output_unit: kg_dry_grain
+  labor:
+    fixed_days_per_ha: 32.0
+    harvest_days_per_output_unit: 0.017
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  calibration_status: provisional_prior
+  confidence: low
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+- id: quinoa_grain
+  scientific_names:
+  - Chenopodium quinoa
+  output_form: grain
+  yield_provider: ecocrop
+  relationship: proxy
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  output_conversion_note: Custom provider output is already expressed in the good's declared merchantable-equivalent
+    unit; provisional until field-trial calibration.
+  source_ids:
+  - fao_ecocrop
+  - agera5
+  - gaez_hwsd
+  evidence_ids:
+  - ev_quinoa
+  output_unit: kg_dry_grain
+  labor:
+    fixed_days_per_ha: 32.0
+    harvest_days_per_output_unit: 0.017
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  calibration_status: provisional_prior
+  confidence: low
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+- id: grain_amaranth_grain
+  scientific_names:
+  - Amaranthus caudatus
+  - Amaranthus cruentus
+  - Amaranthus hypochondriacus
+  output_form: grain
+  yield_provider: ecocrop
+  relationship: proxy
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  output_conversion_note: Custom provider output is already expressed in the good's declared merchantable-equivalent
+    unit; provisional until field-trial calibration.
+  source_ids:
+  - fao_ecocrop
+  - agera5
+  - gaez_hwsd
+  evidence_ids:
+  - ev_amaranth
+  output_unit: kg_dry_grain
+  labor:
+    fixed_days_per_ha: 32.0
+    harvest_days_per_output_unit: 0.017
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  calibration_status: provisional_prior
+  confidence: low
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration

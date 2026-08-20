@@ -1,25 +1,50 @@
-# coffee: Coffee. Direct GAEZ yield layer; no cropland mask (perennial cash crop).
+schema_version: 2
 eu5_good: coffee
 category: crops
 output_dir: data/output_data/trade_goods/crops/coffee
-
-# Raster job spec. Period / model / scenario inherit from config/pfy.yaml.
-source: gaez_ycx          # gaez_ycx | gaez_suitability | skip | custom
-reduce: max               # max | first
-mask: none                # none | cropland
-
-# GAEZ water × input: LRLM, HRLM, LILM, HILM.
-# Each listed value writes {eu5_good}_{water}.tif in output_dir.
-water_management:
-  - HILM   # high input, irrigated
-fallback_water_management: null
-
-gaez_crops:
-  - COF  # Coffee
-
-# Extra maps after the GAEZ yield layer(s). input: first = first water_management.
-steps:
-  - kind: location_mean
-    input: first
-    output: output_modifier.tif
-    statistic: mean
+metric: labor_output_efficiency
+output_unit: kg_green_bean
+aggregation: maximum_component_efficiency
+location_statistic: geodesic_area_weighted_p75_positive
+normalization:
+  method: log1p_quantile
+  anchors: config/normalization_anchors.yaml
+  anchor_fields:
+  - log_q05
+  - log_q95
+  log_lower_quantile: 0.05
+  log_upper_quantile: 0.95
+modifier_preview:
+  minimum: -0.3
+  maximum: 0.3
+diagnostics:
+- gaez_sxx
+- gaez_sx3
+- hyde_1300_for_1337_audit
+- historical_availability_audit
+components:
+- id: coffee_green_bean
+  scientific_names:
+  - Coffea arabica
+  - Coffea canephora
+  output_form: green_bean
+  yield_provider: gaez_yxx
+  gaez_crop: COF
+  relationship: direct
+  regimes:
+  - LRLM
+  output_conversion: 0.2
+  output_conversion_note: GAEZ harvested yield to the declared merchantable output unit; provisional pending
+    crop-specific trial calibration.
+  source_ids:
+  - gaez_yxx
+  evidence_ids: []
+  output_unit: kg_green_bean
+  labor:
+    fixed_days_per_ha: 90.0
+    harvest_days_per_output_unit: 0.1
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  calibration_status: provisional_prior
+  confidence: medium
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration

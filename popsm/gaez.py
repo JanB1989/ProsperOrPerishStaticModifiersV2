@@ -327,6 +327,42 @@ def parse_res05_filename(filename: str) -> Res05Name | None:
     )
 
 
+def discover_res05_rasters(
+    gaez_root: Path,
+    variable: str,
+) -> dict[tuple[str, str, str, str, str], Path]:
+    """Index one local Module V mapset by period/model/scenario/crop/regime.
+
+    ``variable`` accepts either ``YXX`` or the full ``RES05-YXX`` spelling.
+    Keeping this resolver variable-agnostic lets the trade-good pipeline use
+    attainable yield, irrigation demand, and diagnostic suitability products
+    without encoding current-cropland ``YCX`` assumptions in discovery.
+    """
+
+    name = str(variable).strip().upper()
+    if not name:
+        raise ValueError("RES05 variable must not be empty")
+    if not name.startswith("RES05-"):
+        name = f"RES05-{name}"
+    folder = gaez_root / "DATA" / "GAEZ-V5" / "MAPSET" / name
+    index: dict[tuple[str, str, str, str, str], Path] = {}
+    if not folder.exists():
+        return index
+    for path in folder.glob(f"GAEZ-V5.{name}.*.tif"):
+        parsed = parse_res05_filename(path.name)
+        if parsed is None or parsed.variable.upper() != name:
+            continue
+        key = (
+            parsed.time_period.upper(),
+            parsed.climate_model.upper(),
+            parsed.scenario.upper(),
+            parsed.crop,
+            parsed.water_management,
+        )
+        index[key] = path
+    return index
+
+
 @dataclass(frozen=True)
 class Res06Name:
     variable: str

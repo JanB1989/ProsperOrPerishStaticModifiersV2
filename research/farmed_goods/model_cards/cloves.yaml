@@ -1,0 +1,472 @@
+schema_version: 1
+good: cloves
+canonical_question: If this good were deliberately produced here using the declared low-technology regime,
+  how much merchantable output could be obtained per worker-day?
+normalization:
+  method: log1p_quantile
+  anchors: config/normalization_anchors.yaml
+  anchor_fields:
+  - log_q05
+  - log_q95
+aggregation: Maximum component/regime efficiency, then geodesic-area-weighted P75 across positive viable
+  cells.
+calibration_status: provisional
+coefficient_provenance: Numeric labor and conversion values are explicit modeling priors. They are not
+  attributed to the taxonomy sources and must be replaced or accepted through documented calibration.
+historical_access_role: audit_only
+extent_role: separate_diagnostic_only
+component_cards:
+- id: clove_bud_direct
+  scientific_names:
+  - Syzygium aromaticum
+  output_form: dried_clove_buds
+  yield_provider: ecocrop
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  labor:
+    fixed_days_per_ha: 75.0
+    harvest_days_per_output_unit: 0.12
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  confidence: low
+  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
+    analysis.
+  evidence_ids:
+  - ev_clove_origin
+  output_unit: kg_dried_aromatic_spice
+  management_branches:
+  - regime: LRLM
+    dynamic_irrigation_labor: false
+    status: provisional
+  labor_coefficients:
+    fixed_days_per_ha: 75.0
+    harvest_days_per_output_unit: 0.12
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  labor_evidence_status: provisional_prior_not_empirically_calibrated
+  conversion_factors:
+    yield_to_declared_output: 1.0
+    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
+      provisional until field-trial calibration.
+    status: provisional_prior_not_empirically_calibrated
+  evidence_resolution: resolved
+  unresolved_evidence_ids: []
+  evidence_resolution_reason: All component and provider evidence IDs resolve in the tracked catalog.
+  evidence_citations:
+  - id: ev_clove_origin
+    citation: Mahulette et al., Genetic diversity and origin of clove (Syzygium aromaticum)
+    locator: Biodiversitas 23(3), 2022, DOI 10.13057/biodiv/d230314, origin and diversity discussion for
+      Maluku Islands
+    doi: 10.13057/biodiv/d230314
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  - id: fao_ecocrop_database
+    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
+    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
+    url: https://gaez.fao.org/pages/ecocrop
+    evidence_role: ecological_provider_method_only
+  - id: fao_farm_business_school_method
+    citation: Food and Agriculture Organization, Farm Business School Handbook
+    locator: Operation-level farm labor and enterprise accounting method
+    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
+    evidence_role: labor_accounting_method_only
+  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
+    none is claimed to validate the provisional labor or conversion values.
+  validation_regions: []
+  validation_status: provisional_tbd
+  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
+    geographies are not relabeled as physical validation regions.
+  exclusion_notes:
+  - nutmeg seed
+  - mace aril
+  - cinnamon bark
+  - star anise
+  - vanilla pod
+  - clove oil
+  - vanillin
+- id: nutmeg_seed_proxy
+  scientific_names:
+  - Myristica fragrans
+  output_form: dried_nutmeg_seed
+  yield_provider: ecocrop
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  labor:
+    fixed_days_per_ha: 75.0
+    harvest_days_per_output_unit: 0.12
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  confidence: low
+  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
+    analysis.
+  evidence_ids:
+  - ev_nutmeg_origin
+  output_unit: kg_dried_aromatic_spice
+  management_branches:
+  - regime: LRLM
+    dynamic_irrigation_labor: false
+    status: provisional
+  labor_coefficients:
+    fixed_days_per_ha: 75.0
+    harvest_days_per_output_unit: 0.12
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  labor_evidence_status: provisional_prior_not_empirically_calibrated
+  conversion_factors:
+    yield_to_declared_output: 1.0
+    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
+      provisional until field-trial calibration.
+    status: provisional_prior_not_empirically_calibrated
+  evidence_resolution: resolved
+  unresolved_evidence_ids: []
+  evidence_resolution_reason: All component and provider evidence IDs resolve in the tracked catalog.
+  evidence_citations:
+  - id: ev_nutmeg_origin
+    citation: Ethnobotany of nutmeg in the Spice Islands
+    locator: Journal of Ethnopharmacology 42, 1994, DOI 10.1016/0378-8741(94)90105-8, Myristica fragrans
+      seed and aril use
+    doi: 10.1016/0378-8741(94)90105-8
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  - id: fao_ecocrop_database
+    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
+    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
+    url: https://gaez.fao.org/pages/ecocrop
+    evidence_role: ecological_provider_method_only
+  - id: fao_farm_business_school_method
+    citation: Food and Agriculture Organization, Farm Business School Handbook
+    locator: Operation-level farm labor and enterprise accounting method
+    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
+    evidence_role: labor_accounting_method_only
+  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
+    none is claimed to validate the provisional labor or conversion values.
+  validation_regions: []
+  validation_status: provisional_tbd
+  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
+    geographies are not relabeled as physical validation regions.
+  exclusion_notes:
+  - mace aril
+  - clove bud
+  - cinnamon bark
+  - star anise
+  - vanilla pod
+  - nutmeg oil
+- id: mace_aril_proxy
+  scientific_names:
+  - Myristica fragrans
+  output_form: dried_mace_aril
+  yield_provider: ecocrop
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  labor:
+    fixed_days_per_ha: 75.0
+    harvest_days_per_output_unit: 0.12
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  confidence: low
+  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
+    analysis.
+  evidence_ids:
+  - ev_nutmeg_origin
+  output_unit: kg_dried_aromatic_spice
+  management_branches:
+  - regime: LRLM
+    dynamic_irrigation_labor: false
+    status: provisional
+  labor_coefficients:
+    fixed_days_per_ha: 75.0
+    harvest_days_per_output_unit: 0.12
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  labor_evidence_status: provisional_prior_not_empirically_calibrated
+  conversion_factors:
+    yield_to_declared_output: 1.0
+    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
+      provisional until field-trial calibration.
+    status: provisional_prior_not_empirically_calibrated
+  evidence_resolution: resolved
+  unresolved_evidence_ids: []
+  evidence_resolution_reason: All component and provider evidence IDs resolve in the tracked catalog.
+  evidence_citations:
+  - id: ev_nutmeg_origin
+    citation: Ethnobotany of nutmeg in the Spice Islands
+    locator: Journal of Ethnopharmacology 42, 1994, DOI 10.1016/0378-8741(94)90105-8, Myristica fragrans
+      seed and aril use
+    doi: 10.1016/0378-8741(94)90105-8
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  - id: fao_ecocrop_database
+    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
+    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
+    url: https://gaez.fao.org/pages/ecocrop
+    evidence_role: ecological_provider_method_only
+  - id: fao_farm_business_school_method
+    citation: Food and Agriculture Organization, Farm Business School Handbook
+    locator: Operation-level farm labor and enterprise accounting method
+    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
+    evidence_role: labor_accounting_method_only
+  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
+    none is claimed to validate the provisional labor or conversion values.
+  validation_regions: []
+  validation_status: provisional_tbd
+  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
+    geographies are not relabeled as physical validation regions.
+  exclusion_notes:
+  - nutmeg seed
+  - clove bud
+  - cinnamon bark
+  - star anise
+  - vanilla pod
+  - mace oil
+- id: true_cinnamon_bark_proxy
+  scientific_names:
+  - Cinnamomum verum
+  - Cinnamomum cassia
+  - Cinnamomum aromaticum
+  - Cinnamomum burmannii
+  - Cinnamomum loureiroi
+  output_form: dried_cinnamon_bark
+  yield_provider: ecocrop
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  labor:
+    fixed_days_per_ha: 75.0
+    harvest_days_per_output_unit: 0.12
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  confidence: low
+  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
+    analysis.
+  evidence_ids:
+  - ev_cinnamon_history
+  output_unit: kg_dried_aromatic_spice
+  management_branches:
+  - regime: LRLM
+    dynamic_irrigation_labor: false
+    status: provisional
+  labor_coefficients:
+    fixed_days_per_ha: 75.0
+    harvest_days_per_output_unit: 0.12
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  labor_evidence_status: provisional_prior_not_empirically_calibrated
+  conversion_factors:
+    yield_to_declared_output: 1.0
+    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
+      provisional until field-trial calibration.
+    status: provisional_prior_not_empirically_calibrated
+  evidence_resolution: resolved
+  unresolved_evidence_ids: []
+  evidence_resolution_reason: All component and provider evidence IDs resolve in the tracked catalog.
+  evidence_citations:
+  - id: ev_cinnamon_history
+    citation: Historical overview of the cinnamon industry
+    locator: Critical Reviews in Food Science and Nutrition, DOI 10.1080/10408397809527243, Cinnamomum
+      zeylanicum/C. verum and Sri Lankan industry history
+    doi: 10.1080/10408397809527243
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  - id: fao_ecocrop_database
+    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
+    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
+    url: https://gaez.fao.org/pages/ecocrop
+    evidence_role: ecological_provider_method_only
+  - id: fao_farm_business_school_method
+    citation: Food and Agriculture Organization, Farm Business School Handbook
+    locator: Operation-level farm labor and enterprise accounting method
+    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
+    evidence_role: labor_accounting_method_only
+  evidence_scope_note: The tracked historical citation directly supports C. verum; the additional commercial
+    cinnamon species are mandatory provisional taxonomy additions pending species-specific citations.
+    Provider and accounting citations do not validate labor or conversion values.
+  validation_regions: []
+  validation_status: provisional_tbd
+  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
+    geographies are not relabeled as physical validation regions.
+  exclusion_notes:
+  - Only dried commercial cinnamon bark is counted; essential oils, extracts, leaves, and timber are excluded.
+  - Clove buds, nutmeg, mace, star anise, and vanilla remain separate components of the cloves basket.
+- id: star_anise_fruit_proxy
+  scientific_names:
+  - Illicium verum
+  output_form: dried_star_anise_fruit
+  yield_provider: ecocrop
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  labor:
+    fixed_days_per_ha: 75.0
+    harvest_days_per_output_unit: 0.12
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  confidence: low
+  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
+    analysis.
+  evidence_ids:
+  - ev_star_anise_range
+  output_unit: kg_dried_aromatic_spice
+  management_branches:
+  - regime: LRLM
+    dynamic_irrigation_labor: false
+    status: provisional
+  labor_coefficients:
+    fixed_days_per_ha: 75.0
+    harvest_days_per_output_unit: 0.12
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  labor_evidence_status: provisional_prior_not_empirically_calibrated
+  conversion_factors:
+    yield_to_declared_output: 1.0
+    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
+      provisional until field-trial calibration.
+    status: provisional_prior_not_empirically_calibrated
+  evidence_resolution: resolved
+  unresolved_evidence_ids: []
+  evidence_resolution_reason: All component and provider evidence IDs resolve in the tracked catalog.
+  evidence_citations:
+  - id: ev_star_anise_range
+    citation: 'Illicium verum: botany, traditional use and phytochemistry review'
+    locator: Molecules 28(21), 2023, DOI 10.3390/molecules28217378, taxonomy and China/Vietnam distribution
+    doi: 10.3390/molecules28217378
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  - id: fao_ecocrop_database
+    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
+    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
+    url: https://gaez.fao.org/pages/ecocrop
+    evidence_role: ecological_provider_method_only
+  - id: fao_farm_business_school_method
+    citation: Food and Agriculture Organization, Farm Business School Handbook
+    locator: Operation-level farm labor and enterprise accounting method
+    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
+    evidence_role: labor_accounting_method_only
+  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
+    none is claimed to validate the provisional labor or conversion values.
+  validation_regions: []
+  validation_status: provisional_tbd
+  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
+    geographies are not relabeled as physical validation regions.
+  exclusion_notes:
+  - Japanese star anise
+  - clove bud
+  - nutmeg seed
+  - mace aril
+  - cinnamon bark
+  - vanilla pod
+  - aniseed
+- id: vanilla_pod_proxy
+  scientific_names:
+  - Vanilla planifolia
+  output_form: dried_vanilla_pods
+  yield_provider: ecocrop
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  labor:
+    fixed_days_per_ha: 75.0
+    harvest_days_per_output_unit: 0.12
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  confidence: low
+  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
+    analysis.
+  evidence_ids:
+  - ev_vanilla_origin
+  output_unit: kg_dried_aromatic_spice
+  management_branches:
+  - regime: LRLM
+    dynamic_irrigation_labor: false
+    status: provisional
+  labor_coefficients:
+    fixed_days_per_ha: 75.0
+    harvest_days_per_output_unit: 0.12
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  labor_evidence_status: provisional_prior_not_empirically_calibrated
+  conversion_factors:
+    yield_to_declared_output: 1.0
+    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
+      provisional until field-trial calibration.
+    status: provisional_prior_not_empirically_calibrated
+  evidence_resolution: resolved
+  unresolved_evidence_ids: []
+  evidence_resolution_reason: All component and provider evidence IDs resolve in the tracked catalog.
+  evidence_citations:
+  - id: ev_vanilla_origin
+    citation: Origins and dispersal of cultivated vanilla (Vanilla planifolia Jacks.)
+    locator: Economic Botany 62, 2008, DOI 10.1007/s12231-008-9014-y, Papantla/Mesoamerican origin analysis
+    doi: 10.1007/s12231-008-9014-y
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  - id: fao_ecocrop_database
+    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
+    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
+    url: https://gaez.fao.org/pages/ecocrop
+    evidence_role: ecological_provider_method_only
+  - id: fao_farm_business_school_method
+    citation: Food and Agriculture Organization, Farm Business School Handbook
+    locator: Operation-level farm labor and enterprise accounting method
+    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
+    evidence_role: labor_accounting_method_only
+  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
+    none is claimed to validate the provisional labor or conversion values.
+  validation_regions: []
+  validation_status: provisional_tbd
+  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
+    geographies are not relabeled as physical validation regions.
+  exclusion_notes:
+  - vanillin
+  - vanilla extract
+  - clove bud
+  - nutmeg seed
+  - mace aril
+  - cinnamon bark
+  - star anise
+taxonomy_evidence:
+- id: ev_clove_origin
+  citation: Mahulette et al., Genetic diversity and origin of clove (Syzygium aromaticum)
+  locator: Biodiversitas 23(3), 2022, DOI 10.13057/biodiv/d230314, origin and diversity discussion for
+    Maluku Islands
+  claim: Syzygium aromaticum is the clove species and its origin/diversity center is the Maluku Islands
+    of Indonesia.
+  doi: 10.13057/biodiv/d230314
+  confidence: high
+  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+- id: ev_nutmeg_origin
+  citation: Ethnobotany of nutmeg in the Spice Islands
+  locator: Journal of Ethnopharmacology 42, 1994, DOI 10.1016/0378-8741(94)90105-8, Myristica fragrans
+    seed and aril use
+  claim: Myristica fragrans is the Spice-Islands nutmeg species; its seed and aril are distinct spice
+    outputs associated with the Banda/Maluku region.
+  doi: 10.1016/0378-8741(94)90105-8
+  confidence: high
+  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+- id: ev_cinnamon_history
+  citation: Historical overview of the cinnamon industry
+  locator: Critical Reviews in Food Science and Nutrition, DOI 10.1080/10408397809527243, Cinnamomum zeylanicum/C.
+    verum and Sri Lankan industry history
+  claim: True cinnamon (Cinnamomum verum, historically C. zeylanicum) is the bark spice associated with
+    Sri Lanka/Ceylon.
+  doi: 10.1080/10408397809527243
+  confidence: high
+  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+- id: ev_star_anise_range
+  citation: 'Illicium verum: botany, traditional use and phytochemistry review'
+  locator: Molecules 28(21), 2023, DOI 10.3390/molecules28217378, taxonomy and China/Vietnam distribution
+  claim: Illicium verum is star anise, a southern-China and northern-Vietnam fruit spice distinct from
+    aniseed.
+  doi: 10.3390/molecules28217378
+  confidence: high
+  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+- id: ev_vanilla_origin
+  citation: Origins and dispersal of cultivated vanilla (Vanilla planifolia Jacks.)
+  locator: Economic Botany 62, 2008, DOI 10.1007/s12231-008-9014-y, Papantla/Mesoamerican origin analysis
+  claim: Cultivated Vanilla planifolia outside Mesoamerica is genetically closest to Papantla material,
+    supporting a Mesoamerican cultivated origin.
+  doi: 10.1007/s12231-008-9014-y
+  confidence: high
+  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+method_sources:
+- gaez_yxx
+- fao_ecocrop
+- fao_labor_accounting
+model_card_contract_version: 2
+evidence_catalog: research/farmed_goods/evidence_catalog.yaml

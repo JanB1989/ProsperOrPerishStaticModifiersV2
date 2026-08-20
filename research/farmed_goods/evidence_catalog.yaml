@@ -1,0 +1,865 @@
+schema_version: 1
+description: Evidence records cited by farmed-good component configs and model cards. Provider and accounting
+  citations do not substantiate provisional numeric coefficients.
+evidence:
+  ev_abaca:
+    id: ev_abaca
+    citation: Royal Botanic Gardens, Kew, Plants of the World Online, Musa textilis Née
+    locator: POWO General Information, Philippine abaca/Manila-hemp records
+    claim: Musa textilis has coordinate-bearing GBIF occurrences and a checked Kew abaca record.
+    url: https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:797617-1/general-information
+    confidence: high
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_agarwood:
+    id: ev_agarwood
+    citation: FAO, Trade restrictions affecting international trade in non-wood forest products
+    locator: 'FAO Non-Wood Forest Products Working Document 6, Table 1 p.15, incense woods: gharu/aloewood'
+    claim: Gharu or aloewood (agarwood) is an internationally traded incense wood, separate from ordinary
+      timber.
+    url: https://www.fao.org/4/k0457e/k0457e00.pdf
+    confidence: high
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_agave:
+    id: ev_agave
+    citation: Royal Botanic Gardens, Kew, Plants of the World Online, Agave sisalana and Agave fourcroydes
+    locator: POWO Agave species profiles, native Mexican range and fiber-use records
+    claim: Agave sisalana and A. fourcroydes have coordinate-bearing Mexican GBIF occurrences and a checked
+      Kew native-range/fiber record.
+    url: https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:325900-2/general-information
+    confidence: high
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_aloe:
+    id: ev_aloe
+    citation: Royal Botanic Gardens Kew, Plants of the World Online, Aloe ferox
+    locator: POWO taxon search for Aloe ferox southern African range
+    claim: The checked source supports the medicinal identity and conservative source range for aloe_resin_proxy.
+    url: https://powo.science.kew.org/taxon/529449-1
+    confidence: medium
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_amaranth:
+    id: ev_amaranth
+    citation: 'National Research Council, Amaranth: Modern Prospects for an Ancient Crop'
+    locator: 'National Academies Press, Grain Amaranths chapter, pp. 27–38: pre-Columbian staple production
+      and food use'
+    claim: Grain amaranth was a major Mesoamerican food and tribute crop before 1521 and persisted in
+      regional cultivation afterward.
+    url: https://doi.org/10.17226/19381
+    confidence: high
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_annatto:
+    id: ev_annatto
+    citation: Royal Botanic Gardens, Kew, Plants of the World Online, Bixa orellana L.
+    locator: 'POWO General information, Distribution, and Uses entries: native Mexico to tropical South
+      America and seed colorant use'
+    claim: Bixa orellana is the direct annatto seed colorant native from Mexico through tropical South
+      America.
+    url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A33335-2/general-information
+    confidence: high
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_annuum:
+    id: ev_annuum
+    citation: Royal Botanic Gardens, Kew, Plants of the World Online, Capsicum annuum L.
+    locator: 'POWO General Information and Kew Species Profile: South/Central American origin, at least
+      6,100-year domestication estimate, and post-Columbian African/Asian introductions'
+    claim: Capsicum annuum is a domesticated American chili and sweet-pepper species with a documented
+      pre-Columbian origin and later transoceanic spread.
+    url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A316944-2/general-information
+    confidence: high
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_baccatum:
+    id: ev_baccatum
+    citation: Royal Botanic Gardens, Kew, Plants of the World Online, Capsicum baccatum L.
+    locator: 'POWO General Information and native-range record: Colombia to northern Argentina and central/southern
+      Brazil, seasonally dry tropical biome'
+    claim: Capsicum baccatum is a South American chili species with a native Andean-to-Brazil range.
+    url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A814733-1/general-information
+    confidence: high
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_benzoin:
+    id: ev_benzoin
+    citation: FAO, Trade restrictions affecting international trade in non-wood forest products
+    locator: 'FAO Non-Wood Forest Products Working Document 6, Table 1 p.15, oleoresins: benzoin gum'
+    claim: Benzoin gum is an internationally traded oleoresin, bounded here to Styrax benzoin in South-East
+      Asia.
+    url: https://www.fao.org/4/k0457e/k0457e00.pdf
+    confidence: medium
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_betel:
+    id: ev_betel
+    citation: Royal Botanic Gardens Kew, Plants of the World Online, Piper betle
+    locator: POWO taxon search for Piper betle South and Southeast Asian range
+    claim: The checked source supports the medicinal identity and conservative source range for betel_leaf_proxy.
+    url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A680605-1
+    confidence: medium
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_black_pepper:
+    id: ev_black_pepper
+    citation: P. N. Ravindran, Black Pepper, in Handbook of Herbs and Spices, 2nd ed.
+    locator: Volume 1, chapter 6, pp.86-115, Woodhead Publishing 2012, DOI 10.1533/9780857095671.86
+    claim: Black pepper is Piper nigrum fruit with a long Indian Ocean cultivation and trade history.
+    doi: 10.1533/9780857095671.86
+    confidence: high
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_brazilwood:
+    id: ev_brazilwood
+    citation: Royal Botanic Gardens, Kew, Plants of the World Online, Paubrasilia echinata
+    locator: 'POWO Distribution and General information entries: native eastern Brazil (Brazil Northeast
+      and Southeast)'
+    claim: Paubrasilia echinata is the native eastern-Brazil dyewood source.
+    url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A77158012-1
+    confidence: high
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_camphor:
+    id: ev_camphor
+    citation: Royal Botanic Gardens Kew, Plants of the World Online, Cinnamomum camphora
+    locator: POWO taxon search for Cinnamomum camphora East Asian range
+    claim: The checked source supports the medicinal identity and conservative source range for camphor_wood_proxy.
+    url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A463336-1
+    confidence: medium
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_cardamom:
+    id: ev_cardamom
+    citation: K. P. Prabhakaran Nair, The Agronomy and Economy of Cardamom
+    locator: Advances in Agronomy 91, 2006, pp.179-471, DOI 10.1016/S0065-2113(06)91004-9
+    claim: True cardamom (Elettaria cardamomum) is a distinct South-Indian spice crop with a documented
+      history.
+    doi: 10.1016/S0065-2113(06)91004-9
+    confidence: high
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_chili_archaeology:
+    id: ev_chili_archaeology
+    citation: Linda Perry and Kent V. Flannery, Precolumbian use of chili peppers in the Valley of Oaxaca,
+      Mexico
+    locator: Proceedings of the National Academy of Sciences 104(29), 2007, pp. 11905-11909, archaeological
+      chili remains from A.D. 600-1521 and earlier domestication evidence
+    claim: Independent archaeological evidence documents pre-Columbian Capsicum use and domestication
+      across Mesoamerica and South America.
+    doi: 10.1073/pnas.0704936104
+    confidence: high
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_chinense:
+    id: ev_chinense
+    citation: Royal Botanic Gardens, Kew, Plants of the World Online, Capsicum chinense Jacq.
+    locator: 'POWO Distribution and native-range record: northern Brazil, Guyana, and Suriname; introduced
+      Central American and Asian records are excluded'
+    claim: Capsicum chinense has a documented northern South American native range and food use.
+    url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A814752-1/general-information
+    confidence: high
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_cinchona:
+    id: ev_cinchona
+    citation: Royal Botanic Gardens Kew, Plants of the World Online, Cinchona officinalis
+    locator: POWO taxon search for Cinchona officinalis medicinal bark source range
+    claim: The checked source supports the medicinal identity and conservative source range for cinchona_bark_direct.
+    url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A58723-2
+    confidence: medium
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_cinnamon_history:
+    id: ev_cinnamon_history
+    citation: Historical overview of the cinnamon industry
+    locator: Critical Reviews in Food Science and Nutrition, DOI 10.1080/10408397809527243, Cinnamomum
+      zeylanicum/C. verum and Sri Lankan industry history
+    claim: True cinnamon (Cinnamomum verum, historically C. zeylanicum) is the bark spice associated with
+      Sri Lanka/Ceylon.
+    doi: 10.1080/10408397809527243
+    confidence: high
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_clove_origin:
+    id: ev_clove_origin
+    citation: Mahulette et al., Genetic diversity and origin of clove (Syzygium aromaticum)
+    locator: Biodiversitas 23(3), 2022, DOI 10.13057/biodiv/d230314, origin and diversity discussion for
+      Maluku Islands
+    claim: Syzygium aromaticum is the clove species and its origin/diversity center is the Maluku Islands
+      of Indonesia.
+    doi: 10.13057/biodiv/d230314
+    confidence: high
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_coca:
+    id: ev_coca
+    citation: Royal Botanic Gardens Kew, Plants of the World Online, Erythroxylum coca
+    locator: POWO taxon search for Erythroxylum coca Andean range
+    claim: The checked source supports the medicinal identity and conservative source range for coca_leaf_direct.
+    url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A330132-2
+    confidence: medium
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_coconut:
+    id: ev_coconut
+    citation: Royal Botanic Gardens, Kew, Plants of the World Online, Cocos nucifera L.
+    locator: Species profile, tropical Indo-Pacific distribution, cultivation, and coconut palm use entry
+    claim: Coconut palm cultivation supplies a historically established tropical sap-sweetener proxy in
+      South and Southeast Asia and the western Indian Ocean.
+    url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A666160-1/general-information
+    confidence: medium
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_copal:
+    id: ev_copal
+    citation: FAO, Trade restrictions affecting international trade in non-wood forest products
+    locator: 'FAO Non-Wood Forest Products Working Document 6, Table 1 p.15, oleoresins: copal damar'
+    claim: Copal damar is a traded forest oleoresin; this mapping ties the output to the Mesoamerican
+      Bursera copallifera source belt.
+    url: https://www.fao.org/4/k0457e/k0457e00.pdf
+    confidence: medium
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_cubeb:
+    id: ev_cubeb
+    citation: 'Drissi et al., Cubeb (Piper cubeba L.f.): A comprehensive review'
+    locator: Frontiers in Nutrition 9, 2022, article 1048520, DOI 10.3389/fnut.2022.1048520
+    claim: Piper cubeba is cubeb, a distinct spice fruit associated with Indonesian production and traditional
+      use.
+    doi: 10.3389/fnut.2022.1048520
+    confidence: medium
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_cumin:
+    id: ev_cumin
+    citation: Peter J. H. Rees, Cumin, in Handbook of Herbs and Spices, 2nd ed.
+    locator: Volume 1, chapter 13, pp.250-259, Woodhead Publishing 2012, DOI 10.1533/9780857095671.250
+    claim: Cuminum cyminum dried fruit is cumin, an ancient dryland seed spice with Middle Eastern and
+      South-Asian use.
+    doi: 10.1533/9780857095671.250
+    confidence: high
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_date_palm:
+    id: ev_date_palm
+    citation: Royal Botanic Gardens, Kew, Plants of the World Online, Phoenix dactylifera L.
+    locator: Species profile, native range from the Arabian Peninsula to southern Pakistan, food and social
+      uses, and date-palm cultivation entry
+    claim: The date palm has a long cultivated food history across the Arabian Peninsula, Near East, North
+      Africa, and South Asia, supporting a bounded date-sweetener proxy.
+    url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A668912-1/general-information
+    confidence: medium
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_dragons_blood:
+    id: ev_dragons_blood
+    citation: Al-Fatimi, Ethnobotanical Survey of Dracaena cinnabari and Investigation of the Pharmacognostical
+      Properties of Its Resin
+    locator: Plants 7(4), 2018, article 91, DOI 10.3390/plants7040091, pp.1-12, Socotra resin identity
+      and traditional use
+    claim: Dracaena cinnabari is endemic to Socotra and exudes the red dragon's-blood resin used traditionally
+      as medicine and colorant.
+    doi: 10.3390/plants7040091
+    confidence: high
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_eri:
+    id: ev_eri
+    citation: Genetic analysis of scattered populations of the Indian eri silkworm, Samia cynthia ricini
+    locator: Journal of Insect Science 10, 2010, article 30, PMC3168194, Brahmaputra and northeast Indian
+      eri silk populations
+    claim: Samia cynthia ricini (= Samia ricini) is the Indian eri silkworm used for commercial silk production
+      in the Brahmaputra and northeast Indian region.
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3168194/
+    confidence: high
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_esparto:
+    id: ev_esparto
+    citation: GBIF species backbone, accepted Macrochloa tenacissima range records
+    locator: GBIF accepted taxon key 4127897 and coordinate occurrence records
+    claim: Macrochloa tenacissima has coordinate-bearing GBIF occurrences and a checked Mediterranean
+      fiber-use record.
+    url: https://api.gbif.org/v1/species/4127897
+    confidence: high
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_fao_forest_resources:
+    id: ev_fao_forest_resources
+    citation: Food and Agriculture Organization, Global Forest Resources Assessment 2020
+    locator: Main report, forest extent, ecological zones, and forest-product-use chapters
+    claim: FAO's global forest assessment defines forest extent and ecological forest classes and distinguishes
+      wood and non-wood forest products.
+    url: https://openknowledge.fao.org/3/ca9825en/ca9825en.pdf
+    confidence: medium
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_fao_millet:
+    id: ev_fao_millet
+    citation: Food and Agriculture Organization, Sorghum and Millets in Human Nutrition
+    locator: 'FAO Food and Nutrition Series No. 27, chapters 2–5, pp. 17–103: cultivation, food use, and
+      geographic distribution of sorghum and millets'
+    claim: Sorghum, pearl, finger, foxtail, proso, barnyard, kodo, and little millet had documented food
+      or fodder economies in the named regions during the historical period.
+    url: https://www.fao.org/4/t0818e/t0818e00.htm
+    confidence: high
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_fermented_fruit:
+    id: ev_fermented_fruit
+    citation: 'Patrick E. McGovern, Uncorking the Past: The Quest for Wine, Beer, and Other Alcoholic
+      Beverages'
+    locator: 'Chapters 1–12: archaeological, chemical, and textual evidence for grape and non-grape fermented
+      fruit beverages'
+    claim: Historically documented fermented beverages include grape wine and bounded non-grape fruit
+      preparations distinct from raw fruit and distilled spirits.
+    url: https://doi.org/10.1525/9780520944688
+    confidence: medium
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_frankincense:
+    id: ev_frankincense
+    citation: 'FAO, Flavours and fragrances of plant origin, Chapter 9: Olibanum (frankincense), myrrh
+      and opopanax resins and oils'
+    locator: FAO Forestry Paper, Chapter 9, pp.81-90, Boswellia resin identity, incense use, and Horn/Arabian
+      supply sources
+    claim: Olibanum/frankincense is Boswellia resin used unprocessed for burning as incense, with northeastern
+      African and Arabian source types.
+    url: https://www.fao.org/4/v5350e/v5350e.pdf
+    confidence: high
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_fruit_citrus:
+    id: ev_fruit_citrus
+    citation: Guohong Albert Wu et al., Genomics of the Origin and Evolution of Citrus
+    locator: Nature 554, 2018, pp. 311–316, abstract and citrus domestication/admixture sections
+    claim: Comparative genomics places citrus diversity and early domestication in the Southeast Himalayan/Asian
+      region, with later spread into West Asia and the Mediterranean.
+    doi: 10.1038/nature25447
+    confidence: high
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_fruit_pome:
+    id: ev_fruit_pome
+    citation: Amandine Cornille et al., New Insight into the History of Domesticated Apple
+    locator: PLoS Genetics 8(5), 2012, e1002703, abstract and results on Central Asian origin, European
+      wild introgression, and domesticated apple spread
+    claim: Genomic evidence supports domesticated apple as an Old-World pome fruit with Central Asian
+      ancestry and long-term spread into Europe.
+    doi: 10.1371/journal.pgen.1002703
+    confidence: high
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_fruit_stone:
+    id: ev_fruit_stone
+    citation: Ying Zheng, Gary W. Crawford, and Xue Chen, Archaeological Evidence for Peach Cultivation
+      and Domestication in China
+    locator: PLoS ONE 9(8), 2014, e106595, abstract and Archaeology of Peach Domestication discussion
+    claim: Archaeological peach evidence documents pre-modern stone-fruit cultivation in China; related
+      Prunus drupes are bounded to the named Old-World stone-fruit belt.
+    doi: 10.1371/journal.pone.0106595
+    confidence: high
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_fruit_tree_nut:
+    id: ev_fruit_tree_nut
+    citation: Mélanie Delplancke et al., Evolutionary History of Almond Tree Domestication in the Mediterranean
+      Basin
+    locator: Molecular Ecology 22(4), 2013, pp. 1092–1104, population structure and east-to-west domestication
+      history
+    claim: Population-genetic evidence supports a long pre-modern almond domestication and dissemination
+      history from West Asia through the Mediterranean, anchoring the tree-nut market category.
+    doi: 10.1111/mec.12129
+    confidence: high
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_fruit_tropical_americas:
+    id: ev_fruit_tropical_americas
+    citation: 'Ivonne Arzate-Fernández, Nisao Ogata-Aguilar, and Ivonne Landero-Torres, The Avocado Crop
+      in Mesoamerica: 10,000 Years of History'
+    locator: Harvard Papers in Botany 12(2), 2007, pp. 325–334, Mesoamerican domestication and pre-Hispanic
+      dispersal discussion
+    claim: Archaeological and ethnobotanical evidence documents pre-Hispanic avocado domestication and
+      dispersal across Mesoamerica and northern South America, supporting a bounded American tropical-fruit
+      category.
+    doi: 10.3100/1043-4534(2007)12[325:TAPALC]2.0.CO;2
+    confidence: high
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_fruit_tropical_old:
+    id: ev_fruit_tropical_old
+    citation: Xavier Perrier et al., Multidisciplinary Perspectives on Musa spp. Domestication
+    locator: Proceedings of the National Academy of Sciences 108(28), 2011, pp. 11311–11318, domestication
+      pathways and Island Southeast Asian/New Guinean dispersal
+    claim: Archaeological, genetic, and linguistic evidence documents banana and plantain domestication
+      pathways in Island Southeast Asia and New Guinea, with subsequent Old-World tropical cultivation.
+    doi: 10.1073/pnas.1102001108
+    confidence: high
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_frutescens:
+    id: ev_frutescens
+    citation: Royal Botanic Gardens, Kew, Plants of the World Online, Capsicum frutescens L.
+    locator: 'POWO General Information and Distribution: southern Mexico to Tropical America native range;
+      introduced African and Asian records'
+    claim: Capsicum frutescens is a food-use chili with a native tropical-American range distinct from
+      later African and Asian introductions.
+    url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A316959-2/general-information
+    confidence: high
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_ginger:
+    id: ev_ginger
+    citation: Adewale et al., Historical, Botanical and Medicinal Perspectives on Ginger
+    locator: Journal of Complementary and Alternative Medical Research 15(4), 2021, pp.44-67, DOI 10.9734/jocamr/2021/v15i430274
+    claim: Zingiber officinale is a long-used Asian spice; the archaeobotanical record also places ginger
+      in ancient China.
+    doi: 10.9734/jocamr/2021/v15i430274
+    confidence: medium
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_ginseng:
+    id: ev_ginseng
+    citation: Royal Botanic Gardens Kew, Plants of the World Online, Panax ginseng
+    locator: POWO taxon search for Panax ginseng East Asian range
+    claim: The checked source supports the medicinal identity and conservative source range for ginseng_root_proxy.
+    url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A91472-1
+    confidence: medium
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_grains_paradise:
+    id: ev_grains_paradise
+    citation: 'Sarah M. Guérin, Exchange of Sacrifices: West Africa in the Medieval World of Goods'
+    locator: In Re-Assessing the Global Turn in Medieval Art History, pp.97-124, DOI 10.1017/9781641892278.005
+    claim: Medieval records identify grains of paradise as a peppery West African spice traded to Europe.
+    doi: 10.1017/9781641892278.005
+    confidence: high
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_guayusa:
+    id: ev_guayusa
+    citation: 'Juan F. Dueñas, Christopher Jarrett, Ian Cummins, and Eliot Logan-Hines, Amazonian Guayusa
+      (Ilex guayusa Loes.): A Historical and Ethnobotanical Overview'
+    locator: 'Economic Botany 70(1), 2016, pp.85-91, DOI 10.1007/s12231-016-9334-2: upper-Amazon range,
+      domestication, and leaf infusion use'
+    claim: Ilex guayusa is an upper-Amazon holly whose leaves have a long history of Indigenous propagation
+      and stimulant infusion use.
+    doi: 10.1007/s12231-016-9334-2
+    confidence: medium
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_hemp:
+    id: ev_hemp
+    citation: Royal Botanic Gardens, Kew, Plants of the World Online, Cannabis sativa L.
+    locator: POWO General Information, Eurasian distribution and material-use records
+    claim: Cannabis sativa has coordinate-bearing GBIF occurrences and a checked Kew bast-fiber record.
+    url: https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:306087-2/general-information
+    confidence: high
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_indigo:
+    id: ev_indigo
+    citation: Royal Botanic Gardens, Kew, Plants of the World Online, Indigofera tinctoria L.
+    locator: 'POWO General information and Uses entries: native range from the Indian Subcontinent to
+      Indo-China and tropical Africa; Economic Botany Collection common name indigo'
+    claim: Indigofera tinctoria is the accepted indigo species with a source-aligned South/Southeast Asian
+      and tropical African range.
+    url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A500111-1/general-information
+    confidence: high
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_jute:
+    id: ev_jute
+    citation: Royal Botanic Gardens, Kew, Plants of the World Online, Corchorus olitorius L.
+    locator: POWO General Information, jute-fiber use and range records
+    claim: Corchorus olitorius has coordinate-bearing GBIF occurrences and a checked Kew jute record.
+    url: https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:320796-2/general-information
+    confidence: high
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_kenaf:
+    id: ev_kenaf
+    citation: Royal Botanic Gardens, Kew, Plants of the World Online, Hibiscus cannabinus L.
+    locator: POWO General Information, kenaf/ambari hemp material-use records
+    claim: Hibiscus cannabinus has coordinate-bearing GBIF occurrences and a checked Kew kenaf record.
+    url: https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:560068-1/general-information
+    confidence: high
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_kola:
+    id: ev_kola
+    citation: Royal Botanic Gardens Kew, Plants of the World Online, Cola nitida
+    locator: POWO taxon search for Cola nitida West African range
+    claim: The checked source supports the medicinal identity and conservative source range for kola_nut_proxy.
+    url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A822755-1
+    confidence: medium
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_liquorice:
+    id: ev_liquorice
+    citation: Royal Botanic Gardens Kew, Plants of the World Online, Glycyrrhiza glabra
+    locator: POWO taxon search for Glycyrrhiza glabra Eurasian range
+    claim: The checked source supports the medicinal identity and conservative source range for liquorice_root_proxy.
+    url: https://powo.science.kew.org/taxon/496941-1
+    confidence: medium
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_logwood:
+    id: ev_logwood
+    citation: Royal Botanic Gardens, Kew, Plants of the World Online, Haematoxylum campechianum L.
+    locator: 'POWO General information and Uses entries: native southern Mexico to Honduras and heartwood
+      haematoxylin dye'
+    claim: Haematoxylum campechianum is the direct logwood source native to southern Mexico and Central
+      America.
+    url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A316401-2/general-information
+    confidence: high
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_long_pepper:
+    id: ev_long_pepper
+    citation: 'Biswas et al., Piper longum L.: A comprehensive review'
+    locator: Phytotherapy Research 36(12), 2022, pp.4425-4476, DOI 10.1002/ptr.7649
+    claim: Piper longum is Indian long pepper with a distinct traditional and culinary history.
+    doi: 10.1002/ptr.7649
+    confidence: high
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_lost_crops:
+    id: ev_lost_crops
+    citation: 'National Research Council, Lost Crops of Africa: Volume I, Grains'
+    locator: 'National Academies Press, chapters on pearl millet and sorghum, pp. 55–95: drought adaptation,
+      cultivation, and food use'
+    claim: African millets and sorghum were resilient staple grains with documented cultivation, processing,
+      and regional economic importance.
+    url: https://nap.nationalacademies.org/catalog/2305/lost-crops-of-africa-volume-i-grains
+    confidence: high
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_madder:
+    id: ev_madder
+    citation: Royal Botanic Gardens, Kew, Plants of the World Online, Rubia tinctorum L.
+    locator: 'POWO General information, Distribution, and Economic Botany Collection common-name entries:
+      native southeastern Europe to Xinjiang and western Himalaya; madder root'
+    claim: Rubia tinctorum is the direct madder-root source across the checked Eurasian temperate belt.
+    url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A765369-1/general-information
+    confidence: high
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_maple_history:
+    id: ev_maple_history
+    citation: 'United States Forest Service, Timeless and Thoroughly Modern: Maple Syrup Production in
+      the Twenty-first Century'
+    locator: NRS-GTR-P-211, paper 33, pp. 164–167, historical accounts of Indigenous maple-sap and maple-sugar
+      production
+    claim: Historical and Indigenous accounts document maple sap reduction and crystallised maple sugar
+      in northeastern North America before European commercial expansion.
+    doi: 10.2737/NRS-GTR-P-211-paper33
+    confidence: medium
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_mastic:
+    id: ev_mastic
+    citation: Royal Botanic Gardens, Kew, Plants of the World Online, Pistacia lentiscus
+    locator: POWO accepted taxon and native-distribution record for Pistacia lentiscus, Mediterranean
+      mastic source
+    claim: Pistacia lentiscus is the Mediterranean lentisk whose aromatic resin is traded as mastic.
+    url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A70253-1
+    confidence: medium
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_mate_origin:
+    id: ev_mate_origin
+    citation: T. A. Joyce, Use and Origin of Yerba Mate
+    locator: 'Nature 134, 1934, pp.722-724, DOI 10.1038/134722a0: indigenous Ilex paraguariensis range
+      and South American infusion use'
+    claim: Ilex paraguariensis is indigenous to Paraguay and southern Brazil and its leaf infusion spread
+      through the South American interior.
+    doi: 10.1038/134722a0
+    confidence: high
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_medieval_wine:
+    id: ev_medieval_wine
+    citation: Susan Rose, The Wine Trade in Medieval Europe 1000–1500
+    locator: 'Chapters 2–7: medieval vineyard practice, wine making, markets, and regional trade in Europe'
+    claim: Viticulture and wine making were economically organized activities in medieval European regions
+      overlapping the target period.
+    url: https://www.bloomsbury.com/us/wine-trade-in-medieval-europe-10001500-9781441143143/
+    confidence: high
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_muga:
+    id: ev_muga
+    citation: Devi, Chutia and Bhattacharyya, Food plant diversity and the endemic golden silk producing
+      silkworm Antheraea assamensis
+    locator: Entomologia Experimentalis et Applicata 169, 2021, pp.237-248, DOI 10.1111/eea.13021
+    claim: Antheraea assamensis is the semi-domesticated, endemic Assam muga silkworm producing golden
+      silk.
+    doi: 10.1111/eea.13021
+    confidence: high
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_mulberry:
+    id: ev_mulberry
+    citation: Claudio Zanier, The Silk Cycle in China and its Migration
+    locator: Max Planck Research Library, Seri-Technics chapter 2, DOI 10.34663/9783945561461-02, domesticated
+      Bombyx mori and mulberry sericulture
+    claim: Domesticated Bombyx mori sericulture began in China and produces reeled raw silk from mulberry-fed
+      cocoons.
+    doi: 10.34663/9783945561461-02
+    confidence: high
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_myrrh:
+    id: ev_myrrh
+    citation: 'FAO, Flavours and fragrances of plant origin, Chapter 9: Olibanum, myrrh and opopanax resins
+      and oils'
+    locator: FAO Forestry Paper, Chapter 9, pp.81-90, Commiphora myrrha resin use and Somali/Ethiopian
+      supply
+    claim: Myrrh is a Commiphora resin used in fragrance, incense-related trade, and traditional medicine,
+      distinct from olibanum.
+    url: https://www.fao.org/4/v5350e/v5350e.pdf
+    confidence: high
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_nettle:
+    id: ev_nettle
+    citation: Royal Botanic Gardens, Kew, Plants of the World Online, Urtica dioica L.
+    locator: POWO General Information, Eurasian range and nettle-fiber use records
+    claim: Urtica dioica has coordinate-bearing GBIF occurrences and a checked nettle-fiber record.
+    url: https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:856661-1/general-information
+    confidence: high
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_nutmeg_origin:
+    id: ev_nutmeg_origin
+    citation: Ethnobotany of nutmeg in the Spice Islands
+    locator: Journal of Ethnopharmacology 42, 1994, DOI 10.1016/0378-8741(94)90105-8, Myristica fragrans
+      seed and aril use
+    claim: Myristica fragrans is the Spice-Islands nutmeg species; its seed and aril are distinct spice
+      outputs associated with the Banda/Maluku region.
+    doi: 10.1016/0378-8741(94)90105-8
+    confidence: high
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_opium:
+    id: ev_opium
+    citation: Royal Botanic Gardens Kew, Plants of the World Online, Papaver somniferum
+    locator: POWO taxon search for Papaver somniferum opium-poppy range
+    claim: The checked source supports the medicinal identity and conservative source range for opium_poppy_direct.
+    url: https://powo.science.kew.org/taxon/673724-1
+    confidence: medium
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_palmyra:
+    id: ev_palmyra
+    citation: Royal Botanic Gardens, Kew, Plants of the World Online, Borassus flabellifer L.
+    locator: Species profile, South and Southeast Asian distribution, seasonal-rainfall habitat, and widespread
+      cultivation of palmyra palm
+    claim: Palmyra palm is native or long cultivated from western India through Indochina and the Indonesian
+      islands, where sap and sugar products are documented uses.
+    url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A664873-1/general-information
+    confidence: medium
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_papyrus:
+    id: ev_papyrus
+    citation: Royal Botanic Gardens, Kew, Plants of the World Online, Cyperus papyrus L.
+    locator: POWO General Information, Nile/African wetland and papyrus material-use records
+    claim: Cyperus papyrus has coordinate-bearing GBIF occurrences and a checked Nile wetland/fiber record.
+    url: https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:304739-1/general-information
+    confidence: high
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_phormium:
+    id: ev_phormium
+    citation: Royal Botanic Gardens, Kew, Plants of the World Online, Phormium tenax J.R.Forst. & G.Forst.
+    locator: POWO General Information, Aotearoa native range and harakeke fiber-use records
+    claim: Phormium tenax has coordinate-bearing GBIF occurrences and a checked New Zealand fiber-use
+      record.
+    url: https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:431812-1/general-information
+    confidence: high
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_pubescens:
+    id: ev_pubescens
+    citation: Royal Botanic Gardens, Kew, Plants of the World Online, Capsicum pubescens Ruiz & Pav.
+    locator: 'POWO General Information and Distribution: native Peru-to-Bolivia range, Andean food use,
+      and later introduced records'
+    claim: Capsicum pubescens is the Andean rocoto/locoto chili with native Peru and Bolivia range.
+    url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A814839-1/general-information
+    confidence: high
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_quinoa:
+    id: ev_quinoa
+    citation: 'National Research Council, Lost Crops of the Incas: Little-Known Plants of the Andes with
+      Promise for Worldwide Cultivation'
+    locator: 'Chapter 5, Quinoa and cañihua, pp. 149–162: Andean cultivation, staple use, and historical
+      distribution'
+    claim: Quinoa was a significant Andean staple grain before European conquest and remained a cultivated
+      regional commodity in the early-modern period.
+    url: https://doi.org/10.17226/1398
+    confidence: high
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_rackham_woodland:
+    id: ev_rackham_woodland
+    citation: Oliver Rackham, Trees and Woodland in the British Landscape
+    locator: J. M. Dent, 1976, chapters on wildwood, medieval woodland, coppice, timber, and wood pasture
+    claim: Historical woodland ecology and land-use records document timber, fuelwood, coppice, and managed
+      woods in the medieval British landscape.
+    confidence: high
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_ramie:
+    id: ev_ramie
+    citation: Royal Botanic Gardens, Kew, Plants of the World Online, Boehmeria nivea (L.) Gaudich.
+    locator: POWO General Information, ramie distribution and material-use records
+    claim: Boehmeria nivea has coordinate-bearing GBIF occurrences and a checked Kew ramie record.
+    url: https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:55676-3/general-information
+    confidence: high
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_rhubarb:
+    id: ev_rhubarb
+    citation: Royal Botanic Gardens Kew, Plants of the World Online, Rheum palmatum
+    locator: POWO taxon search for Rheum palmatum highland Chinese range
+    claim: The checked source supports the medicinal identity and conservative source range for rhubarb_root_proxy.
+    url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A696772-1
+    confidence: medium
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_safflower:
+    id: ev_safflower
+    citation: 'Metropolitan Museum of Art, Indian Textiles: Trade and Production'
+    locator: Heilbrunn Timeline of Art History essay, sections on indigo, madder, turmeric, and safflower
+      colorants in Indian textile production
+    claim: Safflower flower pigments are a documented Asian and Mediterranean natural textile dye.
+    url: https://www.metmuseum.org/de/essays/indian-textiles-trade-and-production
+    confidence: medium
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_safflower_distinction:
+    id: ev_safflower_distinction
+    citation: University of Cambridge, Cambridge Saffron project
+    locator: Cambridge Saffron history page, What is saffron? and false-saffron distinction, URL https://www.cam.ac.uk/stories/saffron
+    claim: The institutional history explicitly identifies saffron as dried Crocus sativus stigmas and
+      distinguishes safflower (Carthamus tinctorius) as false saffron.
+    url: https://www.cam.ac.uk/stories/saffron
+    confidence: high
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_saffron_history:
+    id: ev_saffron_history
+    citation: Abolfazl Kafi and colleagues, Saffron in the ancient history of Iran
+    locator: 'Chapter 3 in Saffron: Science, Technology and Health, Woodhead Publishing 2020, pp.23-34,
+      DOI 10.1016/B978-0-12-818638-1.00003-4'
+    claim: Historical Iranian documents record saffron cultivation and culinary, medicinal, cosmetic,
+      fragrance, and dye uses in the Old World before and through the medieval period.
+    doi: 10.1016/B978-0-12-818638-1.00003-4
+    confidence: high
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_saffron_kew:
+    id: ev_saffron_kew
+    citation: Royal Botanic Gardens, Kew, Plants of the World Online, Crocus sativus L.
+    locator: 'POWO species profile and Distribution entry: cultigen from Greece; introduced records in
+      Iran, Italy, Morocco, Pakistan, Spain, Türkiye, and West Himalaya'
+    claim: The Kew taxon record confirms Crocus sativus as the direct saffron-crocus species and supplies
+      a checked Old World range boundary.
+    url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A436688-1
+    confidence: medium
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_saffron_spain:
+    id: ev_saffron_spain
+    citation: 'Héctor M. Sánchez-Mateo and colleagues, Heritage and culture around unique crops: saffron
+      in Castilla-La Mancha (Spain)'
+    locator: Anales de Geografía de la Universidad Complutense 43(2), 2023, DOI 10.5209/aguc.91430
+    claim: Independent geographical and historical scholarship confirms the long-standing saffron cultivation
+      and cultural landscape of central Spain.
+    doi: 10.5209/aguc.91430
+    confidence: medium
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_sandalwood:
+    id: ev_sandalwood
+    citation: FAO, Trade restrictions affecting international trade in non-wood forest products
+    locator: 'FAO Non-Wood Forest Products Working Document 6, Table 1 p.15, incense woods: sandalwood'
+    claim: Sandalwood is an internationally traded incense wood and is distinct from ordinary lumber.
+    url: https://www.fao.org/4/k0457e/k0457e00.pdf
+    confidence: high
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_senna:
+    id: ev_senna
+    citation: Royal Botanic Gardens Kew, Plants of the World Online, Senna alexandrina
+    locator: POWO taxon search for Senna alexandrina African range
+    claim: The checked source supports the medicinal identity and conservative source range for senna_leaf_proxy.
+    url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A518323-1
+    confidence: medium
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_sichuan_pepper:
+    id: ev_sichuan_pepper
+    citation: 'Sheng, Zhou, Liu & Jiang, Some like it hot: Sichuan pepper and other spices from a late
+      Bronze Age kingdom'
+    locator: Archaeological and Anthropological Sciences 12, article 249, 2020, DOI 10.1007/s12520-020-01201-3
+    claim: Archaeobotanical remains identify Zanthoxylum bungeanum use in pre-Columbian Hubei, central
+      China.
+    doi: 10.1007/s12520-020-01201-3
+    confidence: high
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_star_anise_range:
+    id: ev_star_anise_range
+    citation: 'Illicium verum: botany, traditional use and phytochemistry review'
+    locator: Molecules 28(21), 2023, DOI 10.3390/molecules28217378, taxonomy and China/Vietnam distribution
+    claim: Illicium verum is star anise, a southern-China and northern-Vietnam fruit spice distinct from
+      aniseed.
+    doi: 10.3390/molecules28217378
+    confidence: high
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_storax:
+    id: ev_storax
+    citation: Royal Botanic Gardens, Kew, Plants of the World Online, Liquidambar orientalis
+    locator: POWO accepted taxon and native-distribution record for Liquidambar orientalis, eastern Mediterranean
+      storax source
+    claim: Liquidambar orientalis is the eastern-Mediterranean sweetgum source of storax balsam, distinct
+      from Styrax benzoin.
+    url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A430714-1
+    confidence: medium
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_tasar:
+    id: ev_tasar
+    citation: Influence of Hybridization on the Traits of Indian Tropical Tasar Silk Insect, Antheraea
+      mylitta Drury
+    locator: International Journal of Zoological Research 6, 2010, article pages 277-285, URL https://scialert.net/fulltext/?doi=ijzr.2010.277.285
+    claim: Antheraea mylitta is the wild sericigenous insect producing tropical tasar silk across central
+      India.
+    url: https://scialert.net/fulltext/?doi=ijzr.2010.277.285
+    confidence: medium
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_turmeric:
+    id: ev_turmeric
+    citation: 'Metropolitan Museum of Art, Indian Textiles: Trade and Production'
+    locator: Heilbrunn Timeline of Art History essay, passage identifying turmeric as a yellow textile
+      dye
+    claim: Turmeric rhizome is a documented South and Southeast Asian natural yellow dye.
+    url: https://www.metmuseum.org/de/essays/indian-textiles-trade-and-production
+    confidence: medium
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_vanilla_origin:
+    id: ev_vanilla_origin
+    citation: Origins and dispersal of cultivated vanilla (Vanilla planifolia Jacks.)
+    locator: Economic Botany 62, 2008, DOI 10.1007/s12231-008-9014-y, Papantla/Mesoamerican origin analysis
+    claim: Cultivated Vanilla planifolia outside Mesoamerica is genetically closest to Papantla material,
+      supporting a Mesoamerican cultivated origin.
+    doi: 10.1007/s12231-008-9014-y
+    confidence: high
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_viticulture:
+    id: ev_viticulture
+    citation: 'Patrick E. McGovern, Ancient Wine: The Search for the Origins of Viniculture'
+    locator: 'Chapters 3–5: archaeological and chemical evidence for domesticated Vitis vinifera, grape
+      fermentation, and early wine production'
+    claim: Domesticated grapevines and fermented grape beverages have a continuous archaeological record
+      across the Old World viticulture belt.
+    url: https://doi.org/10.1515/9780691198965
+    confidence: high
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_weld:
+    id: ev_weld
+    citation: Christian Stevens, Thomas Bechtold, Avinash Manian, and Tung Pham (eds.), Handbook of Natural
+      Colorants, 2nd ed.
+    locator: Wiley regional natural-colorant survey, DOI 10.1002/9781119811749, plant yellow colorants
+      and weld source discussion
+    claim: Weld is a premodern European and Near-Eastern plant yellow dye distinct from safflower and
+      turmeric.
+    doi: 10.1002/9781119811749
+    confidence: medium
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_williams_forest_history:
+    id: ev_williams_forest_history
+    citation: 'Michael Williams, Deforesting the Earth: From Prehistory to Global Crisis'
+    locator: University of Chicago Press, 2003, chapters on pre-modern woodland clearance, fuel, and timber
+      use
+    claim: The long-run environmental history documents human use of forests for fuel, shelter, timber,
+      and related forest products before industrial forestry.
+    confidence: high
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_woad:
+    id: ev_woad
+    citation: Royal Botanic Gardens, Kew, Plants of the World Online, Isatis tinctoria L.
+    locator: 'POWO General information and Distribution entries: native southeastern/eastern Europe to
+      Türkiye; Economic Botany Collection woad common-name record'
+    claim: Isatis tinctoria is the accepted woad source in the European-to-Turkish temperate belt.
+    url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A285873-1/general-information
+    confidence: high
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  ev_yaupon:
+    id: ev_yaupon
+    citation: Milo Coladonato, Ilex vomitoria, yaupon, USDA Forest Service Fire Effects Information System
+    locator: 'FEIS species review, General Distribution and Other Uses sections, 1992, USDA Forest Service
+      URL https://research.fs.usda.gov/feis/species-reviews/ilevom: southeastern native range and Native
+      American leaf use'
+    claim: Ilex vomitoria is native to the Gulf and Atlantic coastal plains of the southeastern United
+      States and its leaves were used by Native Americans.
+    url: https://research.fs.usda.gov/feis/species-reviews/ilevom
+    confidence: medium
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  fao_ecocrop_database:
+    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
+    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
+    url: https://gaez.fao.org/pages/ecocrop
+    claim: Provides physiological envelopes for custom crop-response proxies; it does not provide worker-day
+      coefficients.
+    evidence_role: ecological_provider_method_only
+    confidence: medium
+  fao_farm_business_school_method:
+    citation: Food and Agriculture Organization, Farm Business School Handbook
+    locator: Operation-level farm labor and enterprise accounting method
+    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
+    claim: Supports person-day accounting structure only; it is not evidence for the provisional numeric
+      coefficients.
+    evidence_role: labor_accounting_method_only
+    confidence: high
+  gaez_v5_module_v:
+    citation: FAO/IIASA, Global Agro-Ecological Zones v5, Module V (integration of climatic and edaphic
+      evaluation)
+    locator: RES05-YXX, SXX, and SX3 variable definitions and suitability-class integration
+    url: https://github.com/un-fao/gaezv5/wiki/07.-Module-V-%28Integration-of-climatic-and-edaphic-evaluation%29
+    claim: Defines the GAEZ v5 attainable-yield and suitability products used by the direct crop provider.
+    evidence_role: yield_provider_method_only
+    confidence: high
+  nasa_mod17a3hgf:
+    citation: NASA LP DAAC, MOD17A3HGF Version 6.1 annual gross and net primary productivity
+    locator: MOD17A3HGF v061 product description and data-layer characteristics
+    url: https://lpdaac.usgs.gov/products/mod17a3hgfv061/
+    claim: Provides the primary-productivity input used by the provisional lumber annual-increment proxy.
+    evidence_role: productivity_provider_method_only
+    confidence: high

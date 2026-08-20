@@ -1,0 +1,697 @@
+schema_version: 1
+good: incense
+canonical_question: If this good were deliberately produced here using the declared low-technology regime,
+  how much merchantable output could be obtained per worker-day?
+normalization:
+  method: log1p_quantile
+  anchors: config/normalization_anchors.yaml
+  anchor_fields:
+  - log_q05
+  - log_q95
+aggregation: Maximum component/regime efficiency, then geodesic-area-weighted P75 across positive viable
+  cells.
+calibration_status: provisional
+coefficient_provenance: Numeric labor and conversion values are explicit modeling priors. They are not
+  attributed to the taxonomy sources and must be replaced or accepted through documented calibration.
+historical_access_role: audit_only
+extent_role: separate_diagnostic_only
+component_cards:
+- id: frankincense_direct
+  scientific_names:
+  - Boswellia sacra
+  output_form: frankincense_oleogum_resin
+  yield_provider: ecocrop
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  labor:
+    fixed_days_per_ha: 55.0
+    harvest_days_per_output_unit: 0.16
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  confidence: low
+  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
+    analysis.
+  evidence_ids:
+  - ev_frankincense
+  output_unit: kg_aromatic_resin_or_wood
+  management_branches:
+  - regime: LRLM
+    dynamic_irrigation_labor: false
+    status: provisional
+  labor_coefficients:
+    fixed_days_per_ha: 55.0
+    harvest_days_per_output_unit: 0.16
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  labor_evidence_status: provisional_prior_not_empirically_calibrated
+  conversion_factors:
+    yield_to_declared_output: 1.0
+    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
+      provisional until field-trial calibration.
+    status: provisional_prior_not_empirically_calibrated
+  evidence_resolution: resolved
+  unresolved_evidence_ids: []
+  evidence_resolution_reason: All component and provider evidence IDs resolve in the tracked catalog.
+  evidence_citations:
+  - id: ev_frankincense
+    citation: 'FAO, Flavours and fragrances of plant origin, Chapter 9: Olibanum (frankincense), myrrh
+      and opopanax resins and oils'
+    locator: FAO Forestry Paper, Chapter 9, pp.81-90, Boswellia resin identity, incense use, and Horn/Arabian
+      supply sources
+    url: https://www.fao.org/4/v5350e/v5350e.pdf
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  - id: fao_ecocrop_database
+    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
+    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
+    url: https://gaez.fao.org/pages/ecocrop
+    evidence_role: ecological_provider_method_only
+  - id: fao_farm_business_school_method
+    citation: Food and Agriculture Organization, Farm Business School Handbook
+    locator: Operation-level farm labor and enterprise accounting method
+    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
+    evidence_role: labor_accounting_method_only
+  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
+    none is claimed to validate the provisional labor or conversion values.
+  validation_regions: []
+  validation_status: provisional_tbd
+  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
+    geographies are not relabeled as physical validation regions.
+  exclusion_notes:
+  - myrrh
+  - benzoin
+  - storax
+  - agarwood
+  - sandalwood
+  - dragon's blood
+  - frankincense oil
+  - resinoid
+- id: myrrh_resin_proxy
+  scientific_names:
+  - Commiphora myrrha
+  output_form: myrrh_resin
+  yield_provider: ecocrop
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  labor:
+    fixed_days_per_ha: 55.0
+    harvest_days_per_output_unit: 0.16
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  confidence: low
+  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
+    analysis.
+  evidence_ids:
+  - ev_myrrh
+  output_unit: kg_aromatic_resin_or_wood
+  management_branches:
+  - regime: LRLM
+    dynamic_irrigation_labor: false
+    status: provisional
+  labor_coefficients:
+    fixed_days_per_ha: 55.0
+    harvest_days_per_output_unit: 0.16
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  labor_evidence_status: provisional_prior_not_empirically_calibrated
+  conversion_factors:
+    yield_to_declared_output: 1.0
+    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
+      provisional until field-trial calibration.
+    status: provisional_prior_not_empirically_calibrated
+  evidence_resolution: resolved
+  unresolved_evidence_ids: []
+  evidence_resolution_reason: All component and provider evidence IDs resolve in the tracked catalog.
+  evidence_citations:
+  - id: ev_myrrh
+    citation: 'FAO, Flavours and fragrances of plant origin, Chapter 9: Olibanum, myrrh and opopanax resins
+      and oils'
+    locator: FAO Forestry Paper, Chapter 9, pp.81-90, Commiphora myrrha resin use and Somali/Ethiopian
+      supply
+    url: https://www.fao.org/4/v5350e/v5350e.pdf
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  - id: fao_ecocrop_database
+    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
+    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
+    url: https://gaez.fao.org/pages/ecocrop
+    evidence_role: ecological_provider_method_only
+  - id: fao_farm_business_school_method
+    citation: Food and Agriculture Organization, Farm Business School Handbook
+    locator: Operation-level farm labor and enterprise accounting method
+    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
+    evidence_role: labor_accounting_method_only
+  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
+    none is claimed to validate the provisional labor or conversion values.
+  validation_regions: []
+  validation_status: provisional_tbd
+  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
+    geographies are not relabeled as physical validation regions.
+  exclusion_notes:
+  - frankincense
+  - opopanax
+  - benzoin
+  - myrrh oil
+  - medicinal extract
+- id: agarwood_resinous_wood_proxy
+  scientific_names:
+  - Aquilaria malaccensis
+  output_form: agarwood_resinous_heartwood
+  yield_provider: ecocrop
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  labor:
+    fixed_days_per_ha: 55.0
+    harvest_days_per_output_unit: 0.16
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  confidence: low
+  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
+    analysis.
+  evidence_ids:
+  - ev_agarwood
+  output_unit: kg_aromatic_resin_or_wood
+  management_branches:
+  - regime: LRLM
+    dynamic_irrigation_labor: false
+    status: provisional
+  labor_coefficients:
+    fixed_days_per_ha: 55.0
+    harvest_days_per_output_unit: 0.16
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  labor_evidence_status: provisional_prior_not_empirically_calibrated
+  conversion_factors:
+    yield_to_declared_output: 1.0
+    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
+      provisional until field-trial calibration.
+    status: provisional_prior_not_empirically_calibrated
+  evidence_resolution: resolved
+  unresolved_evidence_ids: []
+  evidence_resolution_reason: All component and provider evidence IDs resolve in the tracked catalog.
+  evidence_citations:
+  - id: ev_agarwood
+    citation: FAO, Trade restrictions affecting international trade in non-wood forest products
+    locator: 'FAO Non-Wood Forest Products Working Document 6, Table 1 p.15, incense woods: gharu/aloewood'
+    url: https://www.fao.org/4/k0457e/k0457e00.pdf
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  - id: fao_ecocrop_database
+    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
+    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
+    url: https://gaez.fao.org/pages/ecocrop
+    evidence_role: ecological_provider_method_only
+  - id: fao_farm_business_school_method
+    citation: Food and Agriculture Organization, Farm Business School Handbook
+    locator: Operation-level farm labor and enterprise accounting method
+    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
+    evidence_role: labor_accounting_method_only
+  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
+    none is claimed to validate the provisional labor or conversion values.
+  validation_regions: []
+  validation_status: provisional_tbd
+  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
+    geographies are not relabeled as physical validation regions.
+  exclusion_notes:
+  - sandalwood
+  - lumber
+  - agarwood oil
+  - synthetic oud
+  - ordinary timber
+- id: sandalwood_heartwood_proxy
+  scientific_names:
+  - Santalum album
+  output_form: sandalwood_aromatic_heartwood
+  yield_provider: ecocrop
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  labor:
+    fixed_days_per_ha: 55.0
+    harvest_days_per_output_unit: 0.16
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  confidence: low
+  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
+    analysis.
+  evidence_ids:
+  - ev_sandalwood
+  output_unit: kg_aromatic_resin_or_wood
+  management_branches:
+  - regime: LRLM
+    dynamic_irrigation_labor: false
+    status: provisional
+  labor_coefficients:
+    fixed_days_per_ha: 55.0
+    harvest_days_per_output_unit: 0.16
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  labor_evidence_status: provisional_prior_not_empirically_calibrated
+  conversion_factors:
+    yield_to_declared_output: 1.0
+    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
+      provisional until field-trial calibration.
+    status: provisional_prior_not_empirically_calibrated
+  evidence_resolution: resolved
+  unresolved_evidence_ids: []
+  evidence_resolution_reason: All component and provider evidence IDs resolve in the tracked catalog.
+  evidence_citations:
+  - id: ev_sandalwood
+    citation: FAO, Trade restrictions affecting international trade in non-wood forest products
+    locator: 'FAO Non-Wood Forest Products Working Document 6, Table 1 p.15, incense woods: sandalwood'
+    url: https://www.fao.org/4/k0457e/k0457e00.pdf
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  - id: fao_ecocrop_database
+    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
+    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
+    url: https://gaez.fao.org/pages/ecocrop
+    evidence_role: ecological_provider_method_only
+  - id: fao_farm_business_school_method
+    citation: Food and Agriculture Organization, Farm Business School Handbook
+    locator: Operation-level farm labor and enterprise accounting method
+    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
+    evidence_role: labor_accounting_method_only
+  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
+    none is claimed to validate the provisional labor or conversion values.
+  validation_regions: []
+  validation_status: provisional_tbd
+  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
+    geographies are not relabeled as physical validation regions.
+  exclusion_notes:
+  - agarwood
+  - lumber
+  - sandalwood oil
+  - rosewood
+- id: benzoin_resin_proxy
+  scientific_names:
+  - Styrax benzoin
+  output_form: benzoin_gum_resin
+  yield_provider: ecocrop
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  labor:
+    fixed_days_per_ha: 55.0
+    harvest_days_per_output_unit: 0.16
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  confidence: low
+  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
+    analysis.
+  evidence_ids:
+  - ev_benzoin
+  output_unit: kg_aromatic_resin_or_wood
+  management_branches:
+  - regime: LRLM
+    dynamic_irrigation_labor: false
+    status: provisional
+  labor_coefficients:
+    fixed_days_per_ha: 55.0
+    harvest_days_per_output_unit: 0.16
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  labor_evidence_status: provisional_prior_not_empirically_calibrated
+  conversion_factors:
+    yield_to_declared_output: 1.0
+    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
+      provisional until field-trial calibration.
+    status: provisional_prior_not_empirically_calibrated
+  evidence_resolution: resolved
+  unresolved_evidence_ids: []
+  evidence_resolution_reason: All component and provider evidence IDs resolve in the tracked catalog.
+  evidence_citations:
+  - id: ev_benzoin
+    citation: FAO, Trade restrictions affecting international trade in non-wood forest products
+    locator: 'FAO Non-Wood Forest Products Working Document 6, Table 1 p.15, oleoresins: benzoin gum'
+    url: https://www.fao.org/4/k0457e/k0457e00.pdf
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  - id: fao_ecocrop_database
+    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
+    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
+    url: https://gaez.fao.org/pages/ecocrop
+    evidence_role: ecological_provider_method_only
+  - id: fao_farm_business_school_method
+    citation: Food and Agriculture Organization, Farm Business School Handbook
+    locator: Operation-level farm labor and enterprise accounting method
+    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
+    evidence_role: labor_accounting_method_only
+  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
+    none is claimed to validate the provisional labor or conversion values.
+  validation_regions: []
+  validation_status: provisional_tbd
+  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
+    geographies are not relabeled as physical validation regions.
+  exclusion_notes:
+  - storax
+  - frankincense
+  - benzoin chemical
+  - benzoin tincture
+  - synthetic styrene
+- id: storax_balsam_proxy
+  scientific_names:
+  - Liquidambar orientalis
+  output_form: storax_balsam_resin
+  yield_provider: ecocrop
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  labor:
+    fixed_days_per_ha: 55.0
+    harvest_days_per_output_unit: 0.16
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  confidence: low
+  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
+    analysis.
+  evidence_ids:
+  - ev_storax
+  output_unit: kg_aromatic_resin_or_wood
+  management_branches:
+  - regime: LRLM
+    dynamic_irrigation_labor: false
+    status: provisional
+  labor_coefficients:
+    fixed_days_per_ha: 55.0
+    harvest_days_per_output_unit: 0.16
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  labor_evidence_status: provisional_prior_not_empirically_calibrated
+  conversion_factors:
+    yield_to_declared_output: 1.0
+    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
+      provisional until field-trial calibration.
+    status: provisional_prior_not_empirically_calibrated
+  evidence_resolution: resolved
+  unresolved_evidence_ids: []
+  evidence_resolution_reason: All component and provider evidence IDs resolve in the tracked catalog.
+  evidence_citations:
+  - id: ev_storax
+    citation: Royal Botanic Gardens, Kew, Plants of the World Online, Liquidambar orientalis
+    locator: POWO accepted taxon and native-distribution record for Liquidambar orientalis, eastern Mediterranean
+      storax source
+    url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A430714-1
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  - id: fao_ecocrop_database
+    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
+    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
+    url: https://gaez.fao.org/pages/ecocrop
+    evidence_role: ecological_provider_method_only
+  - id: fao_farm_business_school_method
+    citation: Food and Agriculture Organization, Farm Business School Handbook
+    locator: Operation-level farm labor and enterprise accounting method
+    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
+    evidence_role: labor_accounting_method_only
+  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
+    none is claimed to validate the provisional labor or conversion values.
+  validation_regions: []
+  validation_status: provisional_tbd
+  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
+    geographies are not relabeled as physical validation regions.
+  exclusion_notes:
+  - benzoin
+  - frankincense
+  - pine resin
+  - styrene
+  - storax oil
+- id: mastic_resin_proxy
+  scientific_names:
+  - Pistacia lentiscus
+  output_form: mastic_resin
+  yield_provider: ecocrop
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  labor:
+    fixed_days_per_ha: 55.0
+    harvest_days_per_output_unit: 0.16
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  confidence: low
+  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
+    analysis.
+  evidence_ids:
+  - ev_mastic
+  output_unit: kg_aromatic_resin_or_wood
+  management_branches:
+  - regime: LRLM
+    dynamic_irrigation_labor: false
+    status: provisional
+  labor_coefficients:
+    fixed_days_per_ha: 55.0
+    harvest_days_per_output_unit: 0.16
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  labor_evidence_status: provisional_prior_not_empirically_calibrated
+  conversion_factors:
+    yield_to_declared_output: 1.0
+    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
+      provisional until field-trial calibration.
+    status: provisional_prior_not_empirically_calibrated
+  evidence_resolution: resolved
+  unresolved_evidence_ids: []
+  evidence_resolution_reason: All component and provider evidence IDs resolve in the tracked catalog.
+  evidence_citations:
+  - id: ev_mastic
+    citation: Royal Botanic Gardens, Kew, Plants of the World Online, Pistacia lentiscus
+    locator: POWO accepted taxon and native-distribution record for Pistacia lentiscus, Mediterranean
+      mastic source
+    url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A70253-1
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  - id: fao_ecocrop_database
+    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
+    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
+    url: https://gaez.fao.org/pages/ecocrop
+    evidence_role: ecological_provider_method_only
+  - id: fao_farm_business_school_method
+    citation: Food and Agriculture Organization, Farm Business School Handbook
+    locator: Operation-level farm labor and enterprise accounting method
+    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
+    evidence_role: labor_accounting_method_only
+  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
+    none is claimed to validate the provisional labor or conversion values.
+  validation_regions: []
+  validation_status: provisional_tbd
+  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
+    geographies are not relabeled as physical validation regions.
+  exclusion_notes:
+  - pistachio nut
+  - storax
+  - frankincense
+  - mastic oil
+  - chewing gum
+- id: copal_resin_proxy
+  scientific_names:
+  - Bursera copallifera
+  output_form: copal_dammar_resin
+  yield_provider: ecocrop
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  labor:
+    fixed_days_per_ha: 55.0
+    harvest_days_per_output_unit: 0.16
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  confidence: low
+  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
+    analysis.
+  evidence_ids:
+  - ev_copal
+  output_unit: kg_aromatic_resin_or_wood
+  management_branches:
+  - regime: LRLM
+    dynamic_irrigation_labor: false
+    status: provisional
+  labor_coefficients:
+    fixed_days_per_ha: 55.0
+    harvest_days_per_output_unit: 0.16
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  labor_evidence_status: provisional_prior_not_empirically_calibrated
+  conversion_factors:
+    yield_to_declared_output: 1.0
+    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
+      provisional until field-trial calibration.
+    status: provisional_prior_not_empirically_calibrated
+  evidence_resolution: resolved
+  unresolved_evidence_ids: []
+  evidence_resolution_reason: All component and provider evidence IDs resolve in the tracked catalog.
+  evidence_citations:
+  - id: ev_copal
+    citation: FAO, Trade restrictions affecting international trade in non-wood forest products
+    locator: 'FAO Non-Wood Forest Products Working Document 6, Table 1 p.15, oleoresins: copal damar'
+    url: https://www.fao.org/4/k0457e/k0457e00.pdf
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  - id: fao_ecocrop_database
+    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
+    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
+    url: https://gaez.fao.org/pages/ecocrop
+    evidence_role: ecological_provider_method_only
+  - id: fao_farm_business_school_method
+    citation: Food and Agriculture Organization, Farm Business School Handbook
+    locator: Operation-level farm labor and enterprise accounting method
+    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
+    evidence_role: labor_accounting_method_only
+  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
+    none is claimed to validate the provisional labor or conversion values.
+  validation_regions: []
+  validation_status: provisional_tbd
+  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
+    geographies are not relabeled as physical validation regions.
+  exclusion_notes:
+  - amber
+  - frankincense
+  - pine resin
+  - copal oil
+  - synthetic resin
+- id: dragons_blood_resin_proxy
+  scientific_names:
+  - Dracaena cinnabari
+  output_form: dragons_blood_resin
+  yield_provider: ecocrop
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  labor:
+    fixed_days_per_ha: 55.0
+    harvest_days_per_output_unit: 0.16
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  confidence: low
+  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
+    analysis.
+  evidence_ids:
+  - ev_dragons_blood
+  output_unit: kg_aromatic_resin_or_wood
+  management_branches:
+  - regime: LRLM
+    dynamic_irrigation_labor: false
+    status: provisional
+  labor_coefficients:
+    fixed_days_per_ha: 55.0
+    harvest_days_per_output_unit: 0.16
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  labor_evidence_status: provisional_prior_not_empirically_calibrated
+  conversion_factors:
+    yield_to_declared_output: 1.0
+    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
+      provisional until field-trial calibration.
+    status: provisional_prior_not_empirically_calibrated
+  evidence_resolution: resolved
+  unresolved_evidence_ids: []
+  evidence_resolution_reason: All component and provider evidence IDs resolve in the tracked catalog.
+  evidence_citations:
+  - id: ev_dragons_blood
+    citation: Al-Fatimi, Ethnobotanical Survey of Dracaena cinnabari and Investigation of the Pharmacognostical
+      Properties of Its Resin
+    locator: Plants 7(4), 2018, article 91, DOI 10.3390/plants7040091, pp.1-12, Socotra resin identity
+      and traditional use
+    doi: 10.3390/plants7040091
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  - id: fao_ecocrop_database
+    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
+    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
+    url: https://gaez.fao.org/pages/ecocrop
+    evidence_role: ecological_provider_method_only
+  - id: fao_farm_business_school_method
+    citation: Food and Agriculture Organization, Farm Business School Handbook
+    locator: Operation-level farm labor and enterprise accounting method
+    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
+    evidence_role: labor_accounting_method_only
+  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
+    none is claimed to validate the provisional labor or conversion values.
+  validation_regions: []
+  validation_status: provisional_tbd
+  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
+    geographies are not relabeled as physical validation regions.
+  exclusion_notes:
+  - cinnabar
+  - Daemonorops dragon blood
+  - Croton sangre de drago
+  - dye extract
+  - varnish
+taxonomy_evidence:
+- id: ev_frankincense
+  citation: 'FAO, Flavours and fragrances of plant origin, Chapter 9: Olibanum (frankincense), myrrh and
+    opopanax resins and oils'
+  locator: FAO Forestry Paper, Chapter 9, pp.81-90, Boswellia resin identity, incense use, and Horn/Arabian
+    supply sources
+  claim: Olibanum/frankincense is Boswellia resin used unprocessed for burning as incense, with northeastern
+    African and Arabian source types.
+  url: https://www.fao.org/4/v5350e/v5350e.pdf
+  confidence: high
+  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+- id: ev_myrrh
+  citation: 'FAO, Flavours and fragrances of plant origin, Chapter 9: Olibanum, myrrh and opopanax resins
+    and oils'
+  locator: FAO Forestry Paper, Chapter 9, pp.81-90, Commiphora myrrha resin use and Somali/Ethiopian supply
+  claim: Myrrh is a Commiphora resin used in fragrance, incense-related trade, and traditional medicine,
+    distinct from olibanum.
+  url: https://www.fao.org/4/v5350e/v5350e.pdf
+  confidence: high
+  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+- id: ev_agarwood
+  citation: FAO, Trade restrictions affecting international trade in non-wood forest products
+  locator: 'FAO Non-Wood Forest Products Working Document 6, Table 1 p.15, incense woods: gharu/aloewood'
+  claim: Gharu or aloewood (agarwood) is an internationally traded incense wood, separate from ordinary
+    timber.
+  url: https://www.fao.org/4/k0457e/k0457e00.pdf
+  confidence: high
+  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+- id: ev_sandalwood
+  citation: FAO, Trade restrictions affecting international trade in non-wood forest products
+  locator: 'FAO Non-Wood Forest Products Working Document 6, Table 1 p.15, incense woods: sandalwood'
+  claim: Sandalwood is an internationally traded incense wood and is distinct from ordinary lumber.
+  url: https://www.fao.org/4/k0457e/k0457e00.pdf
+  confidence: high
+  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+- id: ev_benzoin
+  citation: FAO, Trade restrictions affecting international trade in non-wood forest products
+  locator: 'FAO Non-Wood Forest Products Working Document 6, Table 1 p.15, oleoresins: benzoin gum'
+  claim: Benzoin gum is an internationally traded oleoresin, bounded here to Styrax benzoin in South-East
+    Asia.
+  url: https://www.fao.org/4/k0457e/k0457e00.pdf
+  confidence: medium
+  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+- id: ev_storax
+  citation: Royal Botanic Gardens, Kew, Plants of the World Online, Liquidambar orientalis
+  locator: POWO accepted taxon and native-distribution record for Liquidambar orientalis, eastern Mediterranean
+    storax source
+  claim: Liquidambar orientalis is the eastern-Mediterranean sweetgum source of storax balsam, distinct
+    from Styrax benzoin.
+  url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A430714-1
+  confidence: medium
+  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+- id: ev_mastic
+  citation: Royal Botanic Gardens, Kew, Plants of the World Online, Pistacia lentiscus
+  locator: POWO accepted taxon and native-distribution record for Pistacia lentiscus, Mediterranean mastic
+    source
+  claim: Pistacia lentiscus is the Mediterranean lentisk whose aromatic resin is traded as mastic.
+  url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A70253-1
+  confidence: medium
+  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+- id: ev_copal
+  citation: FAO, Trade restrictions affecting international trade in non-wood forest products
+  locator: 'FAO Non-Wood Forest Products Working Document 6, Table 1 p.15, oleoresins: copal damar'
+  claim: Copal damar is a traded forest oleoresin; this mapping ties the output to the Mesoamerican Bursera
+    copallifera source belt.
+  url: https://www.fao.org/4/k0457e/k0457e00.pdf
+  confidence: medium
+  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+- id: ev_dragons_blood
+  citation: Al-Fatimi, Ethnobotanical Survey of Dracaena cinnabari and Investigation of the Pharmacognostical
+    Properties of Its Resin
+  locator: Plants 7(4), 2018, article 91, DOI 10.3390/plants7040091, pp.1-12, Socotra resin identity and
+    traditional use
+  claim: Dracaena cinnabari is endemic to Socotra and exudes the red dragon's-blood resin used traditionally
+    as medicine and colorant.
+  doi: 10.3390/plants7040091
+  confidence: high
+  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+method_sources:
+- gaez_yxx
+- fao_ecocrop
+- fao_labor_accounting
+model_card_contract_version: 2
+evidence_catalog: research/farmed_goods/evidence_catalog.yaml

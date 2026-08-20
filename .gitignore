@@ -64,5 +64,6 @@ desktop.ini
 *.swo
 *~
 
-# Local data (inputs and outputs)
-data/
+# Local data (inputs and outputs). Match directories and worktree-local
+# symlinks used to share the ignored bulk data cache between sibling trees.
+/data

@@ -1,0 +1,22 @@
+schema_version: 1
+
+# Add jobs only after the physical source files, operation-level coefficients,
+# evidence IDs, and validation status have been reviewed.  An empty registry is
+# intentional: the canonical farmed-good pipeline fails closed until every
+# declared terrain-labor raster and both shared HydroSHEDS surfaces have a
+# validated `.tif.json` provenance sidecar.
+#
+# Supported jobs:
+#
+# - `terrain_labor` builds person_days_per_ha from `terrain_slope_degrees`
+#   (unit `degree`) and optional `manual_extraction_distance_km` (unit `km`).
+# - `freshwater_distance` registers a reviewed `km` raster derived from both
+#   `hydrorivers_vector` and `hydrolakes_vector`.
+# - `freshwater_lift` registers a reviewed `m` raster derived from
+#   `hydrosheds_dem`, both freshwater vectors, and the registered distance
+#   raster plus its sidecar.
+#
+# See research/farmed_goods/auxiliary_surface_materialization.md for the exact
+# formulas and job schema.  HYDE/history/current production/RGO/YCX/current
+# cropland inputs are rejected by the materializer and validator.
+jobs: []

@@ -1,0 +1,269 @@
+schema_version: 1
+good: rice
+canonical_question: If this good were deliberately produced here using the declared low-technology regime,
+  how much merchantable output could be obtained per worker-day?
+normalization:
+  method: log1p_quantile
+  anchors: config/normalization_anchors.yaml
+  anchor_fields:
+  - log_q05
+  - log_q95
+aggregation: Maximum component/regime efficiency, then geodesic-area-weighted P75 across positive viable
+  cells.
+calibration_status: provisional
+coefficient_provenance: Numeric labor and conversion values are explicit modeling priors. They are not
+  attributed to the taxonomy sources and must be replaced or accepted through documented calibration.
+historical_access_role: audit_only
+extent_role: separate_diagnostic_only
+component_cards:
+- id: asian_wet_rice
+  scientific_names:
+  - Oryza sativa
+  output_form: dry_milled_rice
+  yield_provider: gaez_yxx
+  regimes:
+  - LRLM
+  - LILM
+  output_conversion: 0.67
+  labor:
+    fixed_days_per_ha: 48.0
+    harvest_days_per_output_unit: 0.022
+    irrigation_days_per_ha: 20.0
+    terrain_days_per_ha: 0.0
+  confidence: medium
+  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
+    analysis.
+  evidence_ids: []
+  output_unit: kg_dry_milled_rice
+  management_branches:
+  - regime: LRLM
+    dynamic_irrigation_labor: false
+    status: provisional
+  - regime: LILM
+    dynamic_irrigation_labor: true
+    status: provisional
+  labor_coefficients:
+    fixed_days_per_ha: 48.0
+    harvest_days_per_output_unit: 0.022
+    irrigation_days_per_ha: 20.0
+    terrain_days_per_ha: 0.0
+  labor_evidence_status: provisional_prior_not_empirically_calibrated
+  conversion_factors:
+    yield_to_declared_output: 0.67
+    note: GAEZ harvested yield to the declared merchantable output unit; provisional pending crop-specific
+      trial calibration.
+    status: provisional_prior_not_empirically_calibrated
+  evidence_resolution: provider_method_only
+  unresolved_evidence_ids: []
+  evidence_resolution_reason: No component-specific citation is claimed; only provider and accounting
+    methods are cited while coefficients remain provisional.
+  evidence_citations:
+  - id: gaez_v5_module_v
+    citation: FAO/IIASA, Global Agro-Ecological Zones v5, Module V (integration of climatic and edaphic
+      evaluation)
+    locator: RES05-YXX, SXX, and SX3 variable definitions and suitability-class integration
+    url: https://github.com/un-fao/gaezv5/wiki/07.-Module-V-%28Integration-of-climatic-and-edaphic-evaluation%29
+    evidence_role: yield_provider_method_only
+  - id: fao_farm_business_school_method
+    citation: Food and Agriculture Organization, Farm Business School Handbook
+    locator: Operation-level farm labor and enterprise accounting method
+    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
+    evidence_role: labor_accounting_method_only
+  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
+    none is claimed to validate the provisional labor or conversion values.
+  validation_regions: []
+  validation_status: provisional_tbd
+  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
+    geographies are not relabeled as physical validation regions.
+  exclusion_notes:
+  - Only the declared output form is counted; other products of the same taxon are excluded.
+  - Historical access, present production, viable extent, prices, and existing RGOs are audit or diagnostic
+    inputs only.
+- id: asian_dry_rice
+  scientific_names:
+  - Oryza sativa
+  output_form: dry_milled_rice
+  yield_provider: gaez_yxx
+  regimes:
+  - LRLM
+  output_conversion: 0.67
+  labor:
+    fixed_days_per_ha: 48.0
+    harvest_days_per_output_unit: 0.022
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  confidence: medium
+  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
+    analysis.
+  evidence_ids: []
+  output_unit: kg_dry_milled_rice
+  management_branches:
+  - regime: LRLM
+    dynamic_irrigation_labor: false
+    status: provisional
+  labor_coefficients:
+    fixed_days_per_ha: 48.0
+    harvest_days_per_output_unit: 0.022
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  labor_evidence_status: provisional_prior_not_empirically_calibrated
+  conversion_factors:
+    yield_to_declared_output: 0.67
+    note: GAEZ harvested yield to the declared merchantable output unit; provisional pending crop-specific
+      trial calibration.
+    status: provisional_prior_not_empirically_calibrated
+  evidence_resolution: provider_method_only
+  unresolved_evidence_ids: []
+  evidence_resolution_reason: No component-specific citation is claimed; only provider and accounting
+    methods are cited while coefficients remain provisional.
+  evidence_citations:
+  - id: gaez_v5_module_v
+    citation: FAO/IIASA, Global Agro-Ecological Zones v5, Module V (integration of climatic and edaphic
+      evaluation)
+    locator: RES05-YXX, SXX, and SX3 variable definitions and suitability-class integration
+    url: https://github.com/un-fao/gaezv5/wiki/07.-Module-V-%28Integration-of-climatic-and-edaphic-evaluation%29
+    evidence_role: yield_provider_method_only
+  - id: fao_farm_business_school_method
+    citation: Food and Agriculture Organization, Farm Business School Handbook
+    locator: Operation-level farm labor and enterprise accounting method
+    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
+    evidence_role: labor_accounting_method_only
+  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
+    none is claimed to validate the provisional labor or conversion values.
+  validation_regions: []
+  validation_status: provisional_tbd
+  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
+    geographies are not relabeled as physical validation regions.
+  exclusion_notes:
+  - Only the declared output form is counted; other products of the same taxon are excluded.
+  - Historical access, present production, viable extent, prices, and existing RGOs are audit or diagnostic
+    inputs only.
+- id: african_wet_rice_proxy
+  scientific_names:
+  - Oryza glaberrima
+  output_form: dry_milled_rice
+  yield_provider: gaez_yxx
+  regimes:
+  - LRLM
+  - LILM
+  output_conversion: 0.67
+  labor:
+    fixed_days_per_ha: 48.0
+    harvest_days_per_output_unit: 0.022
+    irrigation_days_per_ha: 20.0
+    terrain_days_per_ha: 0.0
+  confidence: medium
+  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
+    analysis.
+  evidence_ids: []
+  output_unit: kg_dry_milled_rice
+  management_branches:
+  - regime: LRLM
+    dynamic_irrigation_labor: false
+    status: provisional
+  - regime: LILM
+    dynamic_irrigation_labor: true
+    status: provisional
+  labor_coefficients:
+    fixed_days_per_ha: 48.0
+    harvest_days_per_output_unit: 0.022
+    irrigation_days_per_ha: 20.0
+    terrain_days_per_ha: 0.0
+  labor_evidence_status: provisional_prior_not_empirically_calibrated
+  conversion_factors:
+    yield_to_declared_output: 0.67
+    note: GAEZ harvested yield to the declared merchantable output unit; provisional pending crop-specific
+      trial calibration.
+    status: provisional_prior_not_empirically_calibrated
+  evidence_resolution: provider_method_only
+  unresolved_evidence_ids: []
+  evidence_resolution_reason: No component-specific citation is claimed; only provider and accounting
+    methods are cited while coefficients remain provisional.
+  evidence_citations:
+  - id: gaez_v5_module_v
+    citation: FAO/IIASA, Global Agro-Ecological Zones v5, Module V (integration of climatic and edaphic
+      evaluation)
+    locator: RES05-YXX, SXX, and SX3 variable definitions and suitability-class integration
+    url: https://github.com/un-fao/gaezv5/wiki/07.-Module-V-%28Integration-of-climatic-and-edaphic-evaluation%29
+    evidence_role: yield_provider_method_only
+  - id: fao_farm_business_school_method
+    citation: Food and Agriculture Organization, Farm Business School Handbook
+    locator: Operation-level farm labor and enterprise accounting method
+    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
+    evidence_role: labor_accounting_method_only
+  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
+    none is claimed to validate the provisional labor or conversion values.
+  validation_regions: []
+  validation_status: provisional_tbd
+  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
+    geographies are not relabeled as physical validation regions.
+  exclusion_notes:
+  - Only the declared output form is counted; other products of the same taxon are excluded.
+  - Historical access, present production, viable extent, prices, and existing RGOs are audit or diagnostic
+    inputs only.
+- id: african_dry_rice_proxy
+  scientific_names:
+  - Oryza glaberrima
+  output_form: dry_milled_rice
+  yield_provider: gaez_yxx
+  regimes:
+  - LRLM
+  output_conversion: 0.67
+  labor:
+    fixed_days_per_ha: 48.0
+    harvest_days_per_output_unit: 0.022
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  confidence: medium
+  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
+    analysis.
+  evidence_ids: []
+  output_unit: kg_dry_milled_rice
+  management_branches:
+  - regime: LRLM
+    dynamic_irrigation_labor: false
+    status: provisional
+  labor_coefficients:
+    fixed_days_per_ha: 48.0
+    harvest_days_per_output_unit: 0.022
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  labor_evidence_status: provisional_prior_not_empirically_calibrated
+  conversion_factors:
+    yield_to_declared_output: 0.67
+    note: GAEZ harvested yield to the declared merchantable output unit; provisional pending crop-specific
+      trial calibration.
+    status: provisional_prior_not_empirically_calibrated
+  evidence_resolution: provider_method_only
+  unresolved_evidence_ids: []
+  evidence_resolution_reason: No component-specific citation is claimed; only provider and accounting
+    methods are cited while coefficients remain provisional.
+  evidence_citations:
+  - id: gaez_v5_module_v
+    citation: FAO/IIASA, Global Agro-Ecological Zones v5, Module V (integration of climatic and edaphic
+      evaluation)
+    locator: RES05-YXX, SXX, and SX3 variable definitions and suitability-class integration
+    url: https://github.com/un-fao/gaezv5/wiki/07.-Module-V-%28Integration-of-climatic-and-edaphic-evaluation%29
+    evidence_role: yield_provider_method_only
+  - id: fao_farm_business_school_method
+    citation: Food and Agriculture Organization, Farm Business School Handbook
+    locator: Operation-level farm labor and enterprise accounting method
+    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
+    evidence_role: labor_accounting_method_only
+  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
+    none is claimed to validate the provisional labor or conversion values.
+  validation_regions: []
+  validation_status: provisional_tbd
+  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
+    geographies are not relabeled as physical validation regions.
+  exclusion_notes:
+  - Only the declared output form is counted; other products of the same taxon are excluded.
+  - Historical access, present production, viable extent, prices, and existing RGOs are audit or diagnostic
+    inputs only.
+taxonomy_evidence: []
+method_sources:
+- gaez_yxx
+- fao_ecocrop
+- fao_labor_accounting
+model_card_contract_version: 2
+evidence_catalog: research/farmed_goods/evidence_catalog.yaml

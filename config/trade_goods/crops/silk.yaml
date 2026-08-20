@@ -1,7 +1,139 @@
-# silk: GAEZ has no mulberry / sericulture layer.
+schema_version: 2
 eu5_good: silk
 category: crops
 output_dir: data/output_data/trade_goods/crops/silk
-
-gaez_crops:
-  []
+metric: labor_output_efficiency
+output_unit: kg_raw_silk_equivalent
+aggregation: maximum_component_efficiency
+location_statistic: geodesic_area_weighted_p75_positive
+normalization:
+  method: log1p_quantile
+  anchors: config/normalization_anchors.yaml
+  anchor_fields:
+  - log_q05
+  - log_q95
+  log_lower_quantile: 0.05
+  log_upper_quantile: 0.95
+modifier_preview:
+  minimum: -0.3
+  maximum: 0.3
+diagnostics:
+- gaez_sxx
+- gaez_sx3
+- hyde_1300_for_1337_audit
+- historical_availability_audit
+components:
+- id: mulberry_silk
+  scientific_names:
+  - Morus alba
+  - Bombyx mori
+  output_form: reeled_mulberry_raw_silk
+  yield_provider: ecocrop_sericulture
+  relationship: direct
+  regimes:
+  - LRLM
+  - LILM
+  output_conversion: 1.0
+  output_conversion_note: Host-plant biomass and rearing-chain proxy is expressed as raw-silk equivalent;
+    provisional pending sericulture trial calibration.
+  source_ids:
+  - fao_ecocrop
+  - agera5
+  - gaez_hwsd
+  evidence_ids:
+  - ev_mulberry
+  output_unit: kg_raw_silk_equivalent
+  labor:
+    fixed_days_per_ha: 120.0
+    harvest_days_per_output_unit: 2.5
+    irrigation_days_per_ha: 20.0
+    terrain_days_per_ha: 0.0
+  calibration_status: provisional_prior
+  confidence: low
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+- id: tasar_silk
+  scientific_names:
+  - Terminalia arjuna
+  - Shorea robusta
+  - Antheraea mylitta
+  output_form: tasar_raw_silk
+  yield_provider: ecocrop_sericulture
+  relationship: direct
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  output_conversion_note: Host-plant biomass and rearing-chain proxy is expressed as raw-silk equivalent;
+    provisional pending sericulture trial calibration.
+  source_ids:
+  - fao_ecocrop
+  - agera5
+  - gaez_hwsd
+  evidence_ids:
+  - ev_tasar
+  output_unit: kg_raw_silk_equivalent
+  labor:
+    fixed_days_per_ha: 120.0
+    harvest_days_per_output_unit: 2.5
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  calibration_status: provisional_prior
+  confidence: low
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+- id: eri_silk
+  scientific_names:
+  - Ricinus communis
+  - Manihot esculenta
+  - Samia ricini
+  - Samia cynthia ricini
+  output_form: eri_spun_raw_silk
+  yield_provider: ecocrop_sericulture
+  relationship: direct
+  regimes:
+  - LRLM
+  - LILM
+  output_conversion: 1.0
+  output_conversion_note: Host-plant biomass and rearing-chain proxy is expressed as raw-silk equivalent;
+    provisional pending sericulture trial calibration.
+  source_ids:
+  - fao_ecocrop
+  - agera5
+  - gaez_hwsd
+  evidence_ids:
+  - ev_eri
+  output_unit: kg_raw_silk_equivalent
+  labor:
+    fixed_days_per_ha: 120.0
+    harvest_days_per_output_unit: 2.5
+    irrigation_days_per_ha: 20.0
+    terrain_days_per_ha: 0.0
+  calibration_status: provisional_prior
+  confidence: low
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+- id: muga_silk
+  scientific_names:
+  - Persea bombycina
+  - Litsea polyantha
+  - Antheraea assamensis
+  output_form: muga_raw_silk
+  yield_provider: ecocrop_sericulture
+  relationship: direct
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  output_conversion_note: Host-plant biomass and rearing-chain proxy is expressed as raw-silk equivalent;
+    provisional pending sericulture trial calibration.
+  source_ids:
+  - fao_ecocrop
+  - agera5
+  - gaez_hwsd
+  evidence_ids:
+  - ev_muga
+  output_unit: kg_raw_silk_equivalent
+  labor:
+    fixed_days_per_ha: 120.0
+    harvest_days_per_output_unit: 2.5
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  calibration_status: provisional_prior
+  confidence: low
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration

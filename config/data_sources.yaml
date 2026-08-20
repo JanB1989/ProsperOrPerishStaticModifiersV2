@@ -1,0 +1,160 @@
+schema_version: 1
+checksum_policy: >-
+  Every materialized input is recorded in the run manifest with byte size and
+  SHA-256. Upstream object metadata is recorded separately and never replaces
+  the local content hash.
+
+sources:
+  gaez_yxx:
+    role: canonical_yield
+    provider: FAO/IIASA GAEZ v5, Module V, RES05-YXX
+    period: 2001-2020 climate normal (HP0120, AgERA5, HIST)
+    units: kg_per_ha maximum attainable class yield
+    url: https://github.com/un-fao/gaezv5/wiki/07.-Module-V-%28Integration-of-climatic-and-edaphic-evaluation%29
+    local_pattern: data/input_data/gaez/DATA/GAEZ-V5/MAPSET/RES05-YXX/*.tif
+    checksum: sha256_each_file
+    canonical_use: Attainable output on the best suitability class; LRLM and explicitly costed LILM only.
+  gaez_wdl:
+    role: irrigation_diagnostic
+    provider: FAO/IIASA GAEZ v5, Module V, RES05-WDL
+    period: 2001-2020 climate normal (HP0120, AgERA5, HIST)
+    units: millimetres_per_growing_period; runtime declaration and scale are required in efficiency.yaml
+    url: https://github.com/un-fao/gaezv5/wiki/07.-Module-V-%28Integration-of-climatic-and-edaphic-evaluation%29
+    local_pattern: data/input_data/gaez/DATA/GAEZ-V5/MAPSET/RES05-WDL/*.tif
+    checksum: sha256_each_file
+    canonical_use: Input to the separately documented low-technology irrigation labor calculation; never a yield multiplier.
+  gaez_sxx:
+    role: suitability_diagnostic
+    provider: FAO/IIASA GAEZ v5, Module V, RES05-SXX
+    period: 2001-2020 climate normal (HP0120, AgERA5, HIST)
+    units: suitability_index_0_10000
+    url: https://github.com/un-fao/gaezv5/wiki/07.-Module-V-%28Integration-of-climatic-and-edaphic-evaluation%29
+    local_pattern: data/input_data/gaez/DATA/GAEZ-V5/MAPSET/RES05-SXX/*.tif
+    checksum: sha256_each_file
+    canonical_use: Diagnostic only; never included in labor-output efficiency.
+  gaez_sx3:
+    role: extent_diagnostic
+    provider: FAO/IIASA GAEZ v5, Module V, RES05-SX3
+    period: 2001-2020 climate normal (HP0120, AgERA5, HIST)
+    units: suitable_share_0_10000
+    url: https://github.com/un-fao/gaezv5/wiki/07.-Module-V-%28Integration-of-climatic-and-edaphic-evaluation%29
+    local_pattern: data/input_data/gaez/DATA/GAEZ-V5/MAPSET/RES05-SX3/*.tif
+    checksum: sha256_each_file
+    canonical_use: Separate viable-extent output only; never dilutes conditional efficiency.
+  agera5:
+    role: canonical_custom_model_climate
+    provider: Copernicus Climate Data Store AgERA5
+    period: 2001-2020 normal derived from daily observations/reanalysis
+    units: variable_specific
+    url: https://cds.climate.copernicus.eu/datasets/sis-agrometeorological-indicators
+    local_pattern: data/input_data/agera5/**/*
+    checksum: sha256_each_file
+    canonical_use: Climate response inputs for custom EcoCrop-calibrated yield-efficiency proxies.
+  gaez_hwsd:
+    role: canonical_custom_model_soil
+    provider: FAO/IIASA GAEZ v5 soil resources based on HWSD
+    period: static
+    units: variable_specific
+    url: https://github.com/un-fao/gaezv5/wiki/02.-Module-VII-%28Soil-resources%29
+    local_pattern: data/input_data/gaez/DATA/GAEZ-V5/MAPSET/*SOIL*/*.tif
+    checksum: sha256_each_file
+    canonical_use: Soil constraints for custom yield-efficiency proxies.
+  fao_ecocrop:
+    role: canonical_custom_model_envelope
+    provider: FAO EcoCrop crop ecological requirements database
+    period: static crop physiology descriptors
+    units: variable_specific
+    url: https://gaez.fao.org/pages/ecocrop
+    local_pattern: data/input_data/ecocrop/**/*
+    checksum: sha256_each_file
+    canonical_use: Physiological temperature, rainfall, photoperiod and soil envelopes; not occurrence density.
+  hydrorivers:
+    role: irrigation_diagnostic
+    provider: HydroSHEDS HydroRIVERS
+    period: static
+    units: vector river network
+    url: https://www.hydrosheds.org/products/hydrorivers
+    local_pattern: data/input_data/hydrosheds/hydrorivers/**/*
+    checksum: sha256_each_file
+    canonical_use: Water-source distance for costed LILM only.
+  hydrolakes:
+    role: irrigation_diagnostic
+    provider: HydroSHEDS HydroLAKES
+    period: static
+    units: vector lake polygons
+    url: https://www.hydrosheds.org/products/hydrolakes
+    local_pattern: data/input_data/hydrosheds/hydrolakes/**/*
+    checksum: sha256_each_file
+    canonical_use: Water-source distance for costed LILM only.
+  hydrosheds_dem:
+    role: canonical_water_lift_topography
+    provider: HydroSHEDS elevation products
+    period: static
+    units: metres
+    url: https://www.hydrosheds.org/hydrosheds-core-downloads
+    local_pattern: data/input_data/hydrosheds/dem/**/*
+    checksum: sha256_each_file
+    canonical_use: Positive elevation lift to the nearest distance-selected freshwater source for costed LILM only.
+  terrain_labor_surfaces:
+    role: canonical_spatial_labor_denominator
+    provider: Reviewed slope/manual-extraction model registered by config/auxiliary_surfaces.yaml
+    period: static physical terrain
+    units: person_days_per_ha
+    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
+    local_pattern: data/input_data/terrain_labor/**/*.tif
+    checksum: sha256_each_file_and_provenance_sidecar
+    canonical_use: Crop-specific terrain/manual-extraction surcharge; never a yield or historical-access mask.
+  water_access_surfaces:
+    role: canonical_irrigation_labor_denominator
+    provider: Reviewed HydroRIVERS/HydroLAKES/HydroSHEDS derivation registered by config/auxiliary_surfaces.yaml
+    period: static physical hydrography/topography
+    units: km_distance_and_m_positive_lift
+    url: https://www.hydrosheds.org/products/hydrorivers
+    local_pattern: data/input_data/hydrosheds/freshwater_*.tif
+    checksum: sha256_each_file_and_provenance_sidecar
+    canonical_use: Source-distance/lift inputs to low-technology irrigation labor and feasibility budgets only.
+  custom_irrigation_demand_surfaces:
+    role: canonical_irrigation_labor_denominator
+    provider: Reviewed crop-water balance materialized by config/custom_yields.yaml
+    period: 2001-2020 AgERA5 growing-period climatology
+    units: mm_per_growing_period
+    url: https://cds.climate.copernicus.eu/datasets/sis-agrometeorological-indicators
+    local_pattern: data/input_data/custom_yields/**/*.wdl_mm.tif
+    checksum: sha256_each_file_and_provenance_sidecar
+    canonical_use: Crop water requirement minus effective precipitation for declared custom LILM branches only.
+  nasa_mod17:
+    role: canonical_lumber_productivity
+    provider: NASA MODIS MOD17 gross/net primary productivity
+    period: multi-year climate-normal composite selected in the lumber model card
+    units: kg_carbon_per_square_metre_per_period
+    url: https://lpdaac.usgs.gov/products/mod17a3hgfv061/
+    local_pattern: data/input_data/mod17/**/*
+    checksum: sha256_each_file
+    canonical_use: Calibrated forest annual-increment proxy; current forest cover is not a mask.
+  fao_labor_accounting:
+    role: methodology
+    provider: FAO Farm Business School
+    period: methodology reference
+    units: person_days_by_operation
+    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
+    local_pattern: research/farmed_goods/model_cards/*.yaml
+    checksum: git_blob
+    canonical_use: Operation-level accounting convention; provisional coefficients are not attributed to this handbook.
+  hyde_3_5:
+    role: historical_audit_only
+    provider: History Database of the Global Environment 3.5
+    period: requested 1337 audit resolves to source year 1300
+    units: layer_specific
+    url: https://doi.org/10.24416/UU01-F45D44
+    local_pattern: data/input_data/hyde/*.nc
+    checksum: sha256_each_file
+    canonical_use: Never read by canonical farmed-good scoring; retained only for a separately namespaced audit.
+  historical_availability_1337:
+    role: historical_audit_only
+    provider: Tracked V2 crop-region research records and Natural Earth-derived region raster
+    period: 1337 CE
+    units: binary_component_access_by_region
+    url: https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries-2/
+    local_pattern: config/availability/**/*
+    checksum: git_blob_and_sha256_regions_raster
+    canonical_use: Joined only after normalization with explicit component-coverage flags; never masks canonical yields or scores.

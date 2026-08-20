@@ -1,0 +1,41 @@
+schema_version: 1
+method: log1p_equal_location_quantiles
+lower_quantile: 0.05
+upper_quantile: 0.95
+scope: positive_ownable_location_raw_efficiency
+policy: >-
+  Anchors are accepted only from an explicit full-data calibration run. A
+  normal canonical export must fail while either anchor is null. Recalibration
+  replaces both values together and records input/config hashes in the run
+  manifest.
+modifier_preview:
+  minimum: -0.3
+  maximum: 0.3
+  formula: minimum + (maximum - minimum) * score_0_1
+
+goods:
+  chili: {status: uncalibrated, log_q05: null, log_q95: null}
+  cloves: {status: uncalibrated, log_q05: null, log_q95: null}
+  cocoa: {status: uncalibrated, log_q05: null, log_q95: null}
+  coffee: {status: uncalibrated, log_q05: null, log_q95: null}
+  cotton: {status: uncalibrated, log_q05: null, log_q95: null}
+  dyes: {status: uncalibrated, log_q05: null, log_q95: null}
+  fiber_crops: {status: uncalibrated, log_q05: null, log_q95: null}
+  fruit: {status: uncalibrated, log_q05: null, log_q95: null}
+  incense: {status: uncalibrated, log_q05: null, log_q95: null}
+  legumes: {status: uncalibrated, log_q05: null, log_q95: null}
+  lumber: {status: uncalibrated, log_q05: null, log_q95: null}
+  maize: {status: uncalibrated, log_q05: null, log_q95: null}
+  medicaments: {status: uncalibrated, log_q05: null, log_q95: null}
+  millet: {status: uncalibrated, log_q05: null, log_q95: null}
+  olives: {status: uncalibrated, log_q05: null, log_q95: null}
+  pepper: {status: uncalibrated, log_q05: null, log_q95: null}
+  potato: {status: uncalibrated, log_q05: null, log_q95: null}
+  rice: {status: uncalibrated, log_q05: null, log_q95: null}
+  saffron: {status: uncalibrated, log_q05: null, log_q95: null}
+  silk: {status: uncalibrated, log_q05: null, log_q95: null}
+  sugar: {status: uncalibrated, log_q05: null, log_q95: null}
+  tea: {status: uncalibrated, log_q05: null, log_q95: null}
+  tobacco: {status: uncalibrated, log_q05: null, log_q95: null}
+  wheat: {status: uncalibrated, log_q05: null, log_q95: null}
+  wine: {status: uncalibrated, log_q05: null, log_q95: null}

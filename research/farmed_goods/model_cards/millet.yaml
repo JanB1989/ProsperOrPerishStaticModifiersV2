@@ -1,0 +1,814 @@
+schema_version: 1
+good: millet
+canonical_question: If this good were deliberately produced here using the declared low-technology regime,
+  how much merchantable output could be obtained per worker-day?
+normalization:
+  method: log1p_quantile
+  anchors: config/normalization_anchors.yaml
+  anchor_fields:
+  - log_q05
+  - log_q95
+aggregation: Maximum component/regime efficiency, then geodesic-area-weighted P75 across positive viable
+  cells.
+calibration_status: provisional
+coefficient_provenance: Numeric labor and conversion values are explicit modeling priors. They are not
+  attributed to the taxonomy sources and must be replaced or accepted through documented calibration.
+historical_access_role: audit_only
+extent_role: separate_diagnostic_only
+component_cards:
+- id: pearl_millet
+  scientific_names:
+  - Pennisetum glaucum
+  - Cenchrus americanus
+  output_form: dry_grain
+  yield_provider: gaez_yxx
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  labor:
+    fixed_days_per_ha: 32.0
+    harvest_days_per_output_unit: 0.017
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  confidence: medium
+  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
+    analysis.
+  evidence_ids: []
+  output_unit: kg_dry_grain
+  management_branches:
+  - regime: LRLM
+    dynamic_irrigation_labor: false
+    status: provisional
+  labor_coefficients:
+    fixed_days_per_ha: 32.0
+    harvest_days_per_output_unit: 0.017
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  labor_evidence_status: provisional_prior_not_empirically_calibrated
+  conversion_factors:
+    yield_to_declared_output: 1.0
+    note: GAEZ harvested yield to the declared merchantable output unit; provisional pending crop-specific
+      trial calibration.
+    status: provisional_prior_not_empirically_calibrated
+  evidence_resolution: provider_method_only
+  unresolved_evidence_ids: []
+  evidence_resolution_reason: No component-specific citation is claimed; only provider and accounting
+    methods are cited while coefficients remain provisional.
+  evidence_citations:
+  - id: gaez_v5_module_v
+    citation: FAO/IIASA, Global Agro-Ecological Zones v5, Module V (integration of climatic and edaphic
+      evaluation)
+    locator: RES05-YXX, SXX, and SX3 variable definitions and suitability-class integration
+    url: https://github.com/un-fao/gaezv5/wiki/07.-Module-V-%28Integration-of-climatic-and-edaphic-evaluation%29
+    evidence_role: yield_provider_method_only
+  - id: fao_farm_business_school_method
+    citation: Food and Agriculture Organization, Farm Business School Handbook
+    locator: Operation-level farm labor and enterprise accounting method
+    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
+    evidence_role: labor_accounting_method_only
+  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
+    none is claimed to validate the provisional labor or conversion values.
+  validation_regions: []
+  validation_status: provisional_tbd
+  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
+    geographies are not relabeled as physical validation regions.
+  exclusion_notes:
+  - Only the declared output form is counted; other products of the same taxon are excluded.
+  - Historical access, present production, viable extent, prices, and existing RGOs are audit or diagnostic
+    inputs only.
+- id: foxtail_millet
+  scientific_names:
+  - Setaria italica
+  output_form: dry_grain
+  yield_provider: gaez_yxx
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  labor:
+    fixed_days_per_ha: 32.0
+    harvest_days_per_output_unit: 0.017
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  confidence: medium
+  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
+    analysis.
+  evidence_ids: []
+  output_unit: kg_dry_grain
+  management_branches:
+  - regime: LRLM
+    dynamic_irrigation_labor: false
+    status: provisional
+  labor_coefficients:
+    fixed_days_per_ha: 32.0
+    harvest_days_per_output_unit: 0.017
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  labor_evidence_status: provisional_prior_not_empirically_calibrated
+  conversion_factors:
+    yield_to_declared_output: 1.0
+    note: GAEZ harvested yield to the declared merchantable output unit; provisional pending crop-specific
+      trial calibration.
+    status: provisional_prior_not_empirically_calibrated
+  evidence_resolution: provider_method_only
+  unresolved_evidence_ids: []
+  evidence_resolution_reason: No component-specific citation is claimed; only provider and accounting
+    methods are cited while coefficients remain provisional.
+  evidence_citations:
+  - id: gaez_v5_module_v
+    citation: FAO/IIASA, Global Agro-Ecological Zones v5, Module V (integration of climatic and edaphic
+      evaluation)
+    locator: RES05-YXX, SXX, and SX3 variable definitions and suitability-class integration
+    url: https://github.com/un-fao/gaezv5/wiki/07.-Module-V-%28Integration-of-climatic-and-edaphic-evaluation%29
+    evidence_role: yield_provider_method_only
+  - id: fao_farm_business_school_method
+    citation: Food and Agriculture Organization, Farm Business School Handbook
+    locator: Operation-level farm labor and enterprise accounting method
+    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
+    evidence_role: labor_accounting_method_only
+  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
+    none is claimed to validate the provisional labor or conversion values.
+  validation_regions: []
+  validation_status: provisional_tbd
+  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
+    geographies are not relabeled as physical validation regions.
+  exclusion_notes:
+  - Only the declared output form is counted; other products of the same taxon are excluded.
+  - Historical access, present production, viable extent, prices, and existing RGOs are audit or diagnostic
+    inputs only.
+- id: finger_millet
+  scientific_names:
+  - Eleusine coracana
+  output_form: dry_grain
+  yield_provider: gaez_yxx
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  labor:
+    fixed_days_per_ha: 32.0
+    harvest_days_per_output_unit: 0.017
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  confidence: medium
+  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
+    analysis.
+  evidence_ids: []
+  output_unit: kg_dry_grain
+  management_branches:
+  - regime: LRLM
+    dynamic_irrigation_labor: false
+    status: provisional
+  labor_coefficients:
+    fixed_days_per_ha: 32.0
+    harvest_days_per_output_unit: 0.017
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  labor_evidence_status: provisional_prior_not_empirically_calibrated
+  conversion_factors:
+    yield_to_declared_output: 1.0
+    note: GAEZ harvested yield to the declared merchantable output unit; provisional pending crop-specific
+      trial calibration.
+    status: provisional_prior_not_empirically_calibrated
+  evidence_resolution: provider_method_only
+  unresolved_evidence_ids: []
+  evidence_resolution_reason: No component-specific citation is claimed; only provider and accounting
+    methods are cited while coefficients remain provisional.
+  evidence_citations:
+  - id: gaez_v5_module_v
+    citation: FAO/IIASA, Global Agro-Ecological Zones v5, Module V (integration of climatic and edaphic
+      evaluation)
+    locator: RES05-YXX, SXX, and SX3 variable definitions and suitability-class integration
+    url: https://github.com/un-fao/gaezv5/wiki/07.-Module-V-%28Integration-of-climatic-and-edaphic-evaluation%29
+    evidence_role: yield_provider_method_only
+  - id: fao_farm_business_school_method
+    citation: Food and Agriculture Organization, Farm Business School Handbook
+    locator: Operation-level farm labor and enterprise accounting method
+    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
+    evidence_role: labor_accounting_method_only
+  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
+    none is claimed to validate the provisional labor or conversion values.
+  validation_regions: []
+  validation_status: provisional_tbd
+  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
+    geographies are not relabeled as physical validation regions.
+  exclusion_notes:
+  - Only the declared output form is counted; other products of the same taxon are excluded.
+  - Historical access, present production, viable extent, prices, and existing RGOs are audit or diagnostic
+    inputs only.
+- id: fonio
+  scientific_names:
+  - Digitaria exilis
+  output_form: dry_grain
+  yield_provider: gaez_yxx
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  labor:
+    fixed_days_per_ha: 32.0
+    harvest_days_per_output_unit: 0.017
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  confidence: medium
+  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
+    analysis.
+  evidence_ids: []
+  output_unit: kg_dry_grain
+  management_branches:
+  - regime: LRLM
+    dynamic_irrigation_labor: false
+    status: provisional
+  labor_coefficients:
+    fixed_days_per_ha: 32.0
+    harvest_days_per_output_unit: 0.017
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  labor_evidence_status: provisional_prior_not_empirically_calibrated
+  conversion_factors:
+    yield_to_declared_output: 1.0
+    note: GAEZ harvested yield to the declared merchantable output unit; provisional pending crop-specific
+      trial calibration.
+    status: provisional_prior_not_empirically_calibrated
+  evidence_resolution: provider_method_only
+  unresolved_evidence_ids: []
+  evidence_resolution_reason: No component-specific citation is claimed; only provider and accounting
+    methods are cited while coefficients remain provisional.
+  evidence_citations:
+  - id: gaez_v5_module_v
+    citation: FAO/IIASA, Global Agro-Ecological Zones v5, Module V (integration of climatic and edaphic
+      evaluation)
+    locator: RES05-YXX, SXX, and SX3 variable definitions and suitability-class integration
+    url: https://github.com/un-fao/gaezv5/wiki/07.-Module-V-%28Integration-of-climatic-and-edaphic-evaluation%29
+    evidence_role: yield_provider_method_only
+  - id: fao_farm_business_school_method
+    citation: Food and Agriculture Organization, Farm Business School Handbook
+    locator: Operation-level farm labor and enterprise accounting method
+    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
+    evidence_role: labor_accounting_method_only
+  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
+    none is claimed to validate the provisional labor or conversion values.
+  validation_regions: []
+  validation_status: provisional_tbd
+  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
+    geographies are not relabeled as physical validation regions.
+  exclusion_notes:
+  - Only the declared output form is counted; other products of the same taxon are excluded.
+  - Historical access, present production, viable extent, prices, and existing RGOs are audit or diagnostic
+    inputs only.
+- id: tef
+  scientific_names:
+  - Eragrostis tef
+  output_form: dry_grain
+  yield_provider: gaez_yxx
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  labor:
+    fixed_days_per_ha: 32.0
+    harvest_days_per_output_unit: 0.017
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  confidence: medium
+  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
+    analysis.
+  evidence_ids: []
+  output_unit: kg_dry_grain
+  management_branches:
+  - regime: LRLM
+    dynamic_irrigation_labor: false
+    status: provisional
+  labor_coefficients:
+    fixed_days_per_ha: 32.0
+    harvest_days_per_output_unit: 0.017
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  labor_evidence_status: provisional_prior_not_empirically_calibrated
+  conversion_factors:
+    yield_to_declared_output: 1.0
+    note: GAEZ harvested yield to the declared merchantable output unit; provisional pending crop-specific
+      trial calibration.
+    status: provisional_prior_not_empirically_calibrated
+  evidence_resolution: provider_method_only
+  unresolved_evidence_ids: []
+  evidence_resolution_reason: No component-specific citation is claimed; only provider and accounting
+    methods are cited while coefficients remain provisional.
+  evidence_citations:
+  - id: gaez_v5_module_v
+    citation: FAO/IIASA, Global Agro-Ecological Zones v5, Module V (integration of climatic and edaphic
+      evaluation)
+    locator: RES05-YXX, SXX, and SX3 variable definitions and suitability-class integration
+    url: https://github.com/un-fao/gaezv5/wiki/07.-Module-V-%28Integration-of-climatic-and-edaphic-evaluation%29
+    evidence_role: yield_provider_method_only
+  - id: fao_farm_business_school_method
+    citation: Food and Agriculture Organization, Farm Business School Handbook
+    locator: Operation-level farm labor and enterprise accounting method
+    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
+    evidence_role: labor_accounting_method_only
+  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
+    none is claimed to validate the provisional labor or conversion values.
+  validation_regions: []
+  validation_status: provisional_tbd
+  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
+    geographies are not relabeled as physical validation regions.
+  exclusion_notes:
+  - Only the declared output form is counted; other products of the same taxon are excluded.
+  - Historical access, present production, viable extent, prices, and existing RGOs are audit or diagnostic
+    inputs only.
+- id: grain_sorghum
+  scientific_names:
+  - Sorghum bicolor
+  output_form: dry_grain
+  yield_provider: gaez_yxx
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  labor:
+    fixed_days_per_ha: 32.0
+    harvest_days_per_output_unit: 0.017
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  confidence: medium
+  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
+    analysis.
+  evidence_ids: []
+  output_unit: kg_dry_grain
+  management_branches:
+  - regime: LRLM
+    dynamic_irrigation_labor: false
+    status: provisional
+  labor_coefficients:
+    fixed_days_per_ha: 32.0
+    harvest_days_per_output_unit: 0.017
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  labor_evidence_status: provisional_prior_not_empirically_calibrated
+  conversion_factors:
+    yield_to_declared_output: 1.0
+    note: GAEZ harvested yield to the declared merchantable output unit; provisional pending crop-specific
+      trial calibration.
+    status: provisional_prior_not_empirically_calibrated
+  evidence_resolution: provider_method_only
+  unresolved_evidence_ids: []
+  evidence_resolution_reason: No component-specific citation is claimed; only provider and accounting
+    methods are cited while coefficients remain provisional.
+  evidence_citations:
+  - id: gaez_v5_module_v
+    citation: FAO/IIASA, Global Agro-Ecological Zones v5, Module V (integration of climatic and edaphic
+      evaluation)
+    locator: RES05-YXX, SXX, and SX3 variable definitions and suitability-class integration
+    url: https://github.com/un-fao/gaezv5/wiki/07.-Module-V-%28Integration-of-climatic-and-edaphic-evaluation%29
+    evidence_role: yield_provider_method_only
+  - id: fao_farm_business_school_method
+    citation: Food and Agriculture Organization, Farm Business School Handbook
+    locator: Operation-level farm labor and enterprise accounting method
+    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
+    evidence_role: labor_accounting_method_only
+  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
+    none is claimed to validate the provisional labor or conversion values.
+  validation_regions: []
+  validation_status: provisional_tbd
+  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
+    geographies are not relabeled as physical validation regions.
+  exclusion_notes:
+  - Only the declared output form is counted; other products of the same taxon are excluded.
+  - Historical access, present production, viable extent, prices, and existing RGOs are audit or diagnostic
+    inputs only.
+- id: buckwheat
+  scientific_names:
+  - Fagopyrum esculentum
+  - Fagopyrum tataricum
+  output_form: dry_grain
+  yield_provider: gaez_yxx
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  labor:
+    fixed_days_per_ha: 32.0
+    harvest_days_per_output_unit: 0.017
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  confidence: medium
+  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
+    analysis.
+  evidence_ids: []
+  output_unit: kg_dry_grain
+  management_branches:
+  - regime: LRLM
+    dynamic_irrigation_labor: false
+    status: provisional
+  labor_coefficients:
+    fixed_days_per_ha: 32.0
+    harvest_days_per_output_unit: 0.017
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  labor_evidence_status: provisional_prior_not_empirically_calibrated
+  conversion_factors:
+    yield_to_declared_output: 1.0
+    note: GAEZ harvested yield to the declared merchantable output unit; provisional pending crop-specific
+      trial calibration.
+    status: provisional_prior_not_empirically_calibrated
+  evidence_resolution: provider_method_only
+  unresolved_evidence_ids: []
+  evidence_resolution_reason: No component-specific citation is claimed; only provider and accounting
+    methods are cited while coefficients remain provisional.
+  evidence_citations:
+  - id: gaez_v5_module_v
+    citation: FAO/IIASA, Global Agro-Ecological Zones v5, Module V (integration of climatic and edaphic
+      evaluation)
+    locator: RES05-YXX, SXX, and SX3 variable definitions and suitability-class integration
+    url: https://github.com/un-fao/gaezv5/wiki/07.-Module-V-%28Integration-of-climatic-and-edaphic-evaluation%29
+    evidence_role: yield_provider_method_only
+  - id: fao_farm_business_school_method
+    citation: Food and Agriculture Organization, Farm Business School Handbook
+    locator: Operation-level farm labor and enterprise accounting method
+    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
+    evidence_role: labor_accounting_method_only
+  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
+    none is claimed to validate the provisional labor or conversion values.
+  validation_regions: []
+  validation_status: provisional_tbd
+  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
+    geographies are not relabeled as physical validation regions.
+  exclusion_notes:
+  - Only the declared output form is counted; other products of the same taxon are excluded.
+  - Historical access, present production, viable extent, prices, and existing RGOs are audit or diagnostic
+    inputs only.
+- id: proso_millet_grain
+  scientific_names:
+  - Panicum miliaceum
+  output_form: grain
+  yield_provider: ecocrop
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  labor:
+    fixed_days_per_ha: 32.0
+    harvest_days_per_output_unit: 0.017
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  confidence: low
+  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
+    analysis.
+  evidence_ids:
+  - ev_fao_millet
+  - ev_lost_crops
+  output_unit: kg_dry_grain
+  management_branches:
+  - regime: LRLM
+    dynamic_irrigation_labor: false
+    status: provisional
+  labor_coefficients:
+    fixed_days_per_ha: 32.0
+    harvest_days_per_output_unit: 0.017
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  labor_evidence_status: provisional_prior_not_empirically_calibrated
+  conversion_factors:
+    yield_to_declared_output: 1.0
+    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
+      provisional until field-trial calibration.
+    status: provisional_prior_not_empirically_calibrated
+  evidence_resolution: resolved
+  unresolved_evidence_ids: []
+  evidence_resolution_reason: All component and provider evidence IDs resolve in the tracked catalog.
+  evidence_citations:
+  - id: ev_fao_millet
+    citation: Food and Agriculture Organization, Sorghum and Millets in Human Nutrition
+    locator: 'FAO Food and Nutrition Series No. 27, chapters 2–5, pp. 17–103: cultivation, food use, and
+      geographic distribution of sorghum and millets'
+    url: https://www.fao.org/4/t0818e/t0818e00.htm
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  - id: ev_lost_crops
+    citation: 'National Research Council, Lost Crops of Africa: Volume I, Grains'
+    locator: 'National Academies Press, chapters on pearl millet and sorghum, pp. 55–95: drought adaptation,
+      cultivation, and food use'
+    url: https://nap.nationalacademies.org/catalog/2305/lost-crops-of-africa-volume-i-grains
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  - id: fao_ecocrop_database
+    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
+    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
+    url: https://gaez.fao.org/pages/ecocrop
+    evidence_role: ecological_provider_method_only
+  - id: fao_farm_business_school_method
+    citation: Food and Agriculture Organization, Farm Business School Handbook
+    locator: Operation-level farm labor and enterprise accounting method
+    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
+    evidence_role: labor_accounting_method_only
+  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
+    none is claimed to validate the provisional labor or conversion values.
+  validation_regions: []
+  validation_status: provisional_tbd
+  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
+    geographies are not relabeled as physical validation regions.
+  exclusion_notes:
+  - ornamental Panicum
+- id: barnyard_millet_grain
+  scientific_names:
+  - Echinochloa esculenta
+  - Echinochloa frumentacea
+  output_form: grain
+  yield_provider: ecocrop
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  labor:
+    fixed_days_per_ha: 32.0
+    harvest_days_per_output_unit: 0.017
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  confidence: low
+  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
+    analysis.
+  evidence_ids:
+  - ev_fao_millet
+  - ev_lost_crops
+  output_unit: kg_dry_grain
+  management_branches:
+  - regime: LRLM
+    dynamic_irrigation_labor: false
+    status: provisional
+  labor_coefficients:
+    fixed_days_per_ha: 32.0
+    harvest_days_per_output_unit: 0.017
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  labor_evidence_status: provisional_prior_not_empirically_calibrated
+  conversion_factors:
+    yield_to_declared_output: 1.0
+    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
+      provisional until field-trial calibration.
+    status: provisional_prior_not_empirically_calibrated
+  evidence_resolution: resolved
+  unresolved_evidence_ids: []
+  evidence_resolution_reason: All component and provider evidence IDs resolve in the tracked catalog.
+  evidence_citations:
+  - id: ev_fao_millet
+    citation: Food and Agriculture Organization, Sorghum and Millets in Human Nutrition
+    locator: 'FAO Food and Nutrition Series No. 27, chapters 2–5, pp. 17–103: cultivation, food use, and
+      geographic distribution of sorghum and millets'
+    url: https://www.fao.org/4/t0818e/t0818e00.htm
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  - id: ev_lost_crops
+    citation: 'National Research Council, Lost Crops of Africa: Volume I, Grains'
+    locator: 'National Academies Press, chapters on pearl millet and sorghum, pp. 55–95: drought adaptation,
+      cultivation, and food use'
+    url: https://nap.nationalacademies.org/catalog/2305/lost-crops-of-africa-volume-i-grains
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  - id: fao_ecocrop_database
+    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
+    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
+    url: https://gaez.fao.org/pages/ecocrop
+    evidence_role: ecological_provider_method_only
+  - id: fao_farm_business_school_method
+    citation: Food and Agriculture Organization, Farm Business School Handbook
+    locator: Operation-level farm labor and enterprise accounting method
+    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
+    evidence_role: labor_accounting_method_only
+  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
+    none is claimed to validate the provisional labor or conversion values.
+  validation_regions: []
+  validation_status: provisional_tbd
+  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
+    geographies are not relabeled as physical validation regions.
+  exclusion_notes:
+  - wild barnyard grass gathered without cultivation
+- id: kodo_little_millet_grain
+  scientific_names:
+  - Paspalum scrobiculatum
+  - Panicum sumatrense
+  output_form: grain
+  yield_provider: ecocrop
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  labor:
+    fixed_days_per_ha: 32.0
+    harvest_days_per_output_unit: 0.017
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  confidence: low
+  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
+    analysis.
+  evidence_ids:
+  - ev_fao_millet
+  - ev_lost_crops
+  output_unit: kg_dry_grain
+  management_branches:
+  - regime: LRLM
+    dynamic_irrigation_labor: false
+    status: provisional
+  labor_coefficients:
+    fixed_days_per_ha: 32.0
+    harvest_days_per_output_unit: 0.017
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  labor_evidence_status: provisional_prior_not_empirically_calibrated
+  conversion_factors:
+    yield_to_declared_output: 1.0
+    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
+      provisional until field-trial calibration.
+    status: provisional_prior_not_empirically_calibrated
+  evidence_resolution: resolved
+  unresolved_evidence_ids: []
+  evidence_resolution_reason: All component and provider evidence IDs resolve in the tracked catalog.
+  evidence_citations:
+  - id: ev_fao_millet
+    citation: Food and Agriculture Organization, Sorghum and Millets in Human Nutrition
+    locator: 'FAO Food and Nutrition Series No. 27, chapters 2–5, pp. 17–103: cultivation, food use, and
+      geographic distribution of sorghum and millets'
+    url: https://www.fao.org/4/t0818e/t0818e00.htm
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  - id: ev_lost_crops
+    citation: 'National Research Council, Lost Crops of Africa: Volume I, Grains'
+    locator: 'National Academies Press, chapters on pearl millet and sorghum, pp. 55–95: drought adaptation,
+      cultivation, and food use'
+    url: https://nap.nationalacademies.org/catalog/2305/lost-crops-of-africa-volume-i-grains
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  - id: fao_ecocrop_database
+    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
+    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
+    url: https://gaez.fao.org/pages/ecocrop
+    evidence_role: ecological_provider_method_only
+  - id: fao_farm_business_school_method
+    citation: Food and Agriculture Organization, Farm Business School Handbook
+    locator: Operation-level farm labor and enterprise accounting method
+    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
+    evidence_role: labor_accounting_method_only
+  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
+    none is claimed to validate the provisional labor or conversion values.
+  validation_regions: []
+  validation_status: provisional_tbd
+  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
+    geographies are not relabeled as physical validation regions.
+  exclusion_notes:
+  - uncultivated Paspalum and Panicum grasses
+- id: quinoa_grain
+  scientific_names:
+  - Chenopodium quinoa
+  output_form: grain
+  yield_provider: ecocrop
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  labor:
+    fixed_days_per_ha: 32.0
+    harvest_days_per_output_unit: 0.017
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  confidence: low
+  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
+    analysis.
+  evidence_ids:
+  - ev_quinoa
+  output_unit: kg_dry_grain
+  management_branches:
+  - regime: LRLM
+    dynamic_irrigation_labor: false
+    status: provisional
+  labor_coefficients:
+    fixed_days_per_ha: 32.0
+    harvest_days_per_output_unit: 0.017
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  labor_evidence_status: provisional_prior_not_empirically_calibrated
+  conversion_factors:
+    yield_to_declared_output: 1.0
+    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
+      provisional until field-trial calibration.
+    status: provisional_prior_not_empirically_calibrated
+  evidence_resolution: resolved
+  unresolved_evidence_ids: []
+  evidence_resolution_reason: All component and provider evidence IDs resolve in the tracked catalog.
+  evidence_citations:
+  - id: ev_quinoa
+    citation: 'National Research Council, Lost Crops of the Incas: Little-Known Plants of the Andes with
+      Promise for Worldwide Cultivation'
+    locator: 'Chapter 5, Quinoa and cañihua, pp. 149–162: Andean cultivation, staple use, and historical
+      distribution'
+    url: https://doi.org/10.17226/1398
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  - id: fao_ecocrop_database
+    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
+    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
+    url: https://gaez.fao.org/pages/ecocrop
+    evidence_role: ecological_provider_method_only
+  - id: fao_farm_business_school_method
+    citation: Food and Agriculture Organization, Farm Business School Handbook
+    locator: Operation-level farm labor and enterprise accounting method
+    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
+    evidence_role: labor_accounting_method_only
+  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
+    none is claimed to validate the provisional labor or conversion values.
+  validation_regions: []
+  validation_status: provisional_tbd
+  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
+    geographies are not relabeled as physical validation regions.
+  exclusion_notes:
+  - wild Chenopodium seed
+- id: grain_amaranth_grain
+  scientific_names:
+  - Amaranthus caudatus
+  - Amaranthus cruentus
+  - Amaranthus hypochondriacus
+  output_form: grain
+  yield_provider: ecocrop
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  labor:
+    fixed_days_per_ha: 32.0
+    harvest_days_per_output_unit: 0.017
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  confidence: low
+  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
+    analysis.
+  evidence_ids:
+  - ev_amaranth
+  output_unit: kg_dry_grain
+  management_branches:
+  - regime: LRLM
+    dynamic_irrigation_labor: false
+    status: provisional
+  labor_coefficients:
+    fixed_days_per_ha: 32.0
+    harvest_days_per_output_unit: 0.017
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  labor_evidence_status: provisional_prior_not_empirically_calibrated
+  conversion_factors:
+    yield_to_declared_output: 1.0
+    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
+      provisional until field-trial calibration.
+    status: provisional_prior_not_empirically_calibrated
+  evidence_resolution: resolved
+  unresolved_evidence_ids: []
+  evidence_resolution_reason: All component and provider evidence IDs resolve in the tracked catalog.
+  evidence_citations:
+  - id: ev_amaranth
+    citation: 'National Research Council, Amaranth: Modern Prospects for an Ancient Crop'
+    locator: 'National Academies Press, Grain Amaranths chapter, pp. 27–38: pre-Columbian staple production
+      and food use'
+    url: https://doi.org/10.17226/19381
+    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  - id: fao_ecocrop_database
+    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
+    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
+    url: https://gaez.fao.org/pages/ecocrop
+    evidence_role: ecological_provider_method_only
+  - id: fao_farm_business_school_method
+    citation: Food and Agriculture Organization, Farm Business School Handbook
+    locator: Operation-level farm labor and enterprise accounting method
+    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
+    evidence_role: labor_accounting_method_only
+  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
+    none is claimed to validate the provisional labor or conversion values.
+  validation_regions: []
+  validation_status: provisional_tbd
+  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
+    geographies are not relabeled as physical validation regions.
+  exclusion_notes:
+  - leaf amaranth harvested only as greens
+  - ornamental amaranth
+taxonomy_evidence:
+- id: ev_fao_millet
+  citation: Food and Agriculture Organization, Sorghum and Millets in Human Nutrition
+  locator: 'FAO Food and Nutrition Series No. 27, chapters 2–5, pp. 17–103: cultivation, food use, and
+    geographic distribution of sorghum and millets'
+  claim: Sorghum, pearl, finger, foxtail, proso, barnyard, kodo, and little millet had documented food
+    or fodder economies in the named regions during the historical period.
+  url: https://www.fao.org/4/t0818e/t0818e00.htm
+  confidence: high
+  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+- id: ev_lost_crops
+  citation: 'National Research Council, Lost Crops of Africa: Volume I, Grains'
+  locator: 'National Academies Press, chapters on pearl millet and sorghum, pp. 55–95: drought adaptation,
+    cultivation, and food use'
+  claim: African millets and sorghum were resilient staple grains with documented cultivation, processing,
+    and regional economic importance.
+  url: https://nap.nationalacademies.org/catalog/2305/lost-crops-of-africa-volume-i-grains
+  confidence: high
+  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+- id: ev_quinoa
+  citation: 'National Research Council, Lost Crops of the Incas: Little-Known Plants of the Andes with
+    Promise for Worldwide Cultivation'
+  locator: 'Chapter 5, Quinoa and cañihua, pp. 149–162: Andean cultivation, staple use, and historical
+    distribution'
+  claim: Quinoa was a significant Andean staple grain before European conquest and remained a cultivated
+    regional commodity in the early-modern period.
+  url: https://doi.org/10.17226/1398
+  confidence: high
+  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+- id: ev_amaranth
+  citation: 'National Research Council, Amaranth: Modern Prospects for an Ancient Crop'
+  locator: 'National Academies Press, Grain Amaranths chapter, pp. 27–38: pre-Columbian staple production
+    and food use'
+  claim: Grain amaranth was a major Mesoamerican food and tribute crop before 1521 and persisted in regional
+    cultivation afterward.
+  url: https://doi.org/10.17226/19381
+  confidence: high
+  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+method_sources:
+- gaez_yxx
+- fao_ecocrop
+- fao_labor_accounting
+model_card_contract_version: 2
+evidence_catalog: research/farmed_goods/evidence_catalog.yaml

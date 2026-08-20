@@ -1,11 +1,125 @@
-# wheat: Old-World cereals owned by the EU5 wheat umbrella (bread wheat plus barley, rye, oats, triticale).
+schema_version: 2
 eu5_good: wheat
 category: crops
 output_dir: data/output_data/trade_goods/crops/wheat
-
-gaez_crops:
-  - WHE  # Wheat
-  - BRL  # Barley
-  - RYE  # Rye
-  - OAT  # Oat
-  - TRI  # Triticale
+metric: labor_output_efficiency
+output_unit: kg_dry_grain
+aggregation: maximum_component_efficiency
+location_statistic: geodesic_area_weighted_p75_positive
+normalization:
+  method: log1p_quantile
+  anchors: config/normalization_anchors.yaml
+  anchor_fields:
+  - log_q05
+  - log_q95
+  log_lower_quantile: 0.05
+  log_upper_quantile: 0.95
+modifier_preview:
+  minimum: -0.3
+  maximum: 0.3
+diagnostics:
+- gaez_sxx
+- gaez_sx3
+- hyde_1300_for_1337_audit
+- historical_availability_audit
+components:
+- id: wheat_grain
+  scientific_names:
+  - Triticum aestivum
+  - Triticum durum
+  - Triticum spelta
+  - Triticum dicoccum
+  - Triticum monococcum
+  output_form: dry_grain
+  yield_provider: gaez_yxx
+  gaez_crop: WHE
+  relationship: direct
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  output_conversion_note: GAEZ harvested yield to the declared merchantable output unit; provisional pending
+    crop-specific trial calibration.
+  source_ids:
+  - gaez_yxx
+  evidence_ids: []
+  output_unit: kg_dry_grain
+  labor:
+    fixed_days_per_ha: 34.0
+    harvest_days_per_output_unit: 0.016
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  calibration_status: provisional_prior
+  confidence: medium
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+- id: barley_grain
+  scientific_names:
+  - Hordeum vulgare
+  output_form: dry_grain
+  yield_provider: gaez_yxx
+  gaez_crop: BRL
+  relationship: direct
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  output_conversion_note: GAEZ harvested yield to the declared merchantable output unit; provisional pending
+    crop-specific trial calibration.
+  source_ids:
+  - gaez_yxx
+  evidence_ids: []
+  output_unit: kg_dry_grain
+  labor:
+    fixed_days_per_ha: 34.0
+    harvest_days_per_output_unit: 0.016
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  calibration_status: provisional_prior
+  confidence: medium
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+- id: rye_grain
+  scientific_names:
+  - Secale cereale
+  output_form: dry_grain
+  yield_provider: gaez_yxx
+  gaez_crop: RYE
+  relationship: direct
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  output_conversion_note: GAEZ harvested yield to the declared merchantable output unit; provisional pending
+    crop-specific trial calibration.
+  source_ids:
+  - gaez_yxx
+  evidence_ids: []
+  output_unit: kg_dry_grain
+  labor:
+    fixed_days_per_ha: 34.0
+    harvest_days_per_output_unit: 0.016
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  calibration_status: provisional_prior
+  confidence: medium
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+- id: oat_grain
+  scientific_names:
+  - Avena sativa
+  output_form: dry_grain
+  yield_provider: gaez_yxx
+  gaez_crop: OAT
+  relationship: direct
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  output_conversion_note: GAEZ harvested yield to the declared merchantable output unit; provisional pending
+    crop-specific trial calibration.
+  source_ids:
+  - gaez_yxx
+  evidence_ids: []
+  output_unit: kg_dry_grain
+  labor:
+    fixed_days_per_ha: 34.0
+    harvest_days_per_output_unit: 0.016
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  calibration_status: provisional_prior
+  confidence: medium
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration

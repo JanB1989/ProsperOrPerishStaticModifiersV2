@@ -1,0 +1,482 @@
+schema_version: 1
+description: >-
+  Complete disposition of the 77 GAEZ Module V crop codes in config/crops.yaml.
+  Only included and proxy entries may contribute to a canonical EU5 good. A
+  code may serve more than one good only when distinct output forms are named.
+
+gaez_crops:
+  # Cereals
+  - code: WHE
+    name: Wheat
+    disposition: included
+    canonical_goods: [wheat]
+    output_forms: [dry_grain]
+    reason: Direct GAEZ yield source for the EU5 wheat grain basket.
+  - code: RCW
+    name: Wetland rice
+    disposition: included
+    canonical_goods: [rice]
+    output_forms: [paddy_grain]
+    reason: Direct wetland-rice yield source; LILM is allowed only with irrigation labor.
+  - code: RCD
+    name: Dryland rice
+    disposition: included
+    canonical_goods: [rice]
+    output_forms: [paddy_grain]
+    reason: Direct upland-rice yield source and documented proxy for upland African rice.
+  - code: MZE
+    name: Maize
+    disposition: included
+    canonical_goods: [maize]
+    output_forms: [dry_grain]
+    reason: Direct grain-maize yield source.
+  - code: MZS
+    name: Silage maize
+    disposition: diagnostic
+    canonical_goods: []
+    output_forms: []
+    reason: Forage/silage output is not merchantable grain and cannot enter the canonical maize numerator.
+  - code: SRG
+    name: Sorghum
+    disposition: included
+    canonical_goods: [millet]
+    output_forms: [dry_grain]
+    reason: EU5 millet is an umbrella for hardy small grains including grain sorghum.
+  - code: PML
+    name: Pearl millet
+    disposition: included
+    canonical_goods: [millet]
+    output_forms: [dry_grain]
+    reason: Direct pearl-millet grain yield source.
+  - code: FML
+    name: Foxtail millet
+    disposition: included
+    canonical_goods: [millet]
+    output_forms: [dry_grain]
+    reason: Direct foxtail-millet grain yield source.
+  - code: FIML
+    name: Finger millet
+    disposition: included
+    canonical_goods: [millet]
+    output_forms: [dry_grain]
+    reason: Direct finger-millet grain yield source.
+  - code: FONIO
+    name: Fonio
+    disposition: included
+    canonical_goods: [millet]
+    output_forms: [dry_grain]
+    reason: Direct fonio grain yield source.
+  - code: TEF
+    name: Tef
+    disposition: included
+    canonical_goods: [millet]
+    output_forms: [dry_grain]
+    reason: Direct tef grain yield source.
+  - code: BRL
+    name: Barley
+    disposition: included
+    canonical_goods: [wheat]
+    output_forms: [dry_grain]
+    reason: Barley belongs to the EU5 wheat cereal basket.
+  - code: OAT
+    name: Oat
+    disposition: included
+    canonical_goods: [wheat]
+    output_forms: [dry_grain]
+    reason: Oats belong to the EU5 wheat cereal basket.
+  - code: RYE
+    name: Rye
+    disposition: included
+    canonical_goods: [wheat]
+    output_forms: [dry_grain]
+    reason: Rye belongs to the EU5 wheat cereal basket.
+  - code: BCK
+    name: Buckwheat
+    disposition: included
+    canonical_goods: [millet]
+    output_forms: [dry_grain]
+    reason: Buckwheat is represented in the EU5 hardy-grain millet basket.
+  - code: TRI
+    name: Triticale
+    disposition: excluded
+    canonical_goods: []
+    output_forms: []
+    reason: Modern synthetic hybrid first bred in the nineteenth century; excluded from the modeled crop basket.
+
+  # Roots and tubers
+  - code: WPO
+    name: White potato
+    disposition: included
+    canonical_goods: [potato]
+    output_forms: [edible_dry_matter]
+    reason: Direct white-potato yield source converted to edible dry matter.
+  - code: SPO
+    name: Sweet potato
+    disposition: included
+    canonical_goods: [potato]
+    output_forms: [edible_dry_matter]
+    reason: Direct sweet-potato yield source in the EU5 starchy-root basket.
+  - code: CSV
+    name: Cassava
+    disposition: included
+    canonical_goods: [potato]
+    output_forms: [edible_dry_matter]
+    reason: Direct cassava yield source in the EU5 starchy-root basket.
+  - code: YAM
+    name: Yam
+    disposition: included
+    canonical_goods: [potato]
+    output_forms: [edible_dry_matter]
+    reason: Direct yam yield source in the EU5 starchy-root basket.
+  - code: TANN
+    name: Tannia
+    disposition: included
+    canonical_goods: [potato]
+    output_forms: [edible_dry_matter]
+    reason: Direct tannia yield source in the EU5 starchy-root basket.
+  - code: TAROD
+    name: Taro dryland
+    disposition: included
+    canonical_goods: [potato]
+    output_forms: [edible_dry_matter]
+    reason: Direct dryland-taro yield source in the EU5 starchy-root basket.
+  - code: TAROW
+    name: Taro wetland
+    disposition: included
+    canonical_goods: [potato]
+    output_forms: [edible_dry_matter]
+    reason: Direct wetland-taro source; LILM is charged irrigation labor.
+
+  # Sugar crops
+  - code: SUB
+    name: Sugar beet
+    disposition: included
+    canonical_goods: [sugar]
+    output_forms: [extractable_sugar]
+    reason: Physical sugar-beet potential is retained independently of the historical-access diagnostic.
+  - code: SUC
+    name: Sugarcane
+    disposition: included
+    canonical_goods: [sugar]
+    output_forms: [extractable_sugar]
+    reason: Direct sugarcane yield source converted to extractable sugar.
+
+  # Pulses and oil crops
+  - code: PHB
+    name: Phaseolus bean
+    disposition: included
+    canonical_goods: [legumes]
+    output_forms: [dry_pulse]
+    reason: Direct common-bean pulse yield source.
+  - code: CHK
+    name: Chickpea
+    disposition: included
+    canonical_goods: [legumes]
+    output_forms: [dry_pulse]
+    reason: Direct chickpea pulse yield source.
+  - code: COW
+    name: Cowpea
+    disposition: included
+    canonical_goods: [legumes]
+    output_forms: [dry_pulse]
+    reason: Direct cowpea pulse yield source.
+  - code: PEA
+    name: Dry pea
+    disposition: included
+    canonical_goods: [legumes]
+    output_forms: [dry_pulse]
+    reason: Direct dry-pea source and declared physiological proxy for faba, lentil and lupin.
+  - code: GRM
+    name: Gram
+    disposition: included
+    canonical_goods: [legumes]
+    output_forms: [dry_pulse]
+    reason: Direct gram/mung-family pulse yield source.
+  - code: PIG
+    name: Pigeonpea
+    disposition: included
+    canonical_goods: [legumes]
+    output_forms: [dry_pulse]
+    reason: Direct pigeonpea pulse yield source.
+  - code: SOY
+    name: Soybean
+    disposition: included
+    canonical_goods: [legumes]
+    output_forms: [dry_seed]
+    reason: EU5 has no separate oilseed good; edible soybeans are retained in legumes.
+  - code: GRD
+    name: Groundnut
+    disposition: included
+    canonical_goods: [legumes]
+    output_forms: [dry_seed]
+    reason: EU5 has no separate oilseed good; edible groundnuts are retained in legumes.
+  - code: RSD
+    name: Rapeseed
+    disposition: excluded
+    canonical_goods: []
+    output_forms: []
+    reason: Oilseed product has no matching EU5 farmed raw-good bucket in this model.
+  - code: SFL
+    name: Sunflower seed
+    disposition: excluded
+    canonical_goods: []
+    output_forms: []
+    reason: Oilseed product has no matching EU5 farmed raw-good bucket in this model.
+  - code: SES
+    name: Sesame seed
+    disposition: excluded
+    canonical_goods: []
+    output_forms: []
+    reason: Oilseed product has no matching EU5 farmed raw-good bucket in this model.
+  - code: OLP
+    name: Oil palm fruit
+    disposition: excluded
+    canonical_goods: []
+    output_forms: []
+    reason: Palm-oil feedstock has no matching EU5 farmed raw-good bucket.
+  - code: OLV
+    name: Olive
+    disposition: included
+    canonical_goods: [olives]
+    output_forms: [olive_fruit]
+    reason: Direct olive-fruit yield source.
+  - code: FLX
+    name: Flax
+    disposition: proxy
+    canonical_goods: [fiber_crops]
+    output_forms: [retted_flax_fiber]
+    reason: GAEZ flax yield is converted explicitly to merchantable stem fiber rather than treated as fiber without conversion.
+  - code: CON
+    name: Coconut
+    disposition: included
+    canonical_goods: [fruit, fiber_crops]
+    output_forms: [edible_coconut_fruit, coir_fiber]
+    reason: One taxon supports two independently converted output forms; edible fruit and coir are never double-counted within a good.
+
+  # Fruit and vegetables
+  - code: BAN
+    name: Banana and plantain
+    disposition: included
+    canonical_goods: [fruit]
+    output_forms: [fresh_market_fruit]
+    reason: Direct banana/plantain fruit yield source.
+  - code: CIT
+    name: Citrus
+    disposition: included
+    canonical_goods: [fruit]
+    output_forms: [fresh_market_fruit]
+    reason: Direct citrus fruit yield source.
+  - code: CSH
+    name: Cashew
+    disposition: included
+    canonical_goods: [fruit]
+    output_forms: [tree_nut]
+    reason: Direct cashew yield source for the fruit/tree-nut basket.
+  - code: MNG
+    name: Mango
+    disposition: included
+    canonical_goods: [fruit]
+    output_forms: [fresh_market_fruit]
+    reason: Direct mango fruit yield source.
+  - code: AVOC
+    name: Avocado
+    disposition: included
+    canonical_goods: [fruit]
+    output_forms: [fresh_market_fruit]
+    reason: Direct avocado LUT retained as one fruit component.
+  - code: AVOST
+    name: Avocado subtropical
+    disposition: included
+    canonical_goods: [fruit]
+    output_forms: [fresh_market_fruit]
+    reason: Subtropical avocado LUT retained as a distinct physical component.
+  - code: AVOTH
+    name: Avocado tropical highland
+    disposition: included
+    canonical_goods: [fruit]
+    output_forms: [fresh_market_fruit]
+    reason: Tropical-highland avocado LUT retained as a distinct physical component.
+  - code: AVOTL
+    name: Avocado tropical lowland
+    disposition: included
+    canonical_goods: [fruit]
+    output_forms: [fresh_market_fruit]
+    reason: Tropical-lowland avocado LUT retained as a distinct physical component.
+  - code: WMEL
+    name: Watermelon
+    disposition: included
+    canonical_goods: [fruit]
+    output_forms: [fresh_market_fruit]
+    reason: Direct watermelon fruit yield source.
+  - code: CAB
+    name: Cabbage
+    disposition: excluded
+    canonical_goods: []
+    output_forms: []
+    reason: Vegetable output has no matching EU5 farmed raw-good bucket.
+  - code: CAR
+    name: Carrot
+    disposition: excluded
+    canonical_goods: []
+    output_forms: []
+    reason: Vegetable output has no matching EU5 farmed raw-good bucket.
+  - code: ONI
+    name: Onion
+    disposition: excluded
+    canonical_goods: []
+    output_forms: []
+    reason: Vegetable output has no matching EU5 farmed raw-good bucket.
+  - code: OKRA
+    name: Okra
+    disposition: excluded
+    canonical_goods: []
+    output_forms: []
+    reason: Vegetable output has no matching EU5 farmed raw-good bucket.
+  - code: TOM
+    name: Tomato
+    disposition: diagnostic
+    canonical_goods: []
+    output_forms: []
+    reason: May validate Capsicum climate envelopes but must not enter the chili numerator.
+
+  # Fodder, energy crops, and unmatched industrial crops
+  - code: ALF
+    name: Alfalfa
+    disposition: excluded
+    canonical_goods: []
+    output_forms: []
+    reason: Fodder output is outside the farmed-goods score.
+  - code: NAP
+    name: Napier grass
+    disposition: excluded
+    canonical_goods: []
+    output_forms: []
+    reason: Fodder output is outside the farmed-goods score.
+  - code: RCG
+    name: Reed canary grass
+    disposition: excluded
+    canonical_goods: []
+    output_forms: []
+    reason: Fodder/biomass output is outside the farmed-goods score.
+  - code: PST
+    name: Pasture grasses
+    disposition: excluded
+    canonical_goods: []
+    output_forms: []
+    reason: Grazing capacity is not a farmed plant good.
+  - code: BCH
+    name: Brachiaria
+    disposition: excluded
+    canonical_goods: []
+    output_forms: []
+    reason: Fodder output is outside the farmed-goods score.
+  - code: BSG
+    name: Biomass sorghum
+    disposition: excluded
+    canonical_goods: []
+    output_forms: []
+    reason: Dedicated biomass form is not merchantable grain.
+  - code: SWG
+    name: Switchgrass
+    disposition: excluded
+    canonical_goods: []
+    output_forms: []
+    reason: Modern energy-crop form is outside the modeled goods.
+  - code: MIS
+    name: Miscanthus
+    disposition: excluded
+    canonical_goods: []
+    output_forms: []
+    reason: Modern energy-crop form is outside the modeled goods.
+  - code: JTR
+    name: Jatropha
+    disposition: excluded
+    canonical_goods: []
+    output_forms: []
+    reason: Dedicated energy-oil crop has no matching EU5 raw good.
+  - code: EC2
+    name: Energy crop EC2
+    disposition: excluded
+    canonical_goods: []
+    output_forms: []
+    reason: Abstract modern energy crop has no historical commodity identity.
+  - code: EC3
+    name: Energy crop EC3
+    disposition: excluded
+    canonical_goods: []
+    output_forms: []
+    reason: Abstract modern energy crop has no historical commodity identity.
+  - code: ECN
+    name: Energy crop ECN
+    disposition: excluded
+    canonical_goods: []
+    output_forms: []
+    reason: Abstract modern energy crop has no historical commodity identity.
+  - code: RUB
+    name: Para rubber
+    disposition: excluded
+    canonical_goods: []
+    output_forms: []
+    reason: Latex has no matching EU5 farmed raw-good bucket and is not lumber.
+  - code: CAM
+    name: Camelina
+    disposition: excluded
+    canonical_goods: []
+    output_forms: []
+    reason: Oilseed/energy crop has no matching EU5 farmed raw-good bucket.
+  - code: CRT
+    name: Carinata
+    disposition: excluded
+    canonical_goods: []
+    output_forms: []
+    reason: Oilseed/energy crop has no matching EU5 farmed raw-good bucket.
+  - code: MCA
+    name: Macauba palm
+    disposition: excluded
+    canonical_goods: []
+    output_forms: []
+    reason: Oil/energy feedstock has no matching EU5 farmed raw-good bucket.
+  - code: SOL
+    name: Solaris energy tobacco
+    disposition: excluded
+    canonical_goods: []
+    output_forms: []
+    reason: Modern energy cultivar is not cured tobacco leaf.
+
+  # Direct cash crops
+  - code: COC
+    name: Cocoa
+    disposition: included
+    canonical_goods: [cocoa]
+    output_forms: [fermented_dried_bean]
+    reason: Direct cocoa source with explicit fresh-pod to dried-bean conversion.
+  - code: COF
+    name: Coffee
+    disposition: included
+    canonical_goods: [coffee]
+    output_forms: [green_bean]
+    reason: Direct coffee source with explicit cherry-to-green-bean conversion.
+  - code: TEA
+    name: Tea
+    disposition: included
+    canonical_goods: [tea]
+    output_forms: [made_tea]
+    reason: Direct tea source with explicit green-leaf to made-tea conversion.
+  - code: COT
+    name: Seed cotton
+    disposition: included
+    canonical_goods: [cotton]
+    output_forms: [ginned_lint]
+    reason: Direct seed-cotton source with explicit ginning conversion and labor.
+  - code: TOB
+    name: Tobacco
+    disposition: included
+    canonical_goods: [tobacco]
+    output_forms: [cured_leaf]
+    reason: Direct tobacco source with explicit curing conversion and labor.
+  - code: CST
+    name: Castor
+    disposition: proxy
+    canonical_goods: [medicaments]
+    output_forms: [medicinal_castor_product]
+    reason: Castor provides a declared plant-product proxy within medicaments; it is not the animal castoreum product.

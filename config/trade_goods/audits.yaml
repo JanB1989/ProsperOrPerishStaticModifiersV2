@@ -1,0 +1,25 @@
+schema_version: 1
+
+# These layers are joined only after canonical 0..1 scores have been computed.
+# Standard exports fail closed if either researched source is absent. Set a
+# missing_policy to `flags` only for an explicitly incomplete diagnostic run;
+# the resulting table remains complete but every affected row is marked.
+hyde_cropland:
+  raster: data/output_data/hyde_3_5/cropland_1337.tif
+  requested_year: 1337
+  source_year: 1300
+  units: km²
+  missing_policy: error
+
+historical_availability:
+  directory: config/availability
+  year: 1337
+  good_config_dir: config/trade_goods/crops
+  missing_policy: error
+
+output_dir: data/output_data/trade_goods/location_efficiency/audits
+
+# Values are still emitted when a coastal location is only partly observed,
+# but the row is explicitly incomplete below this threshold.
+minimum_observed_fraction: 0.999999
+maximum_fraction_tolerance: 0.000001

@@ -1,0 +1,14 @@
+schema_version: 1
+
+# Add a job only after its physiological parameters, low-input trial or
+# physical conversion evidence, source rasters, and validation status have
+# been reviewed. No fallback coefficients are supplied intentionally.
+jobs: []
+
+# Custom-provider LILM branches require a separately materialized water-demand
+# raster. Each job must use provider `custom_crop_water_balance`, the exact
+# `mm_per_growing_period` unit and `irrigation_water_delivery_requirement`
+# semantic, and an output filename ending in `.wdl_mm.tif`. Both physical
+# source mappings require reviewed evidence_ids. No unproven raster fallback is
+# permitted.
+irrigation_jobs: []

@@ -1,0 +1,38 @@
+schema_version: 1
+
+# Calibrated custom providers must write attainable merchantable yield on the
+# GAEZ 5' grid as {good}/{component}.{LRLM|LILM}.tif.  LILM components also
+# provide a sibling .wdl_mm.tif unless they use a direct GAEZ crop.
+custom_yield_root: data/input_data/custom_yields
+auxiliary_surface_registry: config/auxiliary_surfaces.yaml
+export_dir: data/output_data/trade_goods/location_efficiency
+
+# Derived, static physical-access surfaces.  HYDE irrigation and historical
+# waterways are deliberately not accepted here.
+water_access:
+  distance_raster: data/input_data/hydrosheds/freshwater_distance_km.tif
+  lift_raster: data/input_data/hydrosheds/freshwater_lift_m.tif
+
+# Transparent provisional low-technology priors.  These coefficients must be
+# recalibrated from operation-level irrigation budgets before a balance release.
+irrigation_labor:
+  calibration_status: provisional_prior
+  wdl_unit: mm_per_growing_period
+  wdl_scale_to_mm: 1.0
+  base_person_days_per_ha: 5.0
+  per_mm: 0.01
+  per_mm_km_distance: 0.0005
+  per_mm_m_lift: 0.0001
+
+# A costed LILM branch is physically unavailable beyond these manual-lift and
+# conveyance budgets; it is not allowed to win merely because its yield is
+# positive. These are transparent provisional priors pending region-specific
+# low-technology irrigation budgets.
+irrigation_feasibility:
+  calibration_status: provisional_prior
+  maximum_source_distance_km: 10.0
+  maximum_lift_m: 50.0
+  maximum_person_days_per_ha: 200.0
+
+require_suitability_diagnostics: true
+minimum_observed_fraction: 0.999999

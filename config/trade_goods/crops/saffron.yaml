@@ -1,8 +1,55 @@
-# saffron: GAEZ has no Crocus sativus layer. The closest climate analogue is
-# olive, already assigned to olives.
+schema_version: 2
 eu5_good: saffron
 category: crops
 output_dir: data/output_data/trade_goods/crops/saffron
-
-gaez_crops:
-  []
+metric: labor_output_efficiency
+output_unit: kg_dried_saffron_stigma
+aggregation: maximum_component_efficiency
+location_statistic: geodesic_area_weighted_p75_positive
+normalization:
+  method: log1p_quantile
+  anchors: config/normalization_anchors.yaml
+  anchor_fields:
+  - log_q05
+  - log_q95
+  log_lower_quantile: 0.05
+  log_upper_quantile: 0.95
+modifier_preview:
+  minimum: -0.3
+  maximum: 0.3
+diagnostics:
+- gaez_sxx
+- gaez_sx3
+- hyde_1300_for_1337_audit
+- historical_availability_audit
+components:
+- id: saffron_stigma_direct
+  scientific_names:
+  - Crocus sativus
+  output_form: dried_crocus_stigmas
+  yield_provider: ecocrop
+  relationship: direct
+  regimes:
+  - LRLM
+  - LILM
+  output_conversion: 1.0
+  output_conversion_note: Custom provider output is already expressed in the good's declared merchantable-equivalent
+    unit; provisional until field-trial calibration.
+  source_ids:
+  - fao_ecocrop
+  - agera5
+  - gaez_hwsd
+  evidence_ids:
+  - ev_saffron_history
+  - ev_saffron_kew
+  - ev_saffron_spain
+  - ev_safflower_distinction
+  output_unit: kg_dried_saffron_stigma
+  labor:
+    fixed_days_per_ha: 90.0
+    harvest_days_per_output_unit: 12.0
+    irrigation_days_per_ha: 18.0
+    terrain_days_per_ha: 0.0
+  calibration_status: provisional_prior
+  confidence: low
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration

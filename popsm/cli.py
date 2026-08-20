@@ -6,6 +6,7 @@ from pathlib import Path
 import httpx
 
 from popsm.availability import build_region_raster, default_availability_dir
+from popsm.farmed_goods import export_all_locations, run_goods
 from popsm.eu5_map import Eu5MapConfig, collect_pfy_rasters, default_config_path as eu5_map_config_path, run as run_eu5_map
 from popsm.gaez import GaezConfig, download_objects, repo_root, resolve_objects
 from popsm.hyde import (
@@ -30,7 +31,6 @@ from popsm.location_stats import (
     location_stats,
 )
 from popsm.pfy import PfyConfig, default_config_path, run, water_management_list
-from popsm.trade_goods import load_climate, load_crop_config, run as run_trade_good
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -378,8 +378,8 @@ def build_trade_good_parser() -> argparse.ArgumentParser:
     return argparse.ArgumentParser(
         prog="compute-trade-good",
         description=(
-            "Build per-good attainable-yield GeoTIFFs from GAEZ RES05-YCX "
-            "using config/trade_goods/crops/{good}.yaml."
+            "Build canonical farmed-good labor-output efficiency from GAEZ "
+            "RES05-YXX or researched custom yield providers."
         ),
     )
 
@@ -389,28 +389,78 @@ def main_trade_good(argv: list[str] | None = None) -> None:
     parser.add_argument(
         "goods",
         nargs="+",
-        help="EU5 trade good names from config/trade_goods/crops/",
+        help="EU5 farmed-good names, or 'all' for all 25 goods",
     )
     parser.add_argument(
         "--water",
         action="append",
-        dest="waters",
+        dest="regimes",
         metavar="CODE",
-        help="Only these GAEZ water×input codes (repeatable). Must be listed on the good.",
+        help="Only these low-input regimes (LRLM/LILM; repeatable)",
     )
     parser.add_argument(
         "--dry-run",
         action="store_true",
         help="List matching crop rasters without writing outputs",
     )
+    parser.add_argument(
+        "--calibrate-normalizers",
+        action="store_true",
+        help=(
+            "Explicitly replace this run's log-Q05/Q95 anchors after complete "
+            "physical inputs have been validated"
+        ),
+    )
+    parser.add_argument(
+        "--no-export",
+        action="store_true",
+        help="Do not build the combined all-location tables after an all-good run",
+    )
     args = parser.parse_args(argv)
 
     root = repo_root()
-    climate = load_climate(root)
-    configs = [load_crop_config(name, root) for name in args.goods]
-    waters = water_management_list(args.waters) if args.waters else None
-    for config in configs:
-        run_trade_good(config, climate, dry_run=args.dry_run, waters=waters)
+    if "all" in args.goods:
+        if args.goods != ["all"]:
+            raise SystemExit("Use 'all' by itself, not together with named goods")
+        from popsm.location_exports import FARMED_GOODS
+
+        goods = list(FARMED_GOODS)
+    else:
+        goods = args.goods
+    regimes = water_management_list(args.regimes) if args.regimes else None
+    invalid_regimes = sorted(set(regimes or ()) - {"LRLM", "LILM"})
+    if invalid_regimes:
+        raise SystemExit(
+            "Canonical farmed-good jobs accept only LRLM/LILM; rejected: "
+            + ", ".join(invalid_regimes)
+        )
+    if args.dry_run and args.calibrate_normalizers:
+        raise SystemExit("--calibrate-normalizers cannot be combined with --dry-run")
+    run_goods(
+        goods,
+        root=root,
+        regimes=regimes,
+        dry_run=args.dry_run,
+        calibrate_normalizers=args.calibrate_normalizers,
+        export=not args.no_export,
+    )
+
+
+def build_location_efficiency_export_parser() -> argparse.ArgumentParser:
+    return argparse.ArgumentParser(
+        prog="export-location-efficiency",
+        description=(
+            "Validate and combine the 25 per-good location tables into import-ready "
+            "wide CSV/Parquet, long diagnostics, and a deterministic manifest."
+        ),
+    )
+
+
+def main_location_efficiency_export(argv: list[str] | None = None) -> None:
+    parser = build_location_efficiency_export_parser()
+    parser.parse_args(argv)
+    for path in export_all_locations(repo_root()):
+        print(f"wrote {path}")
 
 
 def build_availability_parser() -> argparse.ArgumentParser:

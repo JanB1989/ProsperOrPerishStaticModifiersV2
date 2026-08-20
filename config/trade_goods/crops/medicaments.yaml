@@ -1,7 +1,346 @@
-# medicaments: Castor is the only GAEZ crop with a clear medicinal-plant identity.
+schema_version: 2
 eu5_good: medicaments
 category: crops
 output_dir: data/output_data/trade_goods/crops/medicaments
-
-gaez_crops:
-  - CST  # Castor
+metric: labor_output_efficiency
+output_unit: kg_standard_medicinal_product
+aggregation: maximum_component_efficiency
+location_statistic: geodesic_area_weighted_p75_positive
+normalization:
+  method: log1p_quantile
+  anchors: config/normalization_anchors.yaml
+  anchor_fields:
+  - log_q05
+  - log_q95
+  log_lower_quantile: 0.05
+  log_upper_quantile: 0.95
+modifier_preview:
+  minimum: -0.3
+  maximum: 0.3
+diagnostics:
+- gaez_sxx
+- gaez_sx3
+- hyde_1300_for_1337_audit
+- historical_availability_audit
+components:
+- id: castor_medicinal_product
+  scientific_names:
+  - Ricinus communis
+  output_form: medicinal_castor_product
+  yield_provider: gaez_yxx
+  gaez_crop: CST
+  relationship: proxy
+  regimes:
+  - LRLM
+  output_conversion: 0.45
+  output_conversion_note: GAEZ harvested yield to the declared merchantable output unit; provisional pending
+    crop-specific trial calibration.
+  source_ids:
+  - gaez_yxx
+  evidence_ids: []
+  output_unit: kg_standard_medicinal_product
+  labor:
+    fixed_days_per_ha: 75.0
+    harvest_days_per_output_unit: 0.14
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  calibration_status: provisional_prior
+  confidence: medium
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+- id: cinchona_bark_direct
+  scientific_names:
+  - Cinchona officinalis
+  output_form: cinchona_medicinal_bark
+  yield_provider: ecocrop
+  relationship: direct
+  regimes:
+  - LRLM
+  - LILM
+  output_conversion: 1.0
+  output_conversion_note: Custom provider output is already expressed in the good's declared merchantable-equivalent
+    unit; provisional until field-trial calibration.
+  source_ids:
+  - fao_ecocrop
+  - agera5
+  - gaez_hwsd
+  evidence_ids:
+  - ev_cinchona
+  output_unit: kg_standard_medicinal_product
+  labor:
+    fixed_days_per_ha: 75.0
+    harvest_days_per_output_unit: 0.14
+    irrigation_days_per_ha: 15.0
+    terrain_days_per_ha: 0.0
+  calibration_status: provisional_prior
+  confidence: low
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+- id: opium_poppy_direct
+  scientific_names:
+  - Papaver somniferum
+  output_form: opium_poppy_latex
+  yield_provider: ecocrop
+  relationship: direct
+  regimes:
+  - LRLM
+  - LILM
+  output_conversion: 1.0
+  output_conversion_note: Custom provider output is already expressed in the good's declared merchantable-equivalent
+    unit; provisional until field-trial calibration.
+  source_ids:
+  - fao_ecocrop
+  - agera5
+  - gaez_hwsd
+  evidence_ids:
+  - ev_opium
+  output_unit: kg_standard_medicinal_product
+  labor:
+    fixed_days_per_ha: 75.0
+    harvest_days_per_output_unit: 0.14
+    irrigation_days_per_ha: 15.0
+    terrain_days_per_ha: 0.0
+  calibration_status: provisional_prior
+  confidence: low
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+- id: coca_leaf_direct
+  scientific_names:
+  - Erythroxylum coca
+  output_form: coca_medicinal_leaf
+  yield_provider: ecocrop
+  relationship: direct
+  regimes:
+  - LRLM
+  - LILM
+  output_conversion: 1.0
+  output_conversion_note: Custom provider output is already expressed in the good's declared merchantable-equivalent
+    unit; provisional until field-trial calibration.
+  source_ids:
+  - fao_ecocrop
+  - agera5
+  - gaez_hwsd
+  evidence_ids:
+  - ev_coca
+  output_unit: kg_standard_medicinal_product
+  labor:
+    fixed_days_per_ha: 75.0
+    harvest_days_per_output_unit: 0.14
+    irrigation_days_per_ha: 15.0
+    terrain_days_per_ha: 0.0
+  calibration_status: provisional_prior
+  confidence: low
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+- id: ginseng_root_proxy
+  scientific_names:
+  - Panax ginseng
+  output_form: ginseng_medicinal_root
+  yield_provider: ecocrop
+  relationship: proxy
+  regimes:
+  - LRLM
+  - LILM
+  output_conversion: 1.0
+  output_conversion_note: Custom provider output is already expressed in the good's declared merchantable-equivalent
+    unit; provisional until field-trial calibration.
+  source_ids:
+  - fao_ecocrop
+  - agera5
+  - gaez_hwsd
+  evidence_ids:
+  - ev_ginseng
+  output_unit: kg_standard_medicinal_product
+  labor:
+    fixed_days_per_ha: 75.0
+    harvest_days_per_output_unit: 0.14
+    irrigation_days_per_ha: 15.0
+    terrain_days_per_ha: 0.0
+  calibration_status: provisional_prior
+  confidence: low
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+- id: rhubarb_root_proxy
+  scientific_names:
+  - Rheum palmatum
+  output_form: rhubarb_medicinal_root
+  yield_provider: ecocrop
+  relationship: proxy
+  regimes:
+  - LRLM
+  - LILM
+  output_conversion: 1.0
+  output_conversion_note: Custom provider output is already expressed in the good's declared merchantable-equivalent
+    unit; provisional until field-trial calibration.
+  source_ids:
+  - fao_ecocrop
+  - agera5
+  - gaez_hwsd
+  evidence_ids:
+  - ev_rhubarb
+  output_unit: kg_standard_medicinal_product
+  labor:
+    fixed_days_per_ha: 75.0
+    harvest_days_per_output_unit: 0.14
+    irrigation_days_per_ha: 15.0
+    terrain_days_per_ha: 0.0
+  calibration_status: provisional_prior
+  confidence: low
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+- id: senna_leaf_proxy
+  scientific_names:
+  - Senna alexandrina
+  output_form: senna_medicinal_leaf
+  yield_provider: ecocrop
+  relationship: proxy
+  regimes:
+  - LRLM
+  - LILM
+  output_conversion: 1.0
+  output_conversion_note: Custom provider output is already expressed in the good's declared merchantable-equivalent
+    unit; provisional until field-trial calibration.
+  source_ids:
+  - fao_ecocrop
+  - agera5
+  - gaez_hwsd
+  evidence_ids:
+  - ev_senna
+  output_unit: kg_standard_medicinal_product
+  labor:
+    fixed_days_per_ha: 75.0
+    harvest_days_per_output_unit: 0.14
+    irrigation_days_per_ha: 15.0
+    terrain_days_per_ha: 0.0
+  calibration_status: provisional_prior
+  confidence: low
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+- id: aloe_resin_proxy
+  scientific_names:
+  - Aloe ferox
+  output_form: aloe_medicinal_latex
+  yield_provider: ecocrop
+  relationship: proxy
+  regimes:
+  - LRLM
+  - LILM
+  output_conversion: 1.0
+  output_conversion_note: Custom provider output is already expressed in the good's declared merchantable-equivalent
+    unit; provisional until field-trial calibration.
+  source_ids:
+  - fao_ecocrop
+  - agera5
+  - gaez_hwsd
+  evidence_ids:
+  - ev_aloe
+  output_unit: kg_standard_medicinal_product
+  labor:
+    fixed_days_per_ha: 75.0
+    harvest_days_per_output_unit: 0.14
+    irrigation_days_per_ha: 15.0
+    terrain_days_per_ha: 0.0
+  calibration_status: provisional_prior
+  confidence: low
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+- id: camphor_wood_proxy
+  scientific_names:
+  - Cinnamomum camphora
+  output_form: camphor_medicinal_wood
+  yield_provider: ecocrop
+  relationship: proxy
+  regimes:
+  - LRLM
+  - LILM
+  output_conversion: 1.0
+  output_conversion_note: Custom provider output is already expressed in the good's declared merchantable-equivalent
+    unit; provisional until field-trial calibration.
+  source_ids:
+  - fao_ecocrop
+  - agera5
+  - gaez_hwsd
+  evidence_ids:
+  - ev_camphor
+  output_unit: kg_standard_medicinal_product
+  labor:
+    fixed_days_per_ha: 75.0
+    harvest_days_per_output_unit: 0.14
+    irrigation_days_per_ha: 15.0
+    terrain_days_per_ha: 0.0
+  calibration_status: provisional_prior
+  confidence: low
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+- id: liquorice_root_proxy
+  scientific_names:
+  - Glycyrrhiza glabra
+  output_form: liquorice_medicinal_root
+  yield_provider: ecocrop
+  relationship: proxy
+  regimes:
+  - LRLM
+  - LILM
+  output_conversion: 1.0
+  output_conversion_note: Custom provider output is already expressed in the good's declared merchantable-equivalent
+    unit; provisional until field-trial calibration.
+  source_ids:
+  - fao_ecocrop
+  - agera5
+  - gaez_hwsd
+  evidence_ids:
+  - ev_liquorice
+  output_unit: kg_standard_medicinal_product
+  labor:
+    fixed_days_per_ha: 75.0
+    harvest_days_per_output_unit: 0.14
+    irrigation_days_per_ha: 15.0
+    terrain_days_per_ha: 0.0
+  calibration_status: provisional_prior
+  confidence: low
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+- id: betel_leaf_proxy
+  scientific_names:
+  - Piper betle
+  output_form: betel_medicinal_leaf
+  yield_provider: ecocrop
+  relationship: proxy
+  regimes:
+  - LRLM
+  - LILM
+  output_conversion: 1.0
+  output_conversion_note: Custom provider output is already expressed in the good's declared merchantable-equivalent
+    unit; provisional until field-trial calibration.
+  source_ids:
+  - fao_ecocrop
+  - agera5
+  - gaez_hwsd
+  evidence_ids:
+  - ev_betel
+  output_unit: kg_standard_medicinal_product
+  labor:
+    fixed_days_per_ha: 75.0
+    harvest_days_per_output_unit: 0.14
+    irrigation_days_per_ha: 15.0
+    terrain_days_per_ha: 0.0
+  calibration_status: provisional_prior
+  confidence: low
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+- id: kola_nut_proxy
+  scientific_names:
+  - Cola nitida
+  output_form: kola_medicinal_nut
+  yield_provider: ecocrop
+  relationship: proxy
+  regimes:
+  - LRLM
+  - LILM
+  output_conversion: 1.0
+  output_conversion_note: Custom provider output is already expressed in the good's declared merchantable-equivalent
+    unit; provisional until field-trial calibration.
+  source_ids:
+  - fao_ecocrop
+  - agera5
+  - gaez_hwsd
+  evidence_ids:
+  - ev_kola
+  output_unit: kg_standard_medicinal_product
+  labor:
+    fixed_days_per_ha: 75.0
+    harvest_days_per_output_unit: 0.14
+    irrigation_days_per_ha: 15.0
+    terrain_days_per_ha: 0.0
+  calibration_status: provisional_prior
+  confidence: low
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration

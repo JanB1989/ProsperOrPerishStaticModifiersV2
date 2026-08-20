@@ -1,8 +1,135 @@
-# lumber: GAEZ has no timber layer. Leftovers are pasture/energy grasses and
-# para rubber (latex tree), not sawn wood.
+schema_version: 2
 eu5_good: lumber
 category: crops
 output_dir: data/output_data/trade_goods/crops/lumber
-
-gaez_crops:
-  []
+metric: labor_output_efficiency
+output_unit: m3_roundwood_equivalent
+aggregation: maximum_component_efficiency
+location_statistic: geodesic_area_weighted_p75_positive
+normalization:
+  method: log1p_quantile
+  anchors: config/normalization_anchors.yaml
+  anchor_fields:
+  - log_q05
+  - log_q95
+  log_lower_quantile: 0.05
+  log_upper_quantile: 0.95
+modifier_preview:
+  minimum: -0.3
+  maximum: 0.3
+diagnostics:
+- gaez_sxx
+- gaez_sx3
+- hyde_1300_for_1337_audit
+- historical_availability_audit
+components:
+- id: hardwood_timber
+  scientific_names:
+  - Quercus robur
+  output_form: sawn_hardwood
+  yield_provider: mod17_npp
+  relationship: direct
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  output_conversion_note: Custom provider output is already expressed in the good's declared merchantable-equivalent
+    unit; provisional until field-trial calibration.
+  source_ids:
+  - nasa_mod17
+  evidence_ids:
+  - ev_williams_forest_history
+  - ev_rackham_woodland
+  output_unit: m3_roundwood_equivalent
+  labor:
+    fixed_days_per_ha: 45.0
+    harvest_days_per_output_unit: 0.65
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 12.0
+    terrain_labor_raster: data/input_data/terrain_labor/lumber/hardwood_timber.person_days_per_ha.tif
+    terrain_labor_raster_unit: person_days_per_ha
+  calibration_status: provisional_prior
+  confidence: low
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+- id: softwood_timber
+  scientific_names:
+  - Pinus sylvestris
+  output_form: sawn_softwood
+  yield_provider: mod17_npp
+  relationship: direct
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  output_conversion_note: Custom provider output is already expressed in the good's declared merchantable-equivalent
+    unit; provisional until field-trial calibration.
+  source_ids:
+  - nasa_mod17
+  evidence_ids:
+  - ev_williams_forest_history
+  - ev_rackham_woodland
+  output_unit: m3_roundwood_equivalent
+  labor:
+    fixed_days_per_ha: 45.0
+    harvest_days_per_output_unit: 0.65
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 12.0
+    terrain_labor_raster: data/input_data/terrain_labor/lumber/softwood_timber.person_days_per_ha.tif
+    terrain_labor_raster_unit: person_days_per_ha
+  calibration_status: provisional_prior
+  confidence: low
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+- id: fuelwood
+  scientific_names:
+  - Quercus robur
+  - Pinus sylvestris
+  output_form: fuelwood
+  yield_provider: mod17_npp
+  relationship: direct
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  output_conversion_note: Custom provider output is already expressed in the good's declared merchantable-equivalent
+    unit; provisional until field-trial calibration.
+  source_ids:
+  - nasa_mod17
+  evidence_ids:
+  - ev_williams_forest_history
+  - ev_fao_forest_resources
+  output_unit: m3_roundwood_equivalent
+  labor:
+    fixed_days_per_ha: 45.0
+    harvest_days_per_output_unit: 0.65
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 12.0
+    terrain_labor_raster: data/input_data/terrain_labor/lumber/fuelwood.person_days_per_ha.tif
+    terrain_labor_raster_unit: person_days_per_ha
+  calibration_status: provisional_prior
+  confidence: low
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+- id: bamboo_cane
+  scientific_names:
+  - Bambusa vulgaris
+  - Calamus rotang
+  output_form: bamboo_cane
+  yield_provider: mod17_npp
+  relationship: direct
+  regimes:
+  - LRLM
+  output_conversion: 1.0
+  output_conversion_note: Custom provider output is already expressed in the good's declared merchantable-equivalent
+    unit; provisional until field-trial calibration.
+  source_ids:
+  - nasa_mod17
+  evidence_ids:
+  - ev_fao_forest_resources
+  - ev_williams_forest_history
+  output_unit: m3_roundwood_equivalent
+  labor:
+    fixed_days_per_ha: 45.0
+    harvest_days_per_output_unit: 0.65
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 12.0
+    terrain_labor_raster: data/input_data/terrain_labor/lumber/bamboo_cane.person_days_per_ha.tif
+    terrain_labor_raster_unit: person_days_per_ha
+  calibration_status: provisional_prior
+  confidence: low
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration

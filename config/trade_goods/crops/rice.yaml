@@ -1,8 +1,123 @@
-# rice: Wetland and dryland rice.
+schema_version: 2
 eu5_good: rice
 category: crops
 output_dir: data/output_data/trade_goods/crops/rice
-
-gaez_crops:
-  - RCW  # Wetland rice
-  - RCD  # Dryland rice
+metric: labor_output_efficiency
+output_unit: kg_dry_milled_rice
+aggregation: maximum_component_efficiency
+location_statistic: geodesic_area_weighted_p75_positive
+normalization:
+  method: log1p_quantile
+  anchors: config/normalization_anchors.yaml
+  anchor_fields:
+  - log_q05
+  - log_q95
+  log_lower_quantile: 0.05
+  log_upper_quantile: 0.95
+modifier_preview:
+  minimum: -0.3
+  maximum: 0.3
+diagnostics:
+- gaez_sxx
+- gaez_sx3
+- hyde_1300_for_1337_audit
+- historical_availability_audit
+components:
+- id: asian_wet_rice
+  scientific_names:
+  - Oryza sativa
+  output_form: dry_milled_rice
+  yield_provider: gaez_yxx
+  gaez_crop: RCW
+  relationship: direct
+  regimes:
+  - LRLM
+  - LILM
+  output_conversion: 0.67
+  output_conversion_note: GAEZ harvested yield to the declared merchantable output unit; provisional pending
+    crop-specific trial calibration.
+  source_ids:
+  - gaez_yxx
+  evidence_ids: []
+  output_unit: kg_dry_milled_rice
+  labor:
+    fixed_days_per_ha: 48.0
+    harvest_days_per_output_unit: 0.022
+    irrigation_days_per_ha: 20.0
+    terrain_days_per_ha: 0.0
+  calibration_status: provisional_prior
+  confidence: medium
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+- id: asian_dry_rice
+  scientific_names:
+  - Oryza sativa
+  output_form: dry_milled_rice
+  yield_provider: gaez_yxx
+  gaez_crop: RCD
+  relationship: direct
+  regimes:
+  - LRLM
+  output_conversion: 0.67
+  output_conversion_note: GAEZ harvested yield to the declared merchantable output unit; provisional pending
+    crop-specific trial calibration.
+  source_ids:
+  - gaez_yxx
+  evidence_ids: []
+  output_unit: kg_dry_milled_rice
+  labor:
+    fixed_days_per_ha: 48.0
+    harvest_days_per_output_unit: 0.022
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  calibration_status: provisional_prior
+  confidence: medium
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+- id: african_wet_rice_proxy
+  scientific_names:
+  - Oryza glaberrima
+  output_form: dry_milled_rice
+  yield_provider: gaez_yxx
+  gaez_crop: RCW
+  relationship: proxy
+  regimes:
+  - LRLM
+  - LILM
+  output_conversion: 0.67
+  output_conversion_note: GAEZ harvested yield to the declared merchantable output unit; provisional pending
+    crop-specific trial calibration.
+  source_ids:
+  - gaez_yxx
+  evidence_ids: []
+  output_unit: kg_dry_milled_rice
+  labor:
+    fixed_days_per_ha: 48.0
+    harvest_days_per_output_unit: 0.022
+    irrigation_days_per_ha: 20.0
+    terrain_days_per_ha: 0.0
+  calibration_status: provisional_prior
+  confidence: medium
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+- id: african_dry_rice_proxy
+  scientific_names:
+  - Oryza glaberrima
+  output_form: dry_milled_rice
+  yield_provider: gaez_yxx
+  gaez_crop: RCD
+  relationship: proxy
+  regimes:
+  - LRLM
+  output_conversion: 0.67
+  output_conversion_note: GAEZ harvested yield to the declared merchantable output unit; provisional pending
+    crop-specific trial calibration.
+  source_ids:
+  - gaez_yxx
+  evidence_ids: []
+  output_unit: kg_dry_milled_rice
+  labor:
+    fixed_days_per_ha: 48.0
+    harvest_days_per_output_unit: 0.022
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
+  calibration_status: provisional_prior
+  confidence: medium
+  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
