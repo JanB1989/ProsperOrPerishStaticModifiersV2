@@ -799,6 +799,19 @@ def build_good_surfaces(
         raw_yield, nodata = _read_aligned_with_nodata(
             candidate.yield_path, shape, transform, crs, Resampling.bilinear
         )
+        gaez_structural_nodata = np.zeros(shape, dtype=bool)
+        if candidate.component.yield_provider == "gaez_yxx":
+            # RES05 is one complete global raster. Its declared nodata cells
+            # are the provider's non-land / non-evaluated support, not a
+            # missing tile or failed download. EU5 coastal and island
+            # locations overlap those cells, so retain them as observed,
+            # known-unsuitable zeroes. Custom materializations keep their
+            # nodata as genuinely missing and continue to fail closed.
+            gaez_structural_nodata = ~np.isfinite(raw_yield)
+            if nodata is not None and np.isfinite(nodata):
+                gaez_structural_nodata |= raw_yield == nodata
+            raw_yield = np.where(gaez_structural_nodata, 0.0, raw_yield)
+            nodata = None
         input_paths.append(candidate.yield_path)
         if candidate.yield_path in custom_manifests:
             input_paths.append(custom_yield_sidecar_path(candidate.yield_path))
@@ -825,6 +838,8 @@ def build_good_surfaces(
             )
             if wdl_nodata is not None and np.isfinite(wdl_nodata):
                 wdl_data = np.where(wdl_data == wdl_nodata, np.nan, wdl_data)
+            if candidate.component.yield_provider == "gaez_yxx":
+                wdl_data = np.where(gaez_structural_nodata, 0.0, wdl_data)
             wdl_data = wdl_data * pipeline.wdl_scale_to_mm
             dynamic_irrigation = irrigation_labor_days(
                 wdl_data,
@@ -883,8 +898,20 @@ def build_good_surfaces(
 
         if candidate.component.yield_provider == "gaez_yxx":
             assert candidate.sxx_path is not None and candidate.sx3_path is not None
-            sxx = _read_fraction(candidate.sxx_path, shape, transform, crs)
-            sx3 = _read_fraction(candidate.sx3_path, shape, transform, crs)
+            sxx = _read_fraction(
+                candidate.sxx_path,
+                shape,
+                transform,
+                crs,
+                structural_nodata_zero=True,
+            )
+            sx3 = _read_fraction(
+                candidate.sx3_path,
+                shape,
+                transform,
+                crs,
+                structural_nodata_zero=True,
+            )
             if candidate.component.required and pipeline.require_suitability_diagnostics:
                 diagnostic_missing |= ~np.isfinite(sxx) | ~np.isfinite(sx3)
             input_paths.extend((candidate.sxx_path, candidate.sx3_path))
@@ -1084,8 +1111,12 @@ def _read_fraction(
     shape: tuple[int, int],
     transform: Any,
     crs: Any,
+    *,
+    structural_nodata_zero: bool = False,
 ) -> np.ndarray:
     data = _read_aligned(path, shape, transform, crs, Resampling.bilinear)
+    if structural_nodata_zero:
+        data = np.nan_to_num(data, nan=0.0)
     finite = np.isfinite(data)
     if np.any(finite) and float(np.nanmax(data)) > 1.0:
         data = data / 10_000.0

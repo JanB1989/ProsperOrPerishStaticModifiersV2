@@ -286,6 +286,40 @@ def test_build_direct_surface_applies_conversion_and_labor(tmp_path: Path) -> No
     assert result.winner_legend.exists()
 
 
+def test_gaez_global_nodata_is_structural_unsuitable_not_missing(
+    tmp_path: Path,
+) -> None:
+    climate = FarmedGoodClimate(tmp_path)
+    values = np.array([[100.0, -9.0], [0.0, 25.0]])
+    _write_res05(tmp_path, "YXX", "WHE", "LRLM", values)
+    _write_res05(
+        tmp_path,
+        "SXX",
+        "WHE",
+        "LRLM",
+        np.array([[8000.0, -9.0], [0.0, 4000.0]]),
+    )
+    _write_res05(
+        tmp_path,
+        "SX3",
+        "WHE",
+        "LRLM",
+        np.array([[5000.0, -9.0], [0.0, 2500.0]]),
+    )
+
+    result = build_good_surfaces(_config(tmp_path), climate, _pipeline(tmp_path))
+    assert result is not None
+    with rasterio.open(result.raw_efficiency) as src:
+        raw = src.read(1)
+    with rasterio.open(result.suitable_fraction) as src:
+        extent = src.read(1)
+
+    assert raw[0, 1] == 0.0
+    assert extent[0, 1] == 0.0
+    assert np.isfinite(raw).all()
+    assert np.isfinite(extent).all()
+
+
 def test_spatial_terrain_labor_changes_equal_yield_efficiency(
     tmp_path: Path,
 ) -> None:
