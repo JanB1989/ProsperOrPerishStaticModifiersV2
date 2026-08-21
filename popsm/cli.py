@@ -434,6 +434,16 @@ def main_trade_good(argv: list[str] | None = None) -> None:
         ),
     )
     parser.add_argument(
+        "--provider",
+        action="append",
+        dest="pilot_providers",
+        metavar="NAME",
+        help=(
+            "Restrict an explicitly incomplete pilot to these yield providers "
+            "(for example gaez_yxx); requires --pilot-normalizers unless dry-run"
+        ),
+    )
+    parser.add_argument(
         "--no-export",
         action="store_true",
         help="Do not build the combined all-location tables after an all-good run",
@@ -471,6 +481,7 @@ def main_trade_good(argv: list[str] | None = None) -> None:
         dry_run=args.dry_run,
         calibrate_normalizers=args.calibrate_normalizers,
         pilot_normalizers=args.pilot_normalizers,
+        pilot_providers=args.pilot_providers,
         export=not args.no_export,
     )
 

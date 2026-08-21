@@ -95,6 +95,24 @@ sources:
     local_pattern: data/input_data/hydrosheds/dem/**/*
     checksum: sha256_each_file
     canonical_use: Positive elevation lift to the nearest distance-selected freshwater source for costed LILM only.
+  gaez_slope_med:
+    role: canonical_terrain_topography
+    provider: FAO/IIASA GAEZ v5 SLOPE-MED derived from AW3D30
+    period: static
+    units: ordinal_percent_slope_class
+    url: https://storage.googleapis.com/fao-gismgr-gaez-v5-data/DATA/GAEZ-V5/MAP/GAEZ-V5.SLOPE-MED.json
+    local_pattern: data/input_data/gaez/DATA/GAEZ-V5/MAP/GAEZ-V5.SLOPE-MED.*
+    checksum: sha256_each_file
+    canonical_use: Physical terrain source converted to 5-arc-minute slope degrees before crop-specific labor accounting.
+  terrain_slope_surfaces:
+    role: canonical_terrain_topography
+    provider: Reviewed GAEZ slope-class conversion registered by config/auxiliary_surfaces.yaml
+    period: static physical terrain
+    units: degree
+    url: https://storage.googleapis.com/fao-gismgr-gaez-v5-data/DATA/GAEZ-V5/MAP/GAEZ-V5.SLOPE-MED.json
+    local_pattern: data/input_data/terrain/slope_degrees.tif
+    checksum: sha256_each_file_and_provenance_sidecar
+    canonical_use: Physical slope input to crop-specific terrain labor only.
   terrain_labor_surfaces:
     role: canonical_spatial_labor_denominator
     provider: Reviewed slope/manual-extraction model registered by config/auxiliary_surfaces.yaml

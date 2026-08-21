@@ -15,7 +15,9 @@ from popsm.auxiliary_surfaces import (
     FRESHWATER_DISTANCE,
     FRESHWATER_LIFT,
     TERRAIN_LABOR,
+    TERRAIN_SLOPE,
     auxiliary_sidecar_path,
+    materialize_gaez_slope_degrees,
     materialize_terrain_labor,
     register_hydro_surface,
     run_config,
@@ -114,6 +116,50 @@ def test_materialize_terrain_labor_uses_spatial_slope_and_extraction(
         "terrain_slope_degrees",
         "manual_extraction_distance_km",
     }
+
+
+def test_materialize_gaez_slope_classes_to_degrees(tmp_path: Path) -> None:
+    classes = _write_raster(
+        tmp_path / "GAEZ-V5.SLOPE-MED.tif",
+        np.array([[1.0, 2.0], [9.0, 10.0]]),
+    )
+    output = tmp_path / "slope_degrees.tif"
+    representatives = {
+        1: 0.25,
+        2: 1.25,
+        3: 3.5,
+        4: 6.5,
+        5: 10.0,
+        6: 14.0,
+        7: 20.0,
+        8: 27.0,
+        9: 37.5,
+        10: 45.0,
+    }
+    materialize_gaez_slope_degrees(
+        slope_class_path=classes,
+        output_path=output,
+        class_representative_percent=representatives,
+        source_evidence_ids=("ev_gaez_slope",),
+        evidence_ids=("ev_slope_conversion",),
+        validation=_validation(),
+        target_width=2,
+        target_height=2,
+        target_transform=from_origin(0.0, 2.0, 1.0, 1.0),
+    )
+
+    with rasterio.open(output) as source:
+        expected = np.degrees(
+            np.arctan(np.array([[0.25, 1.25], [37.5, 45.0]]) / 100.0)
+        )
+        np.testing.assert_allclose(source.read(1), expected, rtol=1e-6)
+    manifest = validate_materialized_auxiliary_surface(
+        output,
+        expected_kind=TERRAIN_SLOPE,
+        expected_unit="degree",
+        required_evidence_ids=("ev_gaez_slope", "ev_slope_conversion"),
+    )
+    assert manifest["output"]["semantic"] == "terrain_slope_degrees"
 
 
 def test_auxiliary_validation_rejects_changed_source_and_output(

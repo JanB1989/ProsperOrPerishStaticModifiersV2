@@ -38,6 +38,7 @@ uv run setup-gaez --only yxx
 uv run setup-gaez --only wdl
 uv run setup-gaez --only sxx
 uv run setup-gaez --only sx3
+uv run setup-gaez --only terrain-slope
 uv run setup-hyde --dry-run
 uv run setup-hyde
 uv run setup-hyde --only land-use
@@ -54,6 +55,7 @@ uv run compute-trade-good rice --water LRLM --water LILM
 uv run compute-trade-good all --dry-run
 uv run compute-trade-good all
 uv run compute-trade-good all --calibrate-normalizers
+uv run compute-trade-good sugar millet tea --provider gaez_yxx --pilot-normalizers
 uv run export-location-efficiency
 uv run materialize-custom-yields --config config/custom_yields.yaml --dry-run
 uv run materialize-custom-yields --config config/custom_yields.yaml
@@ -82,7 +84,8 @@ Add HYDE NetCDF layers in `config/hyde.yaml`. Add years or maps to slice in `con
 - Convert every component to the good's declared merchantable-output unit, divide by fixed/establishment, yield-dependent harvest/processing, irrigation, and terrain labor, then select the most efficient component/regime per cell.
 - Costed `LILM` is available only where explicitly configured and requires `RES05-WDL` plus HydroSHEDS source-distance and elevation-lift rasters. Canonical jobs reject high-input regimes.
 - Custom-provider `LILM` demand rasters are named `*.wdl_mm.tif` and require a formula-checked `.tif.json` sidecar from `materialize-custom-yields`; arbitrary or relabeled demand rasters are rejected.
-- Terrain-labor, freshwater-distance, and freshwater-lift GeoTIFFs require fail-closed `.tif.json` sidecars from `materialize-auxiliary-surfaces`; their exact units are `person_days_per_ha`, `km`, and `m` respectively. The lift provenance must link the configured distance raster.
+- Terrain-slope, terrain-labor, freshwater-distance, and freshwater-lift GeoTIFFs require fail-closed `.tif.json` sidecars from `materialize-auxiliary-surfaces`; their exact units are `degree`, `person_days_per_ha`, `km`, and `m` respectively. The lift provenance must link the configured distance raster.
+- A `--provider` filter is an explicitly incomplete pilot and must use `--pilot-normalizers`; its manifest is barred from the complete canonical export.
 - EU5 locations use geodesic-area-weighted P75 over positive viable cells. Viable and suitable area shares remain separate; missing required data is an error, not zero.
 - The authoritative score is `0..1`, using frozen log-space Q05/Q95 anchors. The signed `-0.3..0.3` value is a configurable preview only.
 - Custom EcoCrop, MOD17, forest, spice, medicinal, silk, and similar components consume calibrated yield rasters under `data/input_data/custom_yields/{good}/{component}.{regime}.tif`; model cards visibly mark provisional priors and calibration gaps.

@@ -27,7 +27,9 @@ from popsm.farmed_goods import (
     build_good_locations,
     build_good_surfaces,
     _required_missing_paths,
+    _validate_surface_provenance,
     _write_normalization_anchors_atomic,
+    load_good_config,
     load_good_configs,
     plan_good,
     run_goods,
@@ -642,6 +644,13 @@ def test_normalizer_calibration_is_complete_and_atomic(tmp_path: Path) -> None:
 
 def test_partial_runs_cannot_calibrate_or_overwrite_canonical_outputs() -> None:
     try:
+        run_goods(["tea"], pilot_providers=["gaez_yxx"])
+    except SystemExit as exc:
+        assert "incomplete pilot" in str(exc)
+    else:
+        raise AssertionError("provider-filtered canonical overwrite unexpectedly succeeded")
+
+    try:
         run_goods(["coffee"], calibrate_normalizers=True)
     except SystemExit as exc:
         assert "complete 25-good" in str(exc)
@@ -661,3 +670,15 @@ def test_partial_runs_cannot_calibrate_or_overwrite_canonical_outputs() -> None:
         assert "diagnostic-only" in str(exc)
     else:
         raise AssertionError("filtered canonical overwrite unexpectedly succeeded")
+
+
+def test_provider_filtered_surface_is_rejected_by_canonical_export(
+    tmp_path: Path,
+) -> None:
+    manifest = tmp_path / "surface_manifest.json"
+    manifest.write_text(
+        json.dumps({"pilot_scope": {"providers": ["gaez_yxx"]}}),
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="provider-filtered pilot"):
+        _validate_surface_provenance(load_good_config("tea"), manifest)

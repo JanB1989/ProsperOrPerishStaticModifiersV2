@@ -20,6 +20,54 @@ schema_version: 1
 # formulas and job schema.  HYDE/history/current production/RGO/YCX/current
 # cropland inputs are rejected by the materializer and validator.
 jobs:
+  - id: global-gaez-slope-degrees
+    kind: terrain_slope
+    output: data/input_data/terrain/slope_degrees.tif
+    sources:
+      - role: gaez_slope_class
+        path: data/input_data/gaez/DATA/GAEZ-V5/MAP/GAEZ-V5.SLOPE-MED.tif
+        unit: class
+        evidence_ids: [gaez-v5-slope-med-aw3d30]
+    parameters:
+      # Midpoints of the nine closed GAEZ percent-slope classes.  The final
+      # open-ended >45% class deliberately uses its conservative lower bound.
+      class_representative_percent:
+        1: 0.25
+        2: 1.25
+        3: 3.5
+        4: 6.5
+        5: 10.0
+        6: 14.0
+        7: 20.0
+        8: 27.0
+        9: 37.5
+        10: 45.0
+    evidence_ids: [gaez-v5-slope-class-conversion]
+    validation:
+      status: pending
+      regions: [global-grid-contract]
+      evidence_ids: [terrain-slope-grid-and-range-tests]
+      notes: Regional visual slope holdouts remain required before accepted balance calibration.
+
+  - id: olive-fruit-slope-labor
+    kind: terrain_labor
+    output: data/input_data/terrain_labor/olives/olive_fruit.person_days_per_ha.tif
+    sources:
+      - role: terrain_slope_degrees
+        path: data/input_data/terrain/slope_degrees.tif
+        unit: degree
+        evidence_ids: [gaez-v5-slope-class-conversion]
+    parameters:
+      free_slope_degrees: 3.0
+      person_days_per_ha_per_degree: 0.5
+      person_days_per_ha_per_extraction_km: 0.0
+    evidence_ids: [olive-slope-labor-provisional-prior]
+    validation:
+      status: pending
+      regions: [mediterranean, levant, california, central_chile]
+      evidence_ids: [olive-terrain-regional-holdout-protocol]
+      notes: The slope surcharge is an explicit provisional prior pending operation-budget calibration.
+
   - id: global-freshwater-distance
     kind: freshwater_distance
     output: data/input_data/hydrosheds/freshwater_distance_km.tif

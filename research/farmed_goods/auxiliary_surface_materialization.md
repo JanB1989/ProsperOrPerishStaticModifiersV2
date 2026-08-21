@@ -14,6 +14,19 @@ stop the canonical run.
 
 ## Fixed surface contracts
 
+`terrain_slope` converts the official GAEZ v5 `SLOPE-MED` map, derived from
+AW3D30, from 30 arc-second ordinal percent-slope classes to the canonical
+5 arc-minute grid. The modal source class in each target cell is converted by
+an explicit tracked representative-percent table and then:
+
+```text
+slope_degrees = atan(representative_slope_percent / 100) * 180 / pi
+```
+
+The nine closed classes use their midpoints. The open-ended `>45%` class uses
+the conservative 45% lower bound, which remains visible in config and
+provenance rather than being silently extrapolated.
+
 `terrain_labor` has output unit `person_days_per_ha` and is built as:
 
 ```text

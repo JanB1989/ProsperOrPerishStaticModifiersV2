@@ -8,7 +8,7 @@ placement are intentionally absent from every canonical calculation here.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import json
 import os
 from pathlib import Path
@@ -698,6 +698,7 @@ def build_good_surfaces(
     *,
     regimes: Iterable[str] | None = None,
     dry_run: bool = False,
+    pilot_scope: Mapping[str, Any] | None = None,
 ) -> GoodSurfaceResult | None:
     candidates = plan_good(config, climate, pipeline, regimes=regimes)
     print_good_plan(config, candidates, pipeline)
@@ -988,6 +989,7 @@ def build_good_surfaces(
                 ),
                 "raw_efficiency_unit": f"{config.output_unit}/worker-day",
                 "component_selection": "cellwise maximum after common-unit conversion",
+                "pilot_scope": dict(pilot_scope) if pilot_scope else None,
                 "canonical_independence": [
                     "hyde",
                     "historical_availability",
@@ -1459,6 +1461,11 @@ def _write_normalization_anchors_atomic(
 
 def _validate_surface_provenance(config: FarmedGoodConfig, path: Path) -> None:
     document = json.loads(path.read_text(encoding="utf-8"))
+    if document.get("pilot_scope"):
+        raise ValueError(
+            f"{config.eu5_good}: provider-filtered pilot cannot enter the "
+            "canonical all-good export"
+        )
     if document.get("config_sha256") != file_sha256(config.path):
         raise ValueError(f"{config.eu5_good}: surface manifest has a stale config")
     if document.get("metadata_hashes") != _canonical_metadata_hashes(config):
@@ -1725,6 +1732,7 @@ def run_goods(
     dry_run: bool = False,
     calibrate_normalizers: bool = False,
     pilot_normalizers: bool = False,
+    pilot_providers: Iterable[str] | None = None,
     export: bool = True,
 ) -> list[Path]:
     root = root or repo_root()
@@ -1732,6 +1740,37 @@ def run_goods(
     pipeline = FarmedGoodsPipelineConfig.load(root)
     configs = {config.eu5_good: config for config in load_good_configs(root)}
     selected = list(goods)
+    provider_values = tuple(
+        str(item).strip().lower() for item in (pilot_providers or ())
+    )
+    unknown_providers = sorted(set(provider_values) - CANONICAL_PROVIDERS)
+    if unknown_providers:
+        raise SystemExit(
+            "Unknown canonical yield providers: " + ", ".join(unknown_providers)
+        )
+    if provider_values and calibrate_normalizers:
+        raise SystemExit("Provider-filtered pilots cannot calibrate accepted anchors")
+    if provider_values and not (dry_run or pilot_normalizers):
+        raise SystemExit(
+            "A provider-filtered run is an incomplete pilot; combine --provider "
+            "with --pilot-normalizers (or use --dry-run)"
+        )
+    if provider_values:
+        selected_providers = set(provider_values)
+        filtered: dict[str, FarmedGoodConfig] = {}
+        for good, config in configs.items():
+            components = tuple(
+                component
+                for component in config.components
+                if component.yield_provider in selected_providers
+            )
+            if good in selected and not components:
+                raise SystemExit(
+                    f"{good}: no components use providers "
+                    + ", ".join(sorted(selected_providers))
+                )
+            filtered[good] = replace(config, components=components or config.components)
+        configs = filtered
     regime_values = tuple(regimes) if regimes is not None else None
     unknown = sorted(set(selected) - set(configs))
     if unknown:
@@ -1843,6 +1882,11 @@ def run_goods(
             pipeline,
             regimes=regime_values,
             dry_run=dry_run,
+            pilot_scope=(
+                {"providers": sorted(set(provider_values))}
+                if provider_values
+                else None
+            ),
         )
         if dry_run or surfaces is None:
             continue

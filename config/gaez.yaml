@@ -14,6 +14,16 @@ extensions:
   - json
 
 datasets:
+  # Static physical terrain source used to derive the reviewed 5 arc-minute
+  # slope-degree surface for crop-specific terrain labor.  The source stores
+  # median 30 arc-second slope classes derived by GAEZ from AW3D30.
+  - id: terrain-slope
+    enabled: true
+    kind: objects
+    objects:
+      - DATA/GAEZ-V5/MAP/GAEZ-V5.SLOPE-MED.tif
+      - DATA/GAEZ-V5/MAP/GAEZ-V5.SLOPE-MED.json
+
   # Module V: maximum attainable yield of the best suitability class (kg/ha).
   # This is the canonical physical-yield input for farmed-good efficiency.
   - id: yxx

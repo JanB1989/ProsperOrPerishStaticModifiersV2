@@ -26,6 +26,8 @@ from typing import Any, Iterable, Mapping, Sequence
 
 import numpy as np
 import rasterio
+from rasterio.transform import from_origin
+from rasterio.warp import Resampling, reproject
 import yaml
 
 
@@ -35,12 +37,17 @@ PROVIDER = "reviewed_physical_auxiliary_surface"
 OUTPUT_NODATA = -9999.0
 
 TERRAIN_LABOR = "terrain_labor"
+TERRAIN_SLOPE = "terrain_slope"
 FRESHWATER_DISTANCE = "freshwater_distance"
 FRESHWATER_LIFT = "freshwater_lift"
 AUXILIARY_KINDS = frozenset(
-    {TERRAIN_LABOR, FRESHWATER_DISTANCE, FRESHWATER_LIFT}
+    {TERRAIN_SLOPE, TERRAIN_LABOR, FRESHWATER_DISTANCE, FRESHWATER_LIFT}
 )
 
+TERRAIN_SLOPE_FORMULA = (
+    "slope_degrees=atan("
+    "representative_slope_percent_by_GAEZ_class/100)*180/pi"
+)
 TERRAIN_FORMULA = (
     "T_spatial=max(slope_degrees-free_slope_degrees,0)*"
     "person_days_per_ha_per_degree+extraction_distance_km*"
@@ -56,6 +63,13 @@ LIFT_FORMULA = (
 )
 
 KIND_CONTRACT: dict[str, dict[str, Any]] = {
+    TERRAIN_SLOPE: {
+        "unit": "degree",
+        "semantic": "terrain_slope_degrees",
+        "formula": TERRAIN_SLOPE_FORMULA,
+        "roles": {"gaez_slope_class": "class"},
+        "required_roles": ({"gaez_slope_class"},),
+    },
     TERRAIN_LABOR: {
         "unit": "person_days_per_ha",
         "semantic": "spatial_terrain_and_manual_extraction_labor",
@@ -486,6 +500,114 @@ def _write_sidecar(
     )
 
 
+def materialize_gaez_slope_degrees(
+    *,
+    slope_class_path: Path,
+    output_path: Path,
+    class_representative_percent: Mapping[int, float],
+    source_evidence_ids: Iterable[str],
+    evidence_ids: Iterable[str],
+    validation: AuxiliaryValidation,
+    target_width: int = 4320,
+    target_height: int = 2160,
+    target_transform: Any | None = None,
+    target_crs: str = "EPSG:4326",
+) -> MaterializedAuxiliarySurface:
+    """Convert GAEZ median slope classes to the canonical 5' degree grid.
+
+    GAEZ publishes the physical AW3D30-derived source at 30 arc-seconds as
+    ten ordinal percent-slope classes.  We aggregate those classes to the
+    canonical 5 arc-minute grid by modal class, then apply the explicitly
+    configured representative percent for each class and convert rise/run to
+    degrees.  The open-ended final class therefore remains a visible modeling
+    choice rather than an implicit library default.
+    """
+
+    expected_classes = set(range(1, 11))
+    supplied_classes = {int(key) for key in class_representative_percent}
+    if supplied_classes != expected_classes:
+        raise ValueError("GAEZ slope conversion requires classes 1 through 10")
+    representatives = np.zeros(11, dtype=np.float64)
+    for key, raw_value in class_representative_percent.items():
+        value = float(raw_value)
+        if not math.isfinite(value) or value < 0:
+            raise ValueError("slope-class representative percents must be nonnegative")
+        representatives[int(key)] = value
+    if np.any(np.diff(representatives[1:]) <= 0):
+        raise ValueError("slope-class representative percents must increase")
+
+    target_width = int(target_width)
+    target_height = int(target_height)
+    if target_width <= 0 or target_height <= 0:
+        raise ValueError("terrain-slope target dimensions must be positive")
+    target_transform = target_transform or from_origin(
+        -180.0, 90.0, 1.0 / 12.0, 1.0 / 12.0
+    )
+    modal_classes = np.zeros((target_height, target_width), dtype=np.uint8)
+    slope_class_path = Path(slope_class_path)
+    with rasterio.open(slope_class_path) as source:
+        reproject(
+            source=rasterio.band(source, 1),
+            destination=modal_classes,
+            src_transform=source.transform,
+            src_crs=source.crs,
+            src_nodata=source.nodata,
+            dst_transform=target_transform,
+            dst_crs=target_crs,
+            dst_nodata=0,
+            resampling=Resampling.mode,
+        )
+    invalid = (modal_classes < 1) | (modal_classes > 10)
+    degrees = np.degrees(
+        np.arctan(representatives[modal_classes] / 100.0)
+    ).astype(np.float32)
+    degrees[invalid] = OUTPUT_NODATA
+    output_path = Path(output_path)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    with rasterio.open(
+        output_path,
+        "w",
+        driver="GTiff",
+        width=target_width,
+        height=target_height,
+        count=1,
+        dtype="float32",
+        crs=target_crs,
+        transform=target_transform,
+        nodata=OUTPUT_NODATA,
+        compress="LZW",
+        tiled=True,
+        blockxsize=256,
+        blockysize=256,
+    ) as destination:
+        destination.write(degrees, 1)
+
+    return _write_sidecar(
+        output_path,
+        kind=TERRAIN_SLOPE,
+        sources=(
+            AuxiliarySource(
+                slope_class_path,
+                "gaez_slope_class",
+                "class",
+                _evidence_ids("GAEZ slope class", source_evidence_ids),
+            ),
+        ),
+        parameters={
+            "aggregation": "modal_30_arc_second_class_to_5_arc_minute_cell",
+            "class_representative_percent": {
+                str(key): float(representatives[key]) for key in range(1, 11)
+            },
+            "target_grid": (
+                f"{target_crs}_{target_width}x{target_height}_"
+                f"{tuple(float(item) for item in target_transform)[:6]}"
+            ),
+        },
+        evidence_ids=evidence_ids,
+        validation=validation,
+    )
+
+
 def materialize_terrain_labor(
     *,
     slope_path: Path,
@@ -687,6 +809,50 @@ def _validate_parameters(
     parameters: Mapping[str, Any],
     sources: Sequence[Mapping[str, Any]],
 ) -> None:
+    if kind == TERRAIN_SLOPE:
+        expected = {
+            "aggregation",
+            "class_representative_percent",
+            "target_grid",
+        }
+        if set(parameters) != expected:
+            raise AuxiliarySurfaceProvenanceError(
+                "terrain-slope sidecar has an incomplete or unknown parameter set"
+            )
+        representatives = parameters["class_representative_percent"]
+        if not isinstance(representatives, Mapping):
+            raise AuxiliarySurfaceProvenanceError(
+                "terrain-slope class representatives must be a mapping"
+            )
+        try:
+            normalized = {
+                int(key): float(value) for key, value in representatives.items()
+            }
+        except (TypeError, ValueError) as exc:
+            raise AuxiliarySurfaceProvenanceError(
+                "terrain-slope class representatives must be numeric"
+            ) from exc
+        if set(normalized) != set(range(1, 11)):
+            raise AuxiliarySurfaceProvenanceError(
+                "terrain-slope sidecar requires GAEZ classes 1 through 10"
+            )
+        values = [normalized[key] for key in range(1, 11)]
+        if not all(math.isfinite(item) and item >= 0 for item in values):
+            raise AuxiliarySurfaceProvenanceError(
+                "terrain-slope representative percents must be nonnegative"
+            )
+        if any(right <= left for left, right in zip(values, values[1:])):
+            raise AuxiliarySurfaceProvenanceError(
+                "terrain-slope representative percents must increase"
+            )
+        if not str(parameters["aggregation"]).strip() or not str(
+            parameters["target_grid"]
+        ).strip():
+            raise AuxiliarySurfaceProvenanceError(
+                "terrain-slope aggregation and target grid must be explicit"
+            )
+        return
+
     if kind == TERRAIN_LABOR:
         expected = {
             "free_slope_degrees",
@@ -947,7 +1113,32 @@ def run_config(
         validation = _load_validation(raw.get("validation") or {})
         evidence_ids = tuple(str(item) for item in raw.get("evidence_ids") or ())
         parameters = dict(raw.get("parameters") or {})
-        if kind == TERRAIN_LABOR:
+        if kind == TERRAIN_SLOPE:
+            by_role = {source.role: source for source in sources}
+            slope_class = by_role.get("gaez_slope_class")
+            if slope_class is None:
+                raise ValueError(
+                    f"{identifier}: terrain-slope job requires GAEZ slope class source"
+                )
+            representatives = parameters.get("class_representative_percent")
+            if not isinstance(representatives, Mapping):
+                raise ValueError(
+                    f"{identifier}: terrain-slope job requires class representatives"
+                )
+            results.append(
+                materialize_gaez_slope_degrees(
+                    slope_class_path=slope_class.path,
+                    output_path=output,
+                    class_representative_percent={
+                        int(key): float(value)
+                        for key, value in representatives.items()
+                    },
+                    source_evidence_ids=slope_class.evidence_ids,
+                    evidence_ids=evidence_ids,
+                    validation=validation,
+                )
+            )
+        elif kind == TERRAIN_LABOR:
             by_role = {source.role: source for source in sources}
             slope = by_role.get("terrain_slope_degrees")
             if slope is None:
