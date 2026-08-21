@@ -64,6 +64,13 @@ def main(argv: list[str] | None = None) -> None:
         help="Download a single dataset id from the config (see config/gaez.yaml)",
     )
     parser.add_argument(
+        "--crop",
+        action="append",
+        default=[],
+        metavar="CODE",
+        help="Only these RES05 crop codes (repeatable, e.g. COT or RCW)",
+    )
+    parser.add_argument(
         "--dry-run",
         action="store_true",
         help="List matching files and sizes without downloading",
@@ -88,6 +95,13 @@ def main(argv: list[str] | None = None) -> None:
     timeout = httpx.Timeout(60.0, read=None)
     with httpx.Client(timeout=timeout, follow_redirects=True) as client:
         objects = resolve_objects(client, config, datasets)
+        if args.crop:
+            crop_codes = {str(value).upper() for value in args.crop}
+            objects = [
+                obj
+                for obj in objects
+                if len(obj.parts) >= 7 and obj.parts[5].upper() in crop_codes
+            ]
         if not objects:
             raise SystemExit("No GAEZ objects matched the current config.")
         download_objects(
@@ -412,6 +426,14 @@ def main_trade_good(argv: list[str] | None = None) -> None:
         ),
     )
     parser.add_argument(
+        "--pilot-normalizers",
+        action="store_true",
+        help=(
+            "Compute provisional per-good anchors for an incomplete pilot "
+            "without changing the tracked accepted-anchor registry"
+        ),
+    )
+    parser.add_argument(
         "--no-export",
         action="store_true",
         help="Do not build the combined all-location tables after an all-good run",
@@ -436,12 +458,19 @@ def main_trade_good(argv: list[str] | None = None) -> None:
         )
     if args.dry_run and args.calibrate_normalizers:
         raise SystemExit("--calibrate-normalizers cannot be combined with --dry-run")
+    if args.dry_run and args.pilot_normalizers:
+        raise SystemExit("--pilot-normalizers cannot be combined with --dry-run")
+    if args.calibrate_normalizers and args.pilot_normalizers:
+        raise SystemExit(
+            "--calibrate-normalizers and --pilot-normalizers are mutually exclusive"
+        )
     run_goods(
         goods,
         root=root,
         regimes=regimes,
         dry_run=args.dry_run,
         calibrate_normalizers=args.calibrate_normalizers,
+        pilot_normalizers=args.pilot_normalizers,
         export=not args.no_export,
     )
 

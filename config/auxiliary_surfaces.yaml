@@ -19,4 +19,65 @@ schema_version: 1
 # See research/farmed_goods/auxiliary_surface_materialization.md for the exact
 # formulas and job schema.  HYDE/history/current production/RGO/YCX/current
 # cropland inputs are rejected by the materializer and validator.
-jobs: []
+jobs:
+  - id: global-freshwater-distance
+    kind: freshwater_distance
+    output: data/input_data/hydrosheds/freshwater_distance_km.tif
+    sources:
+      - role: hydrorivers_vector
+        path: data/input_data/hydrosheds/hydrorivers
+        unit: vector_geometry
+        evidence_ids: [lehner-grill-2013-hydrorivers]
+      - role: hydrolakes_vector
+        path: data/input_data/hydrosheds/hydrolakes
+        unit: vector_geometry
+        evidence_ids: [messager-et-al-2016-hydrolakes]
+    parameters:
+      engine: popsm.hydro_access
+      engine_version: spherical-kdtree-wgs84-v1
+      grid_specification: GAEZ-v5 global 5-arc-minute cell centres; HydroRIVERS and HydroLAKES rasterized all-touched at 1 arc-minute
+      earth_model: WGS84 ellipsoid geodesic after unit-sphere nearest-candidate selection
+      freshwater_filter: all HydroRIVERS v1 reaches and all HydroLAKES v1 polygons
+    evidence_ids: [hydrosheds-v1-technical-documentation]
+    validation:
+      status: partial
+      regions: [global-grid-contract, antimeridian, selected-river-and-lake-holdouts]
+      evidence_ids: [hydro-access-automated-grid-and-range-tests]
+      notes: One-arc-minute vector rasterization introduces at most one working-cell geometric approximation; regional visual holdouts remain required before balance release.
+
+  - id: global-freshwater-lift
+    kind: freshwater_lift
+    output: data/input_data/hydrosheds/freshwater_lift_m.tif
+    sources:
+      - role: hydrosheds_dem
+        path: data/input_data/hydrosheds/dem/hyd_glo_dem_30s.tif
+        unit: m
+        evidence_ids: [hydrosheds-v1-technical-documentation]
+      - role: hydrorivers_vector
+        path: data/input_data/hydrosheds/hydrorivers
+        unit: vector_geometry
+        evidence_ids: [lehner-grill-2013-hydrorivers]
+      - role: hydrolakes_vector
+        path: data/input_data/hydrosheds/hydrolakes
+        unit: vector_geometry
+        evidence_ids: [messager-et-al-2016-hydrolakes]
+      - role: freshwater_distance_raster
+        path: data/input_data/hydrosheds/freshwater_distance_km.tif
+        unit: km
+        evidence_ids: [hydro-access-derived-distance-v1]
+      - role: freshwater_distance_provenance
+        path: data/input_data/hydrosheds/freshwater_distance_km.tif.json
+        unit: manifest
+        evidence_ids: [hydro-access-derived-distance-v1]
+    parameters:
+      engine: popsm.hydro_access
+      engine_version: spherical-kdtree-wgs84-v1
+      grid_specification: GAEZ-v5 global 5-arc-minute cells; HydroSHEDS 30-arc-second DEM resampled bilinearly to 1 arc-minute and valid land elevations averaged within each target cell
+      elevation_datum: HydroSHEDS v1 void-filled DEM elevation in metres
+      nearest_source_selection: same 1-arc-minute freshwater cell selected by the distance surface
+    evidence_ids: [hydrosheds-v1-technical-documentation]
+    validation:
+      status: partial
+      regions: [global-grid-contract, selected-lowland-and-mountain-holdouts]
+      evidence_ids: [hydro-access-automated-grid-and-range-tests]
+      notes: Positive lift is physically bounded and aligned; regional visual holdouts remain required before balance release.

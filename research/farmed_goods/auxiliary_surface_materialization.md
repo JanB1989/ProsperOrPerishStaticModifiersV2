@@ -42,6 +42,28 @@ GIS environments, V2 registers an externally reviewed raster instead of
 silently guessing those choices. The job parameters must record the engine,
 version, earth model, freshwater filters, and grid construction.
 
+The tracked `materialize-hydro-access` command is the reviewed implementation
+used by this repository. It streams HydroRIVERS/HydroLAKES into a one
+arc-minute all-touched working grid, selects candidates on a unit sphere, and
+calculates final cell-centre distances on the WGS84 ellipsoid. The working
+grid and exact algorithm version are recorded when the resulting rasters are
+registered; the one-working-cell geometric approximation is explicit in the
+validation record.
+
+For the tracked global v1 sources, materialize and then register the pair:
+
+```bash
+uv run materialize-hydro-access \
+  --rivers data/input_data/hydrosheds/hydrorivers/HydroRIVERS_v10_shp/HydroRIVERS_v10.shp \
+  --lakes data/input_data/hydrosheds/hydrolakes/HydroLAKES_polys_v10_shp/HydroLAKES_polys_v10.shp \
+  --dem data/input_data/hydrosheds/dem/hyd_glo_dem_30s.tif \
+  --reference data/input_data/gaez/DATA/GAEZ-V5/MAPSET/RES05-YXX/GAEZ-V5.RES05-YXX.HP0120.AGERA5.HIST.COT.LRLM.tif \
+  --distance-output data/input_data/hydrosheds/freshwater_distance_km.tif \
+  --lift-output data/input_data/hydrosheds/freshwater_lift_m.tif \
+  --working-mask-cache data/input_data/hydrosheds/freshwater_working_mask_1m.npy
+uv run materialize-auxiliary-surfaces
+```
+
 `freshwater_lift` has output unit `m` and fixed semantic:
 
 ```text

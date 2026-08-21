@@ -649,6 +649,13 @@ def test_partial_runs_cannot_calibrate_or_overwrite_canonical_outputs() -> None:
         raise AssertionError("single-good calibration unexpectedly succeeded")
 
     try:
+        run_goods(FARMED_GOODS, pilot_normalizers=True)
+    except SystemExit as exc:
+        assert "Pilot normalization is for incomplete subsets" in str(exc)
+    else:
+        raise AssertionError("complete-set pilot normalization unexpectedly succeeded")
+
+    try:
         run_goods(["rice"], regimes=["LRLM"], export=False)
     except SystemExit as exc:
         assert "diagnostic-only" in str(exc)

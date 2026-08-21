@@ -864,10 +864,16 @@ def build_good_surfaces(
                     > pipeline.maximum_irrigation_person_days_per_ha
                 )
             )
+            structural_no_hydro = yield_known & (
+                ~np.isfinite(distance) | ~np.isfinite(lift)
+            )
             # A source beyond the declared low-technology budget is known to
-            # be unavailable, not missing. Preserve NaN for genuinely absent
-            # WDL/access data so it still fails required-data coverage checks.
-            raw_yield = np.where(infeasible, 0.0, raw_yield)
+            # be unavailable, not missing. HydroSHEDS DEM nodata also denotes
+            # cells outside its evaluated land support (chiefly open-water
+            # portions of mixed coastal GAEZ cells), so the irrigated branch
+            # is unavailable there while LRLM remains eligible. Preserve NaN
+            # for genuinely absent crop WDL so it still fails coverage checks.
+            raw_yield = np.where(infeasible | structural_no_hydro, 0.0, raw_yield)
             input_paths.append(candidate.wdl_path)
             if candidate.wdl_path in custom_irrigation_manifests:
                 input_paths.append(custom_yield_sidecar_path(candidate.wdl_path))
@@ -1718,6 +1724,7 @@ def run_goods(
     regimes: Iterable[str] | None = None,
     dry_run: bool = False,
     calibrate_normalizers: bool = False,
+    pilot_normalizers: bool = False,
     export: bool = True,
 ) -> list[Path]:
     root = root or repo_root()
@@ -1752,6 +1759,15 @@ def run_goods(
                 "canonical outputs; use --dry-run or include every declared regime: "
                 + "; ".join(incomplete)
             )
+    if calibrate_normalizers and pilot_normalizers:
+        raise SystemExit(
+            "Accepted and pilot normalization modes are mutually exclusive"
+        )
+    if pilot_normalizers and set(selected) == set(FARMED_GOODS):
+        raise SystemExit(
+            "Pilot normalization is for incomplete subsets; use the complete "
+            "25-good --calibrate-normalizers workflow for all goods"
+        )
     if calibrate_normalizers:
         if set(selected) != set(FARMED_GOODS) or len(selected) != len(FARMED_GOODS):
             raise SystemExit(
@@ -1805,7 +1821,7 @@ def run_goods(
                 "were changed:\n"
                 + "\n".join(f"  {path}" for path in sorted(set(audit_missing)))
             )
-    elif not dry_run:
+    elif not dry_run and not pilot_normalizers:
         for good in selected:
             configured = load_normalization_anchors(
                 path=configs[good].anchor_path
@@ -1845,7 +1861,7 @@ def run_goods(
             config,
             surfaces,
             context,
-            calibrate_normalizers=calibrate_normalizers,
+            calibrate_normalizers=(calibrate_normalizers or pilot_normalizers),
             minimum_observed_fraction=pipeline.minimum_observed_fraction,
             overlap_index=overlap_indexes[grid_hash],
         )
