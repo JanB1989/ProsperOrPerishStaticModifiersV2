@@ -863,3 +863,59 @@ evidence:
     claim: Provides the primary-productivity input used by the provisional lumber annual-increment proxy.
     evidence_role: productivity_provider_method_only
     confidence: high
+  fruit-dry-matter-energy-conversions:
+    id: fruit-dry-matter-energy-conversions
+    citation: USDA FoodData Central and CADI crop calorie-factor table
+    locator: Edible energy and moisture records for banana, citrus, cashew, mango, watermelon, coconut, apple, pear, and dates; converted to kcal per kg dry edible matter
+    url: https://fdc.nal.usda.gov/
+    claim: Supports comparison of unlike fruit products in one edible dry-matter energy unit; BAN and CON use the tracked CADI dry-weight factors and the remaining factors are rounded FoodData-derived values.
+    confidence: medium
+    evidence_role: output_form_conversion
+  fao-ecocrop-apple-pear:
+    id: fao-ecocrop-apple-pear
+    citation: Food and Agriculture Organization, EcoCrop Malus domestica and Pyrus communis data sheets
+    locator: EcoCrop 1407 and 1832 physiological temperature, rainfall, and perennial-fruit descriptors
+    url: https://ecocrop.apps.fao.org/ecocrop/srv/en/dataSheet?id=1407
+    claim: Supplies the physiological envelope and chilling caveat used to construct the annual-climate pome response.
+    confidence: medium
+    evidence_role: ecological_response_parameters
+  ifad-nepal-apple-low-input-yield:
+    id: ifad-nepal-apple-low-input-yield
+    citation: IFAD, Nepal Agriculture Sector Development Programme, Final Project Design Report, Appendix 10
+    locator: Annex 2 Table 2, Apple Value Chain Household—Low Hills financial budget, without-project orchard production
+    url: https://webapps.ifad.org/members/eb/122/docs/EB-2017-122-R-19-Project-Design-Report.pdf
+    claim: Provides the conservative existing-orchard output observation used to calibrate the pome response ceiling.
+    confidence: medium
+    evidence_role: low_input_yield_calibration
+  fao-ecocrop-date-palm-water-requirement:
+    id: fao-ecocrop-date-palm-water-requirement
+    citation: Food and Agriculture Organization, EcoCrop Phoenix dactylifera crop and data sheets
+    locator: EcoCrop 1673 temperature and rainfall limits, irrigation dependency, and 10,000–50,000 m3/ha annual water requirement
+    url: https://ecocrop.apps.fao.org/ecocrop/srv/en/cropView?id=1673
+    claim: Supports an irrigation-only date-palm response and the conservative 1,500 mm annual crop-water requirement.
+    confidence: medium
+    evidence_role: ecological_response_and_water_requirement
+  fao-date-palm-low-yield-and-labor:
+    id: fao-date-palm-low-yield-and-labor
+    citation: Food and Agriculture Organization, Date Palm Cultivation, technical calendar
+    locator: Chapter XI, fruit-load examples and 170 working days per hectare per year for labor-intensive operations
+    url: https://www.fao.org/4/y4360e/y4360e0f.htm
+    claim: Bounds the low-technology date output and labor priors; coefficients remain visibly provisional.
+    confidence: medium
+    evidence_role: low_input_yield_and_labor_calibration
+  fao-irrigation-water-needs-effective-rainfall:
+    id: fao-irrigation-water-needs-effective-rainfall
+    citation: Food and Agriculture Organization, Irrigation Water Management Training Manual 3, Irrigation Water Needs
+    locator: Chapter 4 effective-rainfall equations Pe=0.8P-25 and Pe=0.6P-10
+    url: https://www.fao.org/4/s2022e/s2022e08.htm
+    claim: Supplies the effective-rainfall transform used in the custom annual water-balance diagnostic.
+    confidence: high
+    evidence_role: irrigation_water_balance_method
+  gaez-v5-hwsd-sq0-low-input:
+    id: gaez-v5-hwsd-sq0-low-input
+    citation: FAO/IIASA, Global Agro-Ecological Zones v5, soil-quality evaluation
+    locator: SQ0.LIM low-input overall soil-quality class raster and its tracked class legend
+    url: https://github.com/un-fao/gaezv5/wiki/05.-Module-III-%28Agro-climatic-potential-yields%29
+    claim: Supplies the soil-response classes aggregated to the canonical 5-arc-minute custom-model grid.
+    confidence: medium
+    evidence_role: soil_response_provider

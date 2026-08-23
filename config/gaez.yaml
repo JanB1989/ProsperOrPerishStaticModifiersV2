@@ -14,6 +14,27 @@ extensions:
   - json
 
 datasets:
+  # Frozen physical inputs for evidence-gated custom EcoCrop models.  These
+  # are the same 2001-2020 AgERA5 baseline and HWSD-derived low-input soil
+  # index used by GAEZ v5, materialized separately so custom plants never
+  # learn from present production or cropland.
+  - id: custom-climate
+    enabled: true
+    kind: objects
+    objects:
+      - DATA/GAEZ-V5/MAPSET/RES01-TMP/GAEZ-V5.RES01-TMP.HP0120.AGERA5.HIST.tif
+      - DATA/GAEZ-V5/MAPSET/RES01-TMP/GAEZ-V5.RES01-TMP.HP0120.AGERA5.HIST.json
+      - DATA/GAEZ-V5/MAPSET/RES01-PRC/GAEZ-V5.RES01-PRC.HP0120.AGERA5.HIST.tif
+      - DATA/GAEZ-V5/MAPSET/RES01-PRC/GAEZ-V5.RES01-PRC.HP0120.AGERA5.HIST.json
+
+  - id: custom-soil
+    enabled: true
+    kind: objects
+    objects:
+      - DATA/GAEZ-V5/MAPSET/SQX/GAEZ-V5.SQX.SQ0.LIM.tif
+      - DATA/GAEZ-V5/MAPSET/SQX/GAEZ-V5.SQX.SQ0.LIM.json
+      - DATA/GAEZ-V5/MAPSET/SQX/GAEZ-V5.SQX.json
+
   # Static physical terrain source used to derive the reviewed 5 arc-minute
   # slope-degree surface for crop-specific terrain labor.  The source stores
   # median 30 arc-second slope classes derived by GAEZ from AW3D30.

@@ -43,11 +43,11 @@ sources:
     canonical_use: Separate viable-extent output only; never dilutes conditional efficiency.
   agera5:
     role: canonical_custom_model_climate
-    provider: Copernicus Climate Data Store AgERA5
-    period: 2001-2020 normal derived from daily observations/reanalysis
-    units: variable_specific
-    url: https://cds.climate.copernicus.eu/datasets/sis-agrometeorological-indicators
-    local_pattern: data/input_data/agera5/**/*
+    provider: FAO/IIASA GAEZ v5 RES01 climate resources derived from AgERA5
+    period: 2001-2020 AgERA5 historical normal (HP0120)
+    units: degrees_Celsius_or_mm_per_year
+    url: https://gaez.fao.org/pages/data-viewer
+    local_pattern: data/input_data/gaez/DATA/GAEZ-V5/MAPSET/RES01-{TMP,PRC}/*.tif
     checksum: sha256_each_file
     canonical_use: Climate response inputs for custom EcoCrop-calibrated yield-efficiency proxies.
   gaez_hwsd:
@@ -56,9 +56,18 @@ sources:
     period: static
     units: variable_specific
     url: https://github.com/un-fao/gaezv5/wiki/02.-Module-VII-%28Soil-resources%29
-    local_pattern: data/input_data/gaez/DATA/GAEZ-V5/MAPSET/*SOIL*/*.tif
+    local_pattern: data/input_data/gaez/DATA/GAEZ-V5/MAPSET/SQX/GAEZ-V5.SQX.SQ0.LIM.tif
     checksum: sha256_each_file
     canonical_use: Soil constraints for custom yield-efficiency proxies.
+  custom_environmental_inputs:
+    role: canonical_derived_custom_model_inputs
+    provider: Deterministic local materialization from tracked GAEZ/AgERA5 inputs
+    period: source_dependent
+    units: response_0_1_or_mm_per_year
+    url: https://github.com/un-fao/gaezv5
+    local_pattern: data/input_data/custom_environment/*.tif
+    checksum: sha256_each_file_and_deterministic_sidecar
+    canonical_use: Aligned soil response, effective precipitation, and crop-water requirement inputs for evidence-gated custom yield and irrigation models.
   fao_ecocrop:
     role: canonical_custom_model_envelope
     provider: FAO EcoCrop crop ecological requirements database

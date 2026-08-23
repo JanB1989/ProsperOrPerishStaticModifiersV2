@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "management": "low_input",
+  "output_unit": "kcal_edible_dry_matter",
+  "trials": [
+    {
+      "trial_id": "fao_low_yield_date_garden",
+      "yield_per_ha": 7000000.0,
+      "mean_temperature_c": 30.0,
+      "annual_precipitation_mm": 250.0,
+      "soil_response": 0.8,
+      "evidence_id": "fao-date-palm-low-yield-and-labor",
+      "validation_region": "north_africa_and_middle_east"
+    }
+  ]
+}

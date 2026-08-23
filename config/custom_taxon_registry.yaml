@@ -143,6 +143,31 @@ summary:
   v1_taxon_occurrences: 192
   v1_plant_taxon_occurrences: 179
   v2_additions: 13
+# The V1 snapshot below is immutable. These V2-only overrides record taxa that
+# remain accounted for but are intentionally outside the compact canonical
+# fruit basket until an evidence-backed physical yield model is added.
+v2_disposition_overrides:
+- mapping_id: v1:fruit:stone_fruit_market
+  disposition: excluded
+  rationale: Long-tail stone fruit is deferred; no low-input physical model is calibrated.
+- mapping_id: v1:fruit:american_tropical_fruit_market
+  disposition: excluded
+  rationale: These secondary tropical fruits lack permitted low-input GAEZ LUTs or calibrated custom models; high-input-only avocado LUTs are diagnostic.
+- mapping_id: v1:fruit:tree_nut_market
+  disposition: excluded
+  rationale: The temperate-nut long tail is deferred rather than assigned uncalibrated occurrence-based suitability.
+- mapping_id: v1:fruit:old_world_tropical_fruit_market
+  canonical_name: Artocarpus altilis
+  disposition: excluded
+  rationale: Breadfruit is a minor long-tail component without a calibrated physical model.
+- mapping_id: v1:fruit:old_world_tropical_fruit_market
+  canonical_name: Ficus carica
+  disposition: excluded
+  rationale: Fig is a secondary fruit component without a calibrated physical model.
+- mapping_id: v1:fruit:old_world_tropical_fruit_market
+  canonical_name: Punica granatum
+  disposition: excluded
+  rationale: Pomegranate is a secondary fruit component without a calibrated physical model.
 v1_mappings:
 - id: v1:chili:capsicum_annuum_fruit
   good: chili

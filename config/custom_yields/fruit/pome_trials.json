@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "management": "low_input",
+  "output_unit": "kcal_edible_dry_matter",
+  "trials": [
+    {
+      "trial_id": "ifad_nepal_existing_orchard",
+      "yield_per_ha": 7875000.0,
+      "mean_temperature_c": 12.0,
+      "annual_precipitation_mm": 1000.0,
+      "soil_response": 0.8,
+      "evidence_id": "ifad-nepal-apple-low-input-yield",
+      "validation_region": "mid_hills_nepal"
+    }
+  ]
+}

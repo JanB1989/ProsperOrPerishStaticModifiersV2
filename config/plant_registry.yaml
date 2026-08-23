@@ -280,28 +280,28 @@ gaez_crops:
     reason: Direct mango fruit yield source.
   - code: AVOC
     name: Avocado
-    disposition: included
-    canonical_goods: [fruit]
-    output_forms: [fresh_market_fruit]
-    reason: Direct avocado LUT retained as one fruit component.
+    disposition: diagnostic
+    canonical_goods: []
+    output_forms: []
+    reason: GAEZ avocado LUT is available only at prohibited high-input management levels.
   - code: AVOST
     name: Avocado subtropical
-    disposition: included
-    canonical_goods: [fruit]
-    output_forms: [fresh_market_fruit]
-    reason: Subtropical avocado LUT retained as a distinct physical component.
+    disposition: diagnostic
+    canonical_goods: []
+    output_forms: []
+    reason: GAEZ subtropical avocado LUT is available only at prohibited high-input management levels.
   - code: AVOTH
     name: Avocado tropical highland
-    disposition: included
-    canonical_goods: [fruit]
-    output_forms: [fresh_market_fruit]
-    reason: Tropical-highland avocado LUT retained as a distinct physical component.
+    disposition: diagnostic
+    canonical_goods: []
+    output_forms: []
+    reason: GAEZ tropical-highland avocado LUT is available only at prohibited high-input management levels.
   - code: AVOTL
     name: Avocado tropical lowland
-    disposition: included
-    canonical_goods: [fruit]
-    output_forms: [fresh_market_fruit]
-    reason: Tropical-lowland avocado LUT retained as a distinct physical component.
+    disposition: diagnostic
+    canonical_goods: []
+    output_forms: []
+    reason: GAEZ tropical-lowland avocado LUT is available only at prohibited high-input management levels.
   - code: WMEL
     name: Watermelon
     disposition: included

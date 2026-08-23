@@ -42,6 +42,10 @@ ECOCROP_FORMULA = (
     "R=min(trapezoid(T),trapezoid(P),soil_response); "
     "Y=R*quantile(low_input_trial_yield/R_trial,q)"
 )
+ECOCROP_IRRIGATED_FORMULA = (
+    "R=min(trapezoid(T),upper_moisture_limit(P),soil_response); "
+    "Y=R*quantile(low_input_irrigated_trial_yield/R_trial,q)"
+)
 MOD17_FORMULA = (
     "NPPq=quantile(annual_MOD17_NPP,q); "
     "Y=NPPq*input_to_kgC_m2_yr*10000*carbon_to_dry_biomass*"
@@ -70,18 +74,27 @@ IRRIGATION_SOURCE_CONTRACT = {
 
 PROVIDER_FORMULAS = {
     "ecocrop": ECOCROP_FORMULA,
+    "ecocrop_irrigated": ECOCROP_IRRIGATED_FORMULA,
     "mod17_npp": MOD17_FORMULA,
     "ecocrop_sericulture": SILK_FORMULA,
 }
 
 PROVIDER_CALIBRATION_STATUSES = {
     "ecocrop": "calibrated_low_input_trials",
+    "ecocrop_irrigated": "calibrated_low_input_trials",
     "mod17_npp": "explicit_physical_conversion",
     "ecocrop_sericulture": "explicit_sericulture_chain",
 }
 
 PROVIDER_REQUIRED_ROLE_GROUPS = {
     "ecocrop": (
+        frozenset({"agera5_temperature_2001_2020_climatology"}),
+        frozenset({"agera5_precipitation_2001_2020_climatology"}),
+        frozenset({"hwsd_soil_response", "gaez_soil_response"}),
+        frozenset({"fao_ecocrop_parameters"}),
+        frozenset({"low_input_trial_yields"}),
+    ),
+    "ecocrop_irrigated": (
         frozenset({"agera5_temperature_2001_2020_climatology"}),
         frozenset({"agera5_precipitation_2001_2020_climatology"}),
         frozenset({"hwsd_soil_response", "gaez_soil_response"}),
@@ -410,6 +423,8 @@ def environmental_response(
     annual_precipitation_mm: Any,
     soil_response: Any,
     parameters: EcoCropParameters,
+    *,
+    precipitation_limited: bool = True,
 ) -> np.ndarray:
     """Apply a transparent Liebig-minimum EcoCrop response."""
 
@@ -421,13 +436,24 @@ def environmental_response(
     finite_soil = np.isfinite(soil)
     if np.any(finite_soil & ((soil < 0) | (soil > 1))):
         raise ValueError("soil response must be within [0, 1] where finite")
-    result = np.minimum.reduce(
-        (
-            parameters.temperature_c.response(temperature),
-            parameters.annual_precipitation_mm.response(precipitation),
-            soil,
+    responses = [parameters.temperature_c.response(temperature), soil]
+    if precipitation_limited:
+        responses.append(parameters.annual_precipitation_mm.response(precipitation))
+    else:
+        # Irrigation removes the dry-end rainfall limit, but cannot make a
+        # rain-sensitive crop tolerate excess precipitation and humidity.
+        upper = parameters.annual_precipitation_mm
+        moisture = np.ones(precipitation.shape, dtype=np.float64)
+        falling = (precipitation > upper.upper_optimum) & (
+            precipitation < upper.maximum
         )
-    )
+        moisture[falling] = (upper.maximum - precipitation[falling]) / (
+            upper.maximum - upper.upper_optimum
+        )
+        moisture[precipitation >= upper.maximum] = 0.0
+        moisture[~np.isfinite(precipitation)] = np.nan
+        responses.append(moisture)
+    result = np.minimum.reduce(responses)
     result[~(np.isfinite(temperature) & np.isfinite(precipitation) & finite_soil)] = np.nan
     return result
 
@@ -435,6 +461,8 @@ def environmental_response(
 def calibrate_low_input_trials(
     trials: Sequence[LowInputTrial],
     parameters: EcoCropParameters,
+    *,
+    precipitation_limited: bool = True,
 ) -> TrialCalibration:
     """Estimate the attainable ceiling solely from explicit low-input trials.
 
@@ -451,6 +479,7 @@ def calibrate_low_input_trials(
         np.asarray([item.annual_precipitation_mm for item in trials]),
         np.asarray([item.soil_response for item in trials]),
         parameters,
+        precipitation_limited=precipitation_limited,
     )
     if np.any(~np.isfinite(responses)) or np.any(responses <= 0):
         bad = [
@@ -993,6 +1022,7 @@ def materialize_ecocrop_yield(
     output_path: Path,
     output_unit: str,
     validation: ValidationRecord,
+    provider: str = "ecocrop",
 ) -> MaterializedYield:
     """Materialize a calibrated EcoCrop response yield GeoTIFF and sidecar."""
 
@@ -1006,7 +1036,14 @@ def materialize_ecocrop_yield(
         low_input_trials_path,
         expected_output_unit=output_unit,
     )
-    calibration = calibrate_low_input_trials(trials, parameters)
+    if provider not in {"ecocrop", "ecocrop_irrigated"}:
+        raise ValueError(f"unsupported EcoCrop provider {provider!r}")
+    precipitation_limited = provider == "ecocrop"
+    calibration = calibrate_low_input_trials(
+        trials,
+        parameters,
+        precipitation_limited=precipitation_limited,
+    )
     temperature = _read_raster(temperature_path)
     precipitation = _read_raster(precipitation_path)
     soil = _read_raster(soil_response_path)
@@ -1017,6 +1054,7 @@ def materialize_ecocrop_yield(
         precipitation.values,
         soil.values,
         parameters,
+        precipitation_limited=precipitation_limited,
     )
     values = response * calibration.maximum_yield_per_ha
     _write_raster(output_path, values, temperature)
@@ -1045,7 +1083,7 @@ def materialize_ecocrop_yield(
     )
     return _write_sidecar(
         output_path,
-        provider="ecocrop",
+        provider=provider,
         output_unit=output_unit,
         sources=sources,
         parameters={
@@ -1054,12 +1092,17 @@ def materialize_ecocrop_yield(
                 parameters.annual_precipitation_mm
             ),
             "soil_combination": "minimum_limiting_factor",
+            "precipitation_response": (
+                "limiting_factor"
+                if precipitation_limited
+                else "drought_supplied_by_irrigation_with_upper_moisture_limit"
+            ),
             "calibration_quantile": parameters.calibration_quantile,
             "calibrated_maximum_yield_per_ha": calibration.maximum_yield_per_ha,
         },
         evidence_ids=evidence_ids,
         calibration={
-            "status": PROVIDER_CALIBRATION_STATUSES["ecocrop"],
+            "status": PROVIDER_CALIBRATION_STATUSES[provider],
             "method": "quantile_of_trial_yield_divided_by_trial_response",
             "trial_count": calibration.trial_count,
             "trial_ids": list(calibration.trial_ids),
@@ -1317,7 +1360,9 @@ def validate_materialized_custom_yield(
         raise CustomYieldProvenanceError("custom yield calibration record is missing")
     if calibration.get("status") != PROVIDER_CALIBRATION_STATUSES[provider]:
         raise CustomYieldProvenanceError("custom yield calibration status is invalid")
-    if provider == "ecocrop" and int(calibration.get("trial_count", 0)) < 1:
+    if provider in {"ecocrop", "ecocrop_irrigated"} and int(
+        calibration.get("trial_count", 0)
+    ) < 1:
         raise CustomYieldProvenanceError("EcoCrop yield lacks explicit calibration trials")
 
     validation = manifest.get("validation")
@@ -1774,7 +1819,7 @@ def run_materialization_config(
         if not isinstance(sources, Mapping):
             raise ValueError(f"{job_id}: sources must be a mapping")
         validation = _validation_from_config(job.get("validation"))
-        if provider == "ecocrop":
+        if provider in {"ecocrop", "ecocrop_irrigated"}:
             result = materialize_ecocrop_yield(
                 temperature_path=_resolve(base, sources.get("temperature")),
                 precipitation_path=_resolve(base, sources.get("precipitation")),
@@ -1787,6 +1832,7 @@ def run_materialization_config(
                 output_path=output_path,
                 output_unit=output_unit,
                 validation=validation,
+                provider=provider,
             )
         elif provider == "mod17_npp":
             npp_values = sources.get("annual_npp")

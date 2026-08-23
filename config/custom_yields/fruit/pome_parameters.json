@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "temperature_c": {"minimum": -2.0, "lower_optimum": 5.0, "upper_optimum": 15.0, "maximum": 22.0},
+  "annual_precipitation_mm": {"minimum": 400.0, "lower_optimum": 700.0, "upper_optimum": 1800.0, "maximum": 3200.0},
+  "calibration_quantile": 0.5,
+  "evidence_ids": ["fao-ecocrop-apple-pear"]
+}

@@ -1,0 +1,33 @@
+schema_version: 1
+jobs:
+  - id: gaez-low-input-soil-response
+    kind: gaez_soil_response
+    source: data/input_data/gaez/DATA/GAEZ-V5/MAPSET/SQX/GAEZ-V5.SQX.SQ0.LIM.tif
+    output: data/input_data/custom_environment/gaez_hwsd_soil_response.tif
+    parameters:
+      class_midpoints:
+        1: 0.05
+        2: 0.15
+        3: 0.25
+        4: 0.35
+        5: 0.45
+        6: 0.55
+        7: 0.65
+        8: 0.75
+        9: 0.85
+        10: 0.95
+    evidence_ids: [gaez-v5-hwsd-sq0-low-input]
+
+  - id: fao-effective-annual-precipitation
+    kind: effective_precipitation
+    source: data/input_data/gaez/DATA/GAEZ-V5/MAPSET/RES01-PRC/GAEZ-V5.RES01-PRC.HP0120.AGERA5.HIST.tif
+    output: data/input_data/custom_environment/effective_precipitation_mm_year.tif
+    evidence_ids: [fao-irrigation-water-needs-effective-rainfall]
+
+  - id: date-palm-water-requirement
+    kind: constant
+    source: data/input_data/gaez/DATA/GAEZ-V5/MAPSET/RES01-TMP/GAEZ-V5.RES01-TMP.HP0120.AGERA5.HIST.tif
+    output: data/input_data/custom_environment/date_palm_water_requirement_mm_year.tif
+    parameters:
+      value: 1500.0
+    evidence_ids: [fao-ecocrop-date-palm-water-requirement]

@@ -23,6 +23,7 @@ from popsm.custom_yields import (
     ValidationRecord,
     calibrate_low_input_trials,
     convert_host_leaf_to_raw_silk,
+    environmental_response,
     file_sha256,
     manifest_fingerprint,
     materialize_ecocrop_yield,
@@ -37,6 +38,23 @@ from popsm.custom_yields import (
     validate_materialized_irrigation_demand,
     validate_source_role,
 )
+
+
+def test_irrigated_ecocrop_removes_drought_limit_but_retains_excess_rain_limit() -> None:
+    parameters = EcoCropParameters(
+        temperature_c=TrapezoidEnvelope(10.0, 20.0, 35.0, 45.0),
+        annual_precipitation_mm=TrapezoidEnvelope(100.0, 200.0, 300.0, 400.0),
+        calibration_quantile=0.5,
+        evidence_ids=("fixture",),
+    )
+    response = environmental_response(
+        [30.0, 30.0, 30.0, 30.0],
+        [0.0, 250.0, 350.0, 500.0],
+        [1.0, 1.0, 1.0, 1.0],
+        parameters,
+        precipitation_limited=False,
+    )
+    assert response.tolist() == pytest.approx([1.0, 1.0, 0.5, 0.0])
 
 
 def _write_raster(path: Path, values: np.ndarray) -> Path:

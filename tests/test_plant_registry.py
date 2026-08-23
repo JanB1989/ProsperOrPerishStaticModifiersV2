@@ -70,6 +70,17 @@ def _custom_taxon_registry() -> dict:
     return yaml.safe_load(path.read_text(encoding="utf-8"))
 
 
+def _effective_v1_disposition(registry: dict, mapping: dict, taxon: dict) -> str:
+    disposition = mapping["disposition"]
+    for override in registry.get("v2_disposition_overrides", []):
+        if override["mapping_id"] != mapping["id"]:
+            continue
+        name = override.get("canonical_name")
+        if name is None or name == taxon["canonical_name"]:
+            disposition = override["disposition"]
+    return disposition
+
+
 def test_registry_exactly_covers_all_77_gaez_codes() -> None:
     entries = load_plant_registry()
     assert len(entries) == 77
@@ -332,7 +343,10 @@ def test_v1_taxa_have_dispositions_and_canonical_taxa_resolve_in_v2() -> None:
             assert taxon["scientific_name"]
             assert taxon["canonical_name"]
             assert taxon["taxon_kind"]
-            if mapping["disposition"] in {"included", "proxy"}:
+            if _effective_v1_disposition(registry, mapping, taxon) in {
+                "included",
+                "proxy",
+            }:
                 assert taxon["canonical_name"] in configured_names[mapping["good"]]
     for addition in registry["v2_additions"]:
         assert addition["disposition"] in allowed
@@ -356,8 +370,9 @@ def test_custom_provider_taxa_are_covered_by_snapshot_or_v2_additions() -> None:
     covered = {
         (mapping["good"], taxon["canonical_name"])
         for mapping in registry["v1_mappings"]
-        if mapping["disposition"] in {"included", "proxy"}
         for taxon in mapping["taxa"]
+        if _effective_v1_disposition(registry, mapping, taxon)
+        in {"included", "proxy"}
     }
     covered.update(
         (addition["good"], addition["scientific_name"])

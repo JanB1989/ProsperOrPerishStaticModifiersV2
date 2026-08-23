@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "temperature_c": {"minimum": 10.0, "lower_optimum": 26.0, "upper_optimum": 38.0, "maximum": 52.0},
+  "annual_precipitation_mm": {"minimum": 100.0, "lower_optimum": 200.0, "upper_optimum": 300.0, "maximum": 400.0},
+  "calibration_quantile": 0.5,
+  "evidence_ids": ["fao-ecocrop-date-palm-water-requirement"]
+}

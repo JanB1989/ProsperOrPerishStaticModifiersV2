@@ -3,7 +3,40 @@ schema_version: 1
 # Add a job only after its physiological parameters, low-input trial or
 # physical conversion evidence, source rasters, and validation status have
 # been reviewed. No fallback coefficients are supplied intentionally.
-jobs: []
+jobs:
+  - id: fruit-pome-lrlm
+    provider: ecocrop
+    output: ../data/input_data/custom_yields/fruit/pome_fruit_market.LRLM.tif
+    output_unit: kcal_edible_dry_matter
+    sources:
+      temperature: ../data/input_data/gaez/DATA/GAEZ-V5/MAPSET/RES01-TMP/GAEZ-V5.RES01-TMP.HP0120.AGERA5.HIST.tif
+      precipitation: ../data/input_data/gaez/DATA/GAEZ-V5/MAPSET/RES01-PRC/GAEZ-V5.RES01-PRC.HP0120.AGERA5.HIST.tif
+      soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif
+      soil_role: gaez_soil_response
+      ecocrop_parameters: custom_yields/fruit/pome_parameters.json
+      low_input_trials: custom_yields/fruit/pome_trials.json
+    validation:
+      status: partial
+      regions: [mid_hills_nepal, temperate_europe, central_asia]
+      evidence_ids: [ev_fruit_pome, ifad-nepal-apple-low-input-yield, fruit-dry-matter-energy-conversions]
+      notes: Annual-climate response is calibrated to one documented low-input orchard budget; regional holdouts remain qualitative.
+
+  - id: fruit-date-lilm
+    provider: ecocrop_irrigated
+    output: ../data/input_data/custom_yields/fruit/date_palm.LILM.tif
+    output_unit: kcal_edible_dry_matter
+    sources:
+      temperature: ../data/input_data/gaez/DATA/GAEZ-V5/MAPSET/RES01-TMP/GAEZ-V5.RES01-TMP.HP0120.AGERA5.HIST.tif
+      precipitation: ../data/input_data/gaez/DATA/GAEZ-V5/MAPSET/RES01-PRC/GAEZ-V5.RES01-PRC.HP0120.AGERA5.HIST.tif
+      soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif
+      soil_role: gaez_soil_response
+      ecocrop_parameters: custom_yields/fruit/date_parameters.json
+      low_input_trials: custom_yields/fruit/date_trials.json
+    validation:
+      status: partial
+      regions: [north_africa_and_middle_east]
+      evidence_ids: [ev_date_palm, fao-date-palm-low-yield-and-labor, fruit-dry-matter-energy-conversions]
+      notes: Temperature and soil determine potential; the separately costed water-balance branch supplies the crop's water requirement.
 
 # Custom-provider LILM branches require a separately materialized water-demand
 # raster. Each job must use provider `custom_crop_water_balance`, the exact
@@ -11,4 +44,21 @@ jobs: []
 # semantic, and an output filename ending in `.wdl_mm.tif`. Both physical
 # source mappings require reviewed evidence_ids. No unproven raster fallback is
 # permitted.
-irrigation_jobs: []
+irrigation_jobs:
+  - id: fruit-date-irrigation-demand
+    provider: custom_crop_water_balance
+    output: ../data/input_data/custom_yields/fruit/date_palm.LILM.wdl_mm.tif
+    output_unit: mm_per_growing_period
+    output_semantic: irrigation_water_delivery_requirement
+    sources:
+      crop_water_requirement:
+        path: ../data/input_data/custom_environment/date_palm_water_requirement_mm_year.tif
+        evidence_ids: [fao-ecocrop-date-palm-water-requirement]
+      effective_precipitation:
+        path: ../data/input_data/custom_environment/effective_precipitation_mm_year.tif
+        evidence_ids: [fao-irrigation-water-needs-effective-rainfall]
+    validation:
+      status: partial
+      regions: [north_africa_and_middle_east]
+      evidence_ids: [ev_date_palm, fao-ecocrop-date-palm-water-requirement, fao-date-palm-low-yield-and-labor, fruit-dry-matter-energy-conversions, fao-irrigation-water-needs-effective-rainfall]
+      notes: Annual effective rainfall assumes a uniform monthly distribution; delivery labor and feasibility are costed downstream.
