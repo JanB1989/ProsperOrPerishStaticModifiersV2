@@ -1,0 +1,1 @@
+{"schema_version":1,"temperature_c":{"minimum":7,"lower_optimum":18,"upper_optimum":30,"maximum":40},"annual_precipitation_mm":{"minimum":400,"lower_optimum":600,"upper_optimum":1500,"maximum":2000},"calibration_quantile":0.5,"evidence_ids":["fao-ecocrop-capsicum-physiology"]}

@@ -26,8 +26,9 @@ components:
 - id: capsicum_annuum_fruit
   scientific_names:
   - Capsicum annuum
-  output_form: raw_chili_fruit
+  output_form: dried_chili_pods
   yield_provider: ecocrop
+  regime_yield_providers: {LRLM: ecocrop, LILM: ecocrop_irrigated}
   relationship: direct
   regimes:
   - LRLM
@@ -42,20 +43,26 @@ components:
   evidence_ids:
   - ev_annuum
   - ev_chili_archaeology
+  - fao-ecocrop-capsicum-physiology
+  - fao-capsicum-water-and-drying
+  - tnau-dry-chili-yield
+  - chili-operation-labor-prior
+  - open-meteo-era5-island-gapfill
   output_unit: kg_dried_chili_equivalent
   labor:
-    fixed_days_per_ha: 85.0
+    fixed_days_per_ha: 70.0
     harvest_days_per_output_unit: 0.06
-    irrigation_days_per_ha: 18.0
+    irrigation_days_per_ha: 0.0
     terrain_days_per_ha: 0.0
   calibration_status: provisional_prior
-  confidence: low
-  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+  confidence: medium
+  evidence_role: species physiology, conservative dried-pod yield, water balance, and explicit provisional labor
 - id: capsicum_baccatum_fruit
   scientific_names:
   - Capsicum baccatum
-  output_form: raw_chili_fruit
+  output_form: dried_chili_pods
   yield_provider: ecocrop
+  regime_yield_providers: {LRLM: ecocrop, LILM: ecocrop_irrigated}
   relationship: direct
   regimes:
   - LRLM
@@ -70,20 +77,26 @@ components:
   evidence_ids:
   - ev_baccatum
   - ev_chili_archaeology
+  - fao-ecocrop-capsicum-physiology
+  - fao-capsicum-water-and-drying
+  - tnau-dry-chili-yield
+  - chili-operation-labor-prior
+  - open-meteo-era5-island-gapfill
   output_unit: kg_dried_chili_equivalent
   labor:
-    fixed_days_per_ha: 85.0
+    fixed_days_per_ha: 70.0
     harvest_days_per_output_unit: 0.06
-    irrigation_days_per_ha: 18.0
+    irrigation_days_per_ha: 0.0
     terrain_days_per_ha: 0.0
   calibration_status: provisional_prior
-  confidence: low
-  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+  confidence: medium
+  evidence_role: species physiology, conservative dried-pod yield, water balance, and explicit provisional labor
 - id: capsicum_chinense_fruit
   scientific_names:
   - Capsicum chinense
-  output_form: raw_chili_fruit
+  output_form: dried_chili_pods
   yield_provider: ecocrop
+  regime_yield_providers: {LRLM: ecocrop, LILM: ecocrop_irrigated}
   relationship: direct
   regimes:
   - LRLM
@@ -98,20 +111,26 @@ components:
   evidence_ids:
   - ev_chinense
   - ev_chili_archaeology
+  - fao-ecocrop-capsicum-physiology
+  - fao-capsicum-water-and-drying
+  - tnau-dry-chili-yield
+  - chili-operation-labor-prior
+  - open-meteo-era5-island-gapfill
   output_unit: kg_dried_chili_equivalent
   labor:
-    fixed_days_per_ha: 85.0
+    fixed_days_per_ha: 70.0
     harvest_days_per_output_unit: 0.06
-    irrigation_days_per_ha: 18.0
+    irrigation_days_per_ha: 0.0
     terrain_days_per_ha: 0.0
   calibration_status: provisional_prior
-  confidence: low
-  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+  confidence: medium
+  evidence_role: species physiology, conservative dried-pod yield, water balance, and explicit provisional labor
 - id: capsicum_frutescens_fruit
   scientific_names:
   - Capsicum frutescens
-  output_form: raw_chili_fruit
+  output_form: dried_chili_pods
   yield_provider: ecocrop
+  regime_yield_providers: {LRLM: ecocrop, LILM: ecocrop_irrigated}
   relationship: direct
   regimes:
   - LRLM
@@ -126,20 +145,26 @@ components:
   evidence_ids:
   - ev_frutescens
   - ev_chili_archaeology
+  - fao-ecocrop-capsicum-physiology
+  - fao-capsicum-water-and-drying
+  - tnau-dry-chili-yield
+  - chili-operation-labor-prior
+  - open-meteo-era5-island-gapfill
   output_unit: kg_dried_chili_equivalent
   labor:
-    fixed_days_per_ha: 85.0
+    fixed_days_per_ha: 70.0
     harvest_days_per_output_unit: 0.06
-    irrigation_days_per_ha: 18.0
+    irrigation_days_per_ha: 0.0
     terrain_days_per_ha: 0.0
   calibration_status: provisional_prior
-  confidence: low
-  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+  confidence: medium
+  evidence_role: species physiology, conservative dried-pod yield, water balance, and explicit provisional labor
 - id: capsicum_pubescens_fruit
   scientific_names:
   - Capsicum pubescens
-  output_form: raw_chili_fruit
+  output_form: dried_chili_pods
   yield_provider: ecocrop
+  regime_yield_providers: {LRLM: ecocrop, LILM: ecocrop_irrigated}
   relationship: direct
   regimes:
   - LRLM
@@ -154,12 +179,17 @@ components:
   evidence_ids:
   - ev_pubescens
   - ev_chili_archaeology
+  - fao-ecocrop-capsicum-physiology
+  - fao-capsicum-water-and-drying
+  - tnau-dry-chili-yield
+  - chili-operation-labor-prior
+  - open-meteo-era5-island-gapfill
   output_unit: kg_dried_chili_equivalent
   labor:
-    fixed_days_per_ha: 85.0
+    fixed_days_per_ha: 70.0
     harvest_days_per_output_unit: 0.06
-    irrigation_days_per_ha: 18.0
+    irrigation_days_per_ha: 0.0
     terrain_days_per_ha: 0.0
   calibration_status: provisional_prior
-  confidence: low
-  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+  confidence: medium
+  evidence_role: species physiology, conservative dried-pod yield, water balance, and explicit provisional labor

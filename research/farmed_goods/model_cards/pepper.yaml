@@ -1,623 +1,295 @@
 schema_version: 1
+model_card_contract_version: 2
 good: pepper
-canonical_question: If this good were deliberately produced here using the declared low-technology regime,
-  how much merchantable output could be obtained per worker-day?
+evidence_catalog: research/farmed_goods/evidence_catalog.yaml
+canonical_question: "If pepper were deliberately farmed here using the declared low-technology regime, how much merchantable dried output could be obtained per worker-day?"
 normalization:
   method: log1p_quantile
   anchors: config/normalization_anchors.yaml
-  anchor_fields:
-  - log_q05
-  - log_q95
-aggregation: Maximum component/regime efficiency, then geodesic-area-weighted P75 across positive viable
-  cells.
+  anchor_fields: [log_q05, log_q95]
+aggregation: "Maximum component/regime efficiency, then geodesic-area-weighted P75 across positive viable cells."
 calibration_status: provisional
-coefficient_provenance: Numeric labor and conversion values are explicit modeling priors. They are not
-  attributed to the taxonomy sources and must be replaced or accepted through documented calibration.
+coefficient_provenance: "Numeric response, water, yield, and labor coefficients are explicit evidence-backed provisional priors; they are not attributed to taxonomy sources and require regional balance acceptance."
 historical_access_role: audit_only
 extent_role: separate_diagnostic_only
 component_cards:
 - id: black_pepper_direct
-  scientific_names:
-  - Piper nigrum
+  scientific_names: ["Piper nigrum"]
   output_form: dried_piper_nigrum_fruit
-  yield_provider: ecocrop
-  regimes:
-  - LRLM
-  - LILM
-  output_conversion: 1.0
-  labor:
-    fixed_days_per_ha: 80.0
-    harvest_days_per_output_unit: 0.1
-    irrigation_days_per_ha: 18.0
-    terrain_days_per_ha: 0.0
-  confidence: low
-  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
-    analysis.
-  evidence_ids:
-  - ev_black_pepper
   output_unit: kg_dried_spice_equivalent
+  yield_provider: ecocrop
+  regime_yield_providers: {"LRLM":"ecocrop","LILM":"ecocrop_irrigated"}
+  regimes: ["LRLM","LILM"]
+  output_conversion: 1
+  labor: {"fixed_days_per_ha":100,"harvest_days_per_output_unit":0.08,"irrigation_days_per_ha":0,"terrain_days_per_ha":0}
+  confidence: medium
+  uncertainty: "EcoCrop physiology and a conservative output range support magnitude; operation labor remains provisional."
+  evidence_ids: ["ev_black_pepper","fao-ecocrop-tropical-spice-physiology","fao-ecocrop-spice-yields","pepper-operation-labor-priors","pepper-component-water-requirements","open-meteo-era5-island-gapfill"]
   management_branches:
-  - regime: LRLM
-    dynamic_irrigation_labor: false
-    status: provisional
-  - regime: LILM
-    dynamic_irrigation_labor: true
-    status: provisional
-  labor_coefficients:
-    fixed_days_per_ha: 80.0
-    harvest_days_per_output_unit: 0.1
-    irrigation_days_per_ha: 18.0
-    terrain_days_per_ha: 0.0
+  - {regime: LRLM, yield_provider: ecocrop, dynamic_irrigation_labor: false, status: provisional}
+  - {regime: LILM, yield_provider: ecocrop_irrigated, dynamic_irrigation_labor: true, status: provisional}
+  labor_coefficients: {"fixed_days_per_ha":100,"harvest_days_per_output_unit":0.08,"irrigation_days_per_ha":0,"terrain_days_per_ha":0}
   labor_evidence_status: provisional_prior_not_empirically_calibrated
   conversion_factors:
-    yield_to_declared_output: 1.0
-    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
-      provisional until field-trial calibration.
+    yield_to_declared_output: 1
+    note: "Custom provider output is already expressed in the good's declared merchantable-equivalent unit; provisional until field-trial calibration."
     status: provisional_prior_not_empirically_calibrated
   evidence_resolution: resolved
   unresolved_evidence_ids: []
   evidence_resolution_reason: All component and provider evidence IDs resolve in the tracked catalog.
   evidence_citations:
-  - id: ev_black_pepper
-    citation: P. N. Ravindran, Black Pepper, in Handbook of Herbs and Spices, 2nd ed.
-    locator: Volume 1, chapter 6, pp.86-115, Woodhead Publishing 2012, DOI 10.1533/9780857095671.86
-    doi: 10.1533/9780857095671.86
-    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-  - id: fao_ecocrop_database
-    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
-    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
-    url: https://gaez.fao.org/pages/ecocrop
-    evidence_role: ecological_provider_method_only
-  - id: fao_farm_business_school_method
-    citation: Food and Agriculture Organization, Farm Business School Handbook
-    locator: Operation-level farm labor and enterprise accounting method
-    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
-    evidence_role: labor_accounting_method_only
-  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
-    none is claimed to validate the provisional labor or conversion values.
-  validation_regions: []
-  validation_status: provisional_tbd
-  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
-    geographies are not relabeled as physical validation regions.
-  exclusion_notes:
-  - Capsicum peppers introduced from the Americas
-  - long pepper, cubeb, and Sichuan pepper as distinct species
-  - pepper extracts and modern packaged products
+  - {id: "ev_black_pepper", citation: "P. N. Ravindran, Black Pepper, in Handbook of Herbs and Spices, 2nd ed."}
+  - {id: "fao-ecocrop-tropical-spice-physiology", citation: "Food and Agriculture Organization, EcoCrop spice crop data sheets"}
+  - {id: "fao-ecocrop-spice-yields", citation: "Food and Agriculture Organization, EcoCrop crop profiles for black pepper, ginger, cardamom, and cumin"}
+  - {id: "pepper-operation-labor-priors", citation: "Explicit V2 low-technology spice operation priors"}
+  - {id: "pepper-component-water-requirements", citation: "V2 crop-water requirements adapted from the reviewed EcoCrop annual rainfall envelopes"}
+  - {id: "open-meteo-era5-island-gapfill", citation: "Open-Meteo Historical Weather API, ECMWF ERA5 model"}
+  validation_regions: ["western_ghats","maritime_southeast_asia"]
+  validation_status: partial
+  validation_note: "Named ecological positives and humid-tropical, dryland, temperate, boreal, or arctic negatives as appropriate are holdouts and do not train the surface."
+  exclusion_notes: ["Capsicum chili","processed extracts and packaged seasonings","species outside the declared eight-component bucket"]
 - id: long_pepper_direct
-  scientific_names:
-  - Piper longum
+  scientific_names: ["Piper longum"]
   output_form: dried_piper_longum_fruit
-  yield_provider: ecocrop
-  regimes:
-  - LRLM
-  - LILM
-  output_conversion: 1.0
-  labor:
-    fixed_days_per_ha: 80.0
-    harvest_days_per_output_unit: 0.1
-    irrigation_days_per_ha: 18.0
-    terrain_days_per_ha: 0.0
-  confidence: low
-  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
-    analysis.
-  evidence_ids:
-  - ev_long_pepper
   output_unit: kg_dried_spice_equivalent
+  yield_provider: ecocrop
+  regime_yield_providers: {"LRLM":"ecocrop","LILM":"ecocrop_irrigated"}
+  regimes: ["LRLM","LILM"]
+  output_conversion: 1
+  labor: {"fixed_days_per_ha":90,"harvest_days_per_output_unit":0.1,"irrigation_days_per_ha":0,"terrain_days_per_ha":0}
+  confidence: low
+  uncertainty: "Sparse crop-specific yield and operation evidence leaves the response and labor balance visibly provisional."
+  evidence_ids: ["ev_long_pepper","fao-ecocrop-tropical-spice-physiology","pepper-minor-component-priors","pepper-operation-labor-priors","pepper-component-water-requirements","open-meteo-era5-island-gapfill"]
   management_branches:
-  - regime: LRLM
-    dynamic_irrigation_labor: false
-    status: provisional
-  - regime: LILM
-    dynamic_irrigation_labor: true
-    status: provisional
-  labor_coefficients:
-    fixed_days_per_ha: 80.0
-    harvest_days_per_output_unit: 0.1
-    irrigation_days_per_ha: 18.0
-    terrain_days_per_ha: 0.0
+  - {regime: LRLM, yield_provider: ecocrop, dynamic_irrigation_labor: false, status: provisional}
+  - {regime: LILM, yield_provider: ecocrop_irrigated, dynamic_irrigation_labor: true, status: provisional}
+  labor_coefficients: {"fixed_days_per_ha":90,"harvest_days_per_output_unit":0.1,"irrigation_days_per_ha":0,"terrain_days_per_ha":0}
   labor_evidence_status: provisional_prior_not_empirically_calibrated
   conversion_factors:
-    yield_to_declared_output: 1.0
-    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
-      provisional until field-trial calibration.
+    yield_to_declared_output: 1
+    note: "Custom provider output is already expressed in the good's declared merchantable-equivalent unit; provisional until field-trial calibration."
     status: provisional_prior_not_empirically_calibrated
   evidence_resolution: resolved
   unresolved_evidence_ids: []
   evidence_resolution_reason: All component and provider evidence IDs resolve in the tracked catalog.
   evidence_citations:
-  - id: ev_long_pepper
-    citation: 'Biswas et al., Piper longum L.: A comprehensive review'
-    locator: Phytotherapy Research 36(12), 2022, pp.4425-4476, DOI 10.1002/ptr.7649
-    doi: 10.1002/ptr.7649
-    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-  - id: fao_ecocrop_database
-    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
-    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
-    url: https://gaez.fao.org/pages/ecocrop
-    evidence_role: ecological_provider_method_only
-  - id: fao_farm_business_school_method
-    citation: Food and Agriculture Organization, Farm Business School Handbook
-    locator: Operation-level farm labor and enterprise accounting method
-    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
-    evidence_role: labor_accounting_method_only
-  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
-    none is claimed to validate the provisional labor or conversion values.
-  validation_regions: []
-  validation_status: provisional_tbd
-  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
-    geographies are not relabeled as physical validation regions.
-  exclusion_notes:
-  - black pepper (Piper nigrum)
-  - Capsicum peppers
-  - long pepper extracts
+  - {id: "ev_long_pepper", citation: "Biswas et al., Piper longum L.: A comprehensive review"}
+  - {id: "fao-ecocrop-tropical-spice-physiology", citation: "Food and Agriculture Organization, EcoCrop spice crop data sheets"}
+  - {id: "pepper-minor-component-priors", citation: "Explicit V2 ecological and output priors for long pepper, cubeb, Sichuan pepper, and grains of paradise"}
+  - {id: "pepper-operation-labor-priors", citation: "Explicit V2 low-technology spice operation priors"}
+  - {id: "pepper-component-water-requirements", citation: "V2 crop-water requirements adapted from the reviewed EcoCrop annual rainfall envelopes"}
+  - {id: "open-meteo-era5-island-gapfill", citation: "Open-Meteo Historical Weather API, ECMWF ERA5 model"}
+  validation_regions: ["south_asia"]
+  validation_status: partial
+  validation_note: "Named ecological positives and humid-tropical, dryland, temperate, boreal, or arctic negatives as appropriate are holdouts and do not train the surface."
+  exclusion_notes: ["Capsicum chili","processed extracts and packaged seasonings","species outside the declared eight-component bucket"]
 - id: cubeb_direct
-  scientific_names:
-  - Piper cubeba
+  scientific_names: ["Piper cubeba"]
   output_form: dried_piper_cubeba_fruit
-  yield_provider: ecocrop
-  regimes:
-  - LRLM
-  - LILM
-  output_conversion: 1.0
-  labor:
-    fixed_days_per_ha: 80.0
-    harvest_days_per_output_unit: 0.1
-    irrigation_days_per_ha: 18.0
-    terrain_days_per_ha: 0.0
-  confidence: low
-  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
-    analysis.
-  evidence_ids:
-  - ev_cubeb
   output_unit: kg_dried_spice_equivalent
+  yield_provider: ecocrop
+  regime_yield_providers: {"LRLM":"ecocrop","LILM":"ecocrop_irrigated"}
+  regimes: ["LRLM","LILM"]
+  output_conversion: 1
+  labor: {"fixed_days_per_ha":100,"harvest_days_per_output_unit":0.1,"irrigation_days_per_ha":0,"terrain_days_per_ha":0}
+  confidence: low
+  uncertainty: "Sparse crop-specific yield and operation evidence leaves the response and labor balance visibly provisional."
+  evidence_ids: ["ev_cubeb","fao-ecocrop-tropical-spice-physiology","pepper-minor-component-priors","pepper-operation-labor-priors","pepper-component-water-requirements","open-meteo-era5-island-gapfill"]
   management_branches:
-  - regime: LRLM
-    dynamic_irrigation_labor: false
-    status: provisional
-  - regime: LILM
-    dynamic_irrigation_labor: true
-    status: provisional
-  labor_coefficients:
-    fixed_days_per_ha: 80.0
-    harvest_days_per_output_unit: 0.1
-    irrigation_days_per_ha: 18.0
-    terrain_days_per_ha: 0.0
+  - {regime: LRLM, yield_provider: ecocrop, dynamic_irrigation_labor: false, status: provisional}
+  - {regime: LILM, yield_provider: ecocrop_irrigated, dynamic_irrigation_labor: true, status: provisional}
+  labor_coefficients: {"fixed_days_per_ha":100,"harvest_days_per_output_unit":0.1,"irrigation_days_per_ha":0,"terrain_days_per_ha":0}
   labor_evidence_status: provisional_prior_not_empirically_calibrated
   conversion_factors:
-    yield_to_declared_output: 1.0
-    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
-      provisional until field-trial calibration.
+    yield_to_declared_output: 1
+    note: "Custom provider output is already expressed in the good's declared merchantable-equivalent unit; provisional until field-trial calibration."
     status: provisional_prior_not_empirically_calibrated
   evidence_resolution: resolved
   unresolved_evidence_ids: []
   evidence_resolution_reason: All component and provider evidence IDs resolve in the tracked catalog.
   evidence_citations:
-  - id: ev_cubeb
-    citation: 'Drissi et al., Cubeb (Piper cubeba L.f.): A comprehensive review'
-    locator: Frontiers in Nutrition 9, 2022, article 1048520, DOI 10.3389/fnut.2022.1048520
-    doi: 10.3389/fnut.2022.1048520
-    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-  - id: fao_ecocrop_database
-    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
-    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
-    url: https://gaez.fao.org/pages/ecocrop
-    evidence_role: ecological_provider_method_only
-  - id: fao_farm_business_school_method
-    citation: Food and Agriculture Organization, Farm Business School Handbook
-    locator: Operation-level farm labor and enterprise accounting method
-    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
-    evidence_role: labor_accounting_method_only
-  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
-    none is claimed to validate the provisional labor or conversion values.
-  validation_regions: []
-  validation_status: provisional_tbd
-  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
-    geographies are not relabeled as physical validation regions.
-  exclusion_notes:
-  - black pepper and long pepper
-  - cubeb oil as a processed derivative
-  - unrelated Piper species
+  - {id: "ev_cubeb", citation: "Drissi et al., Cubeb (Piper cubeba L.f.): A comprehensive review"}
+  - {id: "fao-ecocrop-tropical-spice-physiology", citation: "Food and Agriculture Organization, EcoCrop spice crop data sheets"}
+  - {id: "pepper-minor-component-priors", citation: "Explicit V2 ecological and output priors for long pepper, cubeb, Sichuan pepper, and grains of paradise"}
+  - {id: "pepper-operation-labor-priors", citation: "Explicit V2 low-technology spice operation priors"}
+  - {id: "pepper-component-water-requirements", citation: "V2 crop-water requirements adapted from the reviewed EcoCrop annual rainfall envelopes"}
+  - {id: "open-meteo-era5-island-gapfill", citation: "Open-Meteo Historical Weather API, ECMWF ERA5 model"}
+  validation_regions: ["maritime_southeast_asia"]
+  validation_status: partial
+  validation_note: "Named ecological positives and humid-tropical, dryland, temperate, boreal, or arctic negatives as appropriate are holdouts and do not train the surface."
+  exclusion_notes: ["Capsicum chili","processed extracts and packaged seasonings","species outside the declared eight-component bucket"]
 - id: sichuan_pepper_direct
-  scientific_names:
-  - Zanthoxylum bungeanum
+  scientific_names: ["Zanthoxylum bungeanum"]
   output_form: dried_zanthoxylum_pericarp
-  yield_provider: ecocrop
-  regimes:
-  - LRLM
-  - LILM
-  output_conversion: 1.0
-  labor:
-    fixed_days_per_ha: 80.0
-    harvest_days_per_output_unit: 0.1
-    irrigation_days_per_ha: 18.0
-    terrain_days_per_ha: 0.0
-  confidence: low
-  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
-    analysis.
-  evidence_ids:
-  - ev_sichuan_pepper
   output_unit: kg_dried_spice_equivalent
+  yield_provider: ecocrop
+  regime_yield_providers: {"LRLM":"ecocrop","LILM":"ecocrop_irrigated"}
+  regimes: ["LRLM","LILM"]
+  output_conversion: 1
+  labor: {"fixed_days_per_ha":75,"harvest_days_per_output_unit":0.06,"irrigation_days_per_ha":0,"terrain_days_per_ha":0}
+  confidence: low
+  uncertainty: "Sparse crop-specific yield and operation evidence leaves the response and labor balance visibly provisional."
+  evidence_ids: ["ev_sichuan_pepper","pepper-minor-component-priors","pepper-operation-labor-priors","pepper-component-water-requirements","open-meteo-era5-island-gapfill"]
   management_branches:
-  - regime: LRLM
-    dynamic_irrigation_labor: false
-    status: provisional
-  - regime: LILM
-    dynamic_irrigation_labor: true
-    status: provisional
-  labor_coefficients:
-    fixed_days_per_ha: 80.0
-    harvest_days_per_output_unit: 0.1
-    irrigation_days_per_ha: 18.0
-    terrain_days_per_ha: 0.0
+  - {regime: LRLM, yield_provider: ecocrop, dynamic_irrigation_labor: false, status: provisional}
+  - {regime: LILM, yield_provider: ecocrop_irrigated, dynamic_irrigation_labor: true, status: provisional}
+  labor_coefficients: {"fixed_days_per_ha":75,"harvest_days_per_output_unit":0.06,"irrigation_days_per_ha":0,"terrain_days_per_ha":0}
   labor_evidence_status: provisional_prior_not_empirically_calibrated
   conversion_factors:
-    yield_to_declared_output: 1.0
-    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
-      provisional until field-trial calibration.
+    yield_to_declared_output: 1
+    note: "Custom provider output is already expressed in the good's declared merchantable-equivalent unit; provisional until field-trial calibration."
     status: provisional_prior_not_empirically_calibrated
   evidence_resolution: resolved
   unresolved_evidence_ids: []
   evidence_resolution_reason: All component and provider evidence IDs resolve in the tracked catalog.
   evidence_citations:
-  - id: ev_sichuan_pepper
-    citation: 'Sheng, Zhou, Liu & Jiang, Some like it hot: Sichuan pepper and other spices from a late
-      Bronze Age kingdom'
-    locator: Archaeological and Anthropological Sciences 12, article 249, 2020, DOI 10.1007/s12520-020-01201-3
-    doi: 10.1007/s12520-020-01201-3
-    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-  - id: fao_ecocrop_database
-    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
-    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
-    url: https://gaez.fao.org/pages/ecocrop
-    evidence_role: ecological_provider_method_only
-  - id: fao_farm_business_school_method
-    citation: Food and Agriculture Organization, Farm Business School Handbook
-    locator: Operation-level farm labor and enterprise accounting method
-    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
-    evidence_role: labor_accounting_method_only
-  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
-    none is claimed to validate the provisional labor or conversion values.
-  validation_regions: []
-  validation_status: provisional_tbd
-  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
-    geographies are not relabeled as physical validation regions.
-  exclusion_notes:
-  - Capsicum peppers
-  - black pepper (Piper nigrum)
-  - Zanthoxylum oils and extracts
+  - {id: "ev_sichuan_pepper", citation: "Sheng, Zhou, Liu & Jiang, Some like it hot: Sichuan pepper and other spices from a late Bronze Age kingdom"}
+  - {id: "pepper-minor-component-priors", citation: "Explicit V2 ecological and output priors for long pepper, cubeb, Sichuan pepper, and grains of paradise"}
+  - {id: "pepper-operation-labor-priors", citation: "Explicit V2 low-technology spice operation priors"}
+  - {id: "pepper-component-water-requirements", citation: "V2 crop-water requirements adapted from the reviewed EcoCrop annual rainfall envelopes"}
+  - {id: "open-meteo-era5-island-gapfill", citation: "Open-Meteo Historical Weather API, ECMWF ERA5 model"}
+  validation_regions: ["central_china","himalayan_foothills"]
+  validation_status: partial
+  validation_note: "Named ecological positives and humid-tropical, dryland, temperate, boreal, or arctic negatives as appropriate are holdouts and do not train the surface."
+  exclusion_notes: ["Capsicum chili","processed extracts and packaged seasonings","species outside the declared eight-component bucket"]
 - id: grains_paradise_direct
-  scientific_names:
-  - Aframomum melegueta
+  scientific_names: ["Aframomum melegueta"]
   output_form: dried_aframomum_seed
-  yield_provider: ecocrop
-  regimes:
-  - LRLM
-  - LILM
-  output_conversion: 1.0
-  labor:
-    fixed_days_per_ha: 80.0
-    harvest_days_per_output_unit: 0.1
-    irrigation_days_per_ha: 18.0
-    terrain_days_per_ha: 0.0
-  confidence: low
-  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
-    analysis.
-  evidence_ids:
-  - ev_grains_paradise
   output_unit: kg_dried_spice_equivalent
+  yield_provider: ecocrop
+  regime_yield_providers: {"LRLM":"ecocrop","LILM":"ecocrop_irrigated"}
+  regimes: ["LRLM","LILM"]
+  output_conversion: 1
+  labor: {"fixed_days_per_ha":75,"harvest_days_per_output_unit":0.1,"irrigation_days_per_ha":0,"terrain_days_per_ha":0}
+  confidence: low
+  uncertainty: "Sparse crop-specific yield and operation evidence leaves the response and labor balance visibly provisional."
+  evidence_ids: ["ev_grains_paradise","fao-ecocrop-tropical-spice-physiology","pepper-minor-component-priors","pepper-operation-labor-priors","pepper-component-water-requirements","open-meteo-era5-island-gapfill"]
   management_branches:
-  - regime: LRLM
-    dynamic_irrigation_labor: false
-    status: provisional
-  - regime: LILM
-    dynamic_irrigation_labor: true
-    status: provisional
-  labor_coefficients:
-    fixed_days_per_ha: 80.0
-    harvest_days_per_output_unit: 0.1
-    irrigation_days_per_ha: 18.0
-    terrain_days_per_ha: 0.0
+  - {regime: LRLM, yield_provider: ecocrop, dynamic_irrigation_labor: false, status: provisional}
+  - {regime: LILM, yield_provider: ecocrop_irrigated, dynamic_irrigation_labor: true, status: provisional}
+  labor_coefficients: {"fixed_days_per_ha":75,"harvest_days_per_output_unit":0.1,"irrigation_days_per_ha":0,"terrain_days_per_ha":0}
   labor_evidence_status: provisional_prior_not_empirically_calibrated
   conversion_factors:
-    yield_to_declared_output: 1.0
-    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
-      provisional until field-trial calibration.
+    yield_to_declared_output: 1
+    note: "Custom provider output is already expressed in the good's declared merchantable-equivalent unit; provisional until field-trial calibration."
     status: provisional_prior_not_empirically_calibrated
   evidence_resolution: resolved
   unresolved_evidence_ids: []
   evidence_resolution_reason: All component and provider evidence IDs resolve in the tracked catalog.
   evidence_citations:
-  - id: ev_grains_paradise
-    citation: 'Sarah M. Guérin, Exchange of Sacrifices: West Africa in the Medieval World of Goods'
-    locator: In Re-Assessing the Global Turn in Medieval Art History, pp.97-124, DOI 10.1017/9781641892278.005
-    doi: 10.1017/9781641892278.005
-    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-  - id: fao_ecocrop_database
-    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
-    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
-    url: https://gaez.fao.org/pages/ecocrop
-    evidence_role: ecological_provider_method_only
-  - id: fao_farm_business_school_method
-    citation: Food and Agriculture Organization, Farm Business School Handbook
-    locator: Operation-level farm labor and enterprise accounting method
-    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
-    evidence_role: labor_accounting_method_only
-  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
-    none is claimed to validate the provisional labor or conversion values.
-  validation_regions: []
-  validation_status: provisional_tbd
-  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
-    geographies are not relabeled as physical validation regions.
-  exclusion_notes:
-  - cardamom (Elettaria cardamomum)
-  - black pepper and Capsicum peppers
-  - Aframomum extracts
+  - {id: "ev_grains_paradise", citation: "Sarah M. Guérin, Exchange of Sacrifices: West Africa in the Medieval World of Goods"}
+  - {id: "fao-ecocrop-tropical-spice-physiology", citation: "Food and Agriculture Organization, EcoCrop spice crop data sheets"}
+  - {id: "pepper-minor-component-priors", citation: "Explicit V2 ecological and output priors for long pepper, cubeb, Sichuan pepper, and grains of paradise"}
+  - {id: "pepper-operation-labor-priors", citation: "Explicit V2 low-technology spice operation priors"}
+  - {id: "pepper-component-water-requirements", citation: "V2 crop-water requirements adapted from the reviewed EcoCrop annual rainfall envelopes"}
+  - {id: "open-meteo-era5-island-gapfill", citation: "Open-Meteo Historical Weather API, ECMWF ERA5 model"}
+  validation_regions: ["west_africa"]
+  validation_status: partial
+  validation_note: "Named ecological positives and humid-tropical, dryland, temperate, boreal, or arctic negatives as appropriate are holdouts and do not train the surface."
+  exclusion_notes: ["Capsicum chili","processed extracts and packaged seasonings","species outside the declared eight-component bucket"]
 - id: ginger_proxy
-  scientific_names:
-  - Zingiber officinale
+  scientific_names: ["Zingiber officinale"]
   output_form: dried_zingiber_rhizome
-  yield_provider: ecocrop
-  regimes:
-  - LRLM
-  - LILM
-  output_conversion: 1.0
-  labor:
-    fixed_days_per_ha: 80.0
-    harvest_days_per_output_unit: 0.1
-    irrigation_days_per_ha: 18.0
-    terrain_days_per_ha: 0.0
-  confidence: low
-  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
-    analysis.
-  evidence_ids:
-  - ev_ginger
   output_unit: kg_dried_spice_equivalent
+  yield_provider: ecocrop
+  regime_yield_providers: {"LRLM":"ecocrop","LILM":"ecocrop_irrigated"}
+  regimes: ["LRLM","LILM"]
+  output_conversion: 1
+  labor: {"fixed_days_per_ha":100,"harvest_days_per_output_unit":0.03,"irrigation_days_per_ha":0,"terrain_days_per_ha":0}
+  confidence: medium
+  uncertainty: "EcoCrop physiology and a conservative output range support magnitude; operation labor remains provisional."
+  evidence_ids: ["ev_ginger","fao-ecocrop-tropical-spice-physiology","fao-ecocrop-spice-yields","pepper-operation-labor-priors","pepper-component-water-requirements","open-meteo-era5-island-gapfill"]
   management_branches:
-  - regime: LRLM
-    dynamic_irrigation_labor: false
-    status: provisional
-  - regime: LILM
-    dynamic_irrigation_labor: true
-    status: provisional
-  labor_coefficients:
-    fixed_days_per_ha: 80.0
-    harvest_days_per_output_unit: 0.1
-    irrigation_days_per_ha: 18.0
-    terrain_days_per_ha: 0.0
+  - {regime: LRLM, yield_provider: ecocrop, dynamic_irrigation_labor: false, status: provisional}
+  - {regime: LILM, yield_provider: ecocrop_irrigated, dynamic_irrigation_labor: true, status: provisional}
+  labor_coefficients: {"fixed_days_per_ha":100,"harvest_days_per_output_unit":0.03,"irrigation_days_per_ha":0,"terrain_days_per_ha":0}
   labor_evidence_status: provisional_prior_not_empirically_calibrated
   conversion_factors:
-    yield_to_declared_output: 1.0
-    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
-      provisional until field-trial calibration.
+    yield_to_declared_output: 1
+    note: "Custom provider output is already expressed in the good's declared merchantable-equivalent unit; provisional until field-trial calibration."
     status: provisional_prior_not_empirically_calibrated
   evidence_resolution: resolved
   unresolved_evidence_ids: []
   evidence_resolution_reason: All component and provider evidence IDs resolve in the tracked catalog.
   evidence_citations:
-  - id: ev_ginger
-    citation: Adewale et al., Historical, Botanical and Medicinal Perspectives on Ginger
-    locator: Journal of Complementary and Alternative Medical Research 15(4), 2021, pp.44-67, DOI 10.9734/jocamr/2021/v15i430274
-    doi: 10.9734/jocamr/2021/v15i430274
-    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-  - id: fao_ecocrop_database
-    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
-    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
-    url: https://gaez.fao.org/pages/ecocrop
-    evidence_role: ecological_provider_method_only
-  - id: fao_farm_business_school_method
-    citation: Food and Agriculture Organization, Farm Business School Handbook
-    locator: Operation-level farm labor and enterprise accounting method
-    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
-    evidence_role: labor_accounting_method_only
-  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
-    none is claimed to validate the provisional labor or conversion values.
-  validation_regions: []
-  validation_status: provisional_tbd
-  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
-    geographies are not relabeled as physical validation regions.
-  exclusion_notes:
-  - galangal and turmeric
-  - ginger oil and extracts
-  - modern plantation output
+  - {id: "ev_ginger", citation: "Adewale et al., Historical, Botanical and Medicinal Perspectives on Ginger"}
+  - {id: "fao-ecocrop-tropical-spice-physiology", citation: "Food and Agriculture Organization, EcoCrop spice crop data sheets"}
+  - {id: "fao-ecocrop-spice-yields", citation: "Food and Agriculture Organization, EcoCrop crop profiles for black pepper, ginger, cardamom, and cumin"}
+  - {id: "pepper-operation-labor-priors", citation: "Explicit V2 low-technology spice operation priors"}
+  - {id: "pepper-component-water-requirements", citation: "V2 crop-water requirements adapted from the reviewed EcoCrop annual rainfall envelopes"}
+  - {id: "open-meteo-era5-island-gapfill", citation: "Open-Meteo Historical Weather API, ECMWF ERA5 model"}
+  validation_regions: ["south_and_southeast_asia","west_africa"]
+  validation_status: partial
+  validation_note: "Named ecological positives and humid-tropical, dryland, temperate, boreal, or arctic negatives as appropriate are holdouts and do not train the surface."
+  exclusion_notes: ["Capsicum chili","processed extracts and packaged seasonings","species outside the declared eight-component bucket"]
 - id: cardamom_proxy
-  scientific_names:
-  - Elettaria cardamomum
+  scientific_names: ["Elettaria cardamomum"]
   output_form: dried_elettaria_seed
-  yield_provider: ecocrop
-  regimes:
-  - LRLM
-  - LILM
-  output_conversion: 1.0
-  labor:
-    fixed_days_per_ha: 80.0
-    harvest_days_per_output_unit: 0.1
-    irrigation_days_per_ha: 18.0
-    terrain_days_per_ha: 0.0
-  confidence: low
-  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
-    analysis.
-  evidence_ids:
-  - ev_cardamom
   output_unit: kg_dried_spice_equivalent
+  yield_provider: ecocrop
+  regime_yield_providers: {"LRLM":"ecocrop","LILM":"ecocrop_irrigated"}
+  regimes: ["LRLM","LILM"]
+  output_conversion: 1
+  labor: {"fixed_days_per_ha":110,"harvest_days_per_output_unit":0.12,"irrigation_days_per_ha":0,"terrain_days_per_ha":0}
+  confidence: medium
+  uncertainty: "EcoCrop physiology and a conservative output range support magnitude; operation labor remains provisional."
+  evidence_ids: ["ev_cardamom","fao-ecocrop-tropical-spice-physiology","fao-ecocrop-spice-yields","pepper-operation-labor-priors","pepper-component-water-requirements","open-meteo-era5-island-gapfill"]
   management_branches:
-  - regime: LRLM
-    dynamic_irrigation_labor: false
-    status: provisional
-  - regime: LILM
-    dynamic_irrigation_labor: true
-    status: provisional
-  labor_coefficients:
-    fixed_days_per_ha: 80.0
-    harvest_days_per_output_unit: 0.1
-    irrigation_days_per_ha: 18.0
-    terrain_days_per_ha: 0.0
+  - {regime: LRLM, yield_provider: ecocrop, dynamic_irrigation_labor: false, status: provisional}
+  - {regime: LILM, yield_provider: ecocrop_irrigated, dynamic_irrigation_labor: true, status: provisional}
+  labor_coefficients: {"fixed_days_per_ha":110,"harvest_days_per_output_unit":0.12,"irrigation_days_per_ha":0,"terrain_days_per_ha":0}
   labor_evidence_status: provisional_prior_not_empirically_calibrated
   conversion_factors:
-    yield_to_declared_output: 1.0
-    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
-      provisional until field-trial calibration.
+    yield_to_declared_output: 1
+    note: "Custom provider output is already expressed in the good's declared merchantable-equivalent unit; provisional until field-trial calibration."
     status: provisional_prior_not_empirically_calibrated
   evidence_resolution: resolved
   unresolved_evidence_ids: []
   evidence_resolution_reason: All component and provider evidence IDs resolve in the tracked catalog.
   evidence_citations:
-  - id: ev_cardamom
-    citation: K. P. Prabhakaran Nair, The Agronomy and Economy of Cardamom
-    locator: Advances in Agronomy 91, 2006, pp.179-471, DOI 10.1016/S0065-2113(06)91004-9
-    doi: 10.1016/S0065-2113(06)91004-9
-    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-  - id: fao_ecocrop_database
-    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
-    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
-    url: https://gaez.fao.org/pages/ecocrop
-    evidence_role: ecological_provider_method_only
-  - id: fao_farm_business_school_method
-    citation: Food and Agriculture Organization, Farm Business School Handbook
-    locator: Operation-level farm labor and enterprise accounting method
-    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
-    evidence_role: labor_accounting_method_only
-  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
-    none is claimed to validate the provisional labor or conversion values.
-  validation_regions: []
-  validation_status: provisional_tbd
-  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
-    geographies are not relabeled as physical validation regions.
-  exclusion_notes:
-  - grains of paradise
-  - black cardamom and other Amomum species
-  - cardamom oils and extracts
+  - {id: "ev_cardamom", citation: "K. P. Prabhakaran Nair, The Agronomy and Economy of Cardamom"}
+  - {id: "fao-ecocrop-tropical-spice-physiology", citation: "Food and Agriculture Organization, EcoCrop spice crop data sheets"}
+  - {id: "fao-ecocrop-spice-yields", citation: "Food and Agriculture Organization, EcoCrop crop profiles for black pepper, ginger, cardamom, and cumin"}
+  - {id: "pepper-operation-labor-priors", citation: "Explicit V2 low-technology spice operation priors"}
+  - {id: "pepper-component-water-requirements", citation: "V2 crop-water requirements adapted from the reviewed EcoCrop annual rainfall envelopes"}
+  - {id: "open-meteo-era5-island-gapfill", citation: "Open-Meteo Historical Weather API, ECMWF ERA5 model"}
+  validation_regions: ["western_ghats","sri_lanka"]
+  validation_status: partial
+  validation_note: "Named ecological positives and humid-tropical, dryland, temperate, boreal, or arctic negatives as appropriate are holdouts and do not train the surface."
+  exclusion_notes: ["Capsicum chili","processed extracts and packaged seasonings","species outside the declared eight-component bucket"]
 - id: cumin_proxy
-  scientific_names:
-  - Cuminum cyminum
+  scientific_names: ["Cuminum cyminum"]
   output_form: dried_cuminum_seed
-  yield_provider: ecocrop
-  regimes:
-  - LRLM
-  - LILM
-  output_conversion: 1.0
-  labor:
-    fixed_days_per_ha: 80.0
-    harvest_days_per_output_unit: 0.1
-    irrigation_days_per_ha: 18.0
-    terrain_days_per_ha: 0.0
-  confidence: low
-  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
-    analysis.
-  evidence_ids:
-  - ev_cumin
   output_unit: kg_dried_spice_equivalent
+  yield_provider: ecocrop
+  regime_yield_providers: {"LRLM":"ecocrop","LILM":"ecocrop_irrigated"}
+  regimes: ["LRLM","LILM"]
+  output_conversion: 1
+  labor: {"fixed_days_per_ha":55,"harvest_days_per_output_unit":0.04,"irrigation_days_per_ha":0,"terrain_days_per_ha":0}
+  confidence: medium
+  uncertainty: "EcoCrop physiology and a conservative output range support magnitude; operation labor remains provisional."
+  evidence_ids: ["ev_cumin","fao-ecocrop-spice-yields","pepper-minor-component-priors","pepper-operation-labor-priors","pepper-component-water-requirements","open-meteo-era5-island-gapfill"]
   management_branches:
-  - regime: LRLM
-    dynamic_irrigation_labor: false
-    status: provisional
-  - regime: LILM
-    dynamic_irrigation_labor: true
-    status: provisional
-  labor_coefficients:
-    fixed_days_per_ha: 80.0
-    harvest_days_per_output_unit: 0.1
-    irrigation_days_per_ha: 18.0
-    terrain_days_per_ha: 0.0
+  - {regime: LRLM, yield_provider: ecocrop, dynamic_irrigation_labor: false, status: provisional}
+  - {regime: LILM, yield_provider: ecocrop_irrigated, dynamic_irrigation_labor: true, status: provisional}
+  labor_coefficients: {"fixed_days_per_ha":55,"harvest_days_per_output_unit":0.04,"irrigation_days_per_ha":0,"terrain_days_per_ha":0}
   labor_evidence_status: provisional_prior_not_empirically_calibrated
   conversion_factors:
-    yield_to_declared_output: 1.0
-    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
-      provisional until field-trial calibration.
+    yield_to_declared_output: 1
+    note: "Custom provider output is already expressed in the good's declared merchantable-equivalent unit; provisional until field-trial calibration."
     status: provisional_prior_not_empirically_calibrated
   evidence_resolution: resolved
   unresolved_evidence_ids: []
   evidence_resolution_reason: All component and provider evidence IDs resolve in the tracked catalog.
   evidence_citations:
-  - id: ev_cumin
-    citation: Peter J. H. Rees, Cumin, in Handbook of Herbs and Spices, 2nd ed.
-    locator: Volume 1, chapter 13, pp.250-259, Woodhead Publishing 2012, DOI 10.1533/9780857095671.250
-    doi: 10.1533/9780857095671.250
-    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-  - id: fao_ecocrop_database
-    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
-    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
-    url: https://gaez.fao.org/pages/ecocrop
-    evidence_role: ecological_provider_method_only
-  - id: fao_farm_business_school_method
-    citation: Food and Agriculture Organization, Farm Business School Handbook
-    locator: Operation-level farm labor and enterprise accounting method
-    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
-    evidence_role: labor_accounting_method_only
-  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
-    none is claimed to validate the provisional labor or conversion values.
-  validation_regions: []
-  validation_status: provisional_tbd
-  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
-    geographies are not relabeled as physical validation regions.
-  exclusion_notes:
-  - caraway, coriander, and anise
-  - cumin oil and extracts
-  - modern industrial output
-taxonomy_evidence:
-- id: ev_black_pepper
-  citation: P. N. Ravindran, Black Pepper, in Handbook of Herbs and Spices, 2nd ed.
-  locator: Volume 1, chapter 6, pp.86-115, Woodhead Publishing 2012, DOI 10.1533/9780857095671.86
-  claim: Black pepper is Piper nigrum fruit with a long Indian Ocean cultivation and trade history.
-  doi: 10.1533/9780857095671.86
-  confidence: high
-  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-- id: ev_long_pepper
-  citation: 'Biswas et al., Piper longum L.: A comprehensive review'
-  locator: Phytotherapy Research 36(12), 2022, pp.4425-4476, DOI 10.1002/ptr.7649
-  claim: Piper longum is Indian long pepper with a distinct traditional and culinary history.
-  doi: 10.1002/ptr.7649
-  confidence: high
-  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-- id: ev_cubeb
-  citation: 'Drissi et al., Cubeb (Piper cubeba L.f.): A comprehensive review'
-  locator: Frontiers in Nutrition 9, 2022, article 1048520, DOI 10.3389/fnut.2022.1048520
-  claim: Piper cubeba is cubeb, a distinct spice fruit associated with Indonesian production and traditional
-    use.
-  doi: 10.3389/fnut.2022.1048520
-  confidence: medium
-  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-- id: ev_sichuan_pepper
-  citation: 'Sheng, Zhou, Liu & Jiang, Some like it hot: Sichuan pepper and other spices from a late Bronze
-    Age kingdom'
-  locator: Archaeological and Anthropological Sciences 12, article 249, 2020, DOI 10.1007/s12520-020-01201-3
-  claim: Archaeobotanical remains identify Zanthoxylum bungeanum use in pre-Columbian Hubei, central China.
-  doi: 10.1007/s12520-020-01201-3
-  confidence: high
-  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-- id: ev_grains_paradise
-  citation: 'Sarah M. Guérin, Exchange of Sacrifices: West Africa in the Medieval World of Goods'
-  locator: In Re-Assessing the Global Turn in Medieval Art History, pp.97-124, DOI 10.1017/9781641892278.005
-  claim: Medieval records identify grains of paradise as a peppery West African spice traded to Europe.
-  doi: 10.1017/9781641892278.005
-  confidence: high
-  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-- id: ev_ginger
-  citation: Adewale et al., Historical, Botanical and Medicinal Perspectives on Ginger
-  locator: Journal of Complementary and Alternative Medical Research 15(4), 2021, pp.44-67, DOI 10.9734/jocamr/2021/v15i430274
-  claim: Zingiber officinale is a long-used Asian spice; the archaeobotanical record also places ginger
-    in ancient China.
-  doi: 10.9734/jocamr/2021/v15i430274
-  confidence: medium
-  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-- id: ev_cardamom
-  citation: K. P. Prabhakaran Nair, The Agronomy and Economy of Cardamom
-  locator: Advances in Agronomy 91, 2006, pp.179-471, DOI 10.1016/S0065-2113(06)91004-9
-  claim: True cardamom (Elettaria cardamomum) is a distinct South-Indian spice crop with a documented
-    history.
-  doi: 10.1016/S0065-2113(06)91004-9
-  confidence: high
-  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-- id: ev_cumin
-  citation: Peter J. H. Rees, Cumin, in Handbook of Herbs and Spices, 2nd ed.
-  locator: Volume 1, chapter 13, pp.250-259, Woodhead Publishing 2012, DOI 10.1533/9780857095671.250
-  claim: Cuminum cyminum dried fruit is cumin, an ancient dryland seed spice with Middle Eastern and South-Asian
-    use.
-  doi: 10.1533/9780857095671.250
-  confidence: high
-  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-method_sources:
-- gaez_yxx
-- fao_ecocrop
-- fao_labor_accounting
-model_card_contract_version: 2
-evidence_catalog: research/farmed_goods/evidence_catalog.yaml
+  - {id: "ev_cumin", citation: "Peter J. H. Rees, Cumin, in Handbook of Herbs and Spices, 2nd ed."}
+  - {id: "fao-ecocrop-spice-yields", citation: "Food and Agriculture Organization, EcoCrop crop profiles for black pepper, ginger, cardamom, and cumin"}
+  - {id: "pepper-minor-component-priors", citation: "Explicit V2 ecological and output priors for long pepper, cubeb, Sichuan pepper, and grains of paradise"}
+  - {id: "pepper-operation-labor-priors", citation: "Explicit V2 low-technology spice operation priors"}
+  - {id: "pepper-component-water-requirements", citation: "V2 crop-water requirements adapted from the reviewed EcoCrop annual rainfall envelopes"}
+  - {id: "open-meteo-era5-island-gapfill", citation: "Open-Meteo Historical Weather API, ECMWF ERA5 model"}
+  validation_regions: ["eastern_mediterranean","iran","northwest_india"]
+  validation_status: partial
+  validation_note: "Named ecological positives and humid-tropical, dryland, temperate, boreal, or arctic negatives as appropriate are holdouts and do not train the surface."
+  exclusion_notes: ["Capsicum chili","processed extracts and packaged seasonings","species outside the declared eight-component bucket"]
+method_sources: [fao_ecocrop, agera5, gaez_hwsd, hydrosheds, fao_labor_accounting]

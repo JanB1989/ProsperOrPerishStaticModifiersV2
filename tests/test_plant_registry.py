@@ -429,3 +429,37 @@ def test_removed_lumber_taxa_remain_explicitly_excluded() -> None:
     assert resin["disposition"] == "excluded"
     assert resin["taxa"][0]["canonical_name"] == "Pinus pinaster"
     assert "non-wood" in resin["rationale"]
+
+
+def test_chili_and_pepper_have_complete_costed_custom_branches() -> None:
+    documents = _crop_documents()
+    expected = {
+        "chili": {
+            "capsicum_annuum_fruit",
+            "capsicum_baccatum_fruit",
+            "capsicum_chinense_fruit",
+            "capsicum_frutescens_fruit",
+            "capsicum_pubescens_fruit",
+        },
+        "pepper": {
+            "black_pepper_direct",
+            "long_pepper_direct",
+            "cubeb_direct",
+            "sichuan_pepper_direct",
+            "grains_paradise_direct",
+            "ginger_proxy",
+            "cardamom_proxy",
+            "cumin_proxy",
+        },
+    }
+    for good, ids in expected.items():
+        components = documents[good]["components"]
+        assert {item["id"] for item in components} == ids
+        for component in components:
+            assert component["regimes"] == ["LRLM", "LILM"]
+            assert component["regime_yield_providers"] == {
+                "LRLM": "ecocrop",
+                "LILM": "ecocrop_irrigated",
+            }
+            assert component["labor"]["irrigation_days_per_ha"] == 0.0
+            assert "dried" in component["output_form"]

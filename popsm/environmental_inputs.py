@@ -106,6 +106,7 @@ def materialize_gaez_soil_response(
     output_path: Path,
     class_midpoints: Mapping[int, float],
     evidence_ids: list[str],
+    nodata_patches: list[Mapping[str, Any]] | None = None,
 ) -> None:
     """Aggregate aligned 30" GAEZ SQ0 classes to their 5' mean response."""
 
@@ -117,6 +118,7 @@ def materialize_gaez_soil_response(
     source_path = Path(source_path)
     output_path = Path(output_path)
     output_path.parent.mkdir(parents=True, exist_ok=True)
+    normalized_patches: list[dict[str, Any]] = []
     with rasterio.open(source_path) as source:
         if source.width % 10 or source.height % 10:
             raise ValueError("GAEZ SQ0 source must align by an exact 10x ratio")
@@ -168,6 +170,38 @@ def materialize_gaez_soil_response(
         finally:
             if temporary.exists():
                 temporary.unlink()
+    if nodata_patches:
+        with rasterio.open(output_path, "r+") as destination:
+            rendered = destination.read(1)
+            longitude = destination.transform.c + destination.transform.a * (
+                np.arange(destination.width, dtype=np.float64) + 0.5
+            )
+            latitude = destination.transform.f + destination.transform.e * (
+                np.arange(destination.height, dtype=np.float64) + 0.5
+            )
+            missing = rendered == OUTPUT_NODATA
+            for patch in nodata_patches:
+                bounds = [float(item) for item in patch["bounds"]]
+                if len(bounds) != 4:
+                    raise ValueError("soil nodata patch bounds must be west,south,east,north")
+                west, south, east, north = bounds
+                value = float(patch["value"])
+                if not 0.0 <= value <= 1.0 or west >= east or south >= north:
+                    raise ValueError("invalid soil nodata patch")
+                inside = (
+                    ((latitude >= south) & (latitude <= north))[:, np.newaxis]
+                    & ((longitude >= west) & (longitude <= east))[np.newaxis, :]
+                )
+                rendered[inside & missing] = value
+                normalized_patches.append(
+                    {
+                        "id": str(patch["id"]),
+                        "bounds": bounds,
+                        "value": value,
+                        "source_url": str(patch["source_url"]),
+                    }
+                )
+            destination.write(rendered, 1)
     _manifest(
         kind="gaez_hwsd_low_input_soil_response",
         output=output_path,
@@ -181,6 +215,7 @@ def materialize_gaez_soil_response(
                 "13": "water",
             },
             "nodata_classes": {"12": "not_evaluated"},
+            "reviewed_nodata_patches": normalized_patches,
         },
         evidence_ids=evidence_ids,
     )
@@ -344,6 +379,7 @@ def run_config(config_path: Path, *, only: str | None = None, dry_run: bool = Fa
                 output_path=output,
                 class_midpoints=job["parameters"]["class_midpoints"],
                 evidence_ids=evidence_ids,
+                nodata_patches=list(job["parameters"].get("nodata_patches") or []),
             )
         elif kind == "effective_precipitation":
             materialize_effective_precipitation(

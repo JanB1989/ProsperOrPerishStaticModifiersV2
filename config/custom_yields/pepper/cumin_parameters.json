@@ -1,0 +1,1 @@
+{"schema_version":1,"temperature_c":{"minimum":9,"lower_optimum":17,"upper_optimum":26,"maximum":30},"annual_precipitation_mm":{"minimum":200,"lower_optimum":300,"upper_optimum":700,"maximum":1200},"calibration_quantile":0.5,"evidence_ids":["pepper-minor-component-priors"]}

@@ -1,0 +1,1 @@
+{"schema_version":1,"management":"low_input","output_unit":"kg_dried_spice_equivalent","trials":[{"trial_id":"ecocrop-cumin-midrange","yield_per_ha":800,"mean_temperature_c":21,"annual_precipitation_mm":500,"soil_response":1.0,"evidence_id":"fao-ecocrop-spice-yields","validation_region":"eastern_mediterranean_and_iran"}]}

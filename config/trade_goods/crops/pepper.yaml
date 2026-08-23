@@ -28,6 +28,7 @@ components:
   - Piper nigrum
   output_form: dried_piper_nigrum_fruit
   yield_provider: ecocrop
+  regime_yield_providers: {LRLM: ecocrop, LILM: ecocrop_irrigated}
   relationship: direct
   regimes:
   - LRLM
@@ -41,20 +42,26 @@ components:
   - gaez_hwsd
   evidence_ids:
   - ev_black_pepper
+  - fao-ecocrop-tropical-spice-physiology
+  - fao-ecocrop-spice-yields
+  - pepper-operation-labor-priors
+  - pepper-component-water-requirements
+  - open-meteo-era5-island-gapfill
   output_unit: kg_dried_spice_equivalent
   labor:
-    fixed_days_per_ha: 80.0
-    harvest_days_per_output_unit: 0.1
-    irrigation_days_per_ha: 18.0
+    fixed_days_per_ha: 100.0
+    harvest_days_per_output_unit: 0.08
+    irrigation_days_per_ha: 0.0
     terrain_days_per_ha: 0.0
   calibration_status: provisional_prior
-  confidence: low
-  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+  confidence: medium
+  evidence_role: direct EcoCrop physiology and low-capital dried yield, with explicit provisional labor and water balance
 - id: long_pepper_direct
   scientific_names:
   - Piper longum
   output_form: dried_piper_longum_fruit
   yield_provider: ecocrop
+  regime_yield_providers: {LRLM: ecocrop, LILM: ecocrop_irrigated}
   relationship: direct
   regimes:
   - LRLM
@@ -68,20 +75,26 @@ components:
   - gaez_hwsd
   evidence_ids:
   - ev_long_pepper
+  - fao-ecocrop-tropical-spice-physiology
+  - pepper-minor-component-priors
+  - pepper-operation-labor-priors
+  - pepper-component-water-requirements
+  - open-meteo-era5-island-gapfill
   output_unit: kg_dried_spice_equivalent
   labor:
-    fixed_days_per_ha: 80.0
+    fixed_days_per_ha: 90.0
     harvest_days_per_output_unit: 0.1
-    irrigation_days_per_ha: 18.0
+    irrigation_days_per_ha: 0.0
     terrain_days_per_ha: 0.0
   calibration_status: provisional_prior
   confidence: low
-  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+  evidence_role: documented tropical-forest ecology with visible provisional yield, labor, and water priors
 - id: cubeb_direct
   scientific_names:
   - Piper cubeba
   output_form: dried_piper_cubeba_fruit
   yield_provider: ecocrop
+  regime_yield_providers: {LRLM: ecocrop, LILM: ecocrop_irrigated}
   relationship: direct
   regimes:
   - LRLM
@@ -95,20 +108,26 @@ components:
   - gaez_hwsd
   evidence_ids:
   - ev_cubeb
+  - fao-ecocrop-tropical-spice-physiology
+  - pepper-minor-component-priors
+  - pepper-operation-labor-priors
+  - pepper-component-water-requirements
+  - open-meteo-era5-island-gapfill
   output_unit: kg_dried_spice_equivalent
   labor:
-    fixed_days_per_ha: 80.0
+    fixed_days_per_ha: 100.0
     harvest_days_per_output_unit: 0.1
-    irrigation_days_per_ha: 18.0
+    irrigation_days_per_ha: 0.0
     terrain_days_per_ha: 0.0
   calibration_status: provisional_prior
   confidence: low
-  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+  evidence_role: maritime tropical Piper proxy with visible provisional yield, labor, and water priors
 - id: sichuan_pepper_direct
   scientific_names:
   - Zanthoxylum bungeanum
   output_form: dried_zanthoxylum_pericarp
   yield_provider: ecocrop
+  regime_yield_providers: {LRLM: ecocrop, LILM: ecocrop_irrigated}
   relationship: direct
   regimes:
   - LRLM
@@ -122,20 +141,25 @@ components:
   - gaez_hwsd
   evidence_ids:
   - ev_sichuan_pepper
+  - pepper-minor-component-priors
+  - pepper-operation-labor-priors
+  - pepper-component-water-requirements
+  - open-meteo-era5-island-gapfill
   output_unit: kg_dried_spice_equivalent
   labor:
-    fixed_days_per_ha: 80.0
-    harvest_days_per_output_unit: 0.1
-    irrigation_days_per_ha: 18.0
+    fixed_days_per_ha: 75.0
+    harvest_days_per_output_unit: 0.06
+    irrigation_days_per_ha: 0.0
     terrain_days_per_ha: 0.0
   calibration_status: provisional_prior
   confidence: low
-  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+  evidence_role: temperate East-Asian shrub model with visible provisional yield, labor, and water priors
 - id: grains_paradise_direct
   scientific_names:
   - Aframomum melegueta
   output_form: dried_aframomum_seed
   yield_provider: ecocrop
+  regime_yield_providers: {LRLM: ecocrop, LILM: ecocrop_irrigated}
   relationship: direct
   regimes:
   - LRLM
@@ -149,20 +173,26 @@ components:
   - gaez_hwsd
   evidence_ids:
   - ev_grains_paradise
+  - fao-ecocrop-tropical-spice-physiology
+  - pepper-minor-component-priors
+  - pepper-operation-labor-priors
+  - pepper-component-water-requirements
+  - open-meteo-era5-island-gapfill
   output_unit: kg_dried_spice_equivalent
   labor:
-    fixed_days_per_ha: 80.0
+    fixed_days_per_ha: 75.0
     harvest_days_per_output_unit: 0.1
-    irrigation_days_per_ha: 18.0
+    irrigation_days_per_ha: 0.0
     terrain_days_per_ha: 0.0
   calibration_status: provisional_prior
   confidence: low
-  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+  evidence_role: humid West-African seed-spice model with visible provisional yield, labor, and water priors
 - id: ginger_proxy
   scientific_names:
   - Zingiber officinale
   output_form: dried_zingiber_rhizome
   yield_provider: ecocrop
+  regime_yield_providers: {LRLM: ecocrop, LILM: ecocrop_irrigated}
   relationship: proxy
   regimes:
   - LRLM
@@ -176,20 +206,26 @@ components:
   - gaez_hwsd
   evidence_ids:
   - ev_ginger
+  - fao-ecocrop-tropical-spice-physiology
+  - fao-ecocrop-spice-yields
+  - pepper-operation-labor-priors
+  - pepper-component-water-requirements
+  - open-meteo-era5-island-gapfill
   output_unit: kg_dried_spice_equivalent
   labor:
-    fixed_days_per_ha: 80.0
-    harvest_days_per_output_unit: 0.1
-    irrigation_days_per_ha: 18.0
+    fixed_days_per_ha: 100.0
+    harvest_days_per_output_unit: 0.03
+    irrigation_days_per_ha: 0.0
     terrain_days_per_ha: 0.0
   calibration_status: provisional_prior
-  confidence: low
-  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+  confidence: medium
+  evidence_role: direct EcoCrop physiology and dried-rhizome yield, with explicit provisional labor and water balance
 - id: cardamom_proxy
   scientific_names:
   - Elettaria cardamomum
   output_form: dried_elettaria_seed
   yield_provider: ecocrop
+  regime_yield_providers: {LRLM: ecocrop, LILM: ecocrop_irrigated}
   relationship: proxy
   regimes:
   - LRLM
@@ -203,20 +239,26 @@ components:
   - gaez_hwsd
   evidence_ids:
   - ev_cardamom
+  - fao-ecocrop-tropical-spice-physiology
+  - fao-ecocrop-spice-yields
+  - pepper-operation-labor-priors
+  - pepper-component-water-requirements
+  - open-meteo-era5-island-gapfill
   output_unit: kg_dried_spice_equivalent
   labor:
-    fixed_days_per_ha: 80.0
-    harvest_days_per_output_unit: 0.1
-    irrigation_days_per_ha: 18.0
+    fixed_days_per_ha: 110.0
+    harvest_days_per_output_unit: 0.12
+    irrigation_days_per_ha: 0.0
     terrain_days_per_ha: 0.0
   calibration_status: provisional_prior
-  confidence: low
-  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+  confidence: medium
+  evidence_role: direct EcoCrop physiology and dried-capsule yield, with explicit provisional labor and water balance
 - id: cumin_proxy
   scientific_names:
   - Cuminum cyminum
   output_form: dried_cuminum_seed
   yield_provider: ecocrop
+  regime_yield_providers: {LRLM: ecocrop, LILM: ecocrop_irrigated}
   relationship: proxy
   regimes:
   - LRLM
@@ -230,12 +272,17 @@ components:
   - gaez_hwsd
   evidence_ids:
   - ev_cumin
+  - fao-ecocrop-spice-yields
+  - pepper-minor-component-priors
+  - pepper-operation-labor-priors
+  - pepper-component-water-requirements
+  - open-meteo-era5-island-gapfill
   output_unit: kg_dried_spice_equivalent
   labor:
-    fixed_days_per_ha: 80.0
-    harvest_days_per_output_unit: 0.1
-    irrigation_days_per_ha: 18.0
+    fixed_days_per_ha: 55.0
+    harvest_days_per_output_unit: 0.04
+    irrigation_days_per_ha: 0.0
     terrain_days_per_ha: 0.0
   calibration_status: provisional_prior
-  confidence: low
-  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+  confidence: medium
+  evidence_role: dryland seed-spice ecology and EcoCrop yield range, with explicit provisional labor and water balance

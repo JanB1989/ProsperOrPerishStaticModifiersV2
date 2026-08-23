@@ -106,6 +106,449 @@ jobs:
       evidence_ids: [ev_viticulture, ev_medieval_wine, fao-ecocrop-vitis-physiology, virginia-1975-grape-budget, fao-oiv-grape-wine-conversion, fao-wine-grape-water-use, wine-slope-labor-provisional-prior, open-meteo-era5-island-gapfill]
       notes: The ceiling matches rainfed wine; irrigation expands viable dryland extent but retains excess-rain and humidity penalties.
 
+  - id: chili-capsicum_annuum_fruit-lrlm
+    provider: ecocrop
+    output: ../data/input_data/custom_yields/chili/capsicum_annuum_fruit.LRLM.tif
+    output_unit: kg_dried_chili_equivalent
+    sources:
+      temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif
+      precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif
+      soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif
+      soil_role: gaez_soil_response
+      ecocrop_parameters: custom_yields/chili/annuum_parameters.json
+      low_input_trials: custom_yields/chili/annuum_trials.json
+    validation:
+      status: partial
+      regions: [mesoamerica, south_india]
+      evidence_ids: [ev_annuum, ev_chili_archaeology, fao-ecocrop-capsicum-physiology, fao-capsicum-water-and-drying, tnau-dry-chili-yield, chili-operation-labor-prior, open-meteo-era5-island-gapfill]
+      notes: Rainfed response retains both drought and excess-moisture limits.
+
+  - id: chili-capsicum_annuum_fruit-lilm
+    provider: ecocrop_irrigated
+    output: ../data/input_data/custom_yields/chili/capsicum_annuum_fruit.LILM.tif
+    output_unit: kg_dried_chili_equivalent
+    sources:
+      temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif
+      precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif
+      soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif
+      soil_role: gaez_soil_response
+      ecocrop_parameters: custom_yields/chili/annuum_parameters.json
+      low_input_trials: custom_yields/chili/annuum_trials.json
+    validation:
+      status: partial
+      regions: [mesoamerica, south_india]
+      evidence_ids: [ev_annuum, ev_chili_archaeology, fao-ecocrop-capsicum-physiology, fao-capsicum-water-and-drying, tnau-dry-chili-yield, chili-operation-labor-prior, open-meteo-era5-island-gapfill]
+      notes: Irrigation removes drought limitation only; excess moisture and all delivery constraints remain active.
+
+  - id: chili-capsicum_baccatum_fruit-lrlm
+    provider: ecocrop
+    output: ../data/input_data/custom_yields/chili/capsicum_baccatum_fruit.LRLM.tif
+    output_unit: kg_dried_chili_equivalent
+    sources:
+      temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif
+      precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif
+      soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif
+      soil_role: gaez_soil_response
+      ecocrop_parameters: custom_yields/chili/baccatum_chinense_parameters.json
+      low_input_trials: custom_yields/chili/baccatum_trials.json
+    validation:
+      status: partial
+      regions: [andean_south_america]
+      evidence_ids: [ev_baccatum, ev_chili_archaeology, fao-ecocrop-capsicum-physiology, fao-capsicum-water-and-drying, tnau-dry-chili-yield, chili-operation-labor-prior, open-meteo-era5-island-gapfill]
+      notes: Rainfed response retains both drought and excess-moisture limits.
+
+  - id: chili-capsicum_baccatum_fruit-lilm
+    provider: ecocrop_irrigated
+    output: ../data/input_data/custom_yields/chili/capsicum_baccatum_fruit.LILM.tif
+    output_unit: kg_dried_chili_equivalent
+    sources:
+      temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif
+      precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif
+      soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif
+      soil_role: gaez_soil_response
+      ecocrop_parameters: custom_yields/chili/baccatum_chinense_parameters.json
+      low_input_trials: custom_yields/chili/baccatum_trials.json
+    validation:
+      status: partial
+      regions: [andean_south_america]
+      evidence_ids: [ev_baccatum, ev_chili_archaeology, fao-ecocrop-capsicum-physiology, fao-capsicum-water-and-drying, tnau-dry-chili-yield, chili-operation-labor-prior, open-meteo-era5-island-gapfill]
+      notes: Irrigation removes drought limitation only; excess moisture and all delivery constraints remain active.
+
+  - id: chili-capsicum_chinense_fruit-lrlm
+    provider: ecocrop
+    output: ../data/input_data/custom_yields/chili/capsicum_chinense_fruit.LRLM.tif
+    output_unit: kg_dried_chili_equivalent
+    sources:
+      temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif
+      precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif
+      soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif
+      soil_role: gaez_soil_response
+      ecocrop_parameters: custom_yields/chili/baccatum_chinense_parameters.json
+      low_input_trials: custom_yields/chili/chinense_trials.json
+    validation:
+      status: partial
+      regions: [northern_south_america, caribbean]
+      evidence_ids: [ev_chinense, ev_chili_archaeology, fao-ecocrop-capsicum-physiology, fao-capsicum-water-and-drying, tnau-dry-chili-yield, chili-operation-labor-prior, open-meteo-era5-island-gapfill]
+      notes: Rainfed response retains both drought and excess-moisture limits.
+
+  - id: chili-capsicum_chinense_fruit-lilm
+    provider: ecocrop_irrigated
+    output: ../data/input_data/custom_yields/chili/capsicum_chinense_fruit.LILM.tif
+    output_unit: kg_dried_chili_equivalent
+    sources:
+      temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif
+      precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif
+      soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif
+      soil_role: gaez_soil_response
+      ecocrop_parameters: custom_yields/chili/baccatum_chinense_parameters.json
+      low_input_trials: custom_yields/chili/chinense_trials.json
+    validation:
+      status: partial
+      regions: [northern_south_america, caribbean]
+      evidence_ids: [ev_chinense, ev_chili_archaeology, fao-ecocrop-capsicum-physiology, fao-capsicum-water-and-drying, tnau-dry-chili-yield, chili-operation-labor-prior, open-meteo-era5-island-gapfill]
+      notes: Irrigation removes drought limitation only; excess moisture and all delivery constraints remain active.
+
+  - id: chili-capsicum_frutescens_fruit-lrlm
+    provider: ecocrop
+    output: ../data/input_data/custom_yields/chili/capsicum_frutescens_fruit.LRLM.tif
+    output_unit: kg_dried_chili_equivalent
+    sources:
+      temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif
+      precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif
+      soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif
+      soil_role: gaez_soil_response
+      ecocrop_parameters: custom_yields/chili/frutescens_parameters.json
+      low_input_trials: custom_yields/chili/frutescens_trials.json
+    validation:
+      status: partial
+      regions: [tropical_americas, south_and_southeast_asia]
+      evidence_ids: [ev_frutescens, ev_chili_archaeology, fao-ecocrop-capsicum-physiology, fao-capsicum-water-and-drying, tnau-dry-chili-yield, chili-operation-labor-prior, open-meteo-era5-island-gapfill]
+      notes: Rainfed response retains both drought and excess-moisture limits.
+
+  - id: chili-capsicum_frutescens_fruit-lilm
+    provider: ecocrop_irrigated
+    output: ../data/input_data/custom_yields/chili/capsicum_frutescens_fruit.LILM.tif
+    output_unit: kg_dried_chili_equivalent
+    sources:
+      temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif
+      precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif
+      soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif
+      soil_role: gaez_soil_response
+      ecocrop_parameters: custom_yields/chili/frutescens_parameters.json
+      low_input_trials: custom_yields/chili/frutescens_trials.json
+    validation:
+      status: partial
+      regions: [tropical_americas, south_and_southeast_asia]
+      evidence_ids: [ev_frutescens, ev_chili_archaeology, fao-ecocrop-capsicum-physiology, fao-capsicum-water-and-drying, tnau-dry-chili-yield, chili-operation-labor-prior, open-meteo-era5-island-gapfill]
+      notes: Irrigation removes drought limitation only; excess moisture and all delivery constraints remain active.
+
+  - id: chili-capsicum_pubescens_fruit-lrlm
+    provider: ecocrop
+    output: ../data/input_data/custom_yields/chili/capsicum_pubescens_fruit.LRLM.tif
+    output_unit: kg_dried_chili_equivalent
+    sources:
+      temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif
+      precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif
+      soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif
+      soil_role: gaez_soil_response
+      ecocrop_parameters: custom_yields/chili/pubescens_parameters.json
+      low_input_trials: custom_yields/chili/pubescens_trials.json
+    validation:
+      status: partial
+      regions: [andean_highlands]
+      evidence_ids: [ev_pubescens, ev_chili_archaeology, fao-ecocrop-capsicum-physiology, fao-capsicum-water-and-drying, tnau-dry-chili-yield, chili-operation-labor-prior, open-meteo-era5-island-gapfill]
+      notes: Rainfed response retains both drought and excess-moisture limits.
+
+  - id: chili-capsicum_pubescens_fruit-lilm
+    provider: ecocrop_irrigated
+    output: ../data/input_data/custom_yields/chili/capsicum_pubescens_fruit.LILM.tif
+    output_unit: kg_dried_chili_equivalent
+    sources:
+      temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif
+      precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif
+      soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif
+      soil_role: gaez_soil_response
+      ecocrop_parameters: custom_yields/chili/pubescens_parameters.json
+      low_input_trials: custom_yields/chili/pubescens_trials.json
+    validation:
+      status: partial
+      regions: [andean_highlands]
+      evidence_ids: [ev_pubescens, ev_chili_archaeology, fao-ecocrop-capsicum-physiology, fao-capsicum-water-and-drying, tnau-dry-chili-yield, chili-operation-labor-prior, open-meteo-era5-island-gapfill]
+      notes: Irrigation removes drought limitation only; excess moisture and all delivery constraints remain active.
+
+  - id: pepper-black_pepper_direct-lrlm
+    provider: ecocrop
+    output: ../data/input_data/custom_yields/pepper/black_pepper_direct.LRLM.tif
+    output_unit: kg_dried_spice_equivalent
+    sources:
+      temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif
+      precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif
+      soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif
+      soil_role: gaez_soil_response
+      ecocrop_parameters: custom_yields/pepper/piper_humid_parameters.json
+      low_input_trials: custom_yields/pepper/black_pepper_trials.json
+    validation:
+      status: partial
+      regions: [western_ghats, maritime_southeast_asia]
+      evidence_ids: [ev_black_pepper, fao-ecocrop-tropical-spice-physiology, fao-ecocrop-spice-yields, pepper-operation-labor-priors, pepper-component-water-requirements, open-meteo-era5-island-gapfill]
+      notes: Rainfed response retains both drought and excess-moisture limits.
+
+  - id: pepper-black_pepper_direct-lilm
+    provider: ecocrop_irrigated
+    output: ../data/input_data/custom_yields/pepper/black_pepper_direct.LILM.tif
+    output_unit: kg_dried_spice_equivalent
+    sources:
+      temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif
+      precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif
+      soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif
+      soil_role: gaez_soil_response
+      ecocrop_parameters: custom_yields/pepper/piper_humid_parameters.json
+      low_input_trials: custom_yields/pepper/black_pepper_trials.json
+    validation:
+      status: partial
+      regions: [western_ghats, maritime_southeast_asia]
+      evidence_ids: [ev_black_pepper, fao-ecocrop-tropical-spice-physiology, fao-ecocrop-spice-yields, pepper-operation-labor-priors, pepper-component-water-requirements, open-meteo-era5-island-gapfill]
+      notes: Irrigation removes drought limitation only; excess moisture and all delivery constraints remain active.
+
+  - id: pepper-long_pepper_direct-lrlm
+    provider: ecocrop
+    output: ../data/input_data/custom_yields/pepper/long_pepper_direct.LRLM.tif
+    output_unit: kg_dried_spice_equivalent
+    sources:
+      temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif
+      precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif
+      soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif
+      soil_role: gaez_soil_response
+      ecocrop_parameters: custom_yields/pepper/piper_humid_parameters.json
+      low_input_trials: custom_yields/pepper/long_pepper_trials.json
+    validation:
+      status: partial
+      regions: [south_asia]
+      evidence_ids: [ev_long_pepper, fao-ecocrop-tropical-spice-physiology, pepper-minor-component-priors, pepper-operation-labor-priors, pepper-component-water-requirements, open-meteo-era5-island-gapfill]
+      notes: Rainfed response retains both drought and excess-moisture limits.
+
+  - id: pepper-long_pepper_direct-lilm
+    provider: ecocrop_irrigated
+    output: ../data/input_data/custom_yields/pepper/long_pepper_direct.LILM.tif
+    output_unit: kg_dried_spice_equivalent
+    sources:
+      temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif
+      precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif
+      soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif
+      soil_role: gaez_soil_response
+      ecocrop_parameters: custom_yields/pepper/piper_humid_parameters.json
+      low_input_trials: custom_yields/pepper/long_pepper_trials.json
+    validation:
+      status: partial
+      regions: [south_asia]
+      evidence_ids: [ev_long_pepper, fao-ecocrop-tropical-spice-physiology, pepper-minor-component-priors, pepper-operation-labor-priors, pepper-component-water-requirements, open-meteo-era5-island-gapfill]
+      notes: Irrigation removes drought limitation only; excess moisture and all delivery constraints remain active.
+
+  - id: pepper-cubeb_direct-lrlm
+    provider: ecocrop
+    output: ../data/input_data/custom_yields/pepper/cubeb_direct.LRLM.tif
+    output_unit: kg_dried_spice_equivalent
+    sources:
+      temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif
+      precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif
+      soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif
+      soil_role: gaez_soil_response
+      ecocrop_parameters: custom_yields/pepper/piper_humid_parameters.json
+      low_input_trials: custom_yields/pepper/cubeb_trials.json
+    validation:
+      status: partial
+      regions: [maritime_southeast_asia]
+      evidence_ids: [ev_cubeb, fao-ecocrop-tropical-spice-physiology, pepper-minor-component-priors, pepper-operation-labor-priors, pepper-component-water-requirements, open-meteo-era5-island-gapfill]
+      notes: Rainfed response retains both drought and excess-moisture limits.
+
+  - id: pepper-cubeb_direct-lilm
+    provider: ecocrop_irrigated
+    output: ../data/input_data/custom_yields/pepper/cubeb_direct.LILM.tif
+    output_unit: kg_dried_spice_equivalent
+    sources:
+      temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif
+      precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif
+      soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif
+      soil_role: gaez_soil_response
+      ecocrop_parameters: custom_yields/pepper/piper_humid_parameters.json
+      low_input_trials: custom_yields/pepper/cubeb_trials.json
+    validation:
+      status: partial
+      regions: [maritime_southeast_asia]
+      evidence_ids: [ev_cubeb, fao-ecocrop-tropical-spice-physiology, pepper-minor-component-priors, pepper-operation-labor-priors, pepper-component-water-requirements, open-meteo-era5-island-gapfill]
+      notes: Irrigation removes drought limitation only; excess moisture and all delivery constraints remain active.
+
+  - id: pepper-sichuan_pepper_direct-lrlm
+    provider: ecocrop
+    output: ../data/input_data/custom_yields/pepper/sichuan_pepper_direct.LRLM.tif
+    output_unit: kg_dried_spice_equivalent
+    sources:
+      temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif
+      precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif
+      soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif
+      soil_role: gaez_soil_response
+      ecocrop_parameters: custom_yields/pepper/sichuan_parameters.json
+      low_input_trials: custom_yields/pepper/sichuan_trials.json
+    validation:
+      status: partial
+      regions: [central_china, himalayan_foothills]
+      evidence_ids: [ev_sichuan_pepper, pepper-minor-component-priors, pepper-operation-labor-priors, pepper-component-water-requirements, open-meteo-era5-island-gapfill]
+      notes: Rainfed response retains both drought and excess-moisture limits.
+
+  - id: pepper-sichuan_pepper_direct-lilm
+    provider: ecocrop_irrigated
+    output: ../data/input_data/custom_yields/pepper/sichuan_pepper_direct.LILM.tif
+    output_unit: kg_dried_spice_equivalent
+    sources:
+      temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif
+      precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif
+      soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif
+      soil_role: gaez_soil_response
+      ecocrop_parameters: custom_yields/pepper/sichuan_parameters.json
+      low_input_trials: custom_yields/pepper/sichuan_trials.json
+    validation:
+      status: partial
+      regions: [central_china, himalayan_foothills]
+      evidence_ids: [ev_sichuan_pepper, pepper-minor-component-priors, pepper-operation-labor-priors, pepper-component-water-requirements, open-meteo-era5-island-gapfill]
+      notes: Irrigation removes drought limitation only; excess moisture and all delivery constraints remain active.
+
+  - id: pepper-grains_paradise_direct-lrlm
+    provider: ecocrop
+    output: ../data/input_data/custom_yields/pepper/grains_paradise_direct.LRLM.tif
+    output_unit: kg_dried_spice_equivalent
+    sources:
+      temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif
+      precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif
+      soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif
+      soil_role: gaez_soil_response
+      ecocrop_parameters: custom_yields/pepper/humid_seed_parameters.json
+      low_input_trials: custom_yields/pepper/grains_paradise_trials.json
+    validation:
+      status: partial
+      regions: [west_africa]
+      evidence_ids: [ev_grains_paradise, fao-ecocrop-tropical-spice-physiology, pepper-minor-component-priors, pepper-operation-labor-priors, pepper-component-water-requirements, open-meteo-era5-island-gapfill]
+      notes: Rainfed response retains both drought and excess-moisture limits.
+
+  - id: pepper-grains_paradise_direct-lilm
+    provider: ecocrop_irrigated
+    output: ../data/input_data/custom_yields/pepper/grains_paradise_direct.LILM.tif
+    output_unit: kg_dried_spice_equivalent
+    sources:
+      temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif
+      precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif
+      soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif
+      soil_role: gaez_soil_response
+      ecocrop_parameters: custom_yields/pepper/humid_seed_parameters.json
+      low_input_trials: custom_yields/pepper/grains_paradise_trials.json
+    validation:
+      status: partial
+      regions: [west_africa]
+      evidence_ids: [ev_grains_paradise, fao-ecocrop-tropical-spice-physiology, pepper-minor-component-priors, pepper-operation-labor-priors, pepper-component-water-requirements, open-meteo-era5-island-gapfill]
+      notes: Irrigation removes drought limitation only; excess moisture and all delivery constraints remain active.
+
+  - id: pepper-ginger_proxy-lrlm
+    provider: ecocrop
+    output: ../data/input_data/custom_yields/pepper/ginger_proxy.LRLM.tif
+    output_unit: kg_dried_spice_equivalent
+    sources:
+      temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif
+      precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif
+      soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif
+      soil_role: gaez_soil_response
+      ecocrop_parameters: custom_yields/pepper/ginger_parameters.json
+      low_input_trials: custom_yields/pepper/ginger_trials.json
+    validation:
+      status: partial
+      regions: [south_and_southeast_asia, west_africa]
+      evidence_ids: [ev_ginger, fao-ecocrop-tropical-spice-physiology, fao-ecocrop-spice-yields, pepper-operation-labor-priors, pepper-component-water-requirements, open-meteo-era5-island-gapfill]
+      notes: Rainfed response retains both drought and excess-moisture limits.
+
+  - id: pepper-ginger_proxy-lilm
+    provider: ecocrop_irrigated
+    output: ../data/input_data/custom_yields/pepper/ginger_proxy.LILM.tif
+    output_unit: kg_dried_spice_equivalent
+    sources:
+      temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif
+      precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif
+      soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif
+      soil_role: gaez_soil_response
+      ecocrop_parameters: custom_yields/pepper/ginger_parameters.json
+      low_input_trials: custom_yields/pepper/ginger_trials.json
+    validation:
+      status: partial
+      regions: [south_and_southeast_asia, west_africa]
+      evidence_ids: [ev_ginger, fao-ecocrop-tropical-spice-physiology, fao-ecocrop-spice-yields, pepper-operation-labor-priors, pepper-component-water-requirements, open-meteo-era5-island-gapfill]
+      notes: Irrigation removes drought limitation only; excess moisture and all delivery constraints remain active.
+
+  - id: pepper-cardamom_proxy-lrlm
+    provider: ecocrop
+    output: ../data/input_data/custom_yields/pepper/cardamom_proxy.LRLM.tif
+    output_unit: kg_dried_spice_equivalent
+    sources:
+      temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif
+      precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif
+      soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif
+      soil_role: gaez_soil_response
+      ecocrop_parameters: custom_yields/pepper/humid_seed_parameters.json
+      low_input_trials: custom_yields/pepper/cardamom_trials.json
+    validation:
+      status: partial
+      regions: [western_ghats, sri_lanka]
+      evidence_ids: [ev_cardamom, fao-ecocrop-tropical-spice-physiology, fao-ecocrop-spice-yields, pepper-operation-labor-priors, pepper-component-water-requirements, open-meteo-era5-island-gapfill]
+      notes: Rainfed response retains both drought and excess-moisture limits.
+
+  - id: pepper-cardamom_proxy-lilm
+    provider: ecocrop_irrigated
+    output: ../data/input_data/custom_yields/pepper/cardamom_proxy.LILM.tif
+    output_unit: kg_dried_spice_equivalent
+    sources:
+      temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif
+      precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif
+      soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif
+      soil_role: gaez_soil_response
+      ecocrop_parameters: custom_yields/pepper/humid_seed_parameters.json
+      low_input_trials: custom_yields/pepper/cardamom_trials.json
+    validation:
+      status: partial
+      regions: [western_ghats, sri_lanka]
+      evidence_ids: [ev_cardamom, fao-ecocrop-tropical-spice-physiology, fao-ecocrop-spice-yields, pepper-operation-labor-priors, pepper-component-water-requirements, open-meteo-era5-island-gapfill]
+      notes: Irrigation removes drought limitation only; excess moisture and all delivery constraints remain active.
+
+  - id: pepper-cumin_proxy-lrlm
+    provider: ecocrop
+    output: ../data/input_data/custom_yields/pepper/cumin_proxy.LRLM.tif
+    output_unit: kg_dried_spice_equivalent
+    sources:
+      temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif
+      precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif
+      soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif
+      soil_role: gaez_soil_response
+      ecocrop_parameters: custom_yields/pepper/cumin_parameters.json
+      low_input_trials: custom_yields/pepper/cumin_trials.json
+    validation:
+      status: partial
+      regions: [eastern_mediterranean, iran, northwest_india]
+      evidence_ids: [ev_cumin, fao-ecocrop-spice-yields, pepper-minor-component-priors, pepper-operation-labor-priors, pepper-component-water-requirements, open-meteo-era5-island-gapfill]
+      notes: Rainfed response retains both drought and excess-moisture limits.
+
+  - id: pepper-cumin_proxy-lilm
+    provider: ecocrop_irrigated
+    output: ../data/input_data/custom_yields/pepper/cumin_proxy.LILM.tif
+    output_unit: kg_dried_spice_equivalent
+    sources:
+      temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif
+      precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif
+      soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif
+      soil_role: gaez_soil_response
+      ecocrop_parameters: custom_yields/pepper/cumin_parameters.json
+      low_input_trials: custom_yields/pepper/cumin_trials.json
+    validation:
+      status: partial
+      regions: [eastern_mediterranean, iran, northwest_india]
+      evidence_ids: [ev_cumin, fao-ecocrop-spice-yields, pepper-minor-component-priors, pepper-operation-labor-priors, pepper-component-water-requirements, open-meteo-era5-island-gapfill]
+      notes: Irrigation removes drought limitation only; excess moisture and all delivery constraints remain active.
+
+
 # Custom-provider LILM branches require a separately materialized water-demand
 # raster. Each job must use provider `custom_crop_water_balance`, the exact
 # `mm_per_growing_period` unit and `irrigation_water_delivery_requirement`
@@ -166,3 +609,237 @@ irrigation_jobs:
       regions: [mediterranean_europe, caucasus, central_chile, cape_region, california, southern_australia]
       evidence_ids: [ev_viticulture, ev_medieval_wine, fao-ecocrop-vitis-physiology, virginia-1975-grape-budget, fao-oiv-grape-wine-conversion, fao-wine-grape-water-use, wine-slope-labor-provisional-prior, open-meteo-era5-island-gapfill, fao-irrigation-water-needs-effective-rainfall]
       notes: Delivery labor and manual source distance/lift feasibility are costed downstream without a static surcharge.
+
+  - id: chili-capsicum_annuum_fruit-irrigation-demand
+    provider: custom_crop_water_balance
+    output: ../data/input_data/custom_yields/chili/capsicum_annuum_fruit.LILM.wdl_mm.tif
+    output_unit: mm_per_growing_period
+    output_semantic: irrigation_water_delivery_requirement
+    sources:
+      crop_water_requirement:
+        path: ../data/input_data/custom_environment/chili_water_requirement_mm_growing_period.tif
+        evidence_ids: [fao-capsicum-water-and-drying]
+      effective_precipitation:
+        path: ../data/input_data/custom_environment/effective_precipitation_mm_year.tif
+        evidence_ids: [fao-irrigation-water-needs-effective-rainfall]
+    validation:
+      status: partial
+      regions: [mesoamerica, south_india]
+      evidence_ids: [ev_annuum, ev_chili_archaeology, fao-ecocrop-capsicum-physiology, fao-capsicum-water-and-drying, tnau-dry-chili-yield, chili-operation-labor-prior, open-meteo-era5-island-gapfill, fao-irrigation-water-needs-effective-rainfall]
+      notes: Dynamic delivery labor and manual source distance/lift feasibility are costed downstream.
+
+  - id: chili-capsicum_baccatum_fruit-irrigation-demand
+    provider: custom_crop_water_balance
+    output: ../data/input_data/custom_yields/chili/capsicum_baccatum_fruit.LILM.wdl_mm.tif
+    output_unit: mm_per_growing_period
+    output_semantic: irrigation_water_delivery_requirement
+    sources:
+      crop_water_requirement:
+        path: ../data/input_data/custom_environment/chili_water_requirement_mm_growing_period.tif
+        evidence_ids: [fao-capsicum-water-and-drying]
+      effective_precipitation:
+        path: ../data/input_data/custom_environment/effective_precipitation_mm_year.tif
+        evidence_ids: [fao-irrigation-water-needs-effective-rainfall]
+    validation:
+      status: partial
+      regions: [andean_south_america]
+      evidence_ids: [ev_baccatum, ev_chili_archaeology, fao-ecocrop-capsicum-physiology, fao-capsicum-water-and-drying, tnau-dry-chili-yield, chili-operation-labor-prior, open-meteo-era5-island-gapfill, fao-irrigation-water-needs-effective-rainfall]
+      notes: Dynamic delivery labor and manual source distance/lift feasibility are costed downstream.
+
+  - id: chili-capsicum_chinense_fruit-irrigation-demand
+    provider: custom_crop_water_balance
+    output: ../data/input_data/custom_yields/chili/capsicum_chinense_fruit.LILM.wdl_mm.tif
+    output_unit: mm_per_growing_period
+    output_semantic: irrigation_water_delivery_requirement
+    sources:
+      crop_water_requirement:
+        path: ../data/input_data/custom_environment/chili_water_requirement_mm_growing_period.tif
+        evidence_ids: [fao-capsicum-water-and-drying]
+      effective_precipitation:
+        path: ../data/input_data/custom_environment/effective_precipitation_mm_year.tif
+        evidence_ids: [fao-irrigation-water-needs-effective-rainfall]
+    validation:
+      status: partial
+      regions: [northern_south_america, caribbean]
+      evidence_ids: [ev_chinense, ev_chili_archaeology, fao-ecocrop-capsicum-physiology, fao-capsicum-water-and-drying, tnau-dry-chili-yield, chili-operation-labor-prior, open-meteo-era5-island-gapfill, fao-irrigation-water-needs-effective-rainfall]
+      notes: Dynamic delivery labor and manual source distance/lift feasibility are costed downstream.
+
+  - id: chili-capsicum_frutescens_fruit-irrigation-demand
+    provider: custom_crop_water_balance
+    output: ../data/input_data/custom_yields/chili/capsicum_frutescens_fruit.LILM.wdl_mm.tif
+    output_unit: mm_per_growing_period
+    output_semantic: irrigation_water_delivery_requirement
+    sources:
+      crop_water_requirement:
+        path: ../data/input_data/custom_environment/chili_water_requirement_mm_growing_period.tif
+        evidence_ids: [fao-capsicum-water-and-drying]
+      effective_precipitation:
+        path: ../data/input_data/custom_environment/effective_precipitation_mm_year.tif
+        evidence_ids: [fao-irrigation-water-needs-effective-rainfall]
+    validation:
+      status: partial
+      regions: [tropical_americas, south_and_southeast_asia]
+      evidence_ids: [ev_frutescens, ev_chili_archaeology, fao-ecocrop-capsicum-physiology, fao-capsicum-water-and-drying, tnau-dry-chili-yield, chili-operation-labor-prior, open-meteo-era5-island-gapfill, fao-irrigation-water-needs-effective-rainfall]
+      notes: Dynamic delivery labor and manual source distance/lift feasibility are costed downstream.
+
+  - id: chili-capsicum_pubescens_fruit-irrigation-demand
+    provider: custom_crop_water_balance
+    output: ../data/input_data/custom_yields/chili/capsicum_pubescens_fruit.LILM.wdl_mm.tif
+    output_unit: mm_per_growing_period
+    output_semantic: irrigation_water_delivery_requirement
+    sources:
+      crop_water_requirement:
+        path: ../data/input_data/custom_environment/chili_water_requirement_mm_growing_period.tif
+        evidence_ids: [fao-capsicum-water-and-drying]
+      effective_precipitation:
+        path: ../data/input_data/custom_environment/effective_precipitation_mm_year.tif
+        evidence_ids: [fao-irrigation-water-needs-effective-rainfall]
+    validation:
+      status: partial
+      regions: [andean_highlands]
+      evidence_ids: [ev_pubescens, ev_chili_archaeology, fao-ecocrop-capsicum-physiology, fao-capsicum-water-and-drying, tnau-dry-chili-yield, chili-operation-labor-prior, open-meteo-era5-island-gapfill, fao-irrigation-water-needs-effective-rainfall]
+      notes: Dynamic delivery labor and manual source distance/lift feasibility are costed downstream.
+
+  - id: pepper-black_pepper_direct-irrigation-demand
+    provider: custom_crop_water_balance
+    output: ../data/input_data/custom_yields/pepper/black_pepper_direct.LILM.wdl_mm.tif
+    output_unit: mm_per_growing_period
+    output_semantic: irrigation_water_delivery_requirement
+    sources:
+      crop_water_requirement:
+        path: ../data/input_data/custom_environment/humid_piper_water_requirement_mm_year.tif
+        evidence_ids: [pepper-component-water-requirements]
+      effective_precipitation:
+        path: ../data/input_data/custom_environment/effective_precipitation_mm_year.tif
+        evidence_ids: [fao-irrigation-water-needs-effective-rainfall]
+    validation:
+      status: partial
+      regions: [western_ghats, maritime_southeast_asia]
+      evidence_ids: [ev_black_pepper, fao-ecocrop-tropical-spice-physiology, fao-ecocrop-spice-yields, pepper-operation-labor-priors, pepper-component-water-requirements, open-meteo-era5-island-gapfill, fao-irrigation-water-needs-effective-rainfall]
+      notes: Dynamic delivery labor and manual source distance/lift feasibility are costed downstream.
+
+  - id: pepper-long_pepper_direct-irrigation-demand
+    provider: custom_crop_water_balance
+    output: ../data/input_data/custom_yields/pepper/long_pepper_direct.LILM.wdl_mm.tif
+    output_unit: mm_per_growing_period
+    output_semantic: irrigation_water_delivery_requirement
+    sources:
+      crop_water_requirement:
+        path: ../data/input_data/custom_environment/humid_piper_water_requirement_mm_year.tif
+        evidence_ids: [pepper-component-water-requirements]
+      effective_precipitation:
+        path: ../data/input_data/custom_environment/effective_precipitation_mm_year.tif
+        evidence_ids: [fao-irrigation-water-needs-effective-rainfall]
+    validation:
+      status: partial
+      regions: [south_asia]
+      evidence_ids: [ev_long_pepper, fao-ecocrop-tropical-spice-physiology, pepper-minor-component-priors, pepper-operation-labor-priors, pepper-component-water-requirements, open-meteo-era5-island-gapfill, fao-irrigation-water-needs-effective-rainfall]
+      notes: Dynamic delivery labor and manual source distance/lift feasibility are costed downstream.
+
+  - id: pepper-cubeb_direct-irrigation-demand
+    provider: custom_crop_water_balance
+    output: ../data/input_data/custom_yields/pepper/cubeb_direct.LILM.wdl_mm.tif
+    output_unit: mm_per_growing_period
+    output_semantic: irrigation_water_delivery_requirement
+    sources:
+      crop_water_requirement:
+        path: ../data/input_data/custom_environment/humid_piper_water_requirement_mm_year.tif
+        evidence_ids: [pepper-component-water-requirements]
+      effective_precipitation:
+        path: ../data/input_data/custom_environment/effective_precipitation_mm_year.tif
+        evidence_ids: [fao-irrigation-water-needs-effective-rainfall]
+    validation:
+      status: partial
+      regions: [maritime_southeast_asia]
+      evidence_ids: [ev_cubeb, fao-ecocrop-tropical-spice-physiology, pepper-minor-component-priors, pepper-operation-labor-priors, pepper-component-water-requirements, open-meteo-era5-island-gapfill, fao-irrigation-water-needs-effective-rainfall]
+      notes: Dynamic delivery labor and manual source distance/lift feasibility are costed downstream.
+
+  - id: pepper-sichuan_pepper_direct-irrigation-demand
+    provider: custom_crop_water_balance
+    output: ../data/input_data/custom_yields/pepper/sichuan_pepper_direct.LILM.wdl_mm.tif
+    output_unit: mm_per_growing_period
+    output_semantic: irrigation_water_delivery_requirement
+    sources:
+      crop_water_requirement:
+        path: ../data/input_data/custom_environment/sichuan_pepper_water_requirement_mm_year.tif
+        evidence_ids: [pepper-component-water-requirements]
+      effective_precipitation:
+        path: ../data/input_data/custom_environment/effective_precipitation_mm_year.tif
+        evidence_ids: [fao-irrigation-water-needs-effective-rainfall]
+    validation:
+      status: partial
+      regions: [central_china, himalayan_foothills]
+      evidence_ids: [ev_sichuan_pepper, pepper-minor-component-priors, pepper-operation-labor-priors, pepper-component-water-requirements, open-meteo-era5-island-gapfill, fao-irrigation-water-needs-effective-rainfall]
+      notes: Dynamic delivery labor and manual source distance/lift feasibility are costed downstream.
+
+  - id: pepper-grains_paradise_direct-irrigation-demand
+    provider: custom_crop_water_balance
+    output: ../data/input_data/custom_yields/pepper/grains_paradise_direct.LILM.wdl_mm.tif
+    output_unit: mm_per_growing_period
+    output_semantic: irrigation_water_delivery_requirement
+    sources:
+      crop_water_requirement:
+        path: ../data/input_data/custom_environment/humid_seed_spice_water_requirement_mm_year.tif
+        evidence_ids: [pepper-component-water-requirements]
+      effective_precipitation:
+        path: ../data/input_data/custom_environment/effective_precipitation_mm_year.tif
+        evidence_ids: [fao-irrigation-water-needs-effective-rainfall]
+    validation:
+      status: partial
+      regions: [west_africa]
+      evidence_ids: [ev_grains_paradise, fao-ecocrop-tropical-spice-physiology, pepper-minor-component-priors, pepper-operation-labor-priors, pepper-component-water-requirements, open-meteo-era5-island-gapfill, fao-irrigation-water-needs-effective-rainfall]
+      notes: Dynamic delivery labor and manual source distance/lift feasibility are costed downstream.
+
+  - id: pepper-ginger_proxy-irrigation-demand
+    provider: custom_crop_water_balance
+    output: ../data/input_data/custom_yields/pepper/ginger_proxy.LILM.wdl_mm.tif
+    output_unit: mm_per_growing_period
+    output_semantic: irrigation_water_delivery_requirement
+    sources:
+      crop_water_requirement:
+        path: ../data/input_data/custom_environment/ginger_water_requirement_mm_growing_period.tif
+        evidence_ids: [pepper-component-water-requirements]
+      effective_precipitation:
+        path: ../data/input_data/custom_environment/effective_precipitation_mm_year.tif
+        evidence_ids: [fao-irrigation-water-needs-effective-rainfall]
+    validation:
+      status: partial
+      regions: [south_and_southeast_asia, west_africa]
+      evidence_ids: [ev_ginger, fao-ecocrop-tropical-spice-physiology, fao-ecocrop-spice-yields, pepper-operation-labor-priors, pepper-component-water-requirements, open-meteo-era5-island-gapfill, fao-irrigation-water-needs-effective-rainfall]
+      notes: Dynamic delivery labor and manual source distance/lift feasibility are costed downstream.
+
+  - id: pepper-cardamom_proxy-irrigation-demand
+    provider: custom_crop_water_balance
+    output: ../data/input_data/custom_yields/pepper/cardamom_proxy.LILM.wdl_mm.tif
+    output_unit: mm_per_growing_period
+    output_semantic: irrigation_water_delivery_requirement
+    sources:
+      crop_water_requirement:
+        path: ../data/input_data/custom_environment/humid_seed_spice_water_requirement_mm_year.tif
+        evidence_ids: [pepper-component-water-requirements]
+      effective_precipitation:
+        path: ../data/input_data/custom_environment/effective_precipitation_mm_year.tif
+        evidence_ids: [fao-irrigation-water-needs-effective-rainfall]
+    validation:
+      status: partial
+      regions: [western_ghats, sri_lanka]
+      evidence_ids: [ev_cardamom, fao-ecocrop-tropical-spice-physiology, fao-ecocrop-spice-yields, pepper-operation-labor-priors, pepper-component-water-requirements, open-meteo-era5-island-gapfill, fao-irrigation-water-needs-effective-rainfall]
+      notes: Dynamic delivery labor and manual source distance/lift feasibility are costed downstream.
+
+  - id: pepper-cumin_proxy-irrigation-demand
+    provider: custom_crop_water_balance
+    output: ../data/input_data/custom_yields/pepper/cumin_proxy.LILM.wdl_mm.tif
+    output_unit: mm_per_growing_period
+    output_semantic: irrigation_water_delivery_requirement
+    sources:
+      crop_water_requirement:
+        path: ../data/input_data/custom_environment/cumin_water_requirement_mm_growing_period.tif
+        evidence_ids: [pepper-component-water-requirements]
+      effective_precipitation:
+        path: ../data/input_data/custom_environment/effective_precipitation_mm_year.tif
+        evidence_ids: [fao-irrigation-water-needs-effective-rainfall]
+    validation:
+      status: partial
+      regions: [eastern_mediterranean, iran, northwest_india]
+      evidence_ids: [ev_cumin, fao-ecocrop-spice-yields, pepper-minor-component-priors, pepper-operation-labor-priors, pepper-component-water-requirements, open-meteo-era5-island-gapfill, fao-irrigation-water-needs-effective-rainfall]
+      notes: Dynamic delivery labor and manual source distance/lift feasibility are costed downstream.

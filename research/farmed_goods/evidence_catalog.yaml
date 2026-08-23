@@ -987,6 +987,82 @@ evidence:
     claim: Fills only the two reviewed small-island gaps in the GAEZ-distributed AgERA5 land climatology; all observed source cells remain unchanged.
     confidence: medium
     evidence_role: climate_gapfill
+  bahamas-exuma-reviewed-soil-gapfill:
+    id: bahamas-exuma-reviewed-soil-gapfill
+    citation: Government of The Bahamas, Backyard Farming Handbook
+    locator: Exuma section describing limited but farmable red, brown, mineral, and muck soils and traditional cultivation
+    url: https://cdn.bahamas.gov.bs/tenant/tenanttgotb/documents/All%20Documents/Firstcopyofbackyardfarmingbooklet12-20240123153044.pdf
+    claim: Supports a conservative class-3-equivalent response for the GAEZ not-evaluated Exuma land cells, without altering evaluated soil cells.
+    confidence: low
+    evidence_role: reviewed_soil_nodata_gapfill
+  fao-ecocrop-capsicum-physiology:
+    id: fao-ecocrop-capsicum-physiology
+    citation: Food and Agriculture Organization, EcoCrop data sheets for the five cultivated Capsicum species
+    locator: EcoCrop 618, 4177, 4178, 621, and 4183 temperature, annual-rainfall, drainage, and growing-period descriptors
+    url: https://ecocrop.apps.fao.org/ecocrop/srv/en/dataSheet?id=618
+    claim: Supplies species-specific climate envelopes, including the cooler Andean envelope for Capsicum pubescens.
+    confidence: medium
+    evidence_role: ecological_response_parameters
+  fao-capsicum-water-and-drying:
+    id: fao-capsicum-water-and-drying
+    citation: Food and Agriculture Organization, crop water information for pepper
+    locator: Rainfed yield response at 600–1250 mm and final dried-chilli weight near 25 percent of fresh fruit
+    url: https://www.fao.org/land-water/databases-and-software/crop-information/pepper/en/
+    claim: Supports the 600 mm conservative crop-water requirement and the declared dried-chilli output form.
+    confidence: medium
+    evidence_role: irrigation_water_requirement_and_output_conversion
+  tnau-dry-chili-yield:
+    id: tnau-dry-chili-yield
+    citation: Tamil Nadu Agricultural University, Chilli cultivation guide
+    locator: Conventional varieties yield 2–3 tonnes dry pods per hectare over 210–240 days
+    url: https://agritech.tnau.ac.in/horticulture/horti_vegetables_chilli_Yield_new.html
+    claim: Bounds the provisional low-technology dried-pod ceilings used for cultivated Capsicum species.
+    confidence: medium
+    evidence_role: conservative_yield_calibration
+  chili-operation-labor-prior:
+    id: chili-operation-labor-prior
+    citation: Explicit V2 low-technology dried-chilli operation prior
+    locator: 70 fixed person-days/ha plus 0.06 person-days/kg dried pods for repeated hand picking and sun drying
+    claim: Declares the provisional manual labor accounting transparently pending a comparable operation-level historical budget.
+    confidence: low
+    evidence_role: provisional_labor_prior
+  fao-ecocrop-tropical-spice-physiology:
+    id: fao-ecocrop-tropical-spice-physiology
+    citation: Food and Agriculture Organization, EcoCrop spice crop data sheets
+    locator: EcoCrop 1714 Piper nigrum, 8674 Piper longum, 2177 Zingiber officinale, and 984 Elettaria cardamomum
+    url: https://ecocrop.apps.fao.org/ecocrop/srv/en/dataSheet?id=1714
+    claim: Supplies the humid-tropical response envelopes and crop-form descriptions used by the major tropical pepper components.
+    confidence: medium
+    evidence_role: ecological_response_parameters
+  fao-ecocrop-spice-yields:
+    id: fao-ecocrop-spice-yields
+    citation: Food and Agriculture Organization, EcoCrop crop profiles for black pepper, ginger, cardamom, and cumin
+    locator: Low-capital black pepper 2 t/ha dried, dried ginger 1.5–7.5 t/ha, cardamom up to 400 kg/ha, and cumin 0.5–1.2 t/ha
+    url: https://ecocrop.apps.fao.org/ecocrop/srv/en/cropView?id=1714
+    claim: Provides conservative merchantable-output ceilings for the four quantitatively supported spice components.
+    confidence: medium
+    evidence_role: conservative_yield_calibration
+  pepper-minor-component-priors:
+    id: pepper-minor-component-priors
+    citation: Explicit V2 ecological and output priors for long pepper, cubeb, Sichuan pepper, and grains of paradise
+    locator: Major-region validation envelopes and conservative dried-spice ceilings declared in tracked parameter and trial files
+    claim: Makes the sparse-evidence minor-component assumptions visible; no occurrence density or modern production map trains them.
+    confidence: low
+    evidence_role: provisional_ecological_and_yield_priors
+  pepper-operation-labor-priors:
+    id: pepper-operation-labor-priors
+    citation: Explicit V2 low-technology spice operation priors
+    locator: Component-specific fixed establishment/maintenance and yield-dependent manual harvest, drying, threshing, or rhizome-processing days
+    claim: Declares provisional labor accounting transparently pending comparable operation-level enterprise budgets.
+    confidence: low
+    evidence_role: provisional_labor_priors
+  pepper-component-water-requirements:
+    id: pepper-component-water-requirements
+    citation: V2 crop-water requirements adapted from the reviewed EcoCrop annual rainfall envelopes
+    locator: 1200 mm humid Piper, 1500 mm cardamom/grains-of-paradise, 900 mm ginger, 600 mm Sichuan pepper, and 400 mm cumin
+    claim: Supplies conservative manual-irrigation water balances while preserving upper-moisture penalties in the irrigated response.
+    confidence: low
+    evidence_role: provisional_irrigation_water_requirements
   gaez-v5-hwsd-sq0-low-input:
     id: gaez-v5-hwsd-sq0-low-input
     citation: FAO/IIASA, Global Agro-Ecological Zones v5, soil-quality evaluation

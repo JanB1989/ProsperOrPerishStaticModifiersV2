@@ -16,13 +16,12 @@ jobs:
         8: 0.75
         9: 0.85
         10: 0.95
-    evidence_ids: [gaez-v5-hwsd-sq0-low-input]
-
-  - id: fao-effective-annual-precipitation
-    kind: effective_precipitation
-    source: data/input_data/gaez/DATA/GAEZ-V5/MAPSET/RES01-PRC/GAEZ-V5.RES01-PRC.HP0120.AGERA5.HIST.tif
-    output: data/input_data/custom_environment/effective_precipitation_mm_year.tif
-    evidence_ids: [fao-irrigation-water-needs-effective-rainfall]
+      nodata_patches:
+      - id: exuma
+        bounds: [-76.0, 23.3333333333, -75.4166666667, 23.75]
+        value: 0.25
+        source_url: https://cdn.bahamas.gov.bs/tenant/tenanttgotb/documents/All%20Documents/Firstcopyofbackyardfarmingbooklet12-20240123153044.pdf
+    evidence_ids: [gaez-v5-hwsd-sq0-low-input, bahamas-exuma-reviewed-soil-gapfill]
 
   - id: era5-reviewed-island-temperature-gapfill
     kind: climate_gapfill
@@ -60,9 +59,15 @@ jobs:
         source_url: https://archive-api.open-meteo.com/v1/archive?latitude=7.0788&longitude=171.658&start_date=2001-01-01&end_date=2020-12-31&daily=temperature_2m_mean,precipitation_sum&timezone=UTC&models=era5
     evidence_ids: [open-meteo-era5-island-gapfill]
 
+  - id: fao-effective-annual-precipitation
+    kind: effective_precipitation
+    source: data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif
+    output: data/input_data/custom_environment/effective_precipitation_mm_year.tif
+    evidence_ids: [fao-irrigation-water-needs-effective-rainfall, open-meteo-era5-island-gapfill]
+
   - id: date-palm-water-requirement
     kind: constant
-    source: data/input_data/gaez/DATA/GAEZ-V5/MAPSET/RES01-TMP/GAEZ-V5.RES01-TMP.HP0120.AGERA5.HIST.tif
+    source: data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif
     output: data/input_data/custom_environment/date_palm_water_requirement_mm_year.tif
     parameters:
       value: 1500.0
@@ -70,7 +75,7 @@ jobs:
 
   - id: saffron-water-requirement
     kind: constant
-    source: data/input_data/gaez/DATA/GAEZ-V5/MAPSET/RES01-TMP/GAEZ-V5.RES01-TMP.HP0120.AGERA5.HIST.tif
+    source: data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif
     output: data/input_data/custom_environment/saffron_water_requirement_mm_year.tif
     parameters:
       value: 490.0
@@ -78,8 +83,50 @@ jobs:
 
   - id: wine-grape-water-requirement
     kind: constant
-    source: data/input_data/gaez/DATA/GAEZ-V5/MAPSET/RES01-TMP/GAEZ-V5.RES01-TMP.HP0120.AGERA5.HIST.tif
+    source: data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif
     output: data/input_data/custom_environment/wine_grape_water_requirement_mm_growing_period.tif
     parameters:
       value: 310.0
     evidence_ids: [fao-wine-grape-water-use]
+
+  - id: chili-water-requirement
+    kind: constant
+    source: data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif
+    output: data/input_data/custom_environment/chili_water_requirement_mm_growing_period.tif
+    parameters: {value: 600.0}
+    evidence_ids: [fao-capsicum-water-and-drying]
+
+  - id: humid-piper-water-requirement
+    kind: constant
+    source: data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif
+    output: data/input_data/custom_environment/humid_piper_water_requirement_mm_year.tif
+    parameters: {value: 1200.0}
+    evidence_ids: [pepper-component-water-requirements]
+
+  - id: humid-seed-spice-water-requirement
+    kind: constant
+    source: data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif
+    output: data/input_data/custom_environment/humid_seed_spice_water_requirement_mm_year.tif
+    parameters: {value: 1500.0}
+    evidence_ids: [pepper-component-water-requirements]
+
+  - id: ginger-water-requirement
+    kind: constant
+    source: data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif
+    output: data/input_data/custom_environment/ginger_water_requirement_mm_growing_period.tif
+    parameters: {value: 900.0}
+    evidence_ids: [pepper-component-water-requirements]
+
+  - id: sichuan-pepper-water-requirement
+    kind: constant
+    source: data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif
+    output: data/input_data/custom_environment/sichuan_pepper_water_requirement_mm_year.tif
+    parameters: {value: 600.0}
+    evidence_ids: [pepper-component-water-requirements]
+
+  - id: cumin-water-requirement
+    kind: constant
+    source: data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif
+    output: data/input_data/custom_environment/cumin_water_requirement_mm_growing_period.tif
+    parameters: {value: 400.0}
+    evidence_ids: [pepper-component-water-requirements]

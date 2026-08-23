@@ -1,0 +1,1 @@
+{"schema_version":1,"temperature_c":{"minimum":13,"lower_optimum":19,"upper_optimum":29,"maximum":35},"annual_precipitation_mm":{"minimum":700,"lower_optimum":1400,"upper_optimum":3000,"maximum":4000},"calibration_quantile":0.5,"evidence_ids":["fao-ecocrop-tropical-spice-physiology"]}

@@ -1,0 +1,1 @@
+{"schema_version":1,"management":"low_input","output_unit":"kg_dried_chili_equivalent","trials":[{"trial_id":"tnau-dry-chili-conservative","yield_per_ha":2000,"mean_temperature_c":24,"annual_precipitation_mm":900,"soil_response":1.0,"evidence_id":"tnau-dry-chili-yield","validation_region":"south_india"}]}

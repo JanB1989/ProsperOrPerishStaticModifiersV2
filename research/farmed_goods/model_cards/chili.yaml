@@ -1,463 +1,196 @@
 schema_version: 1
+model_card_contract_version: 2
 good: chili
-canonical_question: If this good were deliberately produced here using the declared low-technology regime,
-  how much merchantable output could be obtained per worker-day?
+evidence_catalog: research/farmed_goods/evidence_catalog.yaml
+canonical_question: "If chili were deliberately farmed here using the declared low-technology regime, how much merchantable dried output could be obtained per worker-day?"
 normalization:
   method: log1p_quantile
   anchors: config/normalization_anchors.yaml
-  anchor_fields:
-  - log_q05
-  - log_q95
-aggregation: Maximum component/regime efficiency, then geodesic-area-weighted P75 across positive viable
-  cells.
+  anchor_fields: [log_q05, log_q95]
+aggregation: "Maximum component/regime efficiency, then geodesic-area-weighted P75 across positive viable cells."
 calibration_status: provisional
-coefficient_provenance: Numeric labor and conversion values are explicit modeling priors. They are not
-  attributed to the taxonomy sources and must be replaced or accepted through documented calibration.
+coefficient_provenance: "Numeric response, water, yield, and labor coefficients are explicit evidence-backed provisional priors; they are not attributed to taxonomy sources and require regional balance acceptance."
 historical_access_role: audit_only
 extent_role: separate_diagnostic_only
 component_cards:
 - id: capsicum_annuum_fruit
-  scientific_names:
-  - Capsicum annuum
-  output_form: raw_chili_fruit
-  yield_provider: ecocrop
-  regimes:
-  - LRLM
-  - LILM
-  output_conversion: 1.0
-  labor:
-    fixed_days_per_ha: 85.0
-    harvest_days_per_output_unit: 0.06
-    irrigation_days_per_ha: 18.0
-    terrain_days_per_ha: 0.0
-  confidence: low
-  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
-    analysis.
-  evidence_ids:
-  - ev_annuum
-  - ev_chili_archaeology
+  scientific_names: ["Capsicum annuum"]
+  output_form: dried_chili_pods
   output_unit: kg_dried_chili_equivalent
+  yield_provider: ecocrop
+  regime_yield_providers: {"LRLM":"ecocrop","LILM":"ecocrop_irrigated"}
+  regimes: ["LRLM","LILM"]
+  output_conversion: 1
+  labor: {"fixed_days_per_ha":70,"harvest_days_per_output_unit":0.06,"irrigation_days_per_ha":0,"terrain_days_per_ha":0}
+  confidence: medium
+  uncertainty: "EcoCrop physiology and a conservative output range support magnitude; operation labor remains provisional."
+  evidence_ids: ["ev_annuum","ev_chili_archaeology","fao-ecocrop-capsicum-physiology","fao-capsicum-water-and-drying","tnau-dry-chili-yield","chili-operation-labor-prior","open-meteo-era5-island-gapfill"]
   management_branches:
-  - regime: LRLM
-    dynamic_irrigation_labor: false
-    status: provisional
-  - regime: LILM
-    dynamic_irrigation_labor: true
-    status: provisional
-  labor_coefficients:
-    fixed_days_per_ha: 85.0
-    harvest_days_per_output_unit: 0.06
-    irrigation_days_per_ha: 18.0
-    terrain_days_per_ha: 0.0
+  - {regime: LRLM, yield_provider: ecocrop, dynamic_irrigation_labor: false, status: provisional}
+  - {regime: LILM, yield_provider: ecocrop_irrigated, dynamic_irrigation_labor: true, status: provisional}
+  labor_coefficients: {"fixed_days_per_ha":70,"harvest_days_per_output_unit":0.06,"irrigation_days_per_ha":0,"terrain_days_per_ha":0}
   labor_evidence_status: provisional_prior_not_empirically_calibrated
   conversion_factors:
-    yield_to_declared_output: 1.0
-    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
-      provisional until field-trial calibration.
+    yield_to_declared_output: 1
+    note: "Custom provider output is already expressed in the good's declared merchantable-equivalent unit; provisional until field-trial calibration."
     status: provisional_prior_not_empirically_calibrated
   evidence_resolution: resolved
   unresolved_evidence_ids: []
   evidence_resolution_reason: All component and provider evidence IDs resolve in the tracked catalog.
   evidence_citations:
-  - id: ev_annuum
-    citation: Royal Botanic Gardens, Kew, Plants of the World Online, Capsicum annuum L.
-    locator: 'POWO General Information and Kew Species Profile: South/Central American origin, at least
-      6,100-year domestication estimate, and post-Columbian African/Asian introductions'
-    url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A316944-2/general-information
-    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-  - id: ev_chili_archaeology
-    citation: Linda Perry and Kent V. Flannery, Precolumbian use of chili peppers in the Valley of Oaxaca,
-      Mexico
-    locator: Proceedings of the National Academy of Sciences 104(29), 2007, pp. 11905-11909, archaeological
-      chili remains from A.D. 600-1521 and earlier domestication evidence
-    doi: 10.1073/pnas.0704936104
-    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-  - id: fao_ecocrop_database
-    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
-    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
-    url: https://gaez.fao.org/pages/ecocrop
-    evidence_role: ecological_provider_method_only
-  - id: fao_farm_business_school_method
-    citation: Food and Agriculture Organization, Farm Business School Handbook
-    locator: Operation-level farm labor and enterprise accounting method
-    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
-    evidence_role: labor_accounting_method_only
-  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
-    none is claimed to validate the provisional labor or conversion values.
-  validation_regions: []
-  validation_status: provisional_tbd
-  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
-    geographies are not relabeled as physical validation regions.
-  exclusion_notes:
-  - black pepper
-  - sweet-potato pepper substitutes
-  - capsaicin extract
-  - sauce
-  - post-Columbian Old-World cultivation
+  - {id: "ev_annuum", citation: "Royal Botanic Gardens, Kew, Plants of the World Online, Capsicum annuum L."}
+  - {id: "ev_chili_archaeology", citation: "Linda Perry and Kent V. Flannery, Precolumbian use of chili peppers in the Valley of Oaxaca, Mexico"}
+  - {id: "fao-ecocrop-capsicum-physiology", citation: "Food and Agriculture Organization, EcoCrop data sheets for the five cultivated Capsicum species"}
+  - {id: "fao-capsicum-water-and-drying", citation: "Food and Agriculture Organization, crop water information for pepper"}
+  - {id: "tnau-dry-chili-yield", citation: "Tamil Nadu Agricultural University, Chilli cultivation guide"}
+  - {id: "chili-operation-labor-prior", citation: "Explicit V2 low-technology dried-chilli operation prior"}
+  - {id: "open-meteo-era5-island-gapfill", citation: "Open-Meteo Historical Weather API, ECMWF ERA5 model"}
+  validation_regions: ["mesoamerica","andean_south_america","south_india"]
+  validation_status: partial
+  validation_note: "Named ecological positives and humid-tropical, dryland, temperate, boreal, or arctic negatives as appropriate are holdouts and do not train the surface."
+  exclusion_notes: ["sweet Capsicum sold as vegetables","Capsicum extracts and sauces","black pepper and unrelated peppery spices"]
 - id: capsicum_baccatum_fruit
-  scientific_names:
-  - Capsicum baccatum
-  output_form: raw_chili_fruit
-  yield_provider: ecocrop
-  regimes:
-  - LRLM
-  - LILM
-  output_conversion: 1.0
-  labor:
-    fixed_days_per_ha: 85.0
-    harvest_days_per_output_unit: 0.06
-    irrigation_days_per_ha: 18.0
-    terrain_days_per_ha: 0.0
-  confidence: low
-  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
-    analysis.
-  evidence_ids:
-  - ev_baccatum
-  - ev_chili_archaeology
+  scientific_names: ["Capsicum baccatum"]
+  output_form: dried_chili_pods
   output_unit: kg_dried_chili_equivalent
+  yield_provider: ecocrop
+  regime_yield_providers: {"LRLM":"ecocrop","LILM":"ecocrop_irrigated"}
+  regimes: ["LRLM","LILM"]
+  output_conversion: 1
+  labor: {"fixed_days_per_ha":70,"harvest_days_per_output_unit":0.06,"irrigation_days_per_ha":0,"terrain_days_per_ha":0}
+  confidence: medium
+  uncertainty: "EcoCrop physiology and a conservative output range support magnitude; operation labor remains provisional."
+  evidence_ids: ["ev_baccatum","ev_chili_archaeology","fao-ecocrop-capsicum-physiology","fao-capsicum-water-and-drying","tnau-dry-chili-yield","chili-operation-labor-prior","open-meteo-era5-island-gapfill"]
   management_branches:
-  - regime: LRLM
-    dynamic_irrigation_labor: false
-    status: provisional
-  - regime: LILM
-    dynamic_irrigation_labor: true
-    status: provisional
-  labor_coefficients:
-    fixed_days_per_ha: 85.0
-    harvest_days_per_output_unit: 0.06
-    irrigation_days_per_ha: 18.0
-    terrain_days_per_ha: 0.0
+  - {regime: LRLM, yield_provider: ecocrop, dynamic_irrigation_labor: false, status: provisional}
+  - {regime: LILM, yield_provider: ecocrop_irrigated, dynamic_irrigation_labor: true, status: provisional}
+  labor_coefficients: {"fixed_days_per_ha":70,"harvest_days_per_output_unit":0.06,"irrigation_days_per_ha":0,"terrain_days_per_ha":0}
   labor_evidence_status: provisional_prior_not_empirically_calibrated
   conversion_factors:
-    yield_to_declared_output: 1.0
-    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
-      provisional until field-trial calibration.
+    yield_to_declared_output: 1
+    note: "Custom provider output is already expressed in the good's declared merchantable-equivalent unit; provisional until field-trial calibration."
     status: provisional_prior_not_empirically_calibrated
   evidence_resolution: resolved
   unresolved_evidence_ids: []
   evidence_resolution_reason: All component and provider evidence IDs resolve in the tracked catalog.
   evidence_citations:
-  - id: ev_baccatum
-    citation: Royal Botanic Gardens, Kew, Plants of the World Online, Capsicum baccatum L.
-    locator: 'POWO General Information and native-range record: Colombia to northern Argentina and central/southern
-      Brazil, seasonally dry tropical biome'
-    url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A814733-1/general-information
-    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-  - id: ev_chili_archaeology
-    citation: Linda Perry and Kent V. Flannery, Precolumbian use of chili peppers in the Valley of Oaxaca,
-      Mexico
-    locator: Proceedings of the National Academy of Sciences 104(29), 2007, pp. 11905-11909, archaeological
-      chili remains from A.D. 600-1521 and earlier domestication evidence
-    doi: 10.1073/pnas.0704936104
-    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-  - id: fao_ecocrop_database
-    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
-    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
-    url: https://gaez.fao.org/pages/ecocrop
-    evidence_role: ecological_provider_method_only
-  - id: fao_farm_business_school_method
-    citation: Food and Agriculture Organization, Farm Business School Handbook
-    locator: Operation-level farm labor and enterprise accounting method
-    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
-    evidence_role: labor_accounting_method_only
-  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
-    none is claimed to validate the provisional labor or conversion values.
-  validation_regions: []
-  validation_status: provisional_tbd
-  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
-    geographies are not relabeled as physical validation regions.
-  exclusion_notes:
-  - black pepper
-  - pepper sauce
-  - capsaicin extract
-  - post-Columbian Old-World cultivation
+  - {id: "ev_baccatum", citation: "Royal Botanic Gardens, Kew, Plants of the World Online, Capsicum baccatum L."}
+  - {id: "ev_chili_archaeology", citation: "Linda Perry and Kent V. Flannery, Precolumbian use of chili peppers in the Valley of Oaxaca, Mexico"}
+  - {id: "fao-ecocrop-capsicum-physiology", citation: "Food and Agriculture Organization, EcoCrop data sheets for the five cultivated Capsicum species"}
+  - {id: "fao-capsicum-water-and-drying", citation: "Food and Agriculture Organization, crop water information for pepper"}
+  - {id: "tnau-dry-chili-yield", citation: "Tamil Nadu Agricultural University, Chilli cultivation guide"}
+  - {id: "chili-operation-labor-prior", citation: "Explicit V2 low-technology dried-chilli operation prior"}
+  - {id: "open-meteo-era5-island-gapfill", citation: "Open-Meteo Historical Weather API, ECMWF ERA5 model"}
+  validation_regions: ["andean_south_america"]
+  validation_status: partial
+  validation_note: "Named ecological positives and humid-tropical, dryland, temperate, boreal, or arctic negatives as appropriate are holdouts and do not train the surface."
+  exclusion_notes: ["sweet Capsicum sold as vegetables","Capsicum extracts and sauces","black pepper and unrelated peppery spices"]
 - id: capsicum_chinense_fruit
-  scientific_names:
-  - Capsicum chinense
-  output_form: raw_chili_fruit
-  yield_provider: ecocrop
-  regimes:
-  - LRLM
-  - LILM
-  output_conversion: 1.0
-  labor:
-    fixed_days_per_ha: 85.0
-    harvest_days_per_output_unit: 0.06
-    irrigation_days_per_ha: 18.0
-    terrain_days_per_ha: 0.0
-  confidence: low
-  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
-    analysis.
-  evidence_ids:
-  - ev_chinense
-  - ev_chili_archaeology
+  scientific_names: ["Capsicum chinense"]
+  output_form: dried_chili_pods
   output_unit: kg_dried_chili_equivalent
+  yield_provider: ecocrop
+  regime_yield_providers: {"LRLM":"ecocrop","LILM":"ecocrop_irrigated"}
+  regimes: ["LRLM","LILM"]
+  output_conversion: 1
+  labor: {"fixed_days_per_ha":70,"harvest_days_per_output_unit":0.06,"irrigation_days_per_ha":0,"terrain_days_per_ha":0}
+  confidence: medium
+  uncertainty: "EcoCrop physiology and a conservative output range support magnitude; operation labor remains provisional."
+  evidence_ids: ["ev_chinense","ev_chili_archaeology","fao-ecocrop-capsicum-physiology","fao-capsicum-water-and-drying","tnau-dry-chili-yield","chili-operation-labor-prior","open-meteo-era5-island-gapfill"]
   management_branches:
-  - regime: LRLM
-    dynamic_irrigation_labor: false
-    status: provisional
-  - regime: LILM
-    dynamic_irrigation_labor: true
-    status: provisional
-  labor_coefficients:
-    fixed_days_per_ha: 85.0
-    harvest_days_per_output_unit: 0.06
-    irrigation_days_per_ha: 18.0
-    terrain_days_per_ha: 0.0
+  - {regime: LRLM, yield_provider: ecocrop, dynamic_irrigation_labor: false, status: provisional}
+  - {regime: LILM, yield_provider: ecocrop_irrigated, dynamic_irrigation_labor: true, status: provisional}
+  labor_coefficients: {"fixed_days_per_ha":70,"harvest_days_per_output_unit":0.06,"irrigation_days_per_ha":0,"terrain_days_per_ha":0}
   labor_evidence_status: provisional_prior_not_empirically_calibrated
   conversion_factors:
-    yield_to_declared_output: 1.0
-    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
-      provisional until field-trial calibration.
+    yield_to_declared_output: 1
+    note: "Custom provider output is already expressed in the good's declared merchantable-equivalent unit; provisional until field-trial calibration."
     status: provisional_prior_not_empirically_calibrated
   evidence_resolution: resolved
   unresolved_evidence_ids: []
   evidence_resolution_reason: All component and provider evidence IDs resolve in the tracked catalog.
   evidence_citations:
-  - id: ev_chinense
-    citation: Royal Botanic Gardens, Kew, Plants of the World Online, Capsicum chinense Jacq.
-    locator: 'POWO Distribution and native-range record: northern Brazil, Guyana, and Suriname; introduced
-      Central American and Asian records are excluded'
-    url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A814752-1/general-information
-    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-  - id: ev_chili_archaeology
-    citation: Linda Perry and Kent V. Flannery, Precolumbian use of chili peppers in the Valley of Oaxaca,
-      Mexico
-    locator: Proceedings of the National Academy of Sciences 104(29), 2007, pp. 11905-11909, archaeological
-      chili remains from A.D. 600-1521 and earlier domestication evidence
-    doi: 10.1073/pnas.0704936104
-    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-  - id: fao_ecocrop_database
-    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
-    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
-    url: https://gaez.fao.org/pages/ecocrop
-    evidence_role: ecological_provider_method_only
-  - id: fao_farm_business_school_method
-    citation: Food and Agriculture Organization, Farm Business School Handbook
-    locator: Operation-level farm labor and enterprise accounting method
-    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
-    evidence_role: labor_accounting_method_only
-  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
-    none is claimed to validate the provisional labor or conversion values.
-  validation_regions: []
-  validation_status: provisional_tbd
-  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
-    geographies are not relabeled as physical validation regions.
-  exclusion_notes:
-  - black pepper
-  - pepper sauce
-  - capsaicin extract
-  - post-Columbian Old-World cultivation
+  - {id: "ev_chinense", citation: "Royal Botanic Gardens, Kew, Plants of the World Online, Capsicum chinense Jacq."}
+  - {id: "ev_chili_archaeology", citation: "Linda Perry and Kent V. Flannery, Precolumbian use of chili peppers in the Valley of Oaxaca, Mexico"}
+  - {id: "fao-ecocrop-capsicum-physiology", citation: "Food and Agriculture Organization, EcoCrop data sheets for the five cultivated Capsicum species"}
+  - {id: "fao-capsicum-water-and-drying", citation: "Food and Agriculture Organization, crop water information for pepper"}
+  - {id: "tnau-dry-chili-yield", citation: "Tamil Nadu Agricultural University, Chilli cultivation guide"}
+  - {id: "chili-operation-labor-prior", citation: "Explicit V2 low-technology dried-chilli operation prior"}
+  - {id: "open-meteo-era5-island-gapfill", citation: "Open-Meteo Historical Weather API, ECMWF ERA5 model"}
+  validation_regions: ["northern_south_america","caribbean"]
+  validation_status: partial
+  validation_note: "Named ecological positives and humid-tropical, dryland, temperate, boreal, or arctic negatives as appropriate are holdouts and do not train the surface."
+  exclusion_notes: ["sweet Capsicum sold as vegetables","Capsicum extracts and sauces","black pepper and unrelated peppery spices"]
 - id: capsicum_frutescens_fruit
-  scientific_names:
-  - Capsicum frutescens
-  output_form: raw_chili_fruit
-  yield_provider: ecocrop
-  regimes:
-  - LRLM
-  - LILM
-  output_conversion: 1.0
-  labor:
-    fixed_days_per_ha: 85.0
-    harvest_days_per_output_unit: 0.06
-    irrigation_days_per_ha: 18.0
-    terrain_days_per_ha: 0.0
-  confidence: low
-  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
-    analysis.
-  evidence_ids:
-  - ev_frutescens
-  - ev_chili_archaeology
+  scientific_names: ["Capsicum frutescens"]
+  output_form: dried_chili_pods
   output_unit: kg_dried_chili_equivalent
+  yield_provider: ecocrop
+  regime_yield_providers: {"LRLM":"ecocrop","LILM":"ecocrop_irrigated"}
+  regimes: ["LRLM","LILM"]
+  output_conversion: 1
+  labor: {"fixed_days_per_ha":70,"harvest_days_per_output_unit":0.06,"irrigation_days_per_ha":0,"terrain_days_per_ha":0}
+  confidence: medium
+  uncertainty: "EcoCrop physiology and a conservative output range support magnitude; operation labor remains provisional."
+  evidence_ids: ["ev_frutescens","ev_chili_archaeology","fao-ecocrop-capsicum-physiology","fao-capsicum-water-and-drying","tnau-dry-chili-yield","chili-operation-labor-prior","open-meteo-era5-island-gapfill"]
   management_branches:
-  - regime: LRLM
-    dynamic_irrigation_labor: false
-    status: provisional
-  - regime: LILM
-    dynamic_irrigation_labor: true
-    status: provisional
-  labor_coefficients:
-    fixed_days_per_ha: 85.0
-    harvest_days_per_output_unit: 0.06
-    irrigation_days_per_ha: 18.0
-    terrain_days_per_ha: 0.0
+  - {regime: LRLM, yield_provider: ecocrop, dynamic_irrigation_labor: false, status: provisional}
+  - {regime: LILM, yield_provider: ecocrop_irrigated, dynamic_irrigation_labor: true, status: provisional}
+  labor_coefficients: {"fixed_days_per_ha":70,"harvest_days_per_output_unit":0.06,"irrigation_days_per_ha":0,"terrain_days_per_ha":0}
   labor_evidence_status: provisional_prior_not_empirically_calibrated
   conversion_factors:
-    yield_to_declared_output: 1.0
-    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
-      provisional until field-trial calibration.
+    yield_to_declared_output: 1
+    note: "Custom provider output is already expressed in the good's declared merchantable-equivalent unit; provisional until field-trial calibration."
     status: provisional_prior_not_empirically_calibrated
   evidence_resolution: resolved
   unresolved_evidence_ids: []
   evidence_resolution_reason: All component and provider evidence IDs resolve in the tracked catalog.
   evidence_citations:
-  - id: ev_frutescens
-    citation: Royal Botanic Gardens, Kew, Plants of the World Online, Capsicum frutescens L.
-    locator: 'POWO General Information and Distribution: southern Mexico to Tropical America native range;
-      introduced African and Asian records'
-    url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A316959-2/general-information
-    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-  - id: ev_chili_archaeology
-    citation: Linda Perry and Kent V. Flannery, Precolumbian use of chili peppers in the Valley of Oaxaca,
-      Mexico
-    locator: Proceedings of the National Academy of Sciences 104(29), 2007, pp. 11905-11909, archaeological
-      chili remains from A.D. 600-1521 and earlier domestication evidence
-    doi: 10.1073/pnas.0704936104
-    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-  - id: fao_ecocrop_database
-    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
-    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
-    url: https://gaez.fao.org/pages/ecocrop
-    evidence_role: ecological_provider_method_only
-  - id: fao_farm_business_school_method
-    citation: Food and Agriculture Organization, Farm Business School Handbook
-    locator: Operation-level farm labor and enterprise accounting method
-    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
-    evidence_role: labor_accounting_method_only
-  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
-    none is claimed to validate the provisional labor or conversion values.
-  validation_regions: []
-  validation_status: provisional_tbd
-  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
-    geographies are not relabeled as physical validation regions.
-  exclusion_notes:
-  - black pepper
-  - pepper sauce
-  - capsaicin extract
-  - introduced African and Asian cultivation after 1337
+  - {id: "ev_frutescens", citation: "Royal Botanic Gardens, Kew, Plants of the World Online, Capsicum frutescens L."}
+  - {id: "ev_chili_archaeology", citation: "Linda Perry and Kent V. Flannery, Precolumbian use of chili peppers in the Valley of Oaxaca, Mexico"}
+  - {id: "fao-ecocrop-capsicum-physiology", citation: "Food and Agriculture Organization, EcoCrop data sheets for the five cultivated Capsicum species"}
+  - {id: "fao-capsicum-water-and-drying", citation: "Food and Agriculture Organization, crop water information for pepper"}
+  - {id: "tnau-dry-chili-yield", citation: "Tamil Nadu Agricultural University, Chilli cultivation guide"}
+  - {id: "chili-operation-labor-prior", citation: "Explicit V2 low-technology dried-chilli operation prior"}
+  - {id: "open-meteo-era5-island-gapfill", citation: "Open-Meteo Historical Weather API, ECMWF ERA5 model"}
+  validation_regions: ["tropical_americas","south_and_southeast_asia"]
+  validation_status: partial
+  validation_note: "Named ecological positives and humid-tropical, dryland, temperate, boreal, or arctic negatives as appropriate are holdouts and do not train the surface."
+  exclusion_notes: ["sweet Capsicum sold as vegetables","Capsicum extracts and sauces","black pepper and unrelated peppery spices"]
 - id: capsicum_pubescens_fruit
-  scientific_names:
-  - Capsicum pubescens
-  output_form: raw_chili_fruit
-  yield_provider: ecocrop
-  regimes:
-  - LRLM
-  - LILM
-  output_conversion: 1.0
-  labor:
-    fixed_days_per_ha: 85.0
-    harvest_days_per_output_unit: 0.06
-    irrigation_days_per_ha: 18.0
-    terrain_days_per_ha: 0.0
-  confidence: low
-  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
-    analysis.
-  evidence_ids:
-  - ev_pubescens
-  - ev_chili_archaeology
+  scientific_names: ["Capsicum pubescens"]
+  output_form: dried_chili_pods
   output_unit: kg_dried_chili_equivalent
+  yield_provider: ecocrop
+  regime_yield_providers: {"LRLM":"ecocrop","LILM":"ecocrop_irrigated"}
+  regimes: ["LRLM","LILM"]
+  output_conversion: 1
+  labor: {"fixed_days_per_ha":70,"harvest_days_per_output_unit":0.06,"irrigation_days_per_ha":0,"terrain_days_per_ha":0}
+  confidence: medium
+  uncertainty: "EcoCrop physiology and a conservative output range support magnitude; operation labor remains provisional."
+  evidence_ids: ["ev_pubescens","ev_chili_archaeology","fao-ecocrop-capsicum-physiology","fao-capsicum-water-and-drying","tnau-dry-chili-yield","chili-operation-labor-prior","open-meteo-era5-island-gapfill"]
   management_branches:
-  - regime: LRLM
-    dynamic_irrigation_labor: false
-    status: provisional
-  - regime: LILM
-    dynamic_irrigation_labor: true
-    status: provisional
-  labor_coefficients:
-    fixed_days_per_ha: 85.0
-    harvest_days_per_output_unit: 0.06
-    irrigation_days_per_ha: 18.0
-    terrain_days_per_ha: 0.0
+  - {regime: LRLM, yield_provider: ecocrop, dynamic_irrigation_labor: false, status: provisional}
+  - {regime: LILM, yield_provider: ecocrop_irrigated, dynamic_irrigation_labor: true, status: provisional}
+  labor_coefficients: {"fixed_days_per_ha":70,"harvest_days_per_output_unit":0.06,"irrigation_days_per_ha":0,"terrain_days_per_ha":0}
   labor_evidence_status: provisional_prior_not_empirically_calibrated
   conversion_factors:
-    yield_to_declared_output: 1.0
-    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
-      provisional until field-trial calibration.
+    yield_to_declared_output: 1
+    note: "Custom provider output is already expressed in the good's declared merchantable-equivalent unit; provisional until field-trial calibration."
     status: provisional_prior_not_empirically_calibrated
   evidence_resolution: resolved
   unresolved_evidence_ids: []
   evidence_resolution_reason: All component and provider evidence IDs resolve in the tracked catalog.
   evidence_citations:
-  - id: ev_pubescens
-    citation: Royal Botanic Gardens, Kew, Plants of the World Online, Capsicum pubescens Ruiz & Pav.
-    locator: 'POWO General Information and Distribution: native Peru-to-Bolivia range, Andean food use,
-      and later introduced records'
-    url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A814839-1/general-information
-    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-  - id: ev_chili_archaeology
-    citation: Linda Perry and Kent V. Flannery, Precolumbian use of chili peppers in the Valley of Oaxaca,
-      Mexico
-    locator: Proceedings of the National Academy of Sciences 104(29), 2007, pp. 11905-11909, archaeological
-      chili remains from A.D. 600-1521 and earlier domestication evidence
-    doi: 10.1073/pnas.0704936104
-    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-  - id: fao_ecocrop_database
-    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
-    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
-    url: https://gaez.fao.org/pages/ecocrop
-    evidence_role: ecological_provider_method_only
-  - id: fao_farm_business_school_method
-    citation: Food and Agriculture Organization, Farm Business School Handbook
-    locator: Operation-level farm labor and enterprise accounting method
-    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
-    evidence_role: labor_accounting_method_only
-  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
-    none is claimed to validate the provisional labor or conversion values.
-  validation_regions: []
-  validation_status: provisional_tbd
-  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
-    geographies are not relabeled as physical validation regions.
-  exclusion_notes:
-  - black pepper
-  - pepper sauce
-  - capsaicin extract
-  - introduced Central American and Old-World cultivation
-taxonomy_evidence:
-- id: ev_annuum
-  citation: Royal Botanic Gardens, Kew, Plants of the World Online, Capsicum annuum L.
-  locator: 'POWO General Information and Kew Species Profile: South/Central American origin, at least
-    6,100-year domestication estimate, and post-Columbian African/Asian introductions'
-  claim: Capsicum annuum is a domesticated American chili and sweet-pepper species with a documented pre-Columbian
-    origin and later transoceanic spread.
-  url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A316944-2/general-information
-  confidence: high
-  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-- id: ev_baccatum
-  citation: Royal Botanic Gardens, Kew, Plants of the World Online, Capsicum baccatum L.
-  locator: 'POWO General Information and native-range record: Colombia to northern Argentina and central/southern
-    Brazil, seasonally dry tropical biome'
-  claim: Capsicum baccatum is a South American chili species with a native Andean-to-Brazil range.
-  url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A814733-1/general-information
-  confidence: high
-  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-- id: ev_chinense
-  citation: Royal Botanic Gardens, Kew, Plants of the World Online, Capsicum chinense Jacq.
-  locator: 'POWO Distribution and native-range record: northern Brazil, Guyana, and Suriname; introduced
-    Central American and Asian records are excluded'
-  claim: Capsicum chinense has a documented northern South American native range and food use.
-  url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A814752-1/general-information
-  confidence: high
-  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-- id: ev_frutescens
-  citation: Royal Botanic Gardens, Kew, Plants of the World Online, Capsicum frutescens L.
-  locator: 'POWO General Information and Distribution: southern Mexico to Tropical America native range;
-    introduced African and Asian records'
-  claim: Capsicum frutescens is a food-use chili with a native tropical-American range distinct from later
-    African and Asian introductions.
-  url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A316959-2/general-information
-  confidence: high
-  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-- id: ev_pubescens
-  citation: Royal Botanic Gardens, Kew, Plants of the World Online, Capsicum pubescens Ruiz & Pav.
-  locator: 'POWO General Information and Distribution: native Peru-to-Bolivia range, Andean food use,
-    and later introduced records'
-  claim: Capsicum pubescens is the Andean rocoto/locoto chili with native Peru and Bolivia range.
-  url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A814839-1/general-information
-  confidence: high
-  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-- id: ev_chili_archaeology
-  citation: Linda Perry and Kent V. Flannery, Precolumbian use of chili peppers in the Valley of Oaxaca,
-    Mexico
-  locator: Proceedings of the National Academy of Sciences 104(29), 2007, pp. 11905-11909, archaeological
-    chili remains from A.D. 600-1521 and earlier domestication evidence
-  claim: Independent archaeological evidence documents pre-Columbian Capsicum use and domestication across
-    Mesoamerica and South America.
-  doi: 10.1073/pnas.0704936104
-  confidence: high
-  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-method_sources:
-- gaez_yxx
-- fao_ecocrop
-- fao_labor_accounting
-model_card_contract_version: 2
-evidence_catalog: research/farmed_goods/evidence_catalog.yaml
+  - {id: "ev_pubescens", citation: "Royal Botanic Gardens, Kew, Plants of the World Online, Capsicum pubescens Ruiz & Pav."}
+  - {id: "ev_chili_archaeology", citation: "Linda Perry and Kent V. Flannery, Precolumbian use of chili peppers in the Valley of Oaxaca, Mexico"}
+  - {id: "fao-ecocrop-capsicum-physiology", citation: "Food and Agriculture Organization, EcoCrop data sheets for the five cultivated Capsicum species"}
+  - {id: "fao-capsicum-water-and-drying", citation: "Food and Agriculture Organization, crop water information for pepper"}
+  - {id: "tnau-dry-chili-yield", citation: "Tamil Nadu Agricultural University, Chilli cultivation guide"}
+  - {id: "chili-operation-labor-prior", citation: "Explicit V2 low-technology dried-chilli operation prior"}
+  - {id: "open-meteo-era5-island-gapfill", citation: "Open-Meteo Historical Weather API, ECMWF ERA5 model"}
+  validation_regions: ["andean_highlands"]
+  validation_status: partial
+  validation_note: "Named ecological positives and humid-tropical, dryland, temperate, boreal, or arctic negatives as appropriate are holdouts and do not train the surface."
+  exclusion_notes: ["sweet Capsicum sold as vegetables","Capsicum extracts and sauces","black pepper and unrelated peppery spices"]
+method_sources: [fao_ecocrop, agera5, gaez_hwsd, hydrosheds, fao_labor_accounting]

@@ -70,6 +70,29 @@ def test_soil_classes_aggregate_to_aligned_five_minute_response(tmp_path: Path) 
     }
 
 
+def test_reviewed_soil_patch_fills_only_nodata_cells(tmp_path: Path) -> None:
+    raw = np.full((10, 20), 12, dtype=np.uint8)
+    raw[:, 10:] = 5
+    source = _raster(tmp_path / "sq0.tif", raw, dtype="uint8")
+    output = tmp_path / "soil.tif"
+    materialize_gaez_soil_response(
+        source_path=source,
+        output_path=output,
+        class_midpoints={code: code / 10 - 0.05 for code in range(1, 11)},
+        evidence_ids=["soil-fixture", "patch-fixture"],
+        nodata_patches=[{
+            "id": "reviewed",
+            "bounds": [-180.0, 89.9, -179.9, 90.0],
+            "value": 0.25,
+            "source_url": "https://example.invalid/reviewed-soil",
+        }],
+    )
+    with rasterio.open(output) as raster:
+        values = raster.read(1, masked=True)
+        assert values[0, 0] == pytest.approx(0.25)
+        assert values[0, 1] == pytest.approx(0.45)
+
+
 def test_effective_precipitation_and_constant_preserve_grid(tmp_path: Path) -> None:
     source = _raster(
         tmp_path / "precip.tif",
