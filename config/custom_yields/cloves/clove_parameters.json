@@ -1,0 +1,1 @@
+{"schema_version":1,"temperature_c":{"minimum":20,"lower_optimum":24,"upper_optimum":34,"maximum":38},"annual_precipitation_mm":{"minimum":1200,"lower_optimum":1500,"upper_optimum":3600,"maximum":4000},"calibration_quantile":0.5,"evidence_ids":["fao-ecocrop-clove-nutmeg-physiology"]}

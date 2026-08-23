@@ -56,3 +56,29 @@ def test_climate_inherits_from_pfy_without_cropland_conditioning() -> None:
     assert climate.time_period == "HP0120"
     assert climate.climate_model == "AGERA5"
     assert climate.scenario == "HIST"
+
+
+def test_cloves_has_complete_rainfed_aromatic_spice_components() -> None:
+    cloves = {config.eu5_good: config for config in load_good_configs()}["cloves"]
+    components = {component.id: component for component in cloves.components}
+    assert set(components) == {
+        "clove_bud_direct",
+        "nutmeg_seed_proxy",
+        "mace_aril_proxy",
+        "true_cinnamon_bark_proxy",
+        "star_anise_fruit_proxy",
+        "vanilla_pod_proxy",
+    }
+    for component in components.values():
+        assert component.yield_provider == "ecocrop"
+        assert component.regimes == ("LRLM",)
+        assert component.output_unit == "kg_dried_aromatic_spice"
+        assert component.labor.fixed_days_per_ha > 0
+        assert component.labor.harvest_days_per_output_unit > 0
+
+    assert components["nutmeg_seed_proxy"].scientific_names == (
+        "Myristica fragrans",
+    )
+    assert components["mace_aril_proxy"].scientific_names == (
+        "Myristica fragrans",
+    )

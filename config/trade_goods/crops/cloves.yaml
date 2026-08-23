@@ -9,177 +9,99 @@ location_statistic: geodesic_area_weighted_p75_positive
 normalization:
   method: log1p_quantile
   anchors: config/normalization_anchors.yaml
-  anchor_fields:
-  - log_q05
-  - log_q95
+  anchor_fields: [log_q05, log_q95]
   log_lower_quantile: 0.05
   log_upper_quantile: 0.95
-modifier_preview:
-  minimum: -0.3
-  maximum: 0.3
-diagnostics:
-- gaez_sxx
-- gaez_sx3
-- hyde_1300_for_1337_audit
-- historical_availability_audit
+modifier_preview: {minimum: -0.3, maximum: 0.3}
+diagnostics: [gaez_sxx, gaez_sx3, hyde_1300_for_1337_audit, historical_availability_audit]
 components:
 - id: clove_bud_direct
-  scientific_names:
-  - Syzygium aromaticum
+  scientific_names: [Syzygium aromaticum]
   output_form: dried_clove_buds
   yield_provider: ecocrop
   relationship: direct
-  regimes:
-  - LRLM
+  regimes: [LRLM]
   output_conversion: 1.0
-  output_conversion_note: Custom provider output is already expressed in the good's declared merchantable-equivalent
-    unit; provisional until field-trial calibration.
-  source_ids:
-  - fao_ecocrop
-  - agera5
-  - gaez_hwsd
-  evidence_ids:
-  - ev_clove_origin
+  output_conversion_note: Custom provider output is already dried merchantable spice.
+  source_ids: [fao_ecocrop, agera5, gaez_hwsd]
+  evidence_ids: [ev_clove_origin, fao-ecocrop-clove-nutmeg-physiology, tnau-clove-nutmeg-yields, cloves-operation-labor-priors, open-meteo-era5-island-gapfill]
   output_unit: kg_dried_aromatic_spice
-  labor:
-    fixed_days_per_ha: 75.0
-    harvest_days_per_output_unit: 0.12
-    irrigation_days_per_ha: 0.0
-    terrain_days_per_ha: 0.0
+  labor: {fixed_days_per_ha: 100.0, harvest_days_per_output_unit: 0.12, irrigation_days_per_ha: 0.0, terrain_days_per_ha: 0.0}
   calibration_status: provisional_prior
-  confidence: low
-  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+  confidence: medium
+  evidence_role: Direct EcoCrop physiology and field-guide dried yield; low-technology labor remains provisional.
 - id: nutmeg_seed_proxy
-  scientific_names:
-  - Myristica fragrans
+  scientific_names: [Myristica fragrans]
   output_form: dried_nutmeg_seed
   yield_provider: ecocrop
   relationship: proxy
-  regimes:
-  - LRLM
+  regimes: [LRLM]
   output_conversion: 1.0
-  output_conversion_note: Custom provider output is already expressed in the good's declared merchantable-equivalent
-    unit; provisional until field-trial calibration.
-  source_ids:
-  - fao_ecocrop
-  - agera5
-  - gaez_hwsd
-  evidence_ids:
-  - ev_nutmeg_origin
+  output_conversion_note: Custom provider output is already dried merchantable spice.
+  source_ids: [fao_ecocrop, agera5, gaez_hwsd]
+  evidence_ids: [ev_nutmeg_origin, fao-ecocrop-clove-nutmeg-physiology, tnau-clove-nutmeg-yields, cloves-operation-labor-priors, open-meteo-era5-island-gapfill]
   output_unit: kg_dried_aromatic_spice
-  labor:
-    fixed_days_per_ha: 75.0
-    harvest_days_per_output_unit: 0.12
-    irrigation_days_per_ha: 0.0
-    terrain_days_per_ha: 0.0
+  labor: {fixed_days_per_ha: 85.0, harvest_days_per_output_unit: 0.06, irrigation_days_per_ha: 0.0, terrain_days_per_ha: 0.0}
   calibration_status: provisional_prior
-  confidence: low
-  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+  confidence: medium
+  evidence_role: Direct EcoCrop physiology and field-guide dried seed yield; low-technology labor remains provisional.
 - id: mace_aril_proxy
-  scientific_names:
-  - Myristica fragrans
+  scientific_names: [Myristica fragrans]
   output_form: dried_mace_aril
   yield_provider: ecocrop
   relationship: proxy
-  regimes:
-  - LRLM
+  regimes: [LRLM]
   output_conversion: 1.0
-  output_conversion_note: Custom provider output is already expressed in the good's declared merchantable-equivalent
-    unit; provisional until field-trial calibration.
-  source_ids:
-  - fao_ecocrop
-  - agera5
-  - gaez_hwsd
-  evidence_ids:
-  - ev_nutmeg_origin
+  output_conversion_note: Custom provider output is already dried merchantable spice.
+  source_ids: [fao_ecocrop, agera5, gaez_hwsd]
+  evidence_ids: [ev_nutmeg_origin, fao-ecocrop-clove-nutmeg-physiology, tnau-clove-nutmeg-yields, cloves-operation-labor-priors, open-meteo-era5-island-gapfill]
   output_unit: kg_dried_aromatic_spice
-  labor:
-    fixed_days_per_ha: 75.0
-    harvest_days_per_output_unit: 0.12
-    irrigation_days_per_ha: 0.0
-    terrain_days_per_ha: 0.0
+  labor: {fixed_days_per_ha: 85.0, harvest_days_per_output_unit: 0.15, irrigation_days_per_ha: 0.0, terrain_days_per_ha: 0.0}
   calibration_status: provisional_prior
-  confidence: low
-  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+  confidence: medium
+  evidence_role: Direct EcoCrop physiology and field-guide dried aril yield; low-technology labor remains provisional.
 - id: true_cinnamon_bark_proxy
-  scientific_names:
-  - Cinnamomum verum
-  - Cinnamomum cassia
-  - Cinnamomum aromaticum
-  - Cinnamomum burmannii
-  - Cinnamomum loureiroi
+  scientific_names: [Cinnamomum verum, Cinnamomum cassia, Cinnamomum aromaticum, Cinnamomum burmannii, Cinnamomum loureiroi]
   output_form: dried_cinnamon_bark
   yield_provider: ecocrop
   relationship: proxy
-  regimes:
-  - LRLM
+  regimes: [LRLM]
   output_conversion: 1.0
-  output_conversion_note: Custom provider output is already expressed in the good's declared merchantable-equivalent
-    unit; provisional until field-trial calibration.
-  source_ids:
-  - fao_ecocrop
-  - agera5
-  - gaez_hwsd
-  evidence_ids:
-  - ev_cinnamon_history
+  output_conversion_note: Custom provider output is already dried merchantable bark; the response envelope is the documented commercial-species union.
+  source_ids: [fao_ecocrop, agera5, gaez_hwsd]
+  evidence_ids: [ev_cinnamon_history, fao-ecocrop-cinnamon-physiology-yields, cloves-operation-labor-priors, open-meteo-era5-island-gapfill]
   output_unit: kg_dried_aromatic_spice
-  labor:
-    fixed_days_per_ha: 75.0
-    harvest_days_per_output_unit: 0.12
-    irrigation_days_per_ha: 0.0
-    terrain_days_per_ha: 0.0
+  labor: {fixed_days_per_ha: 90.0, harvest_days_per_output_unit: 0.15, irrigation_days_per_ha: 0.0, terrain_days_per_ha: 0.0}
   calibration_status: provisional_prior
-  confidence: low
-  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+  confidence: medium
+  evidence_role: Commercial cinnamon-complex EcoCrop envelopes and conservative quill yield; labor remains provisional.
 - id: star_anise_fruit_proxy
-  scientific_names:
-  - Illicium verum
+  scientific_names: [Illicium verum]
   output_form: dried_star_anise_fruit
   yield_provider: ecocrop
   relationship: proxy
-  regimes:
-  - LRLM
+  regimes: [LRLM]
   output_conversion: 1.0
-  output_conversion_note: Custom provider output is already expressed in the good's declared merchantable-equivalent
-    unit; provisional until field-trial calibration.
-  source_ids:
-  - fao_ecocrop
-  - agera5
-  - gaez_hwsd
-  evidence_ids:
-  - ev_star_anise_range
+  output_conversion_note: Custom provider output is already dried merchantable spice.
+  source_ids: [agera5, gaez_hwsd]
+  evidence_ids: [ev_star_anise_range, star-anise-plantation-climate-prior, star-anise-output-prior, cloves-operation-labor-priors, open-meteo-era5-island-gapfill]
   output_unit: kg_dried_aromatic_spice
-  labor:
-    fixed_days_per_ha: 75.0
-    harvest_days_per_output_unit: 0.12
-    irrigation_days_per_ha: 0.0
-    terrain_days_per_ha: 0.0
+  labor: {fixed_days_per_ha: 80.0, harvest_days_per_output_unit: 0.08, irrigation_days_per_ha: 0.0, terrain_days_per_ha: 0.0}
   calibration_status: provisional_prior
   confidence: low
-  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+  evidence_role: Plantation climate evidence with visible provisional output and labor priors; no occurrence-density training.
 - id: vanilla_pod_proxy
-  scientific_names:
-  - Vanilla planifolia
-  output_form: dried_vanilla_pods
+  scientific_names: [Vanilla planifolia]
+  output_form: cured_vanilla_pods
   yield_provider: ecocrop
   relationship: proxy
-  regimes:
-  - LRLM
+  regimes: [LRLM]
   output_conversion: 1.0
-  output_conversion_note: Custom provider output is already expressed in the good's declared merchantable-equivalent
-    unit; provisional until field-trial calibration.
-  source_ids:
-  - fao_ecocrop
-  - agera5
-  - gaez_hwsd
-  evidence_ids:
-  - ev_vanilla_origin
+  output_conversion_note: Custom provider output is already cured merchantable pods.
+  source_ids: [fao_ecocrop, agera5, gaez_hwsd]
+  evidence_ids: [ev_vanilla_origin, fao-ecocrop-vanilla-physiology-yield, cloves-operation-labor-priors, open-meteo-era5-island-gapfill]
   output_unit: kg_dried_aromatic_spice
-  labor:
-    fixed_days_per_ha: 75.0
-    harvest_days_per_output_unit: 0.12
-    irrigation_days_per_ha: 0.0
-    terrain_days_per_ha: 0.0
+  labor: {fixed_days_per_ha: 160.0, harvest_days_per_output_unit: 0.2, irrigation_days_per_ha: 0.0, terrain_days_per_ha: 0.0}
   calibration_status: provisional_prior
-  confidence: low
-  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+  confidence: medium
+  evidence_role: Direct EcoCrop physiology and cured-pod yield; hand pollination and curing labor remain provisional.

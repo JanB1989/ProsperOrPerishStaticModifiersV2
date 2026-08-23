@@ -1,0 +1,1 @@
+{"schema_version":1,"temperature_c":{"minimum":10,"lower_optimum":16,"upper_optimum":24,"maximum":30},"annual_precipitation_mm":{"minimum":1000,"lower_optimum":1400,"upper_optimum":2400,"maximum":3200},"calibration_quantile":0.5,"evidence_ids":["star-anise-plantation-climate-prior"]}

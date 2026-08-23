@@ -1,0 +1,1 @@
+{"schema_version":1,"management":"low_input","output_unit":"kg_dried_aromatic_spice","trials":[{"trial_id":"tnau_clove_conservative","yield_per_ha":600,"mean_temperature_c":27,"annual_precipitation_mm":2200,"soil_response":1.0,"evidence_id":"tnau-clove-nutmeg-yields","validation_region":"south_india"}]}

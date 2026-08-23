@@ -555,6 +555,93 @@ jobs:
 # semantic, and an output filename ending in `.wdl_mm.tif`. Both physical
 # source mappings require reviewed evidence_ids. No unproven raster fallback is
 # permitted.
+  - id: cloves-clove_bud_direct-lrlm
+    provider: ecocrop
+    output: ../data/input_data/custom_yields/cloves/clove_bud_direct.LRLM.tif
+    output_unit: kg_dried_aromatic_spice
+    sources: &cloves_clove_sources
+      temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif
+      precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif
+      soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif
+      soil_role: gaez_soil_response
+      ecocrop_parameters: custom_yields/cloves/clove_parameters.json
+      low_input_trials: custom_yields/cloves/clove_trials.json
+    validation:
+      status: partial
+      regions: [maluku, zanzibar_and_pemba, madagascar, sri_lanka, kerala]
+      evidence_ids: [ev_clove_origin, fao-ecocrop-clove-nutmeg-physiology, tnau-clove-nutmeg-yields, cloves-operation-labor-priors, open-meteo-era5-island-gapfill]
+      notes: Rainfed response retains drought and excess-moisture limits; modern production geography is audit-only.
+
+  - id: cloves-nutmeg_seed_proxy-lrlm
+    provider: ecocrop
+    output: ../data/input_data/custom_yields/cloves/nutmeg_seed_proxy.LRLM.tif
+    output_unit: kg_dried_aromatic_spice
+    sources:
+      <<: *cloves_clove_sources
+      ecocrop_parameters: custom_yields/cloves/nutmeg_parameters.json
+      low_input_trials: custom_yields/cloves/nutmeg_seed_trials.json
+    validation:
+      status: partial
+      regions: [maluku, maritime_southeast_asia, kerala, grenada]
+      evidence_ids: [ev_nutmeg_origin, fao-ecocrop-clove-nutmeg-physiology, tnau-clove-nutmeg-yields, cloves-operation-labor-priors, open-meteo-era5-island-gapfill]
+      notes: Seed and mace share physiology but retain separate output and labor models.
+
+  - id: cloves-mace_aril_proxy-lrlm
+    provider: ecocrop
+    output: ../data/input_data/custom_yields/cloves/mace_aril_proxy.LRLM.tif
+    output_unit: kg_dried_aromatic_spice
+    sources:
+      <<: *cloves_clove_sources
+      ecocrop_parameters: custom_yields/cloves/nutmeg_parameters.json
+      low_input_trials: custom_yields/cloves/mace_trials.json
+    validation:
+      status: partial
+      regions: [maluku, maritime_southeast_asia, kerala, grenada]
+      evidence_ids: [ev_nutmeg_origin, fao-ecocrop-clove-nutmeg-physiology, tnau-clove-nutmeg-yields, cloves-operation-labor-priors, open-meteo-era5-island-gapfill]
+      notes: Seed and mace share physiology but retain separate output and labor models.
+
+  - id: cloves-true_cinnamon_bark_proxy-lrlm
+    provider: ecocrop
+    output: ../data/input_data/custom_yields/cloves/true_cinnamon_bark_proxy.LRLM.tif
+    output_unit: kg_dried_aromatic_spice
+    sources:
+      <<: *cloves_clove_sources
+      ecocrop_parameters: custom_yields/cloves/cinnamon_parameters.json
+      low_input_trials: custom_yields/cloves/cinnamon_trials.json
+    validation:
+      status: partial
+      regions: [sri_lanka, south_india, southern_china, vietnam, sumatra_and_java]
+      evidence_ids: [ev_cinnamon_history, fao-ecocrop-cinnamon-physiology-yields, cloves-operation-labor-priors, open-meteo-era5-island-gapfill]
+      notes: The response envelope is the documented union of the commercial cinnamon species complex.
+
+  - id: cloves-star_anise_fruit_proxy-lrlm
+    provider: ecocrop
+    output: ../data/input_data/custom_yields/cloves/star_anise_fruit_proxy.LRLM.tif
+    output_unit: kg_dried_aromatic_spice
+    sources:
+      <<: *cloves_clove_sources
+      ecocrop_parameters: custom_yields/cloves/star_anise_parameters.json
+      low_input_trials: custom_yields/cloves/star_anise_trials.json
+    validation:
+      status: partial
+      regions: [guangxi, northern_vietnam]
+      evidence_ids: [ev_star_anise_range, star-anise-plantation-climate-prior, star-anise-output-prior, cloves-operation-labor-priors, open-meteo-era5-island-gapfill]
+      notes: Sparse yield evidence is retained as visible low-confidence priors; occurrence density is not used.
+
+  - id: cloves-vanilla_pod_proxy-lrlm
+    provider: ecocrop
+    output: ../data/input_data/custom_yields/cloves/vanilla_pod_proxy.LRLM.tif
+    output_unit: kg_dried_aromatic_spice
+    sources:
+      <<: *cloves_clove_sources
+      ecocrop_parameters: custom_yields/cloves/vanilla_parameters.json
+      low_input_trials: custom_yields/cloves/vanilla_trials.json
+    validation:
+      status: partial
+      regions: [mesoamerica, madagascar, indian_ocean_tropics]
+      evidence_ids: [ev_vanilla_origin, fao-ecocrop-vanilla-physiology-yield, cloves-operation-labor-priors, open-meteo-era5-island-gapfill]
+      notes: Cured-pod yield is modeled with explicit hand-pollination and curing labor.
+
 irrigation_jobs:
   - id: fruit-date-irrigation-demand
     provider: custom_crop_water_balance

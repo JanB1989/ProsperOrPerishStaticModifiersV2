@@ -1063,6 +1063,61 @@ evidence:
     claim: Supplies conservative manual-irrigation water balances while preserving upper-moisture penalties in the irrigated response.
     confidence: low
     evidence_role: provisional_irrigation_water_requirements
+  fao-ecocrop-clove-nutmeg-physiology:
+    id: fao-ecocrop-clove-nutmeg-physiology
+    citation: Food and Agriculture Organization, EcoCrop clove and nutmeg data sheets and crop profiles
+    locator: EcoCrop 2462 and 1514 temperature, annual-rainfall, crop-form, and tree-yield descriptors
+    url: https://ecocrop.apps.fao.org/ecocrop/srv/en/dataSheet?id=2462
+    claim: Supplies the physiological envelopes for clove and nutmeg, including the mace co-product.
+    confidence: medium
+    evidence_role: ecological_response_parameters
+  tnau-clove-nutmeg-yields:
+    id: tnau-clove-nutmeg-yields
+    citation: Tamil Nadu Agricultural University, clove and nutmeg cultivation guides
+    locator: Mature-tree dried clove, nutmeg seed, and mace yield ranges combined with declared conservative orchard densities
+    url: https://www.agritech.tnau.ac.in/ta/horticulture/horti_spicecrops_nutmeg_ta.html
+    additional_url: https://www.agritech.tnau.ac.in/ta/horticulture/horti_spicecrops_clove_ta.html
+    claim: Bounds the provisional low-technology merchantable-output ceilings for clove, nutmeg, and mace.
+    confidence: medium
+    evidence_role: conservative_yield_calibration
+  fao-ecocrop-cinnamon-physiology-yields:
+    id: fao-ecocrop-cinnamon-physiology-yields
+    citation: Food and Agriculture Organization, EcoCrop profiles for Cinnamomum verum, cassia, burmannii, and loureiroi
+    locator: EcoCrop 702, 4568, 4567, and 4570 climate envelopes and true-cinnamon quill yields
+    url: https://ecocrop.apps.fao.org/ecocrop/srv/en/cropView?id=702
+    claim: Supplies the commercial cinnamon-complex response union and conservative dried-quill ceiling.
+    confidence: medium
+    evidence_role: ecological_response_and_yield_calibration
+  fao-ecocrop-vanilla-physiology-yield:
+    id: fao-ecocrop-vanilla-physiology-yield
+    citation: Food and Agriculture Organization, EcoCrop Vanilla planifolia data sheet and crop profile
+    locator: EcoCrop 2131 climate limits and 500–800 kg cured pods/ha derived from 2.5–4 t fresh pods
+    url: https://ecocrop.apps.fao.org/ecocrop/srv/en/cropView?id=2131
+    claim: Supplies vanilla physiology and the conservative cured-pod output ceiling.
+    confidence: medium
+    evidence_role: ecological_response_and_yield_calibration
+  star-anise-plantation-climate-prior:
+    id: star-anise-plantation-climate-prior
+    citation: PLOS ONE, Plant diversity and soil physicochemical properties under Illicium verum plantations
+    locator: Subtropical monsoon plantation sites near 22 C and 1,400–2,400 mm annual rainfall on acid red loam
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9004745/
+    claim: Grounds the provisional star-anise response envelope in plantation climate rather than occurrence density.
+    confidence: low
+    evidence_role: provisional_ecological_response
+  star-anise-output-prior:
+    id: star-anise-output-prior
+    citation: Explicit V2 conservative dried star-anise output prior
+    locator: 800 kg dried fruit/ha at the declared subtropical plantation calibration climate
+    claim: Makes the sparse-evidence output assumption visible pending a comparable low-input enterprise budget.
+    confidence: low
+    evidence_role: provisional_yield_prior
+  cloves-operation-labor-priors:
+    id: cloves-operation-labor-priors
+    citation: Explicit V2 low-technology aromatic-spice operation priors
+    locator: Component-specific orchard establishment, maintenance, hand harvest, bark peeling, pollination, and curing person-days
+    claim: Declares provisional labor accounting transparently pending comparable operation-level enterprise budgets.
+    confidence: low
+    evidence_role: provisional_labor_priors
   gaez-v5-hwsd-sq0-low-input:
     id: gaez-v5-hwsd-sq0-low-input
     citation: FAO/IIASA, Global Agro-Ecological Zones v5, soil-quality evaluation

@@ -1,0 +1,1 @@
+{"schema_version":1,"temperature_c":{"minimum":10,"lower_optimum":21,"upper_optimum":30,"maximum":33},"annual_precipitation_mm":{"minimum":1500,"lower_optimum":2000,"upper_optimum":2500,"maximum":3000},"calibration_quantile":0.5,"evidence_ids":["fao-ecocrop-vanilla-physiology-yield"]}
