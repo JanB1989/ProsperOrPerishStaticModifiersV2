@@ -1202,6 +1202,43 @@ evidence:
     claim: Declares provisional manual labor accounting transparently pending comparable historical forestry budgets.
     confidence: low
     evidence_role: provisional_labor_priors
+  fao-ecocrop-fiber-physiology-yields:
+    id: fao-ecocrop-fiber-physiology-yields
+    citation: Food and Agriculture Organization, EcoCrop natural-fibre crop profiles
+    locator: Cannabis sativa 4127, Corchorus capsularis 4849, Boehmeria nivea 3746, Hibiscus cannabinus 1213, Musa textilis 1506, and Agave sisalana 339
+    url: https://ecocrop.apps.fao.org/ecocrop/srv/en/dataSheet?id=4127
+    claim: Supplies reviewed temperature and rainfall envelopes and reported fibre-yield magnitudes for the principal custom fibre crops.
+    confidence: medium
+    evidence_role: ecological_response_and_yield_calibration
+  fao-hard-fibres-production-priors:
+    id: fao-hard-fibres-production-priors
+    citation: Food and Agriculture Organization, Intergovernmental Group on Hard Fibres and Jute, Kenaf and Allied Fibres
+    locator: JACKS fibre definitions, production context, and labor-intensive abaca extraction
+    url: https://www.fao.org/markets-and-trade/commodities-overview/fibres/jute-and-hard-fibres/en
+    claim: Supports the abaca, coir, kenaf, jute, and sisal product forms and conservative low-technology calibration context.
+    confidence: medium
+    evidence_role: commodity_scope_and_yield_context
+  fao-jute-water-requirement:
+    id: fao-jute-water-requirement
+    citation: V2 conservative jute water requirement adapted from FAO EcoCrop physiology
+    locator: 600 mm growing-period floor inside the reviewed jute rainfall envelope
+    claim: Supplies the explicit manual-irrigation water balance without treating irrigation as a free yield multiplier.
+    confidence: low
+    evidence_role: provisional_irrigation_water_requirement
+  fiber-minor-component-priors:
+    id: fiber-minor-component-priors
+    citation: Explicit V2 minor natural-fibre ecological and merchantable-output priors
+    locator: Tracked envelopes and conservative fibre ceilings for esparto, nettle, papyrus, Phormium, and kapok
+    claim: Makes sparse-evidence assumptions visible; occurrence density and present production do not train these components.
+    confidence: low
+    evidence_role: provisional_ecological_and_yield_priors
+  fiber-operation-labor-priors:
+    id: fiber-operation-labor-priors
+    citation: Explicit V2 low-technology natural-fibre operation priors
+    locator: Component-specific establishment, cutting, stripping, retting, washing, drying, decortication, and dressing person-days
+    claim: Declares provisional labor accounting transparently pending comparable operation-level historical enterprise budgets.
+    confidence: low
+    evidence_role: provisional_labor_priors
   gaez-v5-hwsd-sq0-low-input:
     id: gaez-v5-hwsd-sq0-low-input
     citation: FAO/IIASA, Global Agro-Ecological Zones v5, soil-quality evaluation

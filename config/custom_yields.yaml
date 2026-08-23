@@ -910,6 +910,89 @@ jobs:
       chain_parameters: custom_yields/silk/muga_chain.json
     validation: {status: partial, regions: [assam_and_northeast_india], evidence_ids: [ev_muga, central-silk-board-vanya-host-chains, silk-minor-host-ecology-priors, silk-chain-conversion-priors, silk-operation-labor-priors], notes: Explicit host-leaf to cocoon to raw-silk conversion; current production is validation-only.}
 
+  - id: fiber-hemp-lrlm
+    provider: ecocrop
+    output: ../data/input_data/custom_yields/fiber_crops/hemp_fiber.LRLM.tif
+    output_unit: kg_retted_fiber_equivalent
+    sources: {temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif, precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif, soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif, soil_role: gaez_soil_response, ecocrop_parameters: custom_yields/fiber_crops/hemp_parameters.json, low_input_trials: custom_yields/fiber_crops/hemp_trials.json}
+    validation: {status: partial, regions: [temperate_eurasia, northern_china], evidence_ids: [ev_hemp, fao-ecocrop-fiber-physiology-yields, fiber-operation-labor-priors, open-meteo-era5-island-gapfill], notes: EcoCrop physiology and its reported average fibre yield set the conservative low-input response.}
+
+  - id: fiber-jute-lrlm
+    provider: ecocrop
+    output: ../data/input_data/custom_yields/fiber_crops/jute_fiber.LRLM.tif
+    output_unit: kg_retted_fiber_equivalent
+    sources: {temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif, precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif, soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif, soil_role: gaez_soil_response, ecocrop_parameters: custom_yields/fiber_crops/jute_parameters.json, low_input_trials: custom_yields/fiber_crops/jute_rainfed_trials.json}
+    validation: {status: partial, regions: [bengal_delta, southeast_asia], evidence_ids: [ev_jute, fao-ecocrop-fiber-physiology-yields, fao-jute-water-requirement, fiber-operation-labor-priors, open-meteo-era5-island-gapfill], notes: Rainfed branch retains drought and excess-moisture response limits.}
+
+  - id: fiber-jute-lilm
+    provider: ecocrop_irrigated
+    output: ../data/input_data/custom_yields/fiber_crops/jute_fiber.LILM.tif
+    output_unit: kg_retted_fiber_equivalent
+    sources: {temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif, precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif, soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif, soil_role: gaez_soil_response, ecocrop_parameters: custom_yields/fiber_crops/jute_parameters.json, low_input_trials: custom_yields/fiber_crops/jute_irrigated_trials.json}
+    validation: {status: partial, regions: [south_asia_irrigated], evidence_ids: [ev_jute, fao-ecocrop-fiber-physiology-yields, fao-jute-water-requirement, fiber-operation-labor-priors, open-meteo-era5-island-gapfill], notes: Irrigation removes drought limitation only and is charged through the shared delivery model.}
+
+  - id: fiber-ramie-lrlm
+    provider: ecocrop
+    output: ../data/input_data/custom_yields/fiber_crops/ramie_fiber.LRLM.tif
+    output_unit: kg_retted_fiber_equivalent
+    sources: {temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif, precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif, soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif, soil_role: gaez_soil_response, ecocrop_parameters: custom_yields/fiber_crops/ramie_parameters.json, low_input_trials: custom_yields/fiber_crops/ramie_trials.json}
+    validation: {status: partial, regions: [southern_china, southeast_asia], evidence_ids: [ev_ramie, fao-ecocrop-fiber-physiology-yields, fiber-operation-labor-priors, open-meteo-era5-island-gapfill], notes: Reported EcoCrop fibre yield and humid subtropical response are used directly.}
+
+  - id: fiber-kenaf-lrlm
+    provider: ecocrop
+    output: ../data/input_data/custom_yields/fiber_crops/kenaf_fiber.LRLM.tif
+    output_unit: kg_retted_fiber_equivalent
+    sources: {temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif, precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif, soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif, soil_role: gaez_soil_response, ecocrop_parameters: custom_yields/fiber_crops/kenaf_parameters.json, low_input_trials: custom_yields/fiber_crops/kenaf_trials.json}
+    validation: {status: partial, regions: [tropical_africa, south_asia], evidence_ids: [ev_kenaf, fao-ecocrop-fiber-physiology-yields, fao-hard-fibres-production-priors, fiber-operation-labor-priors, open-meteo-era5-island-gapfill], notes: Conservative retted-fibre ceiling; no current production density enters the response.}
+
+  - id: fiber-abaca-lrlm
+    provider: ecocrop
+    output: ../data/input_data/custom_yields/fiber_crops/abaca_fiber.LRLM.tif
+    output_unit: kg_retted_fiber_equivalent
+    sources: {temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif, precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif, soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif, soil_role: gaez_soil_response, ecocrop_parameters: custom_yields/fiber_crops/abaca_parameters.json, low_input_trials: custom_yields/fiber_crops/abaca_trials.json}
+    validation: {status: partial, regions: [philippines, ecuador_humid_lowlands], evidence_ids: [ev_abaca, fao-ecocrop-fiber-physiology-yields, fao-hard-fibres-production-priors, fiber-operation-labor-priors, open-meteo-era5-island-gapfill], notes: Humid-tropical EcoCrop envelope and conservative hand-extracted fibre ceiling.}
+
+  - id: fiber-agave-lrlm
+    provider: ecocrop
+    output: ../data/input_data/custom_yields/fiber_crops/agave_fiber.LRLM.tif
+    output_unit: kg_retted_fiber_equivalent
+    sources: {temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif, precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif, soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif, soil_role: gaez_soil_response, ecocrop_parameters: custom_yields/fiber_crops/agave_parameters.json, low_input_trials: custom_yields/fiber_crops/agave_trials.json}
+    validation: {status: partial, regions: [yucatan, east_africa, northeast_brazil], evidence_ids: [ev_agave, fao-ecocrop-fiber-physiology-yields, fao-hard-fibres-production-priors, fiber-operation-labor-priors, open-meteo-era5-island-gapfill], notes: Sisal envelope represents sisal and henequen leaf-fibre systems.}
+
+  - id: fiber-esparto-lrlm
+    provider: ecocrop
+    output: ../data/input_data/custom_yields/fiber_crops/esparto_fiber.LRLM.tif
+    output_unit: kg_retted_fiber_equivalent
+    sources: {temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif, precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif, soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif, soil_role: gaez_soil_response, ecocrop_parameters: custom_yields/fiber_crops/esparto_parameters.json, low_input_trials: custom_yields/fiber_crops/esparto_trials.json}
+    validation: {status: pending, regions: [western_mediterranean_steppe], evidence_ids: [ev_esparto, fiber-minor-component-priors, fiber-operation-labor-priors, open-meteo-era5-island-gapfill], notes: Low-confidence managed-stand prior retained for complete V1 plant coverage.}
+
+  - id: fiber-nettle-lrlm
+    provider: ecocrop
+    output: ../data/input_data/custom_yields/fiber_crops/nettle_fiber.LRLM.tif
+    output_unit: kg_retted_fiber_equivalent
+    sources: {temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif, precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif, soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif, soil_role: gaez_soil_response, ecocrop_parameters: custom_yields/fiber_crops/nettle_parameters.json, low_input_trials: custom_yields/fiber_crops/nettle_trials.json}
+    validation: {status: pending, regions: [temperate_europe, temperate_asia], evidence_ids: [ev_nettle, fiber-minor-component-priors, fiber-operation-labor-priors, open-meteo-era5-island-gapfill], notes: Low-confidence bast-fibre prior retained for complete V1 plant coverage.}
+
+  - id: fiber-papyrus-lrlm
+    provider: ecocrop
+    output: ../data/input_data/custom_yields/fiber_crops/papyrus_fiber.LRLM.tif
+    output_unit: kg_retted_fiber_equivalent
+    sources: {temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif, precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif, soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif, soil_role: gaez_soil_response, ecocrop_parameters: custom_yields/fiber_crops/papyrus_parameters.json, low_input_trials: custom_yields/fiber_crops/papyrus_trials.json}
+    validation: {status: pending, regions: [nile_wetlands, east_african_wetlands], evidence_ids: [ev_papyrus, fiber-minor-component-priors, fiber-operation-labor-priors, open-meteo-era5-island-gapfill], notes: Managed-wetland yield prior; annual climate cannot fully resolve narrow riparian habitats, so confidence remains low.}
+
+  - id: fiber-phormium-lrlm
+    provider: ecocrop
+    output: ../data/input_data/custom_yields/fiber_crops/new_zealand_flax_fiber.LRLM.tif
+    output_unit: kg_retted_fiber_equivalent
+    sources: {temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif, precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif, soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif, soil_role: gaez_soil_response, ecocrop_parameters: custom_yields/fiber_crops/phormium_parameters.json, low_input_trials: custom_yields/fiber_crops/phormium_trials.json}
+    validation: {status: pending, regions: [new_zealand], evidence_ids: [ev_phormium, fiber-minor-component-priors, fiber-operation-labor-priors, open-meteo-era5-island-gapfill], notes: Low-confidence hand-dressed leaf-fibre prior retained for complete V1 plant coverage.}
+
+  - id: fiber-kapok-lrlm
+    provider: ecocrop
+    output: ../data/input_data/custom_yields/fiber_crops/kapok_fiber.LRLM.tif
+    output_unit: kg_retted_fiber_equivalent
+    sources: {temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif, precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif, soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif, soil_role: gaez_soil_response, ecocrop_parameters: custom_yields/fiber_crops/kapok_parameters.json, low_input_trials: custom_yields/fiber_crops/kapok_trials.json}
+    validation: {status: pending, regions: [west_africa, maritime_southeast_asia, tropical_americas], evidence_ids: [fiber-minor-component-priors, fiber-operation-labor-priors, open-meteo-era5-island-gapfill], notes: Low-confidence floss-yield prior; current production and occurrence density are excluded.}
 irrigation_jobs:
   - id: fruit-date-irrigation-demand
     provider: custom_crop_water_balance
@@ -1218,3 +1301,14 @@ irrigation_jobs:
       crop_water_requirement: {path: ../data/input_data/custom_environment/eri_host_water_requirement_mm_year.tif, evidence_ids: [silk-host-water-requirements]}
       effective_precipitation: {path: ../data/input_data/custom_environment/effective_precipitation_mm_year.tif, evidence_ids: [fao-irrigation-water-needs-effective-rainfall]}
     validation: {status: partial, regions: [northeast_india, humid_subtropics], evidence_ids: [ev_eri, central-silk-board-vanya-host-chains, silk-minor-host-ecology-priors, silk-chain-conversion-priors, silk-operation-labor-priors, silk-host-water-requirements, open-meteo-era5-island-gapfill, fao-irrigation-water-needs-effective-rainfall], notes: Dynamic delivery labor and manual source distance/lift feasibility are costed downstream.}
+
+
+  - id: fiber-jute-irrigation-demand
+    provider: custom_crop_water_balance
+    output: ../data/input_data/custom_yields/fiber_crops/jute_fiber.LILM.wdl_mm.tif
+    output_unit: mm_per_growing_period
+    output_semantic: irrigation_water_delivery_requirement
+    sources:
+      crop_water_requirement: {path: ../data/input_data/custom_environment/jute_water_requirement_mm_growing_period.tif, evidence_ids: [fao-jute-water-requirement]}
+      effective_precipitation: {path: ../data/input_data/custom_environment/effective_precipitation_mm_year.tif, evidence_ids: [fao-irrigation-water-needs-effective-rainfall]}
+    validation: {status: partial, regions: [south_asia_irrigated], evidence_ids: [ev_jute, fao-ecocrop-fiber-physiology-yields, fao-jute-water-requirement, fiber-operation-labor-priors, open-meteo-era5-island-gapfill, fao-irrigation-water-needs-effective-rainfall], notes: Dynamic delivery labor and manual source distance/lift feasibility are costed downstream.}

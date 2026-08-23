@@ -1,0 +1,1 @@
+{"schema_version":1,"management":"low_input","output_unit":"kg_retted_fiber_equivalent","trials":[{"trial_id":"papyrus_managed_wetland_prior","yield_per_ha":1000,"mean_temperature_c":26,"annual_precipitation_mm":1600,"soil_response":1.0,"evidence_id":"fiber-minor-component-priors","validation_region":"east_african_wetlands"}]}

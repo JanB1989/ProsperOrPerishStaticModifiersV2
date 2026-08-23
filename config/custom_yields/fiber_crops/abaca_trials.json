@@ -1,0 +1,1 @@
+{"schema_version":1,"management":"low_input","output_unit":"kg_retted_fiber_equivalent","trials":[{"trial_id":"fao_abaca_conservative_fiber","yield_per_ha":900,"mean_temperature_c":25,"annual_precipitation_mm":2400,"soil_response":1.0,"evidence_id":"fao-hard-fibres-production-priors","validation_region":"philippines"}]}

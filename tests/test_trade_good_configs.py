@@ -101,3 +101,24 @@ def test_lumber_and_silk_use_complete_physical_provider_chains() -> None:
     assert silk["tasar_silk"].regimes == ("LRLM",)
     assert silk["muga_silk"].regimes == ("LRLM",)
     assert all(item.yield_provider == "ecocrop_sericulture" for item in silk.values())
+
+
+def test_fiber_crops_use_complete_physical_provider_set() -> None:
+    fibers = {
+        item.id: item
+        for item in {config.eu5_good: config for config in load_good_configs()}[
+            "fiber_crops"
+        ].components
+    }
+    assert set(fibers) == {
+        "flax_fiber", "coir_fiber", "hemp_fiber", "jute_fiber",
+        "ramie_fiber", "kenaf_fiber", "abaca_fiber", "agave_fiber",
+        "esparto_fiber", "nettle_fiber", "papyrus_fiber",
+        "new_zealand_flax_fiber", "kapok_fiber",
+    }
+    assert fibers["flax_fiber"].yield_provider == "gaez_yxx"
+    assert fibers["coir_fiber"].yield_provider == "gaez_yxx"
+    assert fibers["jute_fiber"].provider_for("LILM") == "ecocrop_irrigated"
+    assert fibers["jute_fiber"].labor.irrigation_days_per_ha == 0
+    assert all(item.labor.fixed_days_per_ha > 0 for item in fibers.values())
+    assert all(item.labor.harvest_days_per_output_unit > 0 for item in fibers.values())

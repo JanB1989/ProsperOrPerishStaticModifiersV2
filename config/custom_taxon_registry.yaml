@@ -142,7 +142,7 @@ summary:
   v1_mappings: 145
   v1_taxon_occurrences: 192
   v1_plant_taxon_occurrences: 179
-  v2_additions: 13
+  v2_additions: 14
 # The V1 snapshot below is immutable. These V2-only overrides record taxa that
 # remain accounted for but are intentionally outside the compact canonical
 # fruit basket until an evidence-backed physical yield model is added.
@@ -2318,6 +2318,15 @@ v1_mappings:
   - ev_fermented_fruit
   - ev_medieval_wine
 v2_additions:
+- id: v2:fiber_crops:jute_fiber:Corchorus capsularis
+  good: fiber_crops
+  component_id: jute_fiber
+  scientific_name: Corchorus capsularis
+  taxon_kind: plant
+  disposition: included
+  rationale: White jute is a major commercial jute species documented by FAO EcoCrop and shares the canonical retted-jute output form.
+  evidence_ids:
+  - fao-ecocrop-fiber-physiology-yields
 - id: v2:cloves:true_cinnamon_bark_proxy:Cinnamomum cassia
   good: cloves
   component_id: true_cinnamon_bark_proxy

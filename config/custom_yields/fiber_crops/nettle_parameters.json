@@ -1,0 +1,1 @@
+{"schema_version":1,"temperature_c":{"minimum":5,"lower_optimum":12,"upper_optimum":22,"maximum":30},"annual_precipitation_mm":{"minimum":400,"lower_optimum":700,"upper_optimum":1600,"maximum":2500},"calibration_quantile":0.5,"evidence_ids":["fiber-minor-component-priors"]}

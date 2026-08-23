@@ -1,0 +1,1 @@
+{"schema_version":1,"management":"low_input","output_unit":"kg_retted_fiber_equivalent","trials":[{"trial_id":"phormium_hand_dressed_fiber_prior","yield_per_ha":700,"mean_temperature_c":16,"annual_precipitation_mm":1500,"soil_response":1.0,"evidence_id":"fiber-minor-component-priors","validation_region":"new_zealand"}]}

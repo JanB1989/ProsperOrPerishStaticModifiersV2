@@ -281,7 +281,8 @@ def test_mandatory_taxa_and_management_branches_are_present() -> None:
     fiber = {item["id"]: item for item in documents["fiber_crops"]["components"]}
     assert fiber["kapok_fiber"]["scientific_names"] == ["Ceiba pentandra"]
     assert fiber["jute_fiber"]["regimes"] == ["LRLM", "LILM"]
-    assert fiber["jute_fiber"]["labor"]["irrigation_days_per_ha"] > 0
+    assert fiber["jute_fiber"]["regime_yield_providers"]["LILM"] == "ecocrop_irrigated"
+    assert fiber["jute_fiber"]["labor"]["irrigation_days_per_ha"] == 0
 
     legumes = {item["id"]: item for item in documents["legumes"]["components"]}
     assert "Lathyrus sativus" in legumes["pea_family_proxy"]["scientific_names"]
@@ -335,7 +336,7 @@ def test_v1_taxon_snapshot_is_locked_and_self_contained() -> None:
         "v1_mappings": 145,
         "v1_taxon_occurrences": 192,
         "v1_plant_taxon_occurrences": 179,
-        "v2_additions": 13,
+        "v2_additions": 14,
     }
     manifest_payload = json.dumps(
         snapshot["files"], sort_keys=True, separators=(",", ":")

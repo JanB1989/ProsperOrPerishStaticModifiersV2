@@ -1,0 +1,1 @@
+{"schema_version":1,"management":"low_input","output_unit":"kg_retted_fiber_equivalent","trials":[{"trial_id":"fao_ecocrop_hemp_average","yield_per_ha":650,"mean_temperature_c":21,"annual_precipitation_mm":900,"soil_response":1.0,"evidence_id":"fao-ecocrop-fiber-physiology-yields","validation_region":"temperate_eurasia"}]}

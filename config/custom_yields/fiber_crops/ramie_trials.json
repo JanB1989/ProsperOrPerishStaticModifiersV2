@@ -1,0 +1,1 @@
+{"schema_version":1,"management":"low_input","output_unit":"kg_retted_fiber_equivalent","trials":[{"trial_id":"fao_ecocrop_ramie_fiber","yield_per_ha":1400,"mean_temperature_c":25,"annual_precipitation_mm":1600,"soil_response":1.0,"evidence_id":"fao-ecocrop-fiber-physiology-yields","validation_region":"southern_china"}]}

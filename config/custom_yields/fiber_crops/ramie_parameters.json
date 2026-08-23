@@ -1,0 +1,1 @@
+{"schema_version":1,"temperature_c":{"minimum":9,"lower_optimum":20,"upper_optimum":31,"maximum":35},"annual_precipitation_mm":{"minimum":500,"lower_optimum":1000,"upper_optimum":2500,"maximum":4000},"calibration_quantile":0.5,"evidence_ids":["fao-ecocrop-fiber-physiology-yields"]}
