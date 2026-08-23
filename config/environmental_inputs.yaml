@@ -24,6 +24,42 @@ jobs:
     output: data/input_data/custom_environment/effective_precipitation_mm_year.tif
     evidence_ids: [fao-irrigation-water-needs-effective-rainfall]
 
+  - id: era5-reviewed-island-temperature-gapfill
+    kind: climate_gapfill
+    source: data/input_data/gaez/DATA/GAEZ-V5/MAPSET/RES01-TMP/GAEZ-V5.RES01-TMP.HP0120.AGERA5.HIST.tif
+    output: data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif
+    parameters:
+      patches:
+      - id: exuma
+        bounds: [-76.0, 23.3333333333, -75.4166666667, 23.75]
+        value: 25.6814236824
+        period: 2001-2020
+        source_url: https://archive-api.open-meteo.com/v1/archive?latitude=23.5349&longitude=-75.774&start_date=2001-01-01&end_date=2020-12-31&daily=temperature_2m_mean,precipitation_sum&timezone=UTC&models=era5
+      - id: arno_atoll
+        bounds: [171.5, 6.9166666667, 171.9166666667, 7.3333333333]
+        value: 27.0962080767
+        period: 2001-2020
+        source_url: https://archive-api.open-meteo.com/v1/archive?latitude=7.0788&longitude=171.658&start_date=2001-01-01&end_date=2020-12-31&daily=temperature_2m_mean,precipitation_sum&timezone=UTC&models=era5
+    evidence_ids: [open-meteo-era5-island-gapfill]
+
+  - id: era5-reviewed-island-precipitation-gapfill
+    kind: climate_gapfill
+    source: data/input_data/gaez/DATA/GAEZ-V5/MAPSET/RES01-PRC/GAEZ-V5.RES01-PRC.HP0120.AGERA5.HIST.tif
+    output: data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif
+    parameters:
+      patches:
+      - id: exuma
+        bounds: [-76.0, 23.3333333333, -75.4166666667, 23.75]
+        value: 854.37
+        period: 2001-2020
+        source_url: https://archive-api.open-meteo.com/v1/archive?latitude=23.5349&longitude=-75.774&start_date=2001-01-01&end_date=2020-12-31&daily=temperature_2m_mean,precipitation_sum&timezone=UTC&models=era5
+      - id: arno_atoll
+        bounds: [171.5, 6.9166666667, 171.9166666667, 7.3333333333]
+        value: 3246.71
+        period: 2001-2020
+        source_url: https://archive-api.open-meteo.com/v1/archive?latitude=7.0788&longitude=171.658&start_date=2001-01-01&end_date=2020-12-31&daily=temperature_2m_mean,precipitation_sum&timezone=UTC&models=era5
+    evidence_ids: [open-meteo-era5-island-gapfill]
+
   - id: date-palm-water-requirement
     kind: constant
     source: data/input_data/gaez/DATA/GAEZ-V5/MAPSET/RES01-TMP/GAEZ-V5.RES01-TMP.HP0120.AGERA5.HIST.tif
@@ -31,3 +67,19 @@ jobs:
     parameters:
       value: 1500.0
     evidence_ids: [fao-ecocrop-date-palm-water-requirement]
+
+  - id: saffron-water-requirement
+    kind: constant
+    source: data/input_data/gaez/DATA/GAEZ-V5/MAPSET/RES01-TMP/GAEZ-V5.RES01-TMP.HP0120.AGERA5.HIST.tif
+    output: data/input_data/custom_environment/saffron_water_requirement_mm_year.tif
+    parameters:
+      value: 490.0
+    evidence_ids: [saffron-water-requirement-490mm]
+
+  - id: wine-grape-water-requirement
+    kind: constant
+    source: data/input_data/gaez/DATA/GAEZ-V5/MAPSET/RES01-TMP/GAEZ-V5.RES01-TMP.HP0120.AGERA5.HIST.tif
+    output: data/input_data/custom_environment/wine_grape_water_requirement_mm_growing_period.tif
+    parameters:
+      value: 310.0
+    evidence_ids: [fao-wine-grape-water-use]

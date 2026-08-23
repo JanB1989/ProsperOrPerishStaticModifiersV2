@@ -454,7 +454,22 @@ def environmental_response(
         moisture[~np.isfinite(precipitation)] = np.nan
         responses.append(moisture)
     result = np.minimum.reduce(responses)
-    result[~(np.isfinite(temperature) & np.isfinite(precipitation) & finite_soil)] = np.nan
+    structural_zero = finite_soil & (soil == 0.0)
+    independently_known_zero = np.zeros(result.shape, dtype=bool)
+    for response in responses:
+        independently_known_zero |= np.isfinite(response) & (response == 0.0)
+    climate_and_soil_known = (
+        np.isfinite(temperature) & np.isfinite(precipitation) & finite_soil
+    )
+    result[
+        ~climate_and_soil_known
+        & ~structural_zero
+        & ~independently_known_zero
+    ] = np.nan
+    # Explicit permafrost/water soil classes are known non-growing support.
+    # They may therefore close ocean/coastal climate gaps without turning a
+    # genuinely unknown land cell into a false zero.
+    result[structural_zero | independently_known_zero] = 0.0
     return result
 
 

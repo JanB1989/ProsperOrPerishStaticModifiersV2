@@ -1,217 +1,67 @@
 schema_version: 1
+model_card_contract_version: 2
 good: wine
-canonical_question: If this good were deliberately produced here using the declared low-technology regime,
-  how much merchantable output could be obtained per worker-day?
+evidence_catalog: research/farmed_goods/evidence_catalog.yaml
+canonical_question: If grape wine were deliberately produced here using the declared low-technology regime, how many wine-equivalent litres could be obtained per worker-day?
 normalization:
   method: log1p_quantile
   anchors: config/normalization_anchors.yaml
-  anchor_fields:
-  - log_q05
-  - log_q95
-aggregation: Maximum component/regime efficiency, then geodesic-area-weighted P75 across positive viable
-  cells.
+  anchor_fields: [log_q05, log_q95]
+aggregation: Maximum regime efficiency, then geodesic-area-weighted P75 across positive viable cells.
 calibration_status: provisional
-coefficient_provenance: Numeric labor and conversion values are explicit modeling priors. They are not
-  attributed to the taxonomy sources and must be replaced or accepted through documented calibration.
+coefficient_provenance: Numeric response and labor coefficients are explicit evidence-backed provisional priors, not attributed to taxonomy sources; the modern budget is a conservative magnitude proxy and not historical production training.
 historical_access_role: audit_only
 extent_role: separate_diagnostic_only
 auxiliary_surface_contract: config/auxiliary_surfaces.yaml
-terrain_labor_provenance: Required person_days_per_ha raster and fail-closed sidecar; source roles,
-  formula, evidence, and hashes are validated before canonical ingestion.
+terrain_labor_provenance: Required person_days_per_ha slope raster with validated deterministic sidecar.
 component_cards:
 - id: grape_wine
-  scientific_names:
-  - Vitis vinifera
+  scientific_names: [Vitis vinifera]
   output_form: fermented_beverage
+  output_unit: litre_wine_equivalent
   yield_provider: ecocrop
-  regimes:
-  - LRLM
-  - LILM
+  regime_yield_providers: {LRLM: ecocrop, LILM: ecocrop_irrigated}
+  regimes: [LRLM, LILM]
   output_conversion: 1.0
   labor:
-    fixed_days_per_ha: 75.0
-    harvest_days_per_output_unit: 0.04
-    irrigation_days_per_ha: 18.0
-    terrain_days_per_ha: 6.0
+    fixed_days_per_ha: 60.0
+    harvest_days_per_output_unit: 0.01
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
     terrain_labor_raster: data/input_data/terrain_labor/wine/grape_wine.person_days_per_ha.tif
     terrain_labor_raster_unit: person_days_per_ha
   confidence: low
-  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
-    analysis.
-  evidence_ids:
-  - ev_viticulture
-  - ev_medieval_wine
-  output_unit: litre_wine_equivalent
+  uncertainty: The Virginia budget validates conservative magnitude only; annual-climate adaptation, manual fermentation labor, and slope labor remain provisional.
+  evidence_ids: [ev_viticulture, ev_medieval_wine, fao-ecocrop-vitis-physiology, virginia-1975-grape-budget, fao-oiv-grape-wine-conversion, fao-wine-grape-water-use, wine-slope-labor-provisional-prior, open-meteo-era5-island-gapfill]
   management_branches:
-  - regime: LRLM
-    dynamic_irrigation_labor: false
-    status: provisional
-  - regime: LILM
-    dynamic_irrigation_labor: true
-    status: provisional
+  - {regime: LRLM, yield_provider: ecocrop, dynamic_irrigation_labor: false, status: provisional}
+  - {regime: LILM, yield_provider: ecocrop_irrigated, dynamic_irrigation_labor: true, status: provisional}
   labor_coefficients:
-    fixed_days_per_ha: 75.0
-    harvest_days_per_output_unit: 0.04
-    irrigation_days_per_ha: 18.0
-    terrain_days_per_ha: 6.0
+    fixed_days_per_ha: 60.0
+    harvest_days_per_output_unit: 0.01
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
     terrain_labor_raster: data/input_data/terrain_labor/wine/grape_wine.person_days_per_ha.tif
     terrain_labor_raster_unit: person_days_per_ha
   labor_evidence_status: provisional_prior_not_empirically_calibrated
   conversion_factors:
     yield_to_declared_output: 1.0
-    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
-      provisional until field-trial calibration.
+    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit; provisional until field-trial calibration.
     status: provisional_prior_not_empirically_calibrated
   evidence_resolution: resolved
   unresolved_evidence_ids: []
   evidence_resolution_reason: All component and provider evidence IDs resolve in the tracked catalog.
   evidence_citations:
-  - id: ev_viticulture
-    citation: 'Patrick E. McGovern, Ancient Wine: The Search for the Origins of Viniculture'
-    locator: 'Chapters 3–5: archaeological and chemical evidence for domesticated Vitis vinifera, grape
-      fermentation, and early wine production'
-    url: https://doi.org/10.1515/9780691198965
-    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-  - id: ev_medieval_wine
-    citation: Susan Rose, The Wine Trade in Medieval Europe 1000–1500
-    locator: 'Chapters 2–7: medieval vineyard practice, wine making, markets, and regional trade in Europe'
-    url: https://www.bloomsbury.com/us/wine-trade-in-medieval-europe-10001500-9781441143143/
-    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-  - id: fao_ecocrop_database
-    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
-    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
-    url: https://gaez.fao.org/pages/ecocrop
-    evidence_role: ecological_provider_method_only
-  - id: fao_farm_business_school_method
-    citation: Food and Agriculture Organization, Farm Business School Handbook
-    locator: Operation-level farm labor and enterprise accounting method
-    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
-    evidence_role: labor_accounting_method_only
-  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
-    none is claimed to validate the provisional labor or conversion values.
-  validation_regions: []
-  validation_status: provisional_tbd
-  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
-    geographies are not relabeled as physical validation regions.
-  exclusion_notes:
-  - vinegar
-  - distilled spirits
-  - unfermented grape juice
-- id: non_grape_fruit_wine
-  scientific_names:
-  - Prunus domestica
-  - Prunus avium
-  - Punica granatum
-  - Morus alba
-  output_form: fermented_beverage
-  yield_provider: ecocrop
-  regimes:
-  - LRLM
-  - LILM
-  output_conversion: 1.0
-  labor:
-    fixed_days_per_ha: 75.0
-    harvest_days_per_output_unit: 0.04
-    irrigation_days_per_ha: 18.0
-    terrain_days_per_ha: 6.0
-    terrain_labor_raster: data/input_data/terrain_labor/wine/non_grape_fruit_wine.person_days_per_ha.tif
-    terrain_labor_raster_unit: person_days_per_ha
-  confidence: low
-  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
-    analysis.
-  evidence_ids:
-  - ev_fermented_fruit
-  - ev_medieval_wine
-  output_unit: litre_wine_equivalent
-  management_branches:
-  - regime: LRLM
-    dynamic_irrigation_labor: false
-    status: provisional
-  - regime: LILM
-    dynamic_irrigation_labor: true
-    status: provisional
-  labor_coefficients:
-    fixed_days_per_ha: 75.0
-    harvest_days_per_output_unit: 0.04
-    irrigation_days_per_ha: 18.0
-    terrain_days_per_ha: 6.0
-    terrain_labor_raster: data/input_data/terrain_labor/wine/non_grape_fruit_wine.person_days_per_ha.tif
-    terrain_labor_raster_unit: person_days_per_ha
-  labor_evidence_status: provisional_prior_not_empirically_calibrated
-  conversion_factors:
-    yield_to_declared_output: 1.0
-    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
-      provisional until field-trial calibration.
-    status: provisional_prior_not_empirically_calibrated
-  evidence_resolution: resolved
-  unresolved_evidence_ids: []
-  evidence_resolution_reason: All component and provider evidence IDs resolve in the tracked catalog.
-  evidence_citations:
-  - id: ev_fermented_fruit
-    citation: 'Patrick E. McGovern, Uncorking the Past: The Quest for Wine, Beer, and Other Alcoholic
-      Beverages'
-    locator: 'Chapters 1–12: archaeological, chemical, and textual evidence for grape and non-grape fermented
-      fruit beverages'
-    url: https://doi.org/10.1525/9780520944688
-    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-  - id: ev_medieval_wine
-    citation: Susan Rose, The Wine Trade in Medieval Europe 1000–1500
-    locator: 'Chapters 2–7: medieval vineyard practice, wine making, markets, and regional trade in Europe'
-    url: https://www.bloomsbury.com/us/wine-trade-in-medieval-europe-10001500-9781441143143/
-    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-  - id: fao_ecocrop_database
-    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
-    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
-    url: https://gaez.fao.org/pages/ecocrop
-    evidence_role: ecological_provider_method_only
-  - id: fao_farm_business_school_method
-    citation: Food and Agriculture Organization, Farm Business School Handbook
-    locator: Operation-level farm labor and enterprise accounting method
-    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
-    evidence_role: labor_accounting_method_only
-  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
-    none is claimed to validate the provisional labor or conversion values.
-  validation_regions: []
-  validation_status: provisional_tbd
-  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
-    geographies are not relabeled as physical validation regions.
-  exclusion_notes:
-  - grape wine and grape must
-  - cider and perry
-  - mead
-  - rice wine
-  - palm wine
-  - distilled fruit spirits
-taxonomy_evidence:
-- id: ev_viticulture
-  citation: 'Patrick E. McGovern, Ancient Wine: The Search for the Origins of Viniculture'
-  locator: 'Chapters 3–5: archaeological and chemical evidence for domesticated Vitis vinifera, grape
-    fermentation, and early wine production'
-  claim: Domesticated grapevines and fermented grape beverages have a continuous archaeological record
-    across the Old World viticulture belt.
-  url: https://doi.org/10.1515/9780691198965
-  confidence: high
-  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-- id: ev_medieval_wine
-  citation: Susan Rose, The Wine Trade in Medieval Europe 1000–1500
-  locator: 'Chapters 2–7: medieval vineyard practice, wine making, markets, and regional trade in Europe'
-  claim: Viticulture and wine making were economically organized activities in medieval European regions
-    overlapping the target period.
-  url: https://www.bloomsbury.com/us/wine-trade-in-medieval-europe-10001500-9781441143143/
-  confidence: high
-  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-- id: ev_fermented_fruit
-  citation: 'Patrick E. McGovern, Uncorking the Past: The Quest for Wine, Beer, and Other Alcoholic Beverages'
-  locator: 'Chapters 1–12: archaeological, chemical, and textual evidence for grape and non-grape fermented
-    fruit beverages'
-  claim: Historically documented fermented beverages include grape wine and bounded non-grape fruit preparations
-    distinct from raw fruit and distilled spirits.
-  url: https://doi.org/10.1525/9780520944688
-  confidence: medium
-  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-method_sources:
-- gaez_yxx
-- fao_ecocrop
-- fao_labor_accounting
-model_card_contract_version: 2
-evidence_catalog: research/farmed_goods/evidence_catalog.yaml
+  - {id: ev_viticulture, citation: 'Patrick E. McGovern, Ancient Wine: The Search for the Origins of Viniculture'}
+  - {id: ev_medieval_wine, citation: 'Susan Rose, The Wine Trade in Medieval Europe 1000–1500'}
+  - {id: fao-ecocrop-vitis-physiology, citation: 'Food and Agriculture Organization, EcoCrop Vitis vinifera data sheet'}
+  - {id: virginia-1975-grape-budget, citation: 'Virginia Cooperative Extension, 1975 commercial grape enterprise budget'}
+  - {id: fao-oiv-grape-wine-conversion, citation: 'FAO and OIV, Table and dried grapes world data focus 2016'}
+  - {id: fao-wine-grape-water-use, citation: 'Food and Agriculture Organization, crop water information for grape'}
+  - {id: wine-slope-labor-provisional-prior, citation: 'Explicit V2 low-technology vineyard terrain-labor prior'}
+  - {id: open-meteo-era5-island-gapfill, citation: 'Open-Meteo Historical Weather API, ECMWF ERA5 model'}
+  validation_regions: [mediterranean_europe, caucasus, western_central_europe, central_chile, cape_region, california, southern_australia]
+  validation_status: partial
+  validation_note: Physiological positives and humid-tropical, boreal, and arctic negatives are reviewed as holdouts; they do not train the surface.
+  exclusion_notes: [non-grape fruit wine, vinegar, distilled spirits, unfermented grape juice, cider, perry, mead, rice wine, palm wine]
+method_sources: [fao_ecocrop, agera5, gaez_hwsd, hydrosheds, fao_labor_accounting]

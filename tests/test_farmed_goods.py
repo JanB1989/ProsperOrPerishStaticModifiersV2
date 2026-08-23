@@ -250,6 +250,47 @@ def test_repository_configs_are_all_explicit_and_complete() -> None:
             )
 
 
+def test_component_resolves_regime_specific_yield_provider() -> None:
+    component = FarmedComponent(
+        id="custom_crop",
+        scientific_names=("Custom crop",),
+        output_form="merchantable",
+        output_unit="kg_product",
+        yield_provider="ecocrop",
+        regime_yield_providers={"LILM": "ecocrop_irrigated"},
+        gaez_crop=None,
+        relationship="direct",
+        regimes=("LRLM", "LILM"),
+        output_conversion=1.0,
+        labor=ComponentLabor(10.0, 0.1, 0.0, 0.0),
+        calibration_status="provisional_prior",
+        confidence="medium",
+        evidence_ids=(),
+        source_ids=(),
+    )
+    assert component.provider_for("LRLM") == "ecocrop"
+    assert component.provider_for("LILM") == "ecocrop_irrigated"
+
+
+def test_component_rejects_unknown_regime_specific_yield_provider() -> None:
+    with pytest.raises(ValueError, match="unsupported canonical provider"):
+        FarmedComponent(
+            id="custom_crop",
+            scientific_names=("Custom crop",),
+            output_form="merchantable",
+            output_unit="kg_product",
+            yield_provider="ecocrop",
+            regime_yield_providers={"LILM": "unknown"},
+            gaez_crop=None,
+            relationship="direct",
+            regimes=("LRLM", "LILM"),
+            output_conversion=1.0,
+            labor=ComponentLabor(10.0, 0.1, 0.0, 0.0),
+            calibration_status="provisional_prior",
+            confidence="medium",
+            evidence_ids=(),
+            source_ids=(),
+        )
 def test_plan_resolves_yxx_and_diagnostics(tmp_path: Path) -> None:
     climate = FarmedGoodClimate(tmp_path)
     for variable in ("YXX", "SXX", "SX3"):
@@ -473,7 +514,7 @@ def test_custom_lilm_preflight_requires_irrigation_demand_sidecar(
     assert auxiliary_sidecar_path(pipeline.water_lift_raster) in missing
 
 
-def test_location_export_rejects_partial_suitability_diagnostic_coverage(
+def test_location_export_rejects_wholly_missing_suitability_diagnostic_coverage(
     tmp_path: Path,
 ) -> None:
     class PartialExtentOverlap:
@@ -483,9 +524,9 @@ def test_location_export_rejects_partial_suitability_diagnostic_coverage(
                 raw_efficiency=np.array([1.0]),
                 viable_fraction=np.array([1.0]),
                 observed_fraction=np.array([1.0]),
-                extent=np.array([0.75]),
+                extent=np.array([np.nan]),
                 winner_code=np.array([1], dtype=np.uint32),
-                extent_observed_fraction=np.array([0.5]),
+                extent_observed_fraction=np.array([0.0]),
             )
 
     surfaces = type(
@@ -498,7 +539,7 @@ def test_location_export_rejects_partial_suitability_diagnostic_coverage(
         },
     )()
 
-    with pytest.raises(ValueError, match="suitability diagnostic has missing coverage"):
+    with pytest.raises(ValueError, match="suitability diagnostic is wholly missing"):
         build_good_locations(
             _config(tmp_path),
             surfaces,  # type: ignore[arg-type]

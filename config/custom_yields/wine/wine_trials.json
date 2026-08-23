@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "management": "low_input",
+  "output_unit": "litre_wine_equivalent",
+  "trials": [
+    {
+      "trial_id": "virginia_1975_budget_wine_equivalent",
+      "yield_per_ha": 4432.456844950803,
+      "mean_temperature_c": 14.0,
+      "annual_precipitation_mm": 800.0,
+      "soil_response": 1.0,
+      "evidence_id": "virginia-1975-grape-budget",
+      "validation_region": "virginia_budget_magnitude_proxy"
+    }
+  ]
+}

@@ -141,6 +141,9 @@ def materialize_gaez_soil_response(
         lookup = np.full(14, np.nan, dtype=np.float32)
         for code, value in classes.items():
             lookup[code] = value
+        lookup[0] = 0.0  # GAEZ global background/open ocean
+        lookup[11] = 0.0  # permafrost: evaluated structural zero
+        lookup[13] = 0.0  # water: evaluated structural zero
         temporary = output_path.with_name(output_path.name + ".tmp")
         try:
             with rasterio.open(temporary, "w", **profile) as destination:
@@ -148,7 +151,11 @@ def materialize_gaez_soil_response(
                     window = rasterio.windows.Window(0, output_row * 10, source.width, 10)
                     raw = source.read(1, window=window)
                     mapped = np.full(raw.shape, np.nan, dtype=np.float32)
-                    valid = (raw >= 1) & (raw <= 10)
+                    valid = (
+                        (raw >= 0)
+                        & (raw < lookup.size)
+                        & np.isfinite(lookup[np.clip(raw, 0, lookup.size - 1)])
+                    )
                     mapped[valid] = lookup[raw[valid]]
                     reshaped = mapped.reshape(10, width, 10).transpose(1, 0, 2)
                     counts = np.sum(np.isfinite(reshaped), axis=(1, 2))
@@ -166,7 +173,15 @@ def materialize_gaez_soil_response(
         output=output_path,
         sources=[source_path],
         formula="mean(class_midpoint(SQ0.LIM)) over aligned 10x10 source cells",
-        parameters={"class_midpoints": {str(k): classes[k] for k in sorted(classes)}},
+        parameters={
+            "class_midpoints": {str(k): classes[k] for k in sorted(classes)},
+            "structural_zero_classes": {
+                "0": "global_background_open_ocean",
+                "11": "permafrost",
+                "13": "water",
+            },
+            "nodata_classes": {"12": "not_evaluated"},
+        },
         evidence_ids=evidence_ids,
     )
 
@@ -237,6 +252,72 @@ def materialize_constant_from_template(
     )
 
 
+def materialize_climate_gapfill(
+    *,
+    source_path: Path,
+    output_path: Path,
+    patches: list[Mapping[str, Any]],
+    evidence_ids: list[str],
+) -> None:
+    """Fill reviewed, bounded source-nodata climate gaps without altering observations."""
+
+    source_path = Path(source_path)
+    output_path = Path(output_path)
+    if not patches:
+        raise ValueError("climate gapfill requires at least one reviewed patch")
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    normalized: list[dict[str, Any]] = []
+    with rasterio.open(source_path) as source:
+        values = source.read(1, masked=True).astype(np.float64)
+        rendered = np.asarray(values.filled(np.nan))
+        affine = source.transform
+        longitude = affine.c + affine.a * (
+            np.arange(source.width, dtype=np.float64) + 0.5
+        )
+        latitude = affine.f + affine.e * (
+            np.arange(source.height, dtype=np.float64) + 0.5
+        )
+        for patch in patches:
+            bounds = [float(item) for item in patch["bounds"]]
+            if len(bounds) != 4:
+                raise ValueError("climate gapfill bounds must be west,south,east,north")
+            west, south, east, north = bounds
+            value = float(patch["value"])
+            if not np.isfinite(value) or west >= east or south >= north:
+                raise ValueError("invalid climate gapfill patch")
+            inside = (
+                ((latitude >= south) & (latitude <= north))[:, np.newaxis]
+                & ((longitude >= west) & (longitude <= east))[np.newaxis, :]
+            )
+            rendered[inside & ~np.isfinite(rendered)] = value
+            normalized.append(
+                {
+                    "id": str(patch["id"]),
+                    "bounds": bounds,
+                    "value": value,
+                    "period": str(patch["period"]),
+                    "source_url": str(patch["source_url"]),
+                }
+            )
+        rendered[~np.isfinite(rendered)] = OUTPUT_NODATA
+        temporary = output_path.with_name(output_path.name + ".tmp")
+        try:
+            with rasterio.open(temporary, "w", **_profile(source)) as destination:
+                destination.write(rendered.astype(np.float32), 1)
+            os.replace(temporary, output_path)
+        finally:
+            if temporary.exists():
+                temporary.unlink()
+    _manifest(
+        kind="reviewed_climate_gapfill",
+        output=output_path,
+        sources=[source_path],
+        formula="source observations unchanged; fill nodata only inside reviewed geographic bounds",
+        parameters={"patches": normalized},
+        evidence_ids=evidence_ids,
+    )
+
+
 def run_config(config_path: Path, *, only: str | None = None, dry_run: bool = False) -> None:
     raw = yaml.safe_load(config_path.read_text(encoding="utf-8")) or {}
     if raw.get("schema_version") != 1:
@@ -273,6 +354,13 @@ def run_config(config_path: Path, *, only: str | None = None, dry_run: bool = Fa
                 template_path=source,
                 output_path=output,
                 value=float(job["parameters"]["value"]),
+                evidence_ids=evidence_ids,
+            )
+        elif kind == "climate_gapfill":
+            materialize_climate_gapfill(
+                source_path=source,
+                output_path=output,
+                patches=list(job["parameters"]["patches"]),
                 evidence_ids=evidence_ids,
             )
         else:

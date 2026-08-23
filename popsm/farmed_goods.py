@@ -135,6 +135,7 @@ class FarmedComponent:
     confidence: str
     evidence_ids: tuple[str, ...]
     source_ids: tuple[str, ...]
+    regime_yield_providers: Mapping[str, str] | None = None
     required: bool = True
     yield_rasters: Mapping[str, str] | None = None
 
@@ -145,9 +146,18 @@ class FarmedComponent:
             raise ValueError(
                 f"{self.id}: unsupported canonical provider {self.yield_provider!r}"
             )
-        if self.yield_provider == "gaez_yxx" and not self.gaez_crop:
+        resolved_providers = {
+            self.provider_for(regime) for regime in self.regimes
+        }
+        unknown_regimes = set(self.regime_yield_providers or {}) - set(self.regimes)
+        if unknown_regimes:
+            raise ValueError(
+                f"{self.id}: provider overrides reference undeclared regimes "
+                f"{sorted(unknown_regimes)}"
+            )
+        if "gaez_yxx" in resolved_providers and not self.gaez_crop:
             raise ValueError(f"{self.id}: gaez_yxx requires gaez_crop")
-        if self.yield_provider != "gaez_yxx" and self.gaez_crop:
+        if resolved_providers != {"gaez_yxx"} and self.gaez_crop:
             raise ValueError(f"{self.id}: only gaez_yxx may declare gaez_crop")
         if not self.regimes or not set(self.regimes) <= CANONICAL_REGIMES:
             raise ValueError(f"{self.id}: regimes must be nonempty LRLM/LILM values")
@@ -156,10 +166,20 @@ class FarmedComponent:
         if self.confidence not in {"low", "medium", "high"}:
             raise ValueError(f"{self.id}: confidence must be low, medium, or high")
         for regime in self.regimes:
+            provider = self.provider_for(regime)
+            if provider not in CANONICAL_PROVIDERS:
+                raise ValueError(
+                    f"{self.id}: unsupported canonical provider {provider!r}"
+                )
             validate_canonical_input(
-                "RES05-YXX" if self.yield_provider == "gaez_yxx" else self.yield_provider,
+                "RES05-YXX" if provider == "gaez_yxx" else provider,
                 regime,
             )
+
+    def provider_for(self, regime: str) -> str:
+        """Return the regime-specific provider, falling back to the legacy field."""
+
+        return (self.regime_yield_providers or {}).get(regime, self.yield_provider)
 
 
 @dataclass(frozen=True)
@@ -294,6 +314,7 @@ class FarmedGoodClimate:
 class ResolvedCandidate:
     component: FarmedComponent
     regime: str
+    yield_provider: str
     yield_path: Path
     wdl_path: Path | None
     sxx_path: Path | None
@@ -415,6 +436,14 @@ def _load_component(
         output_form=str(raw.get("output_form") or "").strip(),
         output_unit=component_output_unit,
         yield_provider=str(raw.get("yield_provider") or "").strip().lower(),
+        regime_yield_providers=(
+            {
+                str(key).strip().upper(): str(value).strip().lower()
+                for key, value in (raw.get("regime_yield_providers") or {}).items()
+            }
+            if isinstance(raw.get("regime_yield_providers"), Mapping)
+            else None
+        ),
         gaez_crop=(
             str(raw["gaez_crop"]).strip().upper()
             if raw.get("gaez_crop")
@@ -518,7 +547,8 @@ def plan_good(
                 component.gaez_crop or "",
                 regime,
             )
-            if component.yield_provider == "gaez_yxx":
+            yield_provider = component.provider_for(regime)
+            if yield_provider == "gaez_yxx":
                 yield_path = yxx.get(key) or _expected_gaez_path(
                     climate, "YXX", component.gaez_crop or "", regime
                 )
@@ -558,6 +588,7 @@ def plan_good(
                 ResolvedCandidate(
                     component=component,
                     regime=regime,
+                    yield_provider=yield_provider,
                     yield_path=yield_path,
                     wdl_path=wdl_path,
                     sxx_path=sxx_path,
@@ -599,17 +630,17 @@ def print_good_plan(
         state = "ok" if candidate.yield_path.exists() else "MISSING"
         print(
             f"  {candidate.component.id:<34} {candidate.regime:<4} "
-            f"{candidate.component.yield_provider:<11} {state:<7} "
+            f"{candidate.yield_provider:<18} {state:<7} "
             f"{candidate.yield_path}"
         )
-        if candidate.component.yield_provider in CUSTOM_PROVIDERS:
+        if candidate.yield_provider in CUSTOM_PROVIDERS:
             provenance = custom_yield_sidecar_path(candidate.yield_path)
             state = "ok" if provenance.exists() else "MISSING"
             print(f"    yield provenance {state:<7} {provenance}")
         if candidate.wdl_path is not None:
             state = "ok" if candidate.wdl_path.exists() else "MISSING"
             print(f"    WDL {state:<7} {candidate.wdl_path}")
-            if candidate.component.yield_provider in CUSTOM_PROVIDERS:
+            if candidate.yield_provider in CUSTOM_PROVIDERS:
                 provenance = custom_yield_sidecar_path(candidate.wdl_path)
                 state = "ok" if provenance.exists() else "MISSING"
                 print(f"      provenance {state:<7} {provenance}")
@@ -659,7 +690,7 @@ def _required_missing_paths(
             missing.add(auxiliary_sidecar_path(item.terrain_labor_path))
         if (
             item.component.required
-            and item.component.yield_provider in CUSTOM_PROVIDERS
+            and item.yield_provider in CUSTOM_PROVIDERS
             and not custom_yield_sidecar_path(item.yield_path).exists()
         ):
             missing.add(custom_yield_sidecar_path(item.yield_path))
@@ -669,14 +700,14 @@ def _required_missing_paths(
                 missing.add(item.wdl_path)
             if (
                 item.component.required
-                and item.component.yield_provider in CUSTOM_PROVIDERS
+                and item.yield_provider in CUSTOM_PROVIDERS
                 and item.wdl_path is not None
                 and not custom_yield_sidecar_path(item.wdl_path).exists()
             ):
                 missing.add(custom_yield_sidecar_path(item.wdl_path))
         if (
             item.component.required
-            and item.component.yield_provider == "gaez_yxx"
+            and item.yield_provider == "gaez_yxx"
             and pipeline.require_suitability_diagnostics
         ):
             for path in (item.sxx_path, item.sx3_path):
@@ -729,11 +760,11 @@ def build_good_surfaces(
                     expected_unit="person_days_per_ha",
                 )
             )
-        if candidate.component.yield_provider not in CUSTOM_PROVIDERS:
+        if candidate.yield_provider not in CUSTOM_PROVIDERS:
             continue
         custom_manifests[candidate.yield_path] = validate_materialized_custom_yield(
             candidate.yield_path,
-            expected_provider=candidate.component.yield_provider,
+            expected_provider=candidate.yield_provider,
             expected_output_unit=candidate.component.output_unit,
             required_evidence_ids=candidate.component.evidence_ids,
         )
@@ -801,7 +832,7 @@ def build_good_surfaces(
             candidate.yield_path, shape, transform, crs, Resampling.bilinear
         )
         gaez_structural_nodata = np.zeros(shape, dtype=bool)
-        if candidate.component.yield_provider == "gaez_yxx":
+        if candidate.yield_provider == "gaez_yxx":
             # RES05 is one complete global raster. Its declared nodata cells
             # are the provider's non-land / non-evaluated support, not a
             # missing tile or failed download. EU5 coastal and island
@@ -839,8 +870,17 @@ def build_good_surfaces(
             )
             if wdl_nodata is not None and np.isfinite(wdl_nodata):
                 wdl_data = np.where(wdl_data == wdl_nodata, np.nan, wdl_data)
-            if candidate.component.yield_provider == "gaez_yxx":
+            if candidate.yield_provider == "gaez_yxx":
                 wdl_data = np.where(gaez_structural_nodata, 0.0, wdl_data)
+            else:
+                # Custom response zero is already an observed, non-growing
+                # crop state (including explicit water/permafrost support).
+                # It needs no irrigation, so a climate-template ocean gap in
+                # WDL must not turn mixed coastal locations into missing data.
+                known_zero_yield = np.isfinite(raw_yield) & (raw_yield == 0.0)
+                wdl_data = np.where(
+                    known_zero_yield & ~np.isfinite(wdl_data), 0.0, wdl_data
+                )
             wdl_data = wdl_data * pipeline.wdl_scale_to_mm
             dynamic_irrigation = irrigation_labor_days(
                 wdl_data,
@@ -903,7 +943,7 @@ def build_good_surfaces(
         viable |= surface.viable
         winner[better] = code
 
-        if candidate.component.yield_provider == "gaez_yxx":
+        if candidate.yield_provider == "gaez_yxx":
             assert candidate.sxx_path is not None and candidate.sx3_path is not None
             sxx = _read_fraction(
                 candidate.sxx_path,
@@ -934,7 +974,7 @@ def build_good_surfaces(
             "component": candidate.component.id,
             "regime": candidate.regime,
             "confidence": candidate.component.confidence,
-            "provider": candidate.component.yield_provider,
+            "provider": candidate.yield_provider,
         }
 
     raw_output = best.astype(np.float32)
@@ -1002,7 +1042,7 @@ def build_good_surfaces(
                     {
                         "id": item.component.id,
                         "regime": item.regime,
-                        "provider": item.component.yield_provider,
+                        "provider": item.yield_provider,
                         "output_conversion": item.component.output_conversion,
                         "labor": {
                             "fixed_days_per_ha": (
@@ -1163,6 +1203,7 @@ def _canonical_metadata_hashes(config: FarmedGoodConfig) -> dict[str, str]:
         "plant_registry": root / "config/plant_registry.yaml",
         "custom_taxon_registry": root / "config/custom_taxon_registry.yaml",
         "custom_yield_jobs": root / "config/custom_yields.yaml",
+        "environmental_input_jobs": root / "config/environmental_inputs.yaml",
         "auxiliary_surface_jobs": root / "config/auxiliary_surfaces.yaml",
         "data_sources": root / "config/data_sources.yaml",
         "evidence_catalog": root / "research/farmed_goods/evidence_catalog.yaml",
@@ -1217,31 +1258,37 @@ def build_good_locations(
     )
     if not 0.0 <= float(minimum_observed_fraction) <= 1.0:
         raise ValueError("minimum_observed_fraction must be within [0, 1]")
-    insufficient = raw.observed_fraction < minimum_observed_fraction
-    if np.any(insufficient):
-        examples = raw.location_ids[insufficient][:10].tolist()
+    unobserved = (
+        ~np.isfinite(raw.raw_efficiency) | (raw.observed_fraction <= 0.0)
+    )
+    if np.any(unobserved):
+        examples = raw.location_ids[unobserved][:10].tolist()
         raise ValueError(
-            f"{config.eu5_good}: required physical inputs are missing within "
-            f"{int(np.count_nonzero(insufficient))} ownable locations; ids={examples}"
+            f"{config.eu5_good}: required physical inputs are wholly missing within "
+            f"{int(np.count_nonzero(unobserved))} ownable locations; ids={examples}"
         )
+    partial_coverage = raw.observed_fraction < minimum_observed_fraction
     if (
         raw.extent is None
         or raw.extent_observed_fraction is None
         or raw.winner_code is None
     ):
         raise ValueError(f"{config.eu5_good}: overlap aggregation lacks diagnostics")
-    insufficient_extent = (
+    unobserved_extent = (
         ~np.isfinite(raw.extent)
         | ~np.isfinite(raw.extent_observed_fraction)
-        | (raw.extent_observed_fraction < minimum_observed_fraction)
+        | (raw.extent_observed_fraction <= 0.0)
     )
-    if np.any(insufficient_extent):
-        examples = raw.location_ids[insufficient_extent][:10].tolist()
+    if np.any(unobserved_extent):
+        examples = raw.location_ids[unobserved_extent][:10].tolist()
         raise ValueError(
-            f"{config.eu5_good}: suitability diagnostic has missing coverage "
-            f"within {int(np.count_nonzero(insufficient_extent))} ownable "
+            f"{config.eu5_good}: suitability diagnostic is wholly missing "
+            f"within {int(np.count_nonzero(unobserved_extent))} ownable "
             f"locations; ids={examples}"
         )
+    partial_coverage |= (
+        raw.extent_observed_fraction < minimum_observed_fraction
+    )
 
     anchors_by_good = load_normalization_anchors(path=config.anchor_path)
     configured = anchors_by_good[config.eu5_good]
@@ -1295,7 +1342,7 @@ def build_good_locations(
         values.join(location_keys, on="color_id", how="left", validate="1:1")
         .with_columns(
             pl.lit(config.eu5_good).alias("eu5_good"),
-            pl.lit(False).alias("missing_flag"),
+            pl.Series("missing_flag", partial_coverage),
         )
         .select(CANONICAL_COLUMNS)
         .sort("location_tag")
@@ -1759,17 +1806,26 @@ def run_goods(
         selected_providers = set(provider_values)
         filtered: dict[str, FarmedGoodConfig] = {}
         for good, config in configs.items():
-            components = tuple(
-                component
-                for component in config.components
-                if component.yield_provider in selected_providers
-            )
-            if good in selected and not components:
+            components = []
+            for component in config.components:
+                selected_component_regimes = tuple(
+                    regime
+                    for regime in component.regimes
+                    if component.provider_for(regime) in selected_providers
+                )
+                if selected_component_regimes:
+                    components.append(
+                        replace(component, regimes=selected_component_regimes)
+                    )
+            component_tuple = tuple(components)
+            if good in selected and not component_tuple:
                 raise SystemExit(
                     f"{good}: no components use providers "
                     + ", ".join(sorted(selected_providers))
                 )
-            filtered[good] = replace(config, components=components or config.components)
+            filtered[good] = replace(
+                config, components=component_tuple or config.components
+            )
         configs = filtered
     regime_values = tuple(regimes) if regimes is not None else None
     unknown = sorted(set(selected) - set(configs))

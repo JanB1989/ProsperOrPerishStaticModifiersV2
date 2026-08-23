@@ -28,6 +28,9 @@ components:
   - Crocus sativus
   output_form: dried_crocus_stigmas
   yield_provider: ecocrop
+  regime_yield_providers:
+    LRLM: ecocrop
+    LILM: ecocrop_irrigated
   relationship: direct
   regimes:
   - LRLM
@@ -44,12 +47,17 @@ components:
   - ev_saffron_kew
   - ev_saffron_spain
   - ev_safflower_distinction
+  - fao-ecocrop-saffron-physiology
+  - badjgah-saffron-rainfed-yield
+  - icarda-afghanistan-saffron-yield-labor
+  - saffron-water-requirement-490mm
+  - open-meteo-era5-island-gapfill
   output_unit: kg_dried_saffron_stigma
   labor:
     fixed_days_per_ha: 90.0
-    harvest_days_per_output_unit: 12.0
-    irrigation_days_per_ha: 18.0
+    harvest_days_per_output_unit: 50.0
+    irrigation_days_per_ha: 0.0
     terrain_days_per_ha: 0.0
   calibration_status: provisional_prior
-  confidence: low
-  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+  confidence: medium
+  evidence_role: physiological response plus explicit low-input yield, water, and operation-labor calibration; coefficients remain provisional

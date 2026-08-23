@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "management": "low_input",
+  "output_unit": "kg_dried_saffron_stigma",
+  "trials": [
+    {
+      "trial_id": "icarda_afghanistan_case_study",
+      "yield_per_ha": 10.0,
+      "mean_temperature_c": 14.0,
+      "annual_precipitation_mm": 250.0,
+      "soil_response": 1.0,
+      "evidence_id": "icarda-afghanistan-saffron-yield-labor",
+      "validation_region": "afghanistan"
+    }
+  ]
+}

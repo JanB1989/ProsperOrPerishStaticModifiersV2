@@ -57,6 +57,25 @@ def test_irrigated_ecocrop_removes_drought_limit_but_retains_excess_rain_limit()
     assert response.tolist() == pytest.approx([1.0, 1.0, 0.5, 0.0])
 
 
+def test_structural_zero_soil_overrides_missing_climate_only_for_known_zero() -> None:
+    parameters = EcoCropParameters(
+        temperature_c=TrapezoidEnvelope(4.0, 10.0, 18.0, 24.0),
+        annual_precipitation_mm=TrapezoidEnvelope(250.0, 400.0, 850.0, 1400.0),
+        calibration_quantile=0.5,
+        evidence_ids=("fixture",),
+    )
+    response = environmental_response(
+        [np.nan, np.nan, 15.0, -5.0],
+        [np.nan, np.nan, 600.0, 600.0],
+        [0.0, np.nan, 0.0, np.nan],
+        parameters,
+    )
+    assert response[0] == 0.0
+    assert np.isnan(response[1])
+    assert response[2] == 0.0
+    assert response[3] == 0.0
+
+
 def _write_raster(path: Path, values: np.ndarray) -> Path:
     path.parent.mkdir(parents=True, exist_ok=True)
     with rasterio.open(

@@ -1,148 +1,62 @@
 schema_version: 1
+model_card_contract_version: 2
 good: saffron
-canonical_question: If this good were deliberately produced here using the declared low-technology regime,
-  how much merchantable output could be obtained per worker-day?
+evidence_catalog: research/farmed_goods/evidence_catalog.yaml
+canonical_question: If saffron were deliberately farmed here using the declared low-technology regime, how much dried stigma could be obtained per worker-day?
 normalization:
   method: log1p_quantile
   anchors: config/normalization_anchors.yaml
-  anchor_fields:
-  - log_q05
-  - log_q95
-aggregation: Maximum component/regime efficiency, then geodesic-area-weighted P75 across positive viable
-  cells.
+  anchor_fields: [log_q05, log_q95]
+aggregation: Maximum regime efficiency, then geodesic-area-weighted P75 across positive viable cells.
 calibration_status: provisional
-coefficient_provenance: Numeric labor and conversion values are explicit modeling priors. They are not
-  attributed to the taxonomy sources and must be replaced or accepted through documented calibration.
+coefficient_provenance: Numeric response and labor coefficients are explicit evidence-backed provisional priors; they are not attributed to taxonomy sources and require regional balance acceptance.
 historical_access_role: audit_only
 extent_role: separate_diagnostic_only
 component_cards:
 - id: saffron_stigma_direct
-  scientific_names:
-  - Crocus sativus
+  scientific_names: [Crocus sativus]
   output_form: dried_crocus_stigmas
+  output_unit: kg_dried_saffron_stigma
   yield_provider: ecocrop
-  regimes:
-  - LRLM
-  - LILM
+  regime_yield_providers: {LRLM: ecocrop, LILM: ecocrop_irrigated}
+  regimes: [LRLM, LILM]
   output_conversion: 1.0
   labor:
     fixed_days_per_ha: 90.0
-    harvest_days_per_output_unit: 12.0
-    irrigation_days_per_ha: 18.0
+    harvest_days_per_output_unit: 50.0
+    irrigation_days_per_ha: 0.0
     terrain_days_per_ha: 0.0
-  confidence: low
-  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
-    analysis.
-  evidence_ids:
-  - ev_saffron_history
-  - ev_saffron_kew
-  - ev_saffron_spain
-  - ev_safflower_distinction
-  output_unit: kg_dried_saffron_stigma
+  confidence: medium
+  uncertainty: One rainfed and one irrigated calibration observation support magnitude; annual-climate response and operation labor remain provisional.
+  evidence_ids: [ev_saffron_history, ev_saffron_kew, ev_saffron_spain, ev_safflower_distinction, fao-ecocrop-saffron-physiology, badjgah-saffron-rainfed-yield, icarda-afghanistan-saffron-yield-labor, saffron-water-requirement-490mm, open-meteo-era5-island-gapfill]
   management_branches:
-  - regime: LRLM
-    dynamic_irrigation_labor: false
-    status: provisional
-  - regime: LILM
-    dynamic_irrigation_labor: true
-    status: provisional
+  - {regime: LRLM, yield_provider: ecocrop, dynamic_irrigation_labor: false, status: provisional}
+  - {regime: LILM, yield_provider: ecocrop_irrigated, dynamic_irrigation_labor: true, status: provisional}
   labor_coefficients:
     fixed_days_per_ha: 90.0
-    harvest_days_per_output_unit: 12.0
-    irrigation_days_per_ha: 18.0
+    harvest_days_per_output_unit: 50.0
+    irrigation_days_per_ha: 0.0
     terrain_days_per_ha: 0.0
   labor_evidence_status: provisional_prior_not_empirically_calibrated
   conversion_factors:
     yield_to_declared_output: 1.0
-    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
-      provisional until field-trial calibration.
+    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit; provisional until field-trial calibration.
     status: provisional_prior_not_empirically_calibrated
   evidence_resolution: resolved
   unresolved_evidence_ids: []
   evidence_resolution_reason: All component and provider evidence IDs resolve in the tracked catalog.
   evidence_citations:
-  - id: ev_saffron_history
-    citation: Abolfazl Kafi and colleagues, Saffron in the ancient history of Iran
-    locator: 'Chapter 3 in Saffron: Science, Technology and Health, Woodhead Publishing 2020, pp.23-34,
-      DOI 10.1016/B978-0-12-818638-1.00003-4'
-    doi: 10.1016/B978-0-12-818638-1.00003-4
-    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-  - id: ev_saffron_kew
-    citation: Royal Botanic Gardens, Kew, Plants of the World Online, Crocus sativus L.
-    locator: 'POWO species profile and Distribution entry: cultigen from Greece; introduced records in
-      Iran, Italy, Morocco, Pakistan, Spain, Türkiye, and West Himalaya'
-    url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A436688-1
-    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-  - id: ev_saffron_spain
-    citation: 'Héctor M. Sánchez-Mateo and colleagues, Heritage and culture around unique crops: saffron
-      in Castilla-La Mancha (Spain)'
-    locator: Anales de Geografía de la Universidad Complutense 43(2), 2023, DOI 10.5209/aguc.91430
-    doi: 10.5209/aguc.91430
-    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-  - id: ev_safflower_distinction
-    citation: University of Cambridge, Cambridge Saffron project
-    locator: Cambridge Saffron history page, What is saffron? and false-saffron distinction, URL https://www.cam.ac.uk/stories/saffron
-    url: https://www.cam.ac.uk/stories/saffron
-    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-  - id: fao_ecocrop_database
-    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
-    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
-    url: https://gaez.fao.org/pages/ecocrop
-    evidence_role: ecological_provider_method_only
-  - id: fao_farm_business_school_method
-    citation: Food and Agriculture Organization, Farm Business School Handbook
-    locator: Operation-level farm labor and enterprise accounting method
-    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
-    evidence_role: labor_accounting_method_only
-  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
-    none is claimed to validate the provisional labor or conversion values.
-  validation_regions: []
-  validation_status: provisional_tbd
-  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
-    geographies are not relabeled as physical validation regions.
-  exclusion_notes:
-  - safflower (Carthamus tinctorius), turmeric, paprika, and other dye substitutes
-  - Crocus species other than Crocus sativus
-  - saffron extracts and modern packaged products
-taxonomy_evidence:
-- id: ev_saffron_history
-  citation: Abolfazl Kafi and colleagues, Saffron in the ancient history of Iran
-  locator: 'Chapter 3 in Saffron: Science, Technology and Health, Woodhead Publishing 2020, pp.23-34,
-    DOI 10.1016/B978-0-12-818638-1.00003-4'
-  claim: Historical Iranian documents record saffron cultivation and culinary, medicinal, cosmetic, fragrance,
-    and dye uses in the Old World before and through the medieval period.
-  doi: 10.1016/B978-0-12-818638-1.00003-4
-  confidence: high
-  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-- id: ev_saffron_kew
-  citation: Royal Botanic Gardens, Kew, Plants of the World Online, Crocus sativus L.
-  locator: 'POWO species profile and Distribution entry: cultigen from Greece; introduced records in Iran,
-    Italy, Morocco, Pakistan, Spain, Türkiye, and West Himalaya'
-  claim: The Kew taxon record confirms Crocus sativus as the direct saffron-crocus species and supplies
-    a checked Old World range boundary.
-  url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A436688-1
-  confidence: medium
-  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-- id: ev_saffron_spain
-  citation: 'Héctor M. Sánchez-Mateo and colleagues, Heritage and culture around unique crops: saffron
-    in Castilla-La Mancha (Spain)'
-  locator: Anales de Geografía de la Universidad Complutense 43(2), 2023, DOI 10.5209/aguc.91430
-  claim: Independent geographical and historical scholarship confirms the long-standing saffron cultivation
-    and cultural landscape of central Spain.
-  doi: 10.5209/aguc.91430
-  confidence: medium
-  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-- id: ev_safflower_distinction
-  citation: University of Cambridge, Cambridge Saffron project
-  locator: Cambridge Saffron history page, What is saffron? and false-saffron distinction, URL https://www.cam.ac.uk/stories/saffron
-  claim: The institutional history explicitly identifies saffron as dried Crocus sativus stigmas and distinguishes
-    safflower (Carthamus tinctorius) as false saffron.
-  url: https://www.cam.ac.uk/stories/saffron
-  confidence: high
-  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-method_sources:
-- gaez_yxx
-- fao_ecocrop
-- fao_labor_accounting
-model_card_contract_version: 2
-evidence_catalog: research/farmed_goods/evidence_catalog.yaml
+  - {id: ev_saffron_history, citation: 'Abolfazl Kafi and colleagues, Saffron in the ancient history of Iran'}
+  - {id: ev_saffron_kew, citation: 'Royal Botanic Gardens, Kew, Plants of the World Online, Crocus sativus L.'}
+  - {id: ev_saffron_spain, citation: 'Héctor M. Sánchez-Mateo and colleagues, Heritage and culture around unique crops: saffron in Castilla-La Mancha (Spain)'}
+  - {id: ev_safflower_distinction, citation: 'University of Cambridge, Cambridge Saffron project'}
+  - {id: fao-ecocrop-saffron-physiology, citation: 'Food and Agriculture Organization, EcoCrop Crocus sativus data sheet'}
+  - {id: badjgah-saffron-rainfed-yield, citation: 'Saffron production under rainfed conditions at Badjgah, Iran'}
+  - {id: icarda-afghanistan-saffron-yield-labor, citation: 'ICARDA, Saffron production case study in Afghanistan'}
+  - {id: saffron-water-requirement-490mm, citation: 'Iranian and Kashmir saffron crop-water studies'}
+  - {id: open-meteo-era5-island-gapfill, citation: 'Open-Meteo Historical Weather API, ECMWF ERA5 model'}
+  validation_regions: [iran, afghanistan, anatolia, greece, central_spain, morocco, kashmir]
+  validation_status: partial
+  validation_note: Physiological positives and humid-tropical, boreal, and arctic negatives are reviewed as holdouts; they do not train the surface.
+  exclusion_notes: [safflower and other dye substitutes, Crocus species other than Crocus sativus, extracts and packaged products]
+method_sources: [fao_ecocrop, agera5, gaez_hwsd, hydrosheds, fao_labor_accounting]

@@ -28,6 +28,9 @@ components:
   - Vitis vinifera
   output_form: fermented_beverage
   yield_provider: ecocrop
+  regime_yield_providers:
+    LRLM: ecocrop
+    LILM: ecocrop_irrigated
   relationship: direct
   regimes:
   - LRLM
@@ -42,47 +45,20 @@ components:
   evidence_ids:
   - ev_viticulture
   - ev_medieval_wine
+  - fao-ecocrop-vitis-physiology
+  - virginia-1975-grape-budget
+  - fao-oiv-grape-wine-conversion
+  - fao-wine-grape-water-use
+  - wine-slope-labor-provisional-prior
+  - open-meteo-era5-island-gapfill
   output_unit: litre_wine_equivalent
   labor:
-    fixed_days_per_ha: 75.0
-    harvest_days_per_output_unit: 0.04
-    irrigation_days_per_ha: 18.0
-    terrain_days_per_ha: 6.0
+    fixed_days_per_ha: 60.0
+    harvest_days_per_output_unit: 0.01
+    irrigation_days_per_ha: 0.0
+    terrain_days_per_ha: 0.0
     terrain_labor_raster: data/input_data/terrain_labor/wine/grape_wine.person_days_per_ha.tif
     terrain_labor_raster_unit: person_days_per_ha
   calibration_status: provisional_prior
   confidence: low
-  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
-- id: non_grape_fruit_wine
-  scientific_names:
-  - Prunus domestica
-  - Prunus avium
-  - Punica granatum
-  - Morus alba
-  output_form: fermented_beverage
-  yield_provider: ecocrop
-  relationship: proxy
-  regimes:
-  - LRLM
-  - LILM
-  output_conversion: 1.0
-  output_conversion_note: Custom provider output is already expressed in the good's declared merchantable-equivalent
-    unit; provisional until field-trial calibration.
-  source_ids:
-  - fao_ecocrop
-  - agera5
-  - gaez_hwsd
-  evidence_ids:
-  - ev_fermented_fruit
-  - ev_medieval_wine
-  output_unit: litre_wine_equivalent
-  labor:
-    fixed_days_per_ha: 75.0
-    harvest_days_per_output_unit: 0.04
-    irrigation_days_per_ha: 18.0
-    terrain_days_per_ha: 6.0
-    terrain_labor_raster: data/input_data/terrain_labor/wine/non_grape_fruit_wine.person_days_per_ha.tif
-    terrain_labor_raster_unit: person_days_per_ha
-  calibration_status: provisional_prior
-  confidence: low
-  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+  evidence_role: physiological response plus explicit grape-yield, wine-conversion, water, and operation-labor calibration; coefficients remain provisional

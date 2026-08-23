@@ -141,6 +141,11 @@ def test_component_contract_is_explicit_and_low_technology_only() -> None:
             assert component["output_form"]
             assert component["output_unit"] == document["output_unit"]
             assert component["yield_provider"] != "gaez_ycx"
+            for regime, provider in component.get(
+                "regime_yield_providers", {}
+            ).items():
+                assert regime in component["regimes"]
+                assert provider in {"gaez_yxx", "ecocrop", "ecocrop_irrigated", "mod17_npp", "ecocrop_sericulture"}
             assert set(component["regimes"]) <= CANONICAL_REGIMES
             assert component["regimes"]
             assert isinstance(component["output_conversion"], (int, float))
@@ -187,10 +192,16 @@ def test_model_cards_mirror_every_component() -> None:
             assert component["output_form"] == source["output_form"]
             assert component["output_unit"] == source["output_unit"]
             assert component["yield_provider"] == source["yield_provider"]
+            assert component.get("regime_yield_providers") == source.get(
+                "regime_yield_providers"
+            )
             assert [branch["regime"] for branch in component["management_branches"]] == source["regimes"]
             for branch in component["management_branches"]:
                 assert branch["status"] == "provisional"
                 assert branch["dynamic_irrigation_labor"] == (branch["regime"] == "LILM")
+                assert branch.get("yield_provider", source["yield_provider"]) == source.get(
+                    "regime_yield_providers", {}
+                ).get(branch["regime"], source["yield_provider"])
             assert component["labor_coefficients"] == source["labor"]
             assert component["labor_evidence_status"] == "provisional_prior_not_empirically_calibrated"
             assert component["conversion_factors"]["yield_to_declared_output"] == source["output_conversion"]
@@ -291,6 +302,24 @@ def test_mandatory_taxa_and_management_branches_are_present() -> None:
         silk["eri_silk"]["scientific_names"]
     )
     assert "Antheraea assamensis" in silk["muga_silk"]["scientific_names"]
+
+    wine = documents["wine"]["components"]
+    assert [item["id"] for item in wine] == ["grape_wine"]
+    assert wine[0]["scientific_names"] == ["Vitis vinifera"]
+
+
+def test_non_grape_fruit_wine_is_preserved_but_excluded_by_v2_override() -> None:
+    registry = _custom_taxon_registry()
+    mapping = next(
+        item
+        for item in registry["v1_mappings"]
+        if item["id"] == "v1:wine:non_grape_fruit_wine"
+    )
+    assert mapping["disposition"] == "proxy"
+    assert {
+        _effective_v1_disposition(registry, mapping, taxon)
+        for taxon in mapping["taxa"]
+    } == {"excluded"}
 
 
 def test_v1_taxon_snapshot_is_locked_and_self_contained() -> None:

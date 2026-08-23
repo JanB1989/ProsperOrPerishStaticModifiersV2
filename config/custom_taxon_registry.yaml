@@ -168,6 +168,9 @@ v2_disposition_overrides:
   canonical_name: Punica granatum
   disposition: excluded
   rationale: Pomegranate is a secondary fruit component without a calibrated physical model.
+- mapping_id: v1:wine:non_grape_fruit_wine
+  disposition: excluded
+  rationale: EU5 wine is modeled as grape wine; minor fermented-fruit beverages remain in the frozen V1 inventory but are outside the canonical V2 bucket.
 v1_mappings:
 - id: v1:chili:capsicum_annuum_fruit
   good: chili

@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "temperature_c": {"minimum": 4.0, "lower_optimum": 10.0, "upper_optimum": 18.0, "maximum": 24.0},
+  "annual_precipitation_mm": {"minimum": 250.0, "lower_optimum": 400.0, "upper_optimum": 850.0, "maximum": 1400.0},
+  "calibration_quantile": 0.5,
+  "evidence_ids": ["fao-ecocrop-vitis-physiology"]
+}

@@ -68,6 +68,25 @@ jobs:
       evidence_ids: [olive-terrain-regional-holdout-protocol]
       notes: The slope surcharge is an explicit provisional prior pending operation-budget calibration.
 
+  - id: grape-wine-slope-labor
+    kind: terrain_labor
+    output: data/input_data/terrain_labor/wine/grape_wine.person_days_per_ha.tif
+    sources:
+      - role: terrain_slope_degrees
+        path: data/input_data/terrain/slope_degrees.tif
+        unit: degree
+        evidence_ids: [gaez-v5-slope-class-conversion]
+    parameters:
+      free_slope_degrees: 3.0
+      person_days_per_ha_per_degree: 0.5
+      person_days_per_ha_per_extraction_km: 0.0
+    evidence_ids: [wine-slope-labor-provisional-prior]
+    validation:
+      status: pending
+      regions: [mediterranean_europe, caucasus, western_central_europe, central_chile, cape_region, california, southern_australia]
+      evidence_ids: [wine-slope-labor-provisional-prior]
+      notes: The explicit slope surcharge is provisional pending regional low-technology vineyard operation budgets.
+
   - id: global-freshwater-distance
     kind: freshwater_distance
     output: data/input_data/hydrosheds/freshwater_distance_km.tif

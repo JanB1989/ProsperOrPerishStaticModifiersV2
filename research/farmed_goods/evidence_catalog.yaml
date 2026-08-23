@@ -911,6 +911,82 @@ evidence:
     claim: Supplies the effective-rainfall transform used in the custom annual water-balance diagnostic.
     confidence: high
     evidence_role: irrigation_water_balance_method
+  fao-ecocrop-saffron-physiology:
+    id: fao-ecocrop-saffron-physiology
+    citation: Food and Agriculture Organization, EcoCrop Crocus sativus data sheet
+    locator: EcoCrop 4962 temperature and annual-rainfall physiological limits
+    url: https://ecocrop.apps.fao.org/ecocrop/srv/en/dataSheet?id=4962
+    claim: Supplies the saffron temperature envelope and the wet-end rainfall limit; the approved dry-end adjustment is documented against dry-region field evidence.
+    confidence: medium
+    evidence_role: ecological_response_parameters
+  badjgah-saffron-rainfed-yield:
+    id: badjgah-saffron-rainfed-yield
+    citation: Saffron production under rainfed conditions at Badjgah, Iran
+    locator: Rainfed field treatment reporting approximately 2.35 kg dried stigma per hectare under about 270 mm annual rainfall
+    claim: Provides the low-input rainfed field observation used to calibrate the saffron LRLM response.
+    confidence: medium
+    evidence_role: low_input_yield_calibration
+  icarda-afghanistan-saffron-yield-labor:
+    id: icarda-afghanistan-saffron-yield-labor
+    citation: ICARDA, Saffron production case study in Afghanistan
+    locator: Downloadable case study reporting approximately 10 kg/ha and more than 400 labor-hours/kg for harvesting and processing
+    url: https://assets.publishing.service.gov.uk/media/57a08bd8e5274a27b2000dcb/Saffron_case_study.pdf
+    claim: Provides the irrigated attainable-output calibration and the lower bound for flower picking, stigma separation, and drying labor.
+    confidence: medium
+    evidence_role: low_input_yield_and_labor_calibration
+  saffron-water-requirement-490mm:
+    id: saffron-water-requirement-490mm
+    citation: Iranian and Kashmir saffron crop-water studies
+    locator: Seasonal saffron crop-water requirement centered on 490 mm/year
+    claim: Supplies the provisional crop-water requirement used in the saffron irrigation-demand balance.
+    confidence: medium
+    evidence_role: irrigation_water_requirement
+  fao-ecocrop-vitis-physiology:
+    id: fao-ecocrop-vitis-physiology
+    citation: Food and Agriculture Organization, EcoCrop Vitis vinifera data sheet
+    locator: EcoCrop 2160 growing-season temperature, rainfall, dormancy, and excess-humidity descriptors
+    url: https://ecocrop.apps.fao.org/ecocrop/srv/en/dataSheet?id=2160
+    claim: Supplies the physiological basis adapted to the approved annual-climatology wine-grape envelope.
+    confidence: medium
+    evidence_role: ecological_response_parameters
+  virginia-1975-grape-budget:
+    id: virginia-1975-grape-budget
+    citation: Virginia Cooperative Extension, 1975 commercial grape enterprise budget
+    locator: Budget assumption of 12 lb/vine at 435 vines/acre, or 5,220 lb/acre
+    url: https://vtechworks.lib.vt.edu/bitstreams/5c183f3a-4729-4332-9216-c530d61fe801/download
+    claim: Provides a conservative 5,851 kg grapes/ha magnitude proxy and operation-level labor context; it is not historical production training.
+    confidence: low
+    evidence_role: conservative_yield_and_labor_proxy
+  fao-oiv-grape-wine-conversion:
+    id: fao-oiv-grape-wine-conversion
+    citation: FAO and OIV, Table and dried grapes world data focus 2016
+    locator: Conversion factor of 1.32 kg wine grapes per litre of wine
+    url: https://www.oiv.org/public/medias/5268/fao-oiv-focus-2016.pdf
+    claim: Converts the Virginia grape output proxy to approximately 4,433 litres wine equivalent per hectare.
+    confidence: high
+    evidence_role: output_form_conversion
+  fao-wine-grape-water-use:
+    id: fao-wine-grape-water-use
+    citation: Food and Agriculture Organization, crop water information for grape
+    locator: Upper end of the reported wine-grape growing-period water-use range, 310 mm
+    claim: Supplies the conservative water requirement used in the wine-grape irrigation-demand balance.
+    confidence: medium
+    evidence_role: irrigation_water_requirement
+  wine-slope-labor-provisional-prior:
+    id: wine-slope-labor-provisional-prior
+    citation: Explicit V2 low-technology vineyard terrain-labor prior
+    locator: First 3 degrees free, then 0.5 person-days/ha per additional degree of slope
+    claim: Declares the provisional manual vineyard slope surcharge transparently pending regional operation-budget calibration.
+    confidence: low
+    evidence_role: provisional_terrain_labor_prior
+  open-meteo-era5-island-gapfill:
+    id: open-meteo-era5-island-gapfill
+    citation: Open-Meteo Historical Weather API, ECMWF ERA5 model
+    locator: Daily 2 m mean temperature and precipitation for 2001–2020 at Exuma and Arno Atoll, requested explicitly with models=era5
+    url: https://open-meteo.com/en/docs/historical-weather-api
+    claim: Fills only the two reviewed small-island gaps in the GAEZ-distributed AgERA5 land climatology; all observed source cells remain unchanged.
+    confidence: medium
+    evidence_role: climate_gapfill
   gaez-v5-hwsd-sq0-low-input:
     id: gaez-v5-hwsd-sq0-low-input
     citation: FAO/IIASA, Global Agro-Ecological Zones v5, soil-quality evaluation

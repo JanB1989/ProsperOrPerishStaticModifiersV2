@@ -50,6 +50,15 @@ sources:
     local_pattern: data/input_data/gaez/DATA/GAEZ-V5/MAPSET/RES01-{TMP,PRC}/*.tif
     checksum: sha256_each_file
     canonical_use: Climate response inputs for custom EcoCrop-calibrated yield-efficiency proxies.
+  era5_reviewed_island_gapfill:
+    role: canonical_custom_model_climate_gapfill
+    provider: Open-Meteo Historical Weather API, ECMWF ERA5 model
+    period: 2001-2020 daily values aggregated to annual climatology
+    units: degrees_Celsius_or_mm_per_year
+    url: https://open-meteo.com/en/docs/historical-weather-api
+    local_pattern: data/input_data/custom_environment/agera5_*_with_reviewed_island_gaps.tif
+    checksum: sha256_each_file_and_deterministic_sidecar
+    canonical_use: Nodata-only fill for the reviewed Exuma and Arno Atoll footprints; never overwrites an observed GAEZ/AgERA5 cell.
   gaez_hwsd:
     role: canonical_custom_model_soil
     provider: FAO/IIASA GAEZ v5 soil resources based on HWSD

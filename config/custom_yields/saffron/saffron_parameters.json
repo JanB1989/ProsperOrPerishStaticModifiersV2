@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "temperature_c": {"minimum": 4.0, "lower_optimum": 7.0, "upper_optimum": 19.0, "maximum": 23.0},
+  "annual_precipitation_mm": {"minimum": 200.0, "lower_optimum": 300.0, "upper_optimum": 800.0, "maximum": 1100.0},
+  "calibration_quantile": 0.5,
+  "evidence_ids": ["fao-ecocrop-saffron-physiology"]
+}

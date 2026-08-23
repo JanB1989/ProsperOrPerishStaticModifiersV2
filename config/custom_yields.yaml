@@ -38,6 +38,74 @@ jobs:
       evidence_ids: [ev_date_palm, fao-date-palm-low-yield-and-labor, fruit-dry-matter-energy-conversions]
       notes: Temperature and soil determine potential; the separately costed water-balance branch supplies the crop's water requirement.
 
+  - id: saffron-lrlm
+    provider: ecocrop
+    output: ../data/input_data/custom_yields/saffron/saffron_stigma_direct.LRLM.tif
+    output_unit: kg_dried_saffron_stigma
+    sources:
+      temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif
+      precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif
+      soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif
+      soil_role: gaez_soil_response
+      ecocrop_parameters: custom_yields/saffron/saffron_parameters.json
+      low_input_trials: custom_yields/saffron/saffron_rainfed_trials.json
+    validation:
+      status: partial
+      regions: [iran, afghanistan, anatolia, greece, central_spain, morocco, kashmir]
+      evidence_ids: [ev_saffron_history, ev_saffron_kew, ev_saffron_spain, ev_safflower_distinction, fao-ecocrop-saffron-physiology, badjgah-saffron-rainfed-yield, icarda-afghanistan-saffron-yield-labor, saffron-water-requirement-490mm, open-meteo-era5-island-gapfill]
+      notes: Annual-climate response uses the approved dry-region envelope and a documented Badjgah rainfed field yield.
+
+  - id: saffron-lilm
+    provider: ecocrop_irrigated
+    output: ../data/input_data/custom_yields/saffron/saffron_stigma_direct.LILM.tif
+    output_unit: kg_dried_saffron_stigma
+    sources:
+      temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif
+      precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif
+      soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif
+      soil_role: gaez_soil_response
+      ecocrop_parameters: custom_yields/saffron/saffron_parameters.json
+      low_input_trials: custom_yields/saffron/saffron_irrigated_trials.json
+    validation:
+      status: partial
+      regions: [afghanistan, iran, central_spain, kashmir]
+      evidence_ids: [ev_saffron_history, ev_saffron_kew, ev_saffron_spain, ev_safflower_distinction, fao-ecocrop-saffron-physiology, badjgah-saffron-rainfed-yield, icarda-afghanistan-saffron-yield-labor, saffron-water-requirement-490mm, open-meteo-era5-island-gapfill]
+      notes: Irrigation removes drought limitation only; excess-moisture, temperature, soil, delivery labor, distance, and lift constraints remain active.
+
+  - id: wine-lrlm
+    provider: ecocrop
+    output: ../data/input_data/custom_yields/wine/grape_wine.LRLM.tif
+    output_unit: litre_wine_equivalent
+    sources:
+      temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif
+      precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif
+      soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif
+      soil_role: gaez_soil_response
+      ecocrop_parameters: custom_yields/wine/wine_parameters.json
+      low_input_trials: custom_yields/wine/wine_trials.json
+    validation:
+      status: partial
+      regions: [mediterranean_europe, caucasus, western_central_europe, central_chile, cape_region, california, southern_australia]
+      evidence_ids: [ev_viticulture, ev_medieval_wine, fao-ecocrop-vitis-physiology, virginia-1975-grape-budget, fao-oiv-grape-wine-conversion, fao-wine-grape-water-use, wine-slope-labor-provisional-prior, open-meteo-era5-island-gapfill]
+      notes: The modern Virginia budget is a conservative magnitude proxy, not historical production training.
+
+  - id: wine-lilm
+    provider: ecocrop_irrigated
+    output: ../data/input_data/custom_yields/wine/grape_wine.LILM.tif
+    output_unit: litre_wine_equivalent
+    sources:
+      temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif
+      precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif
+      soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif
+      soil_role: gaez_soil_response
+      ecocrop_parameters: custom_yields/wine/wine_parameters.json
+      low_input_trials: custom_yields/wine/wine_trials.json
+    validation:
+      status: partial
+      regions: [mediterranean_europe, caucasus, central_chile, cape_region, california, southern_australia]
+      evidence_ids: [ev_viticulture, ev_medieval_wine, fao-ecocrop-vitis-physiology, virginia-1975-grape-budget, fao-oiv-grape-wine-conversion, fao-wine-grape-water-use, wine-slope-labor-provisional-prior, open-meteo-era5-island-gapfill]
+      notes: The ceiling matches rainfed wine; irrigation expands viable dryland extent but retains excess-rain and humidity penalties.
+
 # Custom-provider LILM branches require a separately materialized water-demand
 # raster. Each job must use provider `custom_crop_water_balance`, the exact
 # `mm_per_growing_period` unit and `irrigation_water_delivery_requirement`
@@ -62,3 +130,39 @@ irrigation_jobs:
       regions: [north_africa_and_middle_east]
       evidence_ids: [ev_date_palm, fao-ecocrop-date-palm-water-requirement, fao-date-palm-low-yield-and-labor, fruit-dry-matter-energy-conversions, fao-irrigation-water-needs-effective-rainfall]
       notes: Annual effective rainfall assumes a uniform monthly distribution; delivery labor and feasibility are costed downstream.
+
+  - id: saffron-irrigation-demand
+    provider: custom_crop_water_balance
+    output: ../data/input_data/custom_yields/saffron/saffron_stigma_direct.LILM.wdl_mm.tif
+    output_unit: mm_per_growing_period
+    output_semantic: irrigation_water_delivery_requirement
+    sources:
+      crop_water_requirement:
+        path: ../data/input_data/custom_environment/saffron_water_requirement_mm_year.tif
+        evidence_ids: [saffron-water-requirement-490mm]
+      effective_precipitation:
+        path: ../data/input_data/custom_environment/effective_precipitation_mm_year.tif
+        evidence_ids: [fao-irrigation-water-needs-effective-rainfall]
+    validation:
+      status: partial
+      regions: [iran, afghanistan, central_spain, kashmir]
+      evidence_ids: [ev_saffron_history, ev_saffron_kew, ev_saffron_spain, ev_safflower_distinction, fao-ecocrop-saffron-physiology, badjgah-saffron-rainfed-yield, icarda-afghanistan-saffron-yield-labor, saffron-water-requirement-490mm, open-meteo-era5-island-gapfill, fao-irrigation-water-needs-effective-rainfall]
+      notes: Delivery labor and manual source distance/lift feasibility are costed downstream without a static surcharge.
+
+  - id: wine-irrigation-demand
+    provider: custom_crop_water_balance
+    output: ../data/input_data/custom_yields/wine/grape_wine.LILM.wdl_mm.tif
+    output_unit: mm_per_growing_period
+    output_semantic: irrigation_water_delivery_requirement
+    sources:
+      crop_water_requirement:
+        path: ../data/input_data/custom_environment/wine_grape_water_requirement_mm_growing_period.tif
+        evidence_ids: [fao-wine-grape-water-use]
+      effective_precipitation:
+        path: ../data/input_data/custom_environment/effective_precipitation_mm_year.tif
+        evidence_ids: [fao-irrigation-water-needs-effective-rainfall]
+    validation:
+      status: partial
+      regions: [mediterranean_europe, caucasus, central_chile, cape_region, california, southern_australia]
+      evidence_ids: [ev_viticulture, ev_medieval_wine, fao-ecocrop-vitis-physiology, virginia-1975-grape-budget, fao-oiv-grape-wine-conversion, fao-wine-grape-water-use, wine-slope-labor-provisional-prior, open-meteo-era5-island-gapfill, fao-irrigation-water-needs-effective-rainfall]
+      notes: Delivery labor and manual source distance/lift feasibility are costed downstream without a static surcharge.
