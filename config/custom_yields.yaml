@@ -642,6 +642,274 @@ jobs:
       evidence_ids: [ev_vanilla_origin, fao-ecocrop-vanilla-physiology-yield, cloves-operation-labor-priors, open-meteo-era5-island-gapfill]
       notes: Cured-pod yield is modeled with explicit hand-pollination and curing labor.
 
+  - id: lumber-hardwood-lrlm
+    provider: mod17_npp
+    output: ../data/input_data/custom_yields/lumber/hardwood_timber.LRLM.tif
+    output_unit: m3_roundwood_equivalent
+    sources:
+      annual_npp:
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2001.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2002.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2003.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2004.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2005.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2006.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2007.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2008.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2009.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2010.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2011.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2012.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2013.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2014.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2015.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2016.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2017.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2018.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2019.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2020.tif
+      forest_zone_response: ../data/input_data/custom_environment/lumber_hardwood_forest_zone_response.tif
+      conversion_parameters: custom_yields/lumber/hardwood_parameters.json
+    validation:
+      status: partial
+      regions: [temperate_europe, eastern_north_america, tropical_moist_forests]
+      evidence_ids: [ev_williams_forest_history, ev_rackham_woodland, ev_fao_forest_resources, nasa-mod17a3hgf-annual-npp, fao-gez-2010, forest-npp-roundwood-conversion-priors, lumber-operation-labor-priors]
+      notes: Upper-quantile physical NPP is filtered by broadleaf-favorable FAO ecological zones.
+
+  - id: lumber-softwood-lrlm
+    provider: mod17_npp
+    output: ../data/input_data/custom_yields/lumber/softwood_timber.LRLM.tif
+    output_unit: m3_roundwood_equivalent
+    sources:
+      annual_npp:
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2001.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2002.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2003.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2004.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2005.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2006.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2007.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2008.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2009.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2010.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2011.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2012.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2013.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2014.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2015.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2016.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2017.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2018.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2019.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2020.tif
+      forest_zone_response: ../data/input_data/custom_environment/lumber_softwood_forest_zone_response.tif
+      conversion_parameters: custom_yields/lumber/softwood_parameters.json
+    validation:
+      status: partial
+      regions: [boreal_eurasia, boreal_north_america, temperate_mountains]
+      evidence_ids: [ev_williams_forest_history, ev_rackham_woodland, ev_fao_forest_resources, nasa-mod17a3hgf-annual-npp, fao-gez-2010, forest-npp-roundwood-conversion-priors, lumber-operation-labor-priors]
+      notes: Upper-quantile physical NPP is filtered by conifer-favorable FAO ecological zones.
+
+  - id: lumber-fuelwood-lrlm
+    provider: mod17_npp
+    output: ../data/input_data/custom_yields/lumber/fuelwood.LRLM.tif
+    output_unit: m3_roundwood_equivalent
+    sources:
+      annual_npp:
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2001.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2002.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2003.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2004.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2005.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2006.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2007.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2008.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2009.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2010.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2011.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2012.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2013.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2014.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2015.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2016.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2017.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2018.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2019.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2020.tif
+      forest_zone_response: ../data/input_data/custom_environment/lumber_fuelwood_forest_zone_response.tif
+      conversion_parameters: custom_yields/lumber/fuelwood_parameters.json
+    validation:
+      status: partial
+      regions: [global_forest_zones, woodland_and_steppe_margins]
+      evidence_ids: [ev_williams_forest_history, ev_rackham_woodland, ev_fao_forest_resources, nasa-mod17a3hgf-annual-npp, fao-gez-2010, forest-npp-roundwood-conversion-priors, lumber-operation-labor-priors]
+      notes: Fuelwood accepts a broader woody-zone response than merchantable sawn timber.
+
+  - id: lumber-bamboo-lrlm
+    provider: mod17_npp
+    output: ../data/input_data/custom_yields/lumber/bamboo_cane.LRLM.tif
+    output_unit: m3_roundwood_equivalent
+    sources:
+      annual_npp:
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2001.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2002.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2003.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2004.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2005.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2006.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2007.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2008.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2009.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2010.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2011.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2012.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2013.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2014.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2015.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2016.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2017.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2018.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2019.tif
+      - ../data/input_data/mod17/npp_annual_5m/MOD17A3HGF.2020.tif
+      forest_zone_response: ../data/input_data/custom_environment/lumber_bamboo_forest_zone_response.tif
+      conversion_parameters: custom_yields/lumber/bamboo_parameters.json
+    validation:
+      status: partial
+      regions: [south_and_southeast_asia, tropical_moist_forests]
+      evidence_ids: [ev_williams_forest_history, ev_rackham_woodland, ev_fao_forest_resources, nasa-mod17a3hgf-annual-npp, fao-gez-2010, forest-npp-roundwood-conversion-priors, lumber-operation-labor-priors]
+      notes: Bamboo and rattan potential is restricted to humid tropical and subtropical forest zones.
+
+  - id: silk-host-mulberry-lrlm
+    provider: ecocrop
+    output: ../data/input_data/custom_yields/silk_hosts/mulberry.LRLM.tif
+    output_unit: kg_host_leaf_per_ha
+    sources:
+      temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif
+      precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif
+      soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif
+      soil_role: gaez_soil_response
+      ecocrop_parameters: custom_yields/silk/mulberry_parameters.json
+      low_input_trials: custom_yields/silk/mulberry_trials.json
+    validation: {status: partial, regions: [china, south_asia, mediterranean_sericulture_regions], evidence_ids: [fao-mulberry-climate-leaf-yield, silk-minor-host-ecology-priors, central-silk-board-vanya-host-chains, open-meteo-era5-island-gapfill], notes: Host-leaf potential is ecological and independent of present sericulture distribution.}
+
+  - id: silk-host-mulberry-lilm
+    provider: ecocrop_irrigated
+    output: ../data/input_data/custom_yields/silk_hosts/mulberry.LILM.tif
+    output_unit: kg_host_leaf_per_ha
+    sources:
+      temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif
+      precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif
+      soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif
+      soil_role: gaez_soil_response
+      ecocrop_parameters: custom_yields/silk/mulberry_parameters.json
+      low_input_trials: custom_yields/silk/mulberry_trials.json
+    validation: {status: partial, regions: [china, south_asia, mediterranean_sericulture_regions], evidence_ids: [fao-mulberry-climate-leaf-yield, silk-minor-host-ecology-priors, central-silk-board-vanya-host-chains, open-meteo-era5-island-gapfill], notes: Host-leaf potential is ecological and independent of present sericulture distribution.}
+
+  - id: silk-chain-mulberry-lrlm
+    provider: ecocrop_sericulture
+    output: ../data/input_data/custom_yields/silk/mulberry_silk.LRLM.tif
+    output_unit: kg_raw_silk_equivalent
+    sources:
+      host_leaf_yield: ../data/input_data/custom_yields/silk_hosts/mulberry.LRLM.tif
+      chain_parameters: custom_yields/silk/mulberry_chain.json
+    validation: {status: partial, regions: [china, south_asia, mediterranean_sericulture_regions], evidence_ids: [ev_mulberry, fao-mulberry-climate-leaf-yield, central-silk-board-sericulture-productivity, silk-chain-conversion-priors, silk-operation-labor-priors, silk-host-water-requirements, open-meteo-era5-island-gapfill], notes: Explicit host-leaf to cocoon to raw-silk conversion; current production is validation-only.}
+
+  - id: silk-chain-mulberry-lilm
+    provider: ecocrop_sericulture
+    output: ../data/input_data/custom_yields/silk/mulberry_silk.LILM.tif
+    output_unit: kg_raw_silk_equivalent
+    sources:
+      host_leaf_yield: ../data/input_data/custom_yields/silk_hosts/mulberry.LILM.tif
+      chain_parameters: custom_yields/silk/mulberry_chain.json
+    validation: {status: partial, regions: [china, south_asia, mediterranean_sericulture_regions], evidence_ids: [ev_mulberry, fao-mulberry-climate-leaf-yield, central-silk-board-sericulture-productivity, silk-chain-conversion-priors, silk-operation-labor-priors, silk-host-water-requirements, open-meteo-era5-island-gapfill], notes: Explicit host-leaf to cocoon to raw-silk conversion; current production is validation-only.}
+
+  - id: silk-host-tasar-lrlm
+    provider: ecocrop
+    output: ../data/input_data/custom_yields/silk_hosts/tasar.LRLM.tif
+    output_unit: kg_host_leaf_per_ha
+    sources:
+      temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif
+      precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif
+      soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif
+      soil_role: gaez_soil_response
+      ecocrop_parameters: custom_yields/silk/tasar_parameters.json
+      low_input_trials: custom_yields/silk/tasar_trials.json
+    validation: {status: partial, regions: [central_and_eastern_india], evidence_ids: [fao-mulberry-climate-leaf-yield, silk-minor-host-ecology-priors, central-silk-board-vanya-host-chains, open-meteo-era5-island-gapfill], notes: Host-leaf potential is ecological and independent of present sericulture distribution.}
+
+  - id: silk-chain-tasar-lrlm
+    provider: ecocrop_sericulture
+    output: ../data/input_data/custom_yields/silk/tasar_silk.LRLM.tif
+    output_unit: kg_raw_silk_equivalent
+    sources:
+      host_leaf_yield: ../data/input_data/custom_yields/silk_hosts/tasar.LRLM.tif
+      chain_parameters: custom_yields/silk/tasar_chain.json
+    validation: {status: partial, regions: [central_and_eastern_india], evidence_ids: [ev_tasar, central-silk-board-vanya-host-chains, silk-minor-host-ecology-priors, silk-chain-conversion-priors, silk-operation-labor-priors], notes: Explicit host-leaf to cocoon to raw-silk conversion; current production is validation-only.}
+
+  - id: silk-host-eri-lrlm
+    provider: ecocrop
+    output: ../data/input_data/custom_yields/silk_hosts/eri.LRLM.tif
+    output_unit: kg_host_leaf_per_ha
+    sources:
+      temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif
+      precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif
+      soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif
+      soil_role: gaez_soil_response
+      ecocrop_parameters: custom_yields/silk/eri_parameters.json
+      low_input_trials: custom_yields/silk/eri_trials.json
+    validation: {status: partial, regions: [northeast_india, humid_subtropics], evidence_ids: [fao-mulberry-climate-leaf-yield, silk-minor-host-ecology-priors, central-silk-board-vanya-host-chains, open-meteo-era5-island-gapfill], notes: Host-leaf potential is ecological and independent of present sericulture distribution.}
+
+  - id: silk-host-eri-lilm
+    provider: ecocrop_irrigated
+    output: ../data/input_data/custom_yields/silk_hosts/eri.LILM.tif
+    output_unit: kg_host_leaf_per_ha
+    sources:
+      temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif
+      precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif
+      soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif
+      soil_role: gaez_soil_response
+      ecocrop_parameters: custom_yields/silk/eri_parameters.json
+      low_input_trials: custom_yields/silk/eri_trials.json
+    validation: {status: partial, regions: [northeast_india, humid_subtropics], evidence_ids: [fao-mulberry-climate-leaf-yield, silk-minor-host-ecology-priors, central-silk-board-vanya-host-chains, open-meteo-era5-island-gapfill], notes: Host-leaf potential is ecological and independent of present sericulture distribution.}
+
+  - id: silk-chain-eri-lrlm
+    provider: ecocrop_sericulture
+    output: ../data/input_data/custom_yields/silk/eri_silk.LRLM.tif
+    output_unit: kg_raw_silk_equivalent
+    sources:
+      host_leaf_yield: ../data/input_data/custom_yields/silk_hosts/eri.LRLM.tif
+      chain_parameters: custom_yields/silk/eri_chain.json
+    validation: {status: partial, regions: [northeast_india, humid_subtropics], evidence_ids: [ev_eri, central-silk-board-vanya-host-chains, silk-minor-host-ecology-priors, silk-chain-conversion-priors, silk-operation-labor-priors, silk-host-water-requirements, open-meteo-era5-island-gapfill], notes: Explicit host-leaf to cocoon to raw-silk conversion; current production is validation-only.}
+
+  - id: silk-chain-eri-lilm
+    provider: ecocrop_sericulture
+    output: ../data/input_data/custom_yields/silk/eri_silk.LILM.tif
+    output_unit: kg_raw_silk_equivalent
+    sources:
+      host_leaf_yield: ../data/input_data/custom_yields/silk_hosts/eri.LILM.tif
+      chain_parameters: custom_yields/silk/eri_chain.json
+    validation: {status: partial, regions: [northeast_india, humid_subtropics], evidence_ids: [ev_eri, central-silk-board-vanya-host-chains, silk-minor-host-ecology-priors, silk-chain-conversion-priors, silk-operation-labor-priors, silk-host-water-requirements, open-meteo-era5-island-gapfill], notes: Explicit host-leaf to cocoon to raw-silk conversion; current production is validation-only.}
+
+  - id: silk-host-muga-lrlm
+    provider: ecocrop
+    output: ../data/input_data/custom_yields/silk_hosts/muga.LRLM.tif
+    output_unit: kg_host_leaf_per_ha
+    sources:
+      temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif
+      precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif
+      soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif
+      soil_role: gaez_soil_response
+      ecocrop_parameters: custom_yields/silk/muga_parameters.json
+      low_input_trials: custom_yields/silk/muga_trials.json
+    validation: {status: partial, regions: [assam_and_northeast_india], evidence_ids: [fao-mulberry-climate-leaf-yield, silk-minor-host-ecology-priors, central-silk-board-vanya-host-chains, open-meteo-era5-island-gapfill], notes: Host-leaf potential is ecological and independent of present sericulture distribution.}
+
+  - id: silk-chain-muga-lrlm
+    provider: ecocrop_sericulture
+    output: ../data/input_data/custom_yields/silk/muga_silk.LRLM.tif
+    output_unit: kg_raw_silk_equivalent
+    sources:
+      host_leaf_yield: ../data/input_data/custom_yields/silk_hosts/muga.LRLM.tif
+      chain_parameters: custom_yields/silk/muga_chain.json
+    validation: {status: partial, regions: [assam_and_northeast_india], evidence_ids: [ev_muga, central-silk-board-vanya-host-chains, silk-minor-host-ecology-priors, silk-chain-conversion-priors, silk-operation-labor-priors], notes: Explicit host-leaf to cocoon to raw-silk conversion; current production is validation-only.}
+
 irrigation_jobs:
   - id: fruit-date-irrigation-demand
     provider: custom_crop_water_balance
@@ -930,3 +1198,23 @@ irrigation_jobs:
       regions: [eastern_mediterranean, iran, northwest_india]
       evidence_ids: [ev_cumin, fao-ecocrop-spice-yields, pepper-minor-component-priors, pepper-operation-labor-priors, pepper-component-water-requirements, open-meteo-era5-island-gapfill, fao-irrigation-water-needs-effective-rainfall]
       notes: Dynamic delivery labor and manual source distance/lift feasibility are costed downstream.
+
+  - id: silk-mulberry-irrigation-demand
+    provider: custom_crop_water_balance
+    output: ../data/input_data/custom_yields/silk/mulberry_silk.LILM.wdl_mm.tif
+    output_unit: mm_per_growing_period
+    output_semantic: irrigation_water_delivery_requirement
+    sources:
+      crop_water_requirement: {path: ../data/input_data/custom_environment/mulberry_water_requirement_mm_year.tif, evidence_ids: [silk-host-water-requirements]}
+      effective_precipitation: {path: ../data/input_data/custom_environment/effective_precipitation_mm_year.tif, evidence_ids: [fao-irrigation-water-needs-effective-rainfall]}
+    validation: {status: partial, regions: [china, south_asia, mediterranean_sericulture_regions], evidence_ids: [ev_mulberry, fao-mulberry-climate-leaf-yield, central-silk-board-sericulture-productivity, silk-chain-conversion-priors, silk-operation-labor-priors, silk-host-water-requirements, open-meteo-era5-island-gapfill, fao-irrigation-water-needs-effective-rainfall], notes: Dynamic delivery labor and manual source distance/lift feasibility are costed downstream.}
+
+  - id: silk-eri-irrigation-demand
+    provider: custom_crop_water_balance
+    output: ../data/input_data/custom_yields/silk/eri_silk.LILM.wdl_mm.tif
+    output_unit: mm_per_growing_period
+    output_semantic: irrigation_water_delivery_requirement
+    sources:
+      crop_water_requirement: {path: ../data/input_data/custom_environment/eri_host_water_requirement_mm_year.tif, evidence_ids: [silk-host-water-requirements]}
+      effective_precipitation: {path: ../data/input_data/custom_environment/effective_precipitation_mm_year.tif, evidence_ids: [fao-irrigation-water-needs-effective-rainfall]}
+    validation: {status: partial, regions: [northeast_india, humid_subtropics], evidence_ids: [ev_eri, central-silk-board-vanya-host-chains, silk-minor-host-ecology-priors, silk-chain-conversion-priors, silk-operation-labor-priors, silk-host-water-requirements, open-meteo-era5-island-gapfill, fao-irrigation-water-needs-effective-rainfall], notes: Dynamic delivery labor and manual source distance/lift feasibility are costed downstream.}

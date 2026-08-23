@@ -1119,6 +1119,90 @@ evidence:
     confidence: low
     evidence_role: provisional_labor_priors
   gaez-v5-hwsd-sq0-low-input:
+  fao-mulberry-climate-leaf-yield:
+    id: fao-mulberry-climate-leaf-yield
+    citation: Food and Agriculture Organization, Mulberry cultivation and utilization in India
+    locator: Ideal 24-28 C, 600-2500 mm rainfall, irrigation guidance, and conservative 15-20 t leaf/ha/year
+    url: https://www.fao.org/4/X9895E/x9895e04.htm
+    claim: Supplies mulberry host physiology and the conservative leaf-output ceiling.
+    confidence: medium
+    evidence_role: ecological_response_and_host_leaf_yield
+  central-silk-board-sericulture-productivity:
+    id: central-silk-board-sericulture-productivity
+    citation: Central Silk Board, Impact of Research and Development
+    locator: Mulberry raw-silk productivity historically below 40 kg/ha/year and modern productivity near 86 kg/ha/year
+    url: https://csb.gov.in/services/r-d/impact-of-r-d
+    claim: Bounds the mulberry leaf-to-raw-silk chain magnitude without training on production geography.
+    confidence: medium
+    evidence_role: chain_magnitude_validation
+  central-silk-board-vanya-host-chains:
+    id: central-silk-board-vanya-host-chains
+    citation: Central Silk Board, Vanya silk and improved silkworm food plants
+    locator: Declared tasar, eri, and muga host plants and raw-silk product chains
+    url: https://silks.csb.gov.in/tamenglong/improved-varieties-of-silkworm-food-plants/
+    claim: Supports the non-mulberry host/silkworm chain definitions and validation regions.
+    confidence: medium
+    evidence_role: host_chain_definition
+  silk-minor-host-ecology-priors:
+    id: silk-minor-host-ecology-priors
+    citation: Explicit V2 tasar, eri, and muga host-plant ecological and leaf-yield priors
+    locator: Tracked climate envelopes and conservative host-leaf ceilings for Terminalia/Shorea, castor/cassava, and som/soalu
+    claim: Makes sparse minor-host assumptions visible; current production and occurrence density do not train them.
+    confidence: low
+    evidence_role: provisional_ecological_and_yield_priors
+  silk-chain-conversion-priors:
+    id: silk-chain-conversion-priors
+    citation: Explicit V2 sericulture leaf-cocoon-raw-silk conversion priors
+    locator: Component-specific leaf consumption, cocoon-to-silk ratio, rearing survival, and processing recovery
+    claim: Declares every chain loss explicitly rather than treating host biomass as silk output.
+    confidence: low
+    evidence_role: provisional_output_conversion
+  silk-operation-labor-priors:
+    id: silk-operation-labor-priors
+    citation: Explicit V2 low-technology sericulture operation priors
+    locator: Host maintenance plus leaf picking, worm rearing, cocoon handling, reeling or spinning person-days
+    claim: Declares provisional labor accounting transparently pending comparable historical enterprise budgets.
+    confidence: low
+    evidence_role: provisional_labor_priors
+  silk-host-water-requirements:
+    id: silk-host-water-requirements
+    citation: V2 conservative host-water requirements adapted from reviewed mulberry and castor/cassava rainfall envelopes
+    locator: 700 mm annual requirement for irrigated mulberry and eri host branches
+    claim: Supplies manual-irrigation water balances while retaining upper-moisture penalties.
+    confidence: low
+    evidence_role: provisional_irrigation_water_requirements
+  gaez-v5-hwsd-sq0-low-input:
+  nasa-mod17a3hgf-annual-npp:
+    id: nasa-mod17a3hgf-annual-npp
+    citation: NASA LP DAAC, MOD17A3HGF Version 6.1 annual net primary productivity
+    locator: Annual gap-filled terrestrial NPP, 2001-2020, distributed as global GeoTIFFs by NASA Earth Observations
+    url: https://neo.gsfc.nasa.gov/archive/geotiff.float/MOD17A3H_Y_NPP/
+    claim: Supplies the twenty-year physical biomass-productivity record used for forest increment.
+    confidence: high
+    evidence_role: productivity_provider
+  fao-gez-2010:
+    id: fao-gez-2010
+    citation: Food and Agriculture Organization, Global Ecological Zones for FAO forest reporting, 2010 update
+    locator: GEZ 2010 global vector classes for tropical, subtropical, temperate, boreal, mountain, dryland, polar, and water zones
+    url: https://data.apps.fao.org/catalog/dataset/2fb209d0-fd34-4e5e-a3d8-a13c241eb61b
+    claim: Restricts generic NPP to component-appropriate forest ecological zones.
+    confidence: high
+    evidence_role: forest_zone_response
+  forest-npp-roundwood-conversion-priors:
+    id: forest-npp-roundwood-conversion-priors
+    citation: Explicit V2 NPP-to-roundwood physical conversion priors
+    locator: Carbon-to-dry-biomass ratio, stem allocation, merchantable fraction, and component wood-density coefficients in tracked parameter files
+    claim: Makes the physical conversion from carbon productivity to annual roundwood-equivalent increment transparent.
+    confidence: low
+    evidence_role: provisional_output_conversion
+  lumber-operation-labor-priors:
+    id: lumber-operation-labor-priors
+    citation: Explicit V2 low-technology forestry operation priors
+    locator: Component-specific maintenance, hand felling, crosscutting, extraction, and slope person-days
+    claim: Declares provisional manual labor accounting transparently pending comparable historical forestry budgets.
+    confidence: low
+    evidence_role: provisional_labor_priors
+  gaez-v5-hwsd-sq0-low-input:
     id: gaez-v5-hwsd-sq0-low-input
     citation: FAO/IIASA, Global Agro-Ecological Zones v5, soil-quality evaluation
     locator: SQ0.LIM low-input overall soil-quality class raster and its tracked class legend

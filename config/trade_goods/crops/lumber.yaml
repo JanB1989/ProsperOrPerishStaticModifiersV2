@@ -39,17 +39,21 @@ components:
   evidence_ids:
   - ev_williams_forest_history
   - ev_rackham_woodland
+  - nasa-mod17a3hgf-annual-npp
+  - fao-gez-2010
+  - forest-npp-roundwood-conversion-priors
+  - lumber-operation-labor-priors
   output_unit: m3_roundwood_equivalent
   labor:
-    fixed_days_per_ha: 45.0
-    harvest_days_per_output_unit: 0.65
+    fixed_days_per_ha: 15.0
+    harvest_days_per_output_unit: 1.5
     irrigation_days_per_ha: 0.0
-    terrain_days_per_ha: 12.0
+    terrain_days_per_ha: 0.0
     terrain_labor_raster: data/input_data/terrain_labor/lumber/hardwood_timber.person_days_per_ha.tif
     terrain_labor_raster_unit: person_days_per_ha
   calibration_status: provisional_prior
-  confidence: low
-  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+  confidence: medium
+  evidence_role: MOD17 physical productivity and FAO forest-zone response with visible provisional conversion and labor.
 - id: softwood_timber
   scientific_names:
   - Pinus sylvestris
@@ -66,17 +70,21 @@ components:
   evidence_ids:
   - ev_williams_forest_history
   - ev_rackham_woodland
+  - nasa-mod17a3hgf-annual-npp
+  - fao-gez-2010
+  - forest-npp-roundwood-conversion-priors
+  - lumber-operation-labor-priors
   output_unit: m3_roundwood_equivalent
   labor:
-    fixed_days_per_ha: 45.0
-    harvest_days_per_output_unit: 0.65
+    fixed_days_per_ha: 15.0
+    harvest_days_per_output_unit: 1.2
     irrigation_days_per_ha: 0.0
-    terrain_days_per_ha: 12.0
+    terrain_days_per_ha: 0.0
     terrain_labor_raster: data/input_data/terrain_labor/lumber/softwood_timber.person_days_per_ha.tif
     terrain_labor_raster_unit: person_days_per_ha
   calibration_status: provisional_prior
-  confidence: low
-  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+  confidence: medium
+  evidence_role: MOD17 physical productivity and FAO forest-zone response with visible provisional conversion and labor.
 - id: fuelwood
   scientific_names:
   - Quercus robur
@@ -94,17 +102,21 @@ components:
   evidence_ids:
   - ev_williams_forest_history
   - ev_fao_forest_resources
+  - nasa-mod17a3hgf-annual-npp
+  - fao-gez-2010
+  - forest-npp-roundwood-conversion-priors
+  - lumber-operation-labor-priors
   output_unit: m3_roundwood_equivalent
   labor:
-    fixed_days_per_ha: 45.0
-    harvest_days_per_output_unit: 0.65
+    fixed_days_per_ha: 10.0
+    harvest_days_per_output_unit: 0.8
     irrigation_days_per_ha: 0.0
-    terrain_days_per_ha: 12.0
+    terrain_days_per_ha: 0.0
     terrain_labor_raster: data/input_data/terrain_labor/lumber/fuelwood.person_days_per_ha.tif
     terrain_labor_raster_unit: person_days_per_ha
   calibration_status: provisional_prior
-  confidence: low
-  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+  confidence: medium
+  evidence_role: MOD17 physical productivity and broad FAO woody-zone response with visible provisional conversion and labor.
 - id: bamboo_cane
   scientific_names:
   - Bambusa vulgaris
@@ -122,14 +134,18 @@ components:
   evidence_ids:
   - ev_fao_forest_resources
   - ev_williams_forest_history
+  - nasa-mod17a3hgf-annual-npp
+  - fao-gez-2010
+  - forest-npp-roundwood-conversion-priors
+  - lumber-operation-labor-priors
   output_unit: m3_roundwood_equivalent
   labor:
-    fixed_days_per_ha: 45.0
-    harvest_days_per_output_unit: 0.65
+    fixed_days_per_ha: 20.0
+    harvest_days_per_output_unit: 0.6
     irrigation_days_per_ha: 0.0
-    terrain_days_per_ha: 12.0
+    terrain_days_per_ha: 0.0
     terrain_labor_raster: data/input_data/terrain_labor/lumber/bamboo_cane.person_days_per_ha.tif
     terrain_labor_raster_unit: person_days_per_ha
   calibration_status: provisional_prior
-  confidence: low
-  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+  confidence: medium
+  evidence_role: MOD17 physical productivity and humid-zone bamboo response with visible provisional conversion and labor.

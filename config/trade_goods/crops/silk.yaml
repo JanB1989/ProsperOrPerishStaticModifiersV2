@@ -42,15 +42,21 @@ components:
   - gaez_hwsd
   evidence_ids:
   - ev_mulberry
+  - fao-mulberry-climate-leaf-yield
+  - central-silk-board-sericulture-productivity
+  - silk-chain-conversion-priors
+  - silk-operation-labor-priors
+  - silk-host-water-requirements
+  - open-meteo-era5-island-gapfill
   output_unit: kg_raw_silk_equivalent
   labor:
-    fixed_days_per_ha: 120.0
+    fixed_days_per_ha: 150.0
     harvest_days_per_output_unit: 2.5
-    irrigation_days_per_ha: 20.0
+    irrigation_days_per_ha: 0.0
     terrain_days_per_ha: 0.0
   calibration_status: provisional_prior
-  confidence: low
-  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+  confidence: medium
+  evidence_role: Direct mulberry host physiology and explicit leaf-cocoon-raw-silk chain; labor and chain losses remain provisional.
 - id: tasar_silk
   scientific_names:
   - Terminalia arjuna
@@ -70,15 +76,19 @@ components:
   - gaez_hwsd
   evidence_ids:
   - ev_tasar
+  - central-silk-board-vanya-host-chains
+  - silk-minor-host-ecology-priors
+  - silk-chain-conversion-priors
+  - silk-operation-labor-priors
   output_unit: kg_raw_silk_equivalent
   labor:
     fixed_days_per_ha: 120.0
-    harvest_days_per_output_unit: 2.5
+    harvest_days_per_output_unit: 4.0
     irrigation_days_per_ha: 0.0
     terrain_days_per_ha: 0.0
   calibration_status: provisional_prior
   confidence: low
-  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+  evidence_role: Tasar host ecology and explicit chain use visible sparse-evidence priors; no occurrence-density training.
 - id: eri_silk
   scientific_names:
   - Ricinus communis
@@ -100,15 +110,21 @@ components:
   - gaez_hwsd
   evidence_ids:
   - ev_eri
+  - central-silk-board-vanya-host-chains
+  - silk-minor-host-ecology-priors
+  - silk-chain-conversion-priors
+  - silk-operation-labor-priors
+  - silk-host-water-requirements
+  - open-meteo-era5-island-gapfill
   output_unit: kg_raw_silk_equivalent
   labor:
     fixed_days_per_ha: 120.0
-    harvest_days_per_output_unit: 2.5
-    irrigation_days_per_ha: 20.0
+    harvest_days_per_output_unit: 3.0
+    irrigation_days_per_ha: 0.0
     terrain_days_per_ha: 0.0
   calibration_status: provisional_prior
   confidence: low
-  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+  evidence_role: Eri castor/cassava host ecology and explicit chain use visible sparse-evidence priors.
 - id: muga_silk
   scientific_names:
   - Persea bombycina
@@ -128,12 +144,16 @@ components:
   - gaez_hwsd
   evidence_ids:
   - ev_muga
+  - central-silk-board-vanya-host-chains
+  - silk-minor-host-ecology-priors
+  - silk-chain-conversion-priors
+  - silk-operation-labor-priors
   output_unit: kg_raw_silk_equivalent
   labor:
-    fixed_days_per_ha: 120.0
-    harvest_days_per_output_unit: 2.5
+    fixed_days_per_ha: 140.0
+    harvest_days_per_output_unit: 5.0
     irrigation_days_per_ha: 0.0
     terrain_days_per_ha: 0.0
   calibration_status: provisional_prior
   confidence: low
-  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+  evidence_role: Muga host ecology and explicit chain use visible sparse-evidence priors; Assam is a holdout, not a training distribution.

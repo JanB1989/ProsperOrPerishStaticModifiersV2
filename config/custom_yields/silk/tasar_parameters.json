@@ -1,0 +1,1 @@
+{"schema_version":1,"temperature_c":{"minimum":12,"lower_optimum":22,"upper_optimum":32,"maximum":40},"annual_precipitation_mm":{"minimum":700,"lower_optimum":1000,"upper_optimum":2500,"maximum":3500},"calibration_quantile":0.5,"evidence_ids":["silk-minor-host-ecology-priors"]}

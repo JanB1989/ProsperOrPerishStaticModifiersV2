@@ -87,6 +87,42 @@ jobs:
       evidence_ids: [wine-slope-labor-provisional-prior]
       notes: The explicit slope surcharge is provisional pending regional low-technology vineyard operation budgets.
 
+  - id: lumber-hardwood-slope-labor
+    kind: terrain_labor
+    output: data/input_data/terrain_labor/lumber/hardwood_timber.person_days_per_ha.tif
+    sources:
+      - {role: terrain_slope_degrees, path: data/input_data/terrain/slope_degrees.tif, unit: degree, evidence_ids: [gaez-v5-slope-class-conversion]}
+    parameters: {free_slope_degrees: 3.0, person_days_per_ha_per_degree: 0.75, person_days_per_ha_per_extraction_km: 0.0}
+    evidence_ids: [lumber-operation-labor-priors]
+    validation: {status: partial, regions: [global_forest_margins], evidence_ids: [lumber-operation-labor-priors], notes: Provisional manual extraction slope surcharge.}
+
+  - id: lumber-softwood-slope-labor
+    kind: terrain_labor
+    output: data/input_data/terrain_labor/lumber/softwood_timber.person_days_per_ha.tif
+    sources:
+      - {role: terrain_slope_degrees, path: data/input_data/terrain/slope_degrees.tif, unit: degree, evidence_ids: [gaez-v5-slope-class-conversion]}
+    parameters: {free_slope_degrees: 3.0, person_days_per_ha_per_degree: 0.75, person_days_per_ha_per_extraction_km: 0.0}
+    evidence_ids: [lumber-operation-labor-priors]
+    validation: {status: partial, regions: [global_forest_margins], evidence_ids: [lumber-operation-labor-priors], notes: Provisional manual extraction slope surcharge.}
+
+  - id: lumber-fuelwood-slope-labor
+    kind: terrain_labor
+    output: data/input_data/terrain_labor/lumber/fuelwood.person_days_per_ha.tif
+    sources:
+      - {role: terrain_slope_degrees, path: data/input_data/terrain/slope_degrees.tif, unit: degree, evidence_ids: [gaez-v5-slope-class-conversion]}
+    parameters: {free_slope_degrees: 3.0, person_days_per_ha_per_degree: 0.6, person_days_per_ha_per_extraction_km: 0.0}
+    evidence_ids: [lumber-operation-labor-priors]
+    validation: {status: partial, regions: [global_forest_margins], evidence_ids: [lumber-operation-labor-priors], notes: Provisional manual extraction slope surcharge.}
+
+  - id: lumber-bamboo-slope-labor
+    kind: terrain_labor
+    output: data/input_data/terrain_labor/lumber/bamboo_cane.person_days_per_ha.tif
+    sources:
+      - {role: terrain_slope_degrees, path: data/input_data/terrain/slope_degrees.tif, unit: degree, evidence_ids: [gaez-v5-slope-class-conversion]}
+    parameters: {free_slope_degrees: 3.0, person_days_per_ha_per_degree: 0.5, person_days_per_ha_per_extraction_km: 0.0}
+    evidence_ids: [lumber-operation-labor-priors]
+    validation: {status: partial, regions: [south_and_southeast_asia], evidence_ids: [lumber-operation-labor-priors], notes: Provisional manual cane extraction slope surcharge.}
+
   - id: global-freshwater-distance
     kind: freshwater_distance
     output: data/input_data/hydrosheds/freshwater_distance_km.tif

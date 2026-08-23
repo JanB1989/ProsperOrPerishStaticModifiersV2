@@ -310,6 +310,25 @@ def test_mod17_upper_quantile_conversion_and_materialization(tmp_path: Path) -> 
     with rasterio.open(result.raster_path) as source:
         np.testing.assert_allclose(source.read(1), [[25_000.0, 35_000.0]])
 
+    missing_first = _write_raster(
+        tmp_path / "npp-missing-1.tif", np.array([[-9999.0, 2.0]])
+    )
+    missing_second = _write_raster(
+        tmp_path / "npp-missing-2.tif", np.array([[-9999.0, 4.0]])
+    )
+    zones = _write_raster(tmp_path / "zones.tif", np.array([[0.0, 1.0]]))
+    structural = materialize_mod17_forest_increment(
+        annual_npp_paths=(missing_first, missing_second),
+        conversion_parameters_path=parameter_path,
+        output_path=tmp_path / "forest-structural-zero.tif",
+        validation=_validation(),
+        forest_zone_response_path=zones,
+    )
+    with rasterio.open(structural.raster_path) as source:
+        values = source.read(1, masked=True).filled(np.nan)
+    assert values[0, 0] == 0.0
+    assert values[0, 1] == 35_000.0
+
 
 def test_silk_chain_requires_validated_host_provenance(tmp_path: Path) -> None:
     host = _materialize_host(tmp_path)

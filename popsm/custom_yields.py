@@ -27,6 +27,7 @@ import math
 import os
 from pathlib import Path
 import re
+import warnings
 from typing import Any, Iterable, Mapping, Sequence
 
 import numpy as np
@@ -536,7 +537,8 @@ def upper_quantile_climatology(
     if np.any(np.isfinite(values) & (values < 0)):
         raise ValueError("MOD17 NPP must be nonnegative where finite")
     count = np.sum(np.isfinite(values), axis=0)
-    with np.errstate(invalid="ignore"):
+    with np.errstate(invalid="ignore"), warnings.catch_warnings():
+        warnings.filterwarnings("ignore", message="All-NaN slice encountered")
         result = np.nanquantile(values, quantile, axis=0)
     result = np.asarray(result, dtype=np.float64)
     result[count < minimum_observations] = np.nan
@@ -1165,7 +1167,11 @@ def materialize_mod17_forest_increment(
             & ((zones.values < 0) | (zones.values > 1))
         ):
             raise ValueError("FAO forest-zone response must be within [0, 1]")
-        values = values * zones.values
+        # A reviewed structural-zero forest zone (water, polar, or desert for
+        # the component) is definitive even where MOD17 has no observed NPP.
+        # Positive-response zones retain genuine MOD17 missingness and fail
+        # closed downstream.
+        values = np.where(zones.values == 0.0, 0.0, values * zones.values)
         sources.append(_source(forest_zone_response_path, "fao_forest_zone_response"))
     sources.append(
         _source(
@@ -1209,9 +1215,12 @@ def materialize_silk_yield(
 
     host_manifest = validate_materialized_custom_yield(
         host_leaf_yield_path,
-        expected_provider="ecocrop",
         verify_sources=True,
     )
+    if host_manifest["provider"] not in {"ecocrop", "ecocrop_irrigated"}:
+        raise CustomYieldProvenanceError(
+            "sericulture host provider must be ecocrop or ecocrop_irrigated"
+        )
     parameters = load_silk_parameters(chain_parameters_path)
     if host_manifest["output"]["unit"] != parameters.input_unit:
         raise CustomYieldProvenanceError(

@@ -82,3 +82,22 @@ def test_cloves_has_complete_rainfed_aromatic_spice_components() -> None:
     assert components["mace_aril_proxy"].scientific_names == (
         "Myristica fragrans",
     )
+
+
+def test_lumber_and_silk_use_complete_physical_provider_chains() -> None:
+    configs = {config.eu5_good: config for config in load_good_configs()}
+    assert {item.id for item in configs["lumber"].components} == {
+        "hardwood_timber", "softwood_timber", "fuelwood", "bamboo_cane"
+    }
+    for component in configs["lumber"].components:
+        assert component.yield_provider == "mod17_npp"
+        assert component.regimes == ("LRLM",)
+        assert component.labor.terrain_labor_raster is not None
+
+    silk = {item.id: item for item in configs["silk"].components}
+    assert set(silk) == {"mulberry_silk", "tasar_silk", "eri_silk", "muga_silk"}
+    assert silk["mulberry_silk"].regimes == ("LRLM", "LILM")
+    assert silk["eri_silk"].regimes == ("LRLM", "LILM")
+    assert silk["tasar_silk"].regimes == ("LRLM",)
+    assert silk["muga_silk"].regimes == ("LRLM",)
+    assert all(item.yield_provider == "ecocrop_sericulture" for item in silk.values())

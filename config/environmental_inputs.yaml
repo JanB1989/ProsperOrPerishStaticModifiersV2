@@ -130,3 +130,17 @@ jobs:
     output: data/input_data/custom_environment/cumin_water_requirement_mm_growing_period.tif
     parameters: {value: 400.0}
     evidence_ids: [pepper-component-water-requirements]
+
+  - id: mulberry-water-requirement
+    kind: constant
+    source: data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif
+    output: data/input_data/custom_environment/mulberry_water_requirement_mm_year.tif
+    parameters: {value: 700.0}
+    evidence_ids: [silk-host-water-requirements]
+
+  - id: eri-host-water-requirement
+    kind: constant
+    source: data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif
+    output: data/input_data/custom_environment/eri_host_water_requirement_mm_year.tif
+    parameters: {value: 700.0}
+    evidence_ids: [silk-host-water-requirements]

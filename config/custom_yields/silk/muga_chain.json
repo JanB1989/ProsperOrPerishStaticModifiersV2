@@ -1,0 +1,1 @@
+{"schema_version":1,"input_unit":"kg_host_leaf_per_ha","output_unit":"kg_raw_silk_equivalent","leaf_kg_per_cocoon_kg":40,"cocoon_kg_per_raw_silk_kg":12,"rearing_survival_fraction":0.55,"processing_recovery_fraction":0.8,"evidence_ids":["central-silk-board-vanya-host-chains","silk-chain-conversion-priors"]}

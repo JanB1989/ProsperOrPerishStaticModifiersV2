@@ -161,12 +161,21 @@ sources:
   nasa_mod17:
     role: canonical_lumber_productivity
     provider: NASA MODIS MOD17 gross/net primary productivity
-    period: multi-year climate-normal composite selected in the lumber model card
+    period: annual 2001-2020, upper-quantile climatology selected in the lumber model
     units: kg_carbon_per_square_metre_per_period
-    url: https://lpdaac.usgs.gov/products/mod17a3hgfv061/
+    url: https://neo.gsfc.nasa.gov/archive/geotiff.float/MOD17A3H_Y_NPP/
     local_pattern: data/input_data/mod17/**/*
     checksum: sha256_each_file
     canonical_use: Calibrated forest annual-increment proxy; current forest cover is not a mask.
+  fao_gez_2010:
+    role: canonical_lumber_ecological_response
+    provider: FAO Global Ecological Zones 2010
+    period: static 2010 ecological classification
+    units: categorical_forest_ecological_zone
+    url: https://storage.googleapis.com/fao-maps-catalog-data/uuid/2fb209d0-fd34-4e5e-a3d8-a13c241eb61b/resources/gez2010.zip
+    local_pattern: data/input_data/fao/gez2010/**/*
+    checksum: sha256_each_file
+    canonical_use: Component-specific hardwood, softwood, fuelwood, and bamboo response; not current forest cover.
   fao_labor_accounting:
     role: methodology
     provider: FAO Farm Business School

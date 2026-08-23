@@ -1,0 +1,1 @@
+{"schema_version":1,"management":"low_input","output_unit":"kg_host_leaf_per_ha","trials":[{"trial_id":"fao_mulberry_conservative_leaf","yield_per_ha":15000,"mean_temperature_c":26,"annual_precipitation_mm":1200,"soil_response":1.0,"evidence_id":"fao-mulberry-climate-leaf-yield","validation_region":"south_asia"}]}

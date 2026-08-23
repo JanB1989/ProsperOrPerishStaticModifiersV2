@@ -1,0 +1,33 @@
+schema_version: 1
+template: data/input_data/custom_environment/gaez_hwsd_soil_response.tif
+land_mask: data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif
+annual_npp:
+  source_url_template: https://neo.gsfc.nasa.gov/archive/geotiff.float/MOD17A3H_Y_NPP/MOD17A3HGF.{year}.tif
+  source_dir: data/input_data/mod17/npp_annual
+  output_dir: data/input_data/mod17/npp_annual_5m
+  filename_template: MOD17A3HGF.{year}.tif
+  years: [2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020]
+  evidence_ids: [nasa-mod17a3hgf-annual-npp]
+forest_zones:
+  archive_url: https://storage.googleapis.com/fao-maps-catalog-data/uuid/2fb209d0-fd34-4e5e-a3d8-a13c241eb61b/resources/gez2010.zip
+  archive_sha256: 1cc63e7433ded7bd3ba6a404419f819199894db143f6c17b4c27e7ac39267e0b
+  source: data/input_data/fao/gez2010/gez_2010_wgs84.shp
+  field: gez_abbrev
+  evidence_ids: [fao-gez-2010]
+  responses:
+  - id: hardwood
+    output: data/input_data/custom_environment/lumber_hardwood_forest_zone_response.tif
+    default: 0.0
+    values: {TAr: 1.0, TAwa: 0.9, TAwb: 0.65, TM: 0.7, SCf: 0.9, SCs: 0.75, SM: 0.7, TeDo: 1.0, TeDc: 0.9, TeM: 0.75, Ba: 0.3, BM: 0.35, Bb: 0.15, TBSh: 0.2, SBSh: 0.2, TeBSk: 0.2}
+  - id: softwood
+    output: data/input_data/custom_environment/lumber_softwood_forest_zone_response.tif
+    default: 0.0
+    values: {Ba: 1.0, BM: 0.9, Bb: 0.65, TeDc: 0.9, TeDo: 0.65, TeM: 0.9, SM: 0.55, TM: 0.45, SCf: 0.35, SCs: 0.25, TAwa: 0.2, TAr: 0.15}
+  - id: fuelwood
+    output: data/input_data/custom_environment/lumber_fuelwood_forest_zone_response.tif
+    default: 0.0
+    values: {TAr: 1.0, TAwa: 1.0, TAwb: 0.85, TM: 0.85, SCf: 1.0, SCs: 0.9, SM: 0.85, TeDo: 1.0, TeDc: 1.0, TeM: 0.9, Ba: 1.0, BM: 0.9, Bb: 0.7, TBSh: 0.5, SBSh: 0.5, TeBSk: 0.5}
+  - id: bamboo
+    output: data/input_data/custom_environment/lumber_bamboo_forest_zone_response.tif
+    default: 0.0
+    values: {TAr: 1.0, TAwa: 0.9, TAwb: 0.6, TM: 0.75, SCf: 0.85, SCs: 0.6, SM: 0.6, TeDo: 0.3}

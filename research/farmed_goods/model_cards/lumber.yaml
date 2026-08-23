@@ -1,62 +1,58 @@
 schema_version: 1
+model_card_contract_version: 2
 good: lumber
-canonical_question: If this good were deliberately produced here using the declared low-technology regime,
-  how much merchantable output could be obtained per worker-day?
+evidence_catalog: research/farmed_goods/evidence_catalog.yaml
+canonical_question: If lumber were deliberately produced here using the declared low-technology system, how much merchantable
+  output could be obtained per worker-day?
 normalization:
   method: log1p_quantile
   anchors: config/normalization_anchors.yaml
   anchor_fields:
   - log_q05
   - log_q95
-aggregation: Maximum component/regime efficiency, then geodesic-area-weighted P75 across positive viable
-  cells.
+aggregation: Maximum component/regime efficiency, then geodesic-area-weighted P75 across positive viable cells.
 calibration_status: provisional
-coefficient_provenance: Numeric labor and conversion values are explicit modeling priors. They are not
-  attributed to the taxonomy sources and must be replaced or accepted through documented calibration.
+coefficient_provenance: Numeric response, conversion, and labor coefficients are explicit evidence-backed provisional priors;
+  they are not attributed to taxonomy sources and require regional balance acceptance.
 historical_access_role: audit_only
 extent_role: separate_diagnostic_only
-auxiliary_surface_contract: config/auxiliary_surfaces.yaml
-terrain_labor_provenance: Required person_days_per_ha raster and fail-closed sidecar; source roles,
-  formula, evidence, and hashes are validated before canonical ingestion.
 component_cards:
 - id: hardwood_timber
   scientific_names:
   - Quercus robur
   output_form: sawn_hardwood
+  output_unit: m3_roundwood_equivalent
   yield_provider: mod17_npp
   regimes:
   - LRLM
   output_conversion: 1.0
-  labor:
-    fixed_days_per_ha: 45.0
-    harvest_days_per_output_unit: 0.65
+  labor: &id001
+    fixed_days_per_ha: 15.0
+    harvest_days_per_output_unit: 1.5
     irrigation_days_per_ha: 0.0
-    terrain_days_per_ha: 12.0
+    terrain_days_per_ha: 0.0
     terrain_labor_raster: data/input_data/terrain_labor/lumber/hardwood_timber.person_days_per_ha.tif
     terrain_labor_raster_unit: person_days_per_ha
-  confidence: low
-  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
-    analysis.
+  confidence: medium
+  uncertainty: Physical provider inputs are complete; conversion and operation labor remain visible provisional priors.
   evidence_ids:
   - ev_williams_forest_history
   - ev_rackham_woodland
-  output_unit: m3_roundwood_equivalent
+  - nasa-mod17a3hgf-annual-npp
+  - fao-gez-2010
+  - forest-npp-roundwood-conversion-priors
+  - lumber-operation-labor-priors
   management_branches:
   - regime: LRLM
+    yield_provider: mod17_npp
     dynamic_irrigation_labor: false
     status: provisional
-  labor_coefficients:
-    fixed_days_per_ha: 45.0
-    harvest_days_per_output_unit: 0.65
-    irrigation_days_per_ha: 0.0
-    terrain_days_per_ha: 12.0
-    terrain_labor_raster: data/input_data/terrain_labor/lumber/hardwood_timber.person_days_per_ha.tif
-    terrain_labor_raster_unit: person_days_per_ha
+  labor_coefficients: *id001
   labor_evidence_status: provisional_prior_not_empirically_calibrated
   conversion_factors:
     yield_to_declared_output: 1.0
-    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
-      provisional until field-trial calibration.
+    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit; provisional until
+      field-trial calibration.
     status: provisional_prior_not_empirically_calibrated
   evidence_resolution: resolved
   unresolved_evidence_ids: []
@@ -64,71 +60,62 @@ component_cards:
   evidence_citations:
   - id: ev_williams_forest_history
     citation: 'Michael Williams, Deforesting the Earth: From Prehistory to Global Crisis'
-    locator: University of Chicago Press, 2003, chapters on pre-modern woodland clearance, fuel, and timber
-      use
-    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
   - id: ev_rackham_woodland
     citation: Oliver Rackham, Trees and Woodland in the British Landscape
-    locator: J. M. Dent, 1976, chapters on wildwood, medieval woodland, coppice, timber, and wood pasture
-    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-  - id: nasa_mod17a3hgf
-    citation: NASA LP DAAC, MOD17A3HGF Version 6.1 annual gross and net primary productivity
-    locator: MOD17A3HGF v061 product description and data-layer characteristics
-    url: https://lpdaac.usgs.gov/products/mod17a3hgfv061/
-    evidence_role: productivity_provider_method_only
-  - id: fao_farm_business_school_method
-    citation: Food and Agriculture Organization, Farm Business School Handbook
-    locator: Operation-level farm labor and enterprise accounting method
-    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
-    evidence_role: labor_accounting_method_only
-  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
-    none is claimed to validate the provisional labor or conversion values.
-  validation_regions: []
-  validation_status: provisional_tbd
-  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
-    geographies are not relabeled as physical validation regions.
+  - id: nasa-mod17a3hgf-annual-npp
+    citation: NASA LP DAAC, MOD17A3HGF Version 6.1 annual net primary productivity
+  - id: fao-gez-2010
+    citation: Food and Agriculture Organization, Global Ecological Zones for FAO forest reporting, 2010 update
+  - id: forest-npp-roundwood-conversion-priors
+    citation: Explicit V2 NPP-to-roundwood physical conversion priors
+  - id: lumber-operation-labor-priors
+    citation: Explicit V2 low-technology forestry operation priors
+  validation_regions:
+  - temperate_europe
+  - eastern_north_america
+  - tropical_moist_forests
+  validation_status: partial
+  validation_note: Named ecological positives and arid, polar, or biologically incompatible negatives are qualitative holdouts;
+    present production does not train the surface.
   exclusion_notes:
-  - Only the declared output form is counted; other products of the same taxon are excluded.
-  - Historical access, present production, viable extent, prices, and existing RGOs are audit or diagnostic
-    inputs only.
+  - Current production, historical access, HYDE, prices, and existing RGOs are audit-only.
+  - Only the declared merchantable output form is counted.
 - id: softwood_timber
   scientific_names:
   - Pinus sylvestris
   output_form: sawn_softwood
+  output_unit: m3_roundwood_equivalent
   yield_provider: mod17_npp
   regimes:
   - LRLM
   output_conversion: 1.0
-  labor:
-    fixed_days_per_ha: 45.0
-    harvest_days_per_output_unit: 0.65
+  labor: &id002
+    fixed_days_per_ha: 15.0
+    harvest_days_per_output_unit: 1.2
     irrigation_days_per_ha: 0.0
-    terrain_days_per_ha: 12.0
+    terrain_days_per_ha: 0.0
     terrain_labor_raster: data/input_data/terrain_labor/lumber/softwood_timber.person_days_per_ha.tif
     terrain_labor_raster_unit: person_days_per_ha
-  confidence: low
-  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
-    analysis.
+  confidence: medium
+  uncertainty: Physical provider inputs are complete; conversion and operation labor remain visible provisional priors.
   evidence_ids:
   - ev_williams_forest_history
   - ev_rackham_woodland
-  output_unit: m3_roundwood_equivalent
+  - nasa-mod17a3hgf-annual-npp
+  - fao-gez-2010
+  - forest-npp-roundwood-conversion-priors
+  - lumber-operation-labor-priors
   management_branches:
   - regime: LRLM
+    yield_provider: mod17_npp
     dynamic_irrigation_labor: false
     status: provisional
-  labor_coefficients:
-    fixed_days_per_ha: 45.0
-    harvest_days_per_output_unit: 0.65
-    irrigation_days_per_ha: 0.0
-    terrain_days_per_ha: 12.0
-    terrain_labor_raster: data/input_data/terrain_labor/lumber/softwood_timber.person_days_per_ha.tif
-    terrain_labor_raster_unit: person_days_per_ha
+  labor_coefficients: *id002
   labor_evidence_status: provisional_prior_not_empirically_calibrated
   conversion_factors:
     yield_to_declared_output: 1.0
-    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
-      provisional until field-trial calibration.
+    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit; provisional until
+      field-trial calibration.
     status: provisional_prior_not_empirically_calibrated
   evidence_resolution: resolved
   unresolved_evidence_ids: []
@@ -136,72 +123,63 @@ component_cards:
   evidence_citations:
   - id: ev_williams_forest_history
     citation: 'Michael Williams, Deforesting the Earth: From Prehistory to Global Crisis'
-    locator: University of Chicago Press, 2003, chapters on pre-modern woodland clearance, fuel, and timber
-      use
-    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
   - id: ev_rackham_woodland
     citation: Oliver Rackham, Trees and Woodland in the British Landscape
-    locator: J. M. Dent, 1976, chapters on wildwood, medieval woodland, coppice, timber, and wood pasture
-    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-  - id: nasa_mod17a3hgf
-    citation: NASA LP DAAC, MOD17A3HGF Version 6.1 annual gross and net primary productivity
-    locator: MOD17A3HGF v061 product description and data-layer characteristics
-    url: https://lpdaac.usgs.gov/products/mod17a3hgfv061/
-    evidence_role: productivity_provider_method_only
-  - id: fao_farm_business_school_method
-    citation: Food and Agriculture Organization, Farm Business School Handbook
-    locator: Operation-level farm labor and enterprise accounting method
-    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
-    evidence_role: labor_accounting_method_only
-  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
-    none is claimed to validate the provisional labor or conversion values.
-  validation_regions: []
-  validation_status: provisional_tbd
-  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
-    geographies are not relabeled as physical validation regions.
+  - id: nasa-mod17a3hgf-annual-npp
+    citation: NASA LP DAAC, MOD17A3HGF Version 6.1 annual net primary productivity
+  - id: fao-gez-2010
+    citation: Food and Agriculture Organization, Global Ecological Zones for FAO forest reporting, 2010 update
+  - id: forest-npp-roundwood-conversion-priors
+    citation: Explicit V2 NPP-to-roundwood physical conversion priors
+  - id: lumber-operation-labor-priors
+    citation: Explicit V2 low-technology forestry operation priors
+  validation_regions:
+  - boreal_eurasia
+  - boreal_north_america
+  - temperate_mountains
+  validation_status: partial
+  validation_note: Named ecological positives and arid, polar, or biologically incompatible negatives are qualitative holdouts;
+    present production does not train the surface.
   exclusion_notes:
-  - Only the declared output form is counted; other products of the same taxon are excluded.
-  - Historical access, present production, viable extent, prices, and existing RGOs are audit or diagnostic
-    inputs only.
+  - Current production, historical access, HYDE, prices, and existing RGOs are audit-only.
+  - Only the declared merchantable output form is counted.
 - id: fuelwood
   scientific_names:
   - Quercus robur
   - Pinus sylvestris
   output_form: fuelwood
+  output_unit: m3_roundwood_equivalent
   yield_provider: mod17_npp
   regimes:
   - LRLM
   output_conversion: 1.0
-  labor:
-    fixed_days_per_ha: 45.0
-    harvest_days_per_output_unit: 0.65
+  labor: &id003
+    fixed_days_per_ha: 10.0
+    harvest_days_per_output_unit: 0.8
     irrigation_days_per_ha: 0.0
-    terrain_days_per_ha: 12.0
+    terrain_days_per_ha: 0.0
     terrain_labor_raster: data/input_data/terrain_labor/lumber/fuelwood.person_days_per_ha.tif
     terrain_labor_raster_unit: person_days_per_ha
-  confidence: low
-  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
-    analysis.
+  confidence: medium
+  uncertainty: Physical provider inputs are complete; conversion and operation labor remain visible provisional priors.
   evidence_ids:
   - ev_williams_forest_history
   - ev_fao_forest_resources
-  output_unit: m3_roundwood_equivalent
+  - nasa-mod17a3hgf-annual-npp
+  - fao-gez-2010
+  - forest-npp-roundwood-conversion-priors
+  - lumber-operation-labor-priors
   management_branches:
   - regime: LRLM
+    yield_provider: mod17_npp
     dynamic_irrigation_labor: false
     status: provisional
-  labor_coefficients:
-    fixed_days_per_ha: 45.0
-    harvest_days_per_output_unit: 0.65
-    irrigation_days_per_ha: 0.0
-    terrain_days_per_ha: 12.0
-    terrain_labor_raster: data/input_data/terrain_labor/lumber/fuelwood.person_days_per_ha.tif
-    terrain_labor_raster_unit: person_days_per_ha
+  labor_coefficients: *id003
   labor_evidence_status: provisional_prior_not_empirically_calibrated
   conversion_factors:
     yield_to_declared_output: 1.0
-    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
-      provisional until field-trial calibration.
+    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit; provisional until
+      field-trial calibration.
     status: provisional_prior_not_empirically_calibrated
   evidence_resolution: resolved
   unresolved_evidence_ids: []
@@ -209,74 +187,62 @@ component_cards:
   evidence_citations:
   - id: ev_williams_forest_history
     citation: 'Michael Williams, Deforesting the Earth: From Prehistory to Global Crisis'
-    locator: University of Chicago Press, 2003, chapters on pre-modern woodland clearance, fuel, and timber
-      use
-    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
   - id: ev_fao_forest_resources
     citation: Food and Agriculture Organization, Global Forest Resources Assessment 2020
-    locator: Main report, forest extent, ecological zones, and forest-product-use chapters
-    url: https://openknowledge.fao.org/3/ca9825en/ca9825en.pdf
-    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-  - id: nasa_mod17a3hgf
-    citation: NASA LP DAAC, MOD17A3HGF Version 6.1 annual gross and net primary productivity
-    locator: MOD17A3HGF v061 product description and data-layer characteristics
-    url: https://lpdaac.usgs.gov/products/mod17a3hgfv061/
-    evidence_role: productivity_provider_method_only
-  - id: fao_farm_business_school_method
-    citation: Food and Agriculture Organization, Farm Business School Handbook
-    locator: Operation-level farm labor and enterprise accounting method
-    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
-    evidence_role: labor_accounting_method_only
-  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
-    none is claimed to validate the provisional labor or conversion values.
-  validation_regions: []
-  validation_status: provisional_tbd
-  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
-    geographies are not relabeled as physical validation regions.
+  - id: nasa-mod17a3hgf-annual-npp
+    citation: NASA LP DAAC, MOD17A3HGF Version 6.1 annual net primary productivity
+  - id: fao-gez-2010
+    citation: Food and Agriculture Organization, Global Ecological Zones for FAO forest reporting, 2010 update
+  - id: forest-npp-roundwood-conversion-priors
+    citation: Explicit V2 NPP-to-roundwood physical conversion priors
+  - id: lumber-operation-labor-priors
+    citation: Explicit V2 low-technology forestry operation priors
+  validation_regions:
+  - global_forest_zones
+  - woodland_and_steppe_margins
+  validation_status: partial
+  validation_note: Named ecological positives and arid, polar, or biologically incompatible negatives are qualitative holdouts;
+    present production does not train the surface.
   exclusion_notes:
-  - coal
-  - charcoal
-  - sawn timber
-  - modern bioenergy
+  - Current production, historical access, HYDE, prices, and existing RGOs are audit-only.
+  - Only the declared merchantable output form is counted.
 - id: bamboo_cane
   scientific_names:
   - Bambusa vulgaris
   - Calamus rotang
   output_form: bamboo_cane
+  output_unit: m3_roundwood_equivalent
   yield_provider: mod17_npp
   regimes:
   - LRLM
   output_conversion: 1.0
-  labor:
-    fixed_days_per_ha: 45.0
-    harvest_days_per_output_unit: 0.65
+  labor: &id004
+    fixed_days_per_ha: 20.0
+    harvest_days_per_output_unit: 0.6
     irrigation_days_per_ha: 0.0
-    terrain_days_per_ha: 12.0
+    terrain_days_per_ha: 0.0
     terrain_labor_raster: data/input_data/terrain_labor/lumber/bamboo_cane.person_days_per_ha.tif
     terrain_labor_raster_unit: person_days_per_ha
-  confidence: low
-  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
-    analysis.
+  confidence: medium
+  uncertainty: Physical provider inputs are complete; conversion and operation labor remain visible provisional priors.
   evidence_ids:
   - ev_fao_forest_resources
   - ev_williams_forest_history
-  output_unit: m3_roundwood_equivalent
+  - nasa-mod17a3hgf-annual-npp
+  - fao-gez-2010
+  - forest-npp-roundwood-conversion-priors
+  - lumber-operation-labor-priors
   management_branches:
   - regime: LRLM
+    yield_provider: mod17_npp
     dynamic_irrigation_labor: false
     status: provisional
-  labor_coefficients:
-    fixed_days_per_ha: 45.0
-    harvest_days_per_output_unit: 0.65
-    irrigation_days_per_ha: 0.0
-    terrain_days_per_ha: 12.0
-    terrain_labor_raster: data/input_data/terrain_labor/lumber/bamboo_cane.person_days_per_ha.tif
-    terrain_labor_raster_unit: person_days_per_ha
+  labor_coefficients: *id004
   labor_evidence_status: provisional_prior_not_empirically_calibrated
   conversion_factors:
     yield_to_declared_output: 1.0
-    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
-      provisional until field-trial calibration.
+    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit; provisional until
+      field-trial calibration.
     status: provisional_prior_not_empirically_calibrated
   evidence_resolution: resolved
   unresolved_evidence_ids: []
@@ -284,61 +250,30 @@ component_cards:
   evidence_citations:
   - id: ev_fao_forest_resources
     citation: Food and Agriculture Organization, Global Forest Resources Assessment 2020
-    locator: Main report, forest extent, ecological zones, and forest-product-use chapters
-    url: https://openknowledge.fao.org/3/ca9825en/ca9825en.pdf
-    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
   - id: ev_williams_forest_history
     citation: 'Michael Williams, Deforesting the Earth: From Prehistory to Global Crisis'
-    locator: University of Chicago Press, 2003, chapters on pre-modern woodland clearance, fuel, and timber
-      use
-    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-  - id: nasa_mod17a3hgf
-    citation: NASA LP DAAC, MOD17A3HGF Version 6.1 annual gross and net primary productivity
-    locator: MOD17A3HGF v061 product description and data-layer characteristics
-    url: https://lpdaac.usgs.gov/products/mod17a3hgfv061/
-    evidence_role: productivity_provider_method_only
-  - id: fao_farm_business_school_method
-    citation: Food and Agriculture Organization, Farm Business School Handbook
-    locator: Operation-level farm labor and enterprise accounting method
-    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
-    evidence_role: labor_accounting_method_only
-  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
-    none is claimed to validate the provisional labor or conversion values.
-  validation_regions: []
-  validation_status: provisional_tbd
-  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
-    geographies are not relabeled as physical validation regions.
+  - id: nasa-mod17a3hgf-annual-npp
+    citation: NASA LP DAAC, MOD17A3HGF Version 6.1 annual net primary productivity
+  - id: fao-gez-2010
+    citation: Food and Agriculture Organization, Global Ecological Zones for FAO forest reporting, 2010 update
+  - id: forest-npp-roundwood-conversion-priors
+    citation: Explicit V2 NPP-to-roundwood physical conversion priors
+  - id: lumber-operation-labor-priors
+    citation: Explicit V2 low-technology forestry operation priors
+  validation_regions:
+  - south_and_southeast_asia
+  - tropical_moist_forests
+  validation_status: partial
+  validation_note: Named ecological positives and arid, polar, or biologically incompatible negatives are qualitative holdouts;
+    present production does not train the surface.
   exclusion_notes:
-  - sugarcane
-  - fiber crops
-  - modern plantation output
-taxonomy_evidence:
-- id: ev_williams_forest_history
-  citation: 'Michael Williams, Deforesting the Earth: From Prehistory to Global Crisis'
-  locator: University of Chicago Press, 2003, chapters on pre-modern woodland clearance, fuel, and timber
-    use
-  claim: The long-run environmental history documents human use of forests for fuel, shelter, timber,
-    and related forest products before industrial forestry.
-  confidence: high
-  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-- id: ev_rackham_woodland
-  citation: Oliver Rackham, Trees and Woodland in the British Landscape
-  locator: J. M. Dent, 1976, chapters on wildwood, medieval woodland, coppice, timber, and wood pasture
-  claim: Historical woodland ecology and land-use records document timber, fuelwood, coppice, and managed
-    woods in the medieval British landscape.
-  confidence: high
-  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-- id: ev_fao_forest_resources
-  citation: Food and Agriculture Organization, Global Forest Resources Assessment 2020
-  locator: Main report, forest extent, ecological zones, and forest-product-use chapters
-  claim: FAO's global forest assessment defines forest extent and ecological forest classes and distinguishes
-    wood and non-wood forest products.
-  url: https://openknowledge.fao.org/3/ca9825en/ca9825en.pdf
-  confidence: medium
-  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  - Current production, historical access, HYDE, prices, and existing RGOs are audit-only.
+  - Only the declared merchantable output form is counted.
 method_sources:
-- gaez_yxx
+- nasa_mod17
+- fao_gez
 - fao_ecocrop
+- agera5
+- gaez_hwsd
+- hydrosheds
 - fao_labor_accounting
-model_card_contract_version: 2
-evidence_catalog: research/farmed_goods/evidence_catalog.yaml

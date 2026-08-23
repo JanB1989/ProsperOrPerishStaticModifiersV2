@@ -1,0 +1,1 @@
+{"schema_version":1,"temperature_c":{"minimum":13,"lower_optimum":20,"upper_optimum":28,"maximum":45},"annual_precipitation_mm":{"minimum":300,"lower_optimum":700,"upper_optimum":2500,"maximum":5100},"calibration_quantile":0.5,"evidence_ids":["fao-mulberry-climate-leaf-yield"]}

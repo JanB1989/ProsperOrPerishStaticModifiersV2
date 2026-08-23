@@ -1,18 +1,19 @@
 schema_version: 1
+model_card_contract_version: 2
 good: silk
-canonical_question: If this good were deliberately produced here using the declared low-technology regime,
-  how much merchantable output could be obtained per worker-day?
+evidence_catalog: research/farmed_goods/evidence_catalog.yaml
+canonical_question: If silk were deliberately produced here using the declared low-technology system, how much merchantable
+  output could be obtained per worker-day?
 normalization:
   method: log1p_quantile
   anchors: config/normalization_anchors.yaml
   anchor_fields:
   - log_q05
   - log_q95
-aggregation: Maximum component/regime efficiency, then geodesic-area-weighted P75 across positive viable
-  cells.
+aggregation: Maximum component/regime efficiency, then geodesic-area-weighted P75 across positive viable cells.
 calibration_status: provisional
-coefficient_provenance: Numeric labor and conversion values are explicit modeling priors. They are not
-  attributed to the taxonomy sources and must be replaced or accepted through documented calibration.
+coefficient_provenance: Numeric response, conversion, and labor coefficients are explicit evidence-backed provisional priors;
+  they are not attributed to taxonomy sources and require regional balance acceptance.
 historical_access_role: audit_only
 extent_role: separate_diagnostic_only
 component_cards:
@@ -21,39 +22,42 @@ component_cards:
   - Morus alba
   - Bombyx mori
   output_form: reeled_mulberry_raw_silk
+  output_unit: kg_raw_silk_equivalent
   yield_provider: ecocrop_sericulture
   regimes:
   - LRLM
   - LILM
   output_conversion: 1.0
-  labor:
-    fixed_days_per_ha: 120.0
+  labor: &id001
+    fixed_days_per_ha: 150.0
     harvest_days_per_output_unit: 2.5
-    irrigation_days_per_ha: 20.0
+    irrigation_days_per_ha: 0.0
     terrain_days_per_ha: 0.0
-  confidence: low
-  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
-    analysis.
+  confidence: medium
+  uncertainty: Physical provider inputs are complete; conversion and operation labor remain visible provisional priors.
   evidence_ids:
   - ev_mulberry
-  output_unit: kg_raw_silk_equivalent
+  - fao-mulberry-climate-leaf-yield
+  - central-silk-board-sericulture-productivity
+  - silk-chain-conversion-priors
+  - silk-operation-labor-priors
+  - silk-host-water-requirements
+  - open-meteo-era5-island-gapfill
   management_branches:
   - regime: LRLM
+    yield_provider: ecocrop_sericulture
     dynamic_irrigation_labor: false
     status: provisional
   - regime: LILM
+    yield_provider: ecocrop_sericulture
     dynamic_irrigation_labor: true
     status: provisional
-  labor_coefficients:
-    fixed_days_per_ha: 120.0
-    harvest_days_per_output_unit: 2.5
-    irrigation_days_per_ha: 20.0
-    terrain_days_per_ha: 0.0
+  labor_coefficients: *id001
   labor_evidence_status: provisional_prior_not_empirically_calibrated
   conversion_factors:
     yield_to_declared_output: 1.0
-    note: Host-plant biomass and rearing-chain proxy is expressed as raw-silk equivalent; provisional
-      pending sericulture trial calibration.
+    note: Host-plant biomass and rearing-chain proxy is expressed as raw-silk equivalent; provisional pending sericulture
+      trial calibration.
     status: provisional_prior_not_empirically_calibrated
   evidence_resolution: resolved
   unresolved_evidence_ids: []
@@ -61,96 +65,86 @@ component_cards:
   evidence_citations:
   - id: ev_mulberry
     citation: Claudio Zanier, The Silk Cycle in China and its Migration
-    locator: Max Planck Research Library, Seri-Technics chapter 2, DOI 10.34663/9783945561461-02, domesticated
-      Bombyx mori and mulberry sericulture
-    doi: 10.34663/9783945561461-02
-    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-  - id: fao_ecocrop_database
-    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
-    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
-    url: https://gaez.fao.org/pages/ecocrop
-    evidence_role: ecological_provider_method_only
-  - id: fao_farm_business_school_method
-    citation: Food and Agriculture Organization, Farm Business School Handbook
-    locator: Operation-level farm labor and enterprise accounting method
-    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
-    evidence_role: labor_accounting_method_only
-  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
-    none is claimed to validate the provisional labor or conversion values.
-  validation_regions: []
-  validation_status: provisional_tbd
-  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
-    geographies are not relabeled as physical validation regions.
+  - id: fao-mulberry-climate-leaf-yield
+    citation: Food and Agriculture Organization, Mulberry cultivation and utilization in India
+  - id: central-silk-board-sericulture-productivity
+    citation: Central Silk Board, Impact of Research and Development
+  - id: silk-chain-conversion-priors
+    citation: Explicit V2 sericulture leaf-cocoon-raw-silk conversion priors
+  - id: silk-operation-labor-priors
+    citation: Explicit V2 low-technology sericulture operation priors
+  - id: silk-host-water-requirements
+    citation: V2 conservative host-water requirements adapted from reviewed mulberry and castor/cassava rainfall envelopes
+  - id: open-meteo-era5-island-gapfill
+    citation: Open-Meteo Historical Weather API, ECMWF ERA5 model
+  validation_regions:
+  - china
+  - south_asia
+  - mediterranean_sericulture_regions
+  validation_status: partial
+  validation_note: Named ecological positives and arid, polar, or biologically incompatible negatives are qualitative holdouts;
+    present production does not train the surface.
   exclusion_notes:
-  - Only the declared output form is counted; other products of the same taxon are excluded.
-  - Historical access, present production, viable extent, prices, and existing RGOs are audit or diagnostic
-    inputs only.
+  - Current production, historical access, HYDE, prices, and existing RGOs are audit-only.
+  - Only the declared merchantable output form is counted.
 - id: tasar_silk
   scientific_names:
   - Terminalia arjuna
   - Shorea robusta
   - Antheraea mylitta
   output_form: tasar_raw_silk
+  output_unit: kg_raw_silk_equivalent
   yield_provider: ecocrop_sericulture
   regimes:
   - LRLM
   output_conversion: 1.0
-  labor:
+  labor: &id002
     fixed_days_per_ha: 120.0
-    harvest_days_per_output_unit: 2.5
+    harvest_days_per_output_unit: 4.0
     irrigation_days_per_ha: 0.0
     terrain_days_per_ha: 0.0
   confidence: low
-  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
-    analysis.
+  uncertainty: Physical provider inputs are complete; conversion and operation labor remain visible provisional priors.
   evidence_ids:
   - ev_tasar
-  output_unit: kg_raw_silk_equivalent
+  - central-silk-board-vanya-host-chains
+  - silk-minor-host-ecology-priors
+  - silk-chain-conversion-priors
+  - silk-operation-labor-priors
   management_branches:
   - regime: LRLM
+    yield_provider: ecocrop_sericulture
     dynamic_irrigation_labor: false
     status: provisional
-  labor_coefficients:
-    fixed_days_per_ha: 120.0
-    harvest_days_per_output_unit: 2.5
-    irrigation_days_per_ha: 0.0
-    terrain_days_per_ha: 0.0
+  labor_coefficients: *id002
   labor_evidence_status: provisional_prior_not_empirically_calibrated
   conversion_factors:
     yield_to_declared_output: 1.0
-    note: Host-plant biomass and rearing-chain proxy is expressed as raw-silk equivalent; provisional
-      pending sericulture trial calibration.
+    note: Host-plant biomass and rearing-chain proxy is expressed as raw-silk equivalent; provisional pending sericulture
+      trial calibration.
     status: provisional_prior_not_empirically_calibrated
   evidence_resolution: resolved
   unresolved_evidence_ids: []
   evidence_resolution_reason: All component and provider evidence IDs resolve in the tracked catalog.
   evidence_citations:
   - id: ev_tasar
-    citation: Influence of Hybridization on the Traits of Indian Tropical Tasar Silk Insect, Antheraea
-      mylitta Drury
-    locator: International Journal of Zoological Research 6, 2010, article pages 277-285, URL https://scialert.net/fulltext/?doi=ijzr.2010.277.285
-    url: https://scialert.net/fulltext/?doi=ijzr.2010.277.285
-    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-  - id: fao_ecocrop_database
-    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
-    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
-    url: https://gaez.fao.org/pages/ecocrop
-    evidence_role: ecological_provider_method_only
-  - id: fao_farm_business_school_method
-    citation: Food and Agriculture Organization, Farm Business School Handbook
-    locator: Operation-level farm labor and enterprise accounting method
-    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
-    evidence_role: labor_accounting_method_only
-  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
-    none is claimed to validate the provisional labor or conversion values.
-  validation_regions: []
-  validation_status: provisional_tbd
-  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
-    geographies are not relabeled as physical validation regions.
+    citation: Influence of Hybridization on the Traits of Indian Tropical Tasar Silk Insect, Antheraea mylitta Drury
+  - id: central-silk-board-vanya-host-chains
+    citation: Central Silk Board, Vanya silk and improved silkworm food plants
+  - id: silk-minor-host-ecology-priors
+    citation: Explicit V2 tasar, eri, and muga host-plant ecological and leaf-yield priors
+  - id: silk-chain-conversion-priors
+    citation: Explicit V2 sericulture leaf-cocoon-raw-silk conversion priors
+  - id: silk-operation-labor-priors
+    citation: Explicit V2 low-technology sericulture operation priors
+  validation_regions:
+  - central_and_eastern_india
+  validation_status: partial
+  validation_note: Named ecological positives and arid, polar, or biologically incompatible negatives are qualitative holdouts;
+    present production does not train the surface.
   exclusion_notes:
-  - Only the declared output form is counted; other products of the same taxon are excluded.
-  - Historical access, present production, viable extent, prices, and existing RGOs are audit or diagnostic
-    inputs only.
+  - Current production, historical access, HYDE, prices, and existing RGOs are audit-only.
+  - Only the declared merchantable output form is counted.
 - id: eri_silk
   scientific_names:
   - Ricinus communis
@@ -158,39 +152,42 @@ component_cards:
   - Samia ricini
   - Samia cynthia ricini
   output_form: eri_spun_raw_silk
+  output_unit: kg_raw_silk_equivalent
   yield_provider: ecocrop_sericulture
   regimes:
   - LRLM
   - LILM
   output_conversion: 1.0
-  labor:
+  labor: &id003
     fixed_days_per_ha: 120.0
-    harvest_days_per_output_unit: 2.5
-    irrigation_days_per_ha: 20.0
+    harvest_days_per_output_unit: 3.0
+    irrigation_days_per_ha: 0.0
     terrain_days_per_ha: 0.0
   confidence: low
-  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
-    analysis.
+  uncertainty: Physical provider inputs are complete; conversion and operation labor remain visible provisional priors.
   evidence_ids:
   - ev_eri
-  output_unit: kg_raw_silk_equivalent
+  - central-silk-board-vanya-host-chains
+  - silk-minor-host-ecology-priors
+  - silk-chain-conversion-priors
+  - silk-operation-labor-priors
+  - silk-host-water-requirements
+  - open-meteo-era5-island-gapfill
   management_branches:
   - regime: LRLM
+    yield_provider: ecocrop_sericulture
     dynamic_irrigation_labor: false
     status: provisional
   - regime: LILM
+    yield_provider: ecocrop_sericulture
     dynamic_irrigation_labor: true
     status: provisional
-  labor_coefficients:
-    fixed_days_per_ha: 120.0
-    harvest_days_per_output_unit: 2.5
-    irrigation_days_per_ha: 20.0
-    terrain_days_per_ha: 0.0
+  labor_coefficients: *id003
   labor_evidence_status: provisional_prior_not_empirically_calibrated
   conversion_factors:
     yield_to_declared_output: 1.0
-    note: Host-plant biomass and rearing-chain proxy is expressed as raw-silk equivalent; provisional
-      pending sericulture trial calibration.
+    note: Host-plant biomass and rearing-chain proxy is expressed as raw-silk equivalent; provisional pending sericulture
+      trial calibration.
     status: provisional_prior_not_empirically_calibrated
   evidence_resolution: resolved
   unresolved_evidence_ids: []
@@ -198,135 +195,91 @@ component_cards:
   evidence_citations:
   - id: ev_eri
     citation: Genetic analysis of scattered populations of the Indian eri silkworm, Samia cynthia ricini
-    locator: Journal of Insect Science 10, 2010, article 30, PMC3168194, Brahmaputra and northeast Indian
-      eri silk populations
-    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3168194/
-    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-  - id: fao_ecocrop_database
-    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
-    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
-    url: https://gaez.fao.org/pages/ecocrop
-    evidence_role: ecological_provider_method_only
-  - id: fao_farm_business_school_method
-    citation: Food and Agriculture Organization, Farm Business School Handbook
-    locator: Operation-level farm labor and enterprise accounting method
-    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
-    evidence_role: labor_accounting_method_only
-  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
-    none is claimed to validate the provisional labor or conversion values.
-  validation_regions: []
-  validation_status: provisional_tbd
-  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
-    geographies are not relabeled as physical validation regions.
+  - id: central-silk-board-vanya-host-chains
+    citation: Central Silk Board, Vanya silk and improved silkworm food plants
+  - id: silk-minor-host-ecology-priors
+    citation: Explicit V2 tasar, eri, and muga host-plant ecological and leaf-yield priors
+  - id: silk-chain-conversion-priors
+    citation: Explicit V2 sericulture leaf-cocoon-raw-silk conversion priors
+  - id: silk-operation-labor-priors
+    citation: Explicit V2 low-technology sericulture operation priors
+  - id: silk-host-water-requirements
+    citation: V2 conservative host-water requirements adapted from reviewed mulberry and castor/cassava rainfall envelopes
+  - id: open-meteo-era5-island-gapfill
+    citation: Open-Meteo Historical Weather API, ECMWF ERA5 model
+  validation_regions:
+  - northeast_india
+  - humid_subtropics
+  validation_status: partial
+  validation_note: Named ecological positives and arid, polar, or biologically incompatible negatives are qualitative holdouts;
+    present production does not train the surface.
   exclusion_notes:
-  - Only the declared output form is counted; other products of the same taxon are excluded.
-  - Historical access, present production, viable extent, prices, and existing RGOs are audit or diagnostic
-    inputs only.
+  - Current production, historical access, HYDE, prices, and existing RGOs are audit-only.
+  - Only the declared merchantable output form is counted.
 - id: muga_silk
   scientific_names:
   - Persea bombycina
   - Litsea polyantha
   - Antheraea assamensis
   output_form: muga_raw_silk
+  output_unit: kg_raw_silk_equivalent
   yield_provider: ecocrop_sericulture
   regimes:
   - LRLM
   output_conversion: 1.0
-  labor:
-    fixed_days_per_ha: 120.0
-    harvest_days_per_output_unit: 2.5
+  labor: &id004
+    fixed_days_per_ha: 140.0
+    harvest_days_per_output_unit: 5.0
     irrigation_days_per_ha: 0.0
     terrain_days_per_ha: 0.0
   confidence: low
-  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
-    analysis.
+  uncertainty: Physical provider inputs are complete; conversion and operation labor remain visible provisional priors.
   evidence_ids:
   - ev_muga
-  output_unit: kg_raw_silk_equivalent
+  - central-silk-board-vanya-host-chains
+  - silk-minor-host-ecology-priors
+  - silk-chain-conversion-priors
+  - silk-operation-labor-priors
   management_branches:
   - regime: LRLM
+    yield_provider: ecocrop_sericulture
     dynamic_irrigation_labor: false
     status: provisional
-  labor_coefficients:
-    fixed_days_per_ha: 120.0
-    harvest_days_per_output_unit: 2.5
-    irrigation_days_per_ha: 0.0
-    terrain_days_per_ha: 0.0
+  labor_coefficients: *id004
   labor_evidence_status: provisional_prior_not_empirically_calibrated
   conversion_factors:
     yield_to_declared_output: 1.0
-    note: Host-plant biomass and rearing-chain proxy is expressed as raw-silk equivalent; provisional
-      pending sericulture trial calibration.
+    note: Host-plant biomass and rearing-chain proxy is expressed as raw-silk equivalent; provisional pending sericulture
+      trial calibration.
     status: provisional_prior_not_empirically_calibrated
   evidence_resolution: resolved
   unresolved_evidence_ids: []
   evidence_resolution_reason: All component and provider evidence IDs resolve in the tracked catalog.
   evidence_citations:
   - id: ev_muga
-    citation: Devi, Chutia and Bhattacharyya, Food plant diversity and the endemic golden silk producing
-      silkworm Antheraea assamensis
-    locator: Entomologia Experimentalis et Applicata 169, 2021, pp.237-248, DOI 10.1111/eea.13021
-    doi: 10.1111/eea.13021
-    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-  - id: fao_ecocrop_database
-    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
-    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
-    url: https://gaez.fao.org/pages/ecocrop
-    evidence_role: ecological_provider_method_only
-  - id: fao_farm_business_school_method
-    citation: Food and Agriculture Organization, Farm Business School Handbook
-    locator: Operation-level farm labor and enterprise accounting method
-    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
-    evidence_role: labor_accounting_method_only
-  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
-    none is claimed to validate the provisional labor or conversion values.
-  validation_regions: []
-  validation_status: provisional_tbd
-  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
-    geographies are not relabeled as physical validation regions.
+    citation: Devi, Chutia and Bhattacharyya, Food plant diversity and the endemic golden silk producing silkworm Antheraea
+      assamensis
+  - id: central-silk-board-vanya-host-chains
+    citation: Central Silk Board, Vanya silk and improved silkworm food plants
+  - id: silk-minor-host-ecology-priors
+    citation: Explicit V2 tasar, eri, and muga host-plant ecological and leaf-yield priors
+  - id: silk-chain-conversion-priors
+    citation: Explicit V2 sericulture leaf-cocoon-raw-silk conversion priors
+  - id: silk-operation-labor-priors
+    citation: Explicit V2 low-technology sericulture operation priors
+  validation_regions:
+  - assam_and_northeast_india
+  validation_status: partial
+  validation_note: Named ecological positives and arid, polar, or biologically incompatible negatives are qualitative holdouts;
+    present production does not train the surface.
   exclusion_notes:
-  - Only the declared output form is counted; other products of the same taxon are excluded.
-  - Historical access, present production, viable extent, prices, and existing RGOs are audit or diagnostic
-    inputs only.
-taxonomy_evidence:
-- id: ev_mulberry
-  citation: Claudio Zanier, The Silk Cycle in China and its Migration
-  locator: Max Planck Research Library, Seri-Technics chapter 2, DOI 10.34663/9783945561461-02, domesticated
-    Bombyx mori and mulberry sericulture
-  claim: Domesticated Bombyx mori sericulture began in China and produces reeled raw silk from mulberry-fed
-    cocoons.
-  doi: 10.34663/9783945561461-02
-  confidence: high
-  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-- id: ev_tasar
-  citation: Influence of Hybridization on the Traits of Indian Tropical Tasar Silk Insect, Antheraea mylitta
-    Drury
-  locator: International Journal of Zoological Research 6, 2010, article pages 277-285, URL https://scialert.net/fulltext/?doi=ijzr.2010.277.285
-  claim: Antheraea mylitta is the wild sericigenous insect producing tropical tasar silk across central
-    India.
-  url: https://scialert.net/fulltext/?doi=ijzr.2010.277.285
-  confidence: medium
-  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-- id: ev_eri
-  citation: Genetic analysis of scattered populations of the Indian eri silkworm, Samia cynthia ricini
-  locator: Journal of Insect Science 10, 2010, article 30, PMC3168194, Brahmaputra and northeast Indian
-    eri silk populations
-  claim: Samia cynthia ricini (= Samia ricini) is the Indian eri silkworm used for commercial silk production
-    in the Brahmaputra and northeast Indian region.
-  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3168194/
-  confidence: high
-  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-- id: ev_muga
-  citation: Devi, Chutia and Bhattacharyya, Food plant diversity and the endemic golden silk producing
-    silkworm Antheraea assamensis
-  locator: Entomologia Experimentalis et Applicata 169, 2021, pp.237-248, DOI 10.1111/eea.13021
-  claim: Antheraea assamensis is the semi-domesticated, endemic Assam muga silkworm producing golden silk.
-  doi: 10.1111/eea.13021
-  confidence: high
-  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
+  - Current production, historical access, HYDE, prices, and existing RGOs are audit-only.
+  - Only the declared merchantable output form is counted.
 method_sources:
-- gaez_yxx
+- nasa_mod17
+- fao_gez
 - fao_ecocrop
+- agera5
+- gaez_hwsd
+- hydrosheds
 - fao_labor_accounting
-model_card_contract_version: 2
-evidence_catalog: research/farmed_goods/evidence_catalog.yaml
