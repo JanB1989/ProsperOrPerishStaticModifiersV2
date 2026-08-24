@@ -1239,6 +1239,35 @@ evidence:
     claim: Declares provisional labor accounting transparently pending comparable operation-level historical enterprise budgets.
     confidence: low
     evidence_role: provisional_labor_priors
+  fao-ecocrop-dye-physiology-yields:
+    id: fao-ecocrop-dye-physiology-yields
+    citation: Food and Agriculture Organization, EcoCrop dye-plant profiles
+    locator: Indigofera tinctoria 6889, Bixa orellana 520, Carthamus tinctorius 2514, Curcuma longa 828, and Rubia tinctorum 9344
+    url: https://ecocrop.apps.fao.org/ecocrop/srv/en/cropView?id=6889
+    claim: Supplies reviewed crop forms and climate envelopes, plus indigo biomass/dye yield and annatto seed/dye recovery magnitudes.
+    confidence: medium
+    evidence_role: ecological_response_and_output_calibration
+  dye-active-output-conversion-priors:
+    id: dye-active-output-conversion-priors
+    citation: Explicit V2 dye-active extract-equivalent conversion priors
+    locator: Indigo/woad indigotin, madder alizarin, brazilwood brazilin, logwood hematoxylin, annatto bixin, weld luteolin, safflower carthamin, and turmeric curcumin equivalents
+    claim: Converts unlike raw leaves, roots, wood, seeds, and florets into one declared dye-active output unit before component comparison.
+    confidence: low
+    evidence_role: provisional_output_conversion
+  dye-minor-component-priors:
+    id: dye-minor-component-priors
+    citation: Explicit V2 minor dye-plant ecological and annualized-output priors
+    locator: Tracked response envelopes for woad, madder, brazilwood, logwood, and weld
+    claim: Makes sparse-evidence assumptions visible; present production and occurrence density do not train the canonical response.
+    confidence: low
+    evidence_role: provisional_ecological_and_yield_priors
+  dye-operation-labor-priors:
+    id: dye-operation-labor-priors
+    citation: Explicit V2 low-technology dye-crop operation priors
+    locator: Component-specific establishment, leaf/root/flower/wood harvest, fermentation, extraction, drying, grinding, and annualized tree-maintenance person-days
+    claim: Declares provisional labor accounting transparently pending comparable operation-level historical enterprise budgets.
+    confidence: low
+    evidence_role: provisional_labor_priors
   gaez-v5-hwsd-sq0-low-input:
     id: gaez-v5-hwsd-sq0-low-input
     citation: FAO/IIASA, Global Agro-Ecological Zones v5, soil-quality evaluation

@@ -9,251 +9,144 @@ location_statistic: geodesic_area_weighted_p75_positive
 normalization:
   method: log1p_quantile
   anchors: config/normalization_anchors.yaml
-  anchor_fields:
-  - log_q05
-  - log_q95
+  anchor_fields: [log_q05, log_q95]
   log_lower_quantile: 0.05
   log_upper_quantile: 0.95
-modifier_preview:
-  minimum: -0.3
-  maximum: 0.3
-diagnostics:
-- gaez_sxx
-- gaez_sx3
-- hyde_1300_for_1337_audit
-- historical_availability_audit
+modifier_preview: {minimum: -0.3, maximum: 0.3}
+diagnostics: [gaez_sxx, gaez_sx3, hyde_1300_for_1337_audit, historical_availability_audit]
 components:
 - id: indigo_dye
-  scientific_names:
-  - Indigofera tinctoria
-  output_form: natural_indigo_dyestuff
+  scientific_names: [Indigofera tinctoria]
+  output_form: extracted_indigotin_equivalent
   yield_provider: ecocrop
   relationship: direct
-  regimes:
-  - LRLM
+  regimes: [LRLM]
   output_conversion: 1.0
-  output_conversion_note: Custom provider output is already expressed in the good's declared merchantable-equivalent
-    unit; provisional until field-trial calibration.
-  source_ids:
-  - fao_ecocrop
-  - agera5
-  - gaez_hwsd
-  evidence_ids:
-  - ev_indigo
+  output_conversion_note: Custom provider output is already kilograms of dye-active extract equivalent, after leaf fermentation and precipitation losses.
+  source_ids: [fao_ecocrop, agera5, gaez_hwsd]
+  evidence_ids: [ev_indigo, fao-ecocrop-dye-physiology-yields, dye-active-output-conversion-priors, dye-operation-labor-priors, open-meteo-era5-island-gapfill]
   output_unit: kg_standard_dyestuff_equivalent
-  labor:
-    fixed_days_per_ha: 70.0
-    harvest_days_per_output_unit: 0.12
-    irrigation_days_per_ha: 0.0
-    terrain_days_per_ha: 0.0
+  labor: {fixed_days_per_ha: 100.0, harvest_days_per_output_unit: 1.5, irrigation_days_per_ha: 0.0, terrain_days_per_ha: 0.0}
   calibration_status: provisional_prior
-  confidence: low
-  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+  confidence: medium
+  evidence_role: FAO indigo ecology and output magnitude with explicit extraction and fermentation labor.
 - id: woad_dye
-  scientific_names:
-  - Isatis tinctoria
-  output_form: woad_dyestuff
+  scientific_names: [Isatis tinctoria]
+  output_form: extracted_indigotin_equivalent
   yield_provider: ecocrop
   relationship: direct
-  regimes:
-  - LRLM
+  regimes: [LRLM]
   output_conversion: 1.0
-  output_conversion_note: Custom provider output is already expressed in the good's declared merchantable-equivalent
-    unit; provisional until field-trial calibration.
-  source_ids:
-  - fao_ecocrop
-  - agera5
-  - gaez_hwsd
-  evidence_ids:
-  - ev_woad
+  output_conversion_note: Custom provider output is already kilograms of indigo-equivalent dye capacity after woad-ball processing losses.
+  source_ids: [agera5, gaez_hwsd]
+  evidence_ids: [ev_woad, dye-minor-component-priors, dye-active-output-conversion-priors, dye-operation-labor-priors, open-meteo-era5-island-gapfill]
   output_unit: kg_standard_dyestuff_equivalent
-  labor:
-    fixed_days_per_ha: 70.0
-    harvest_days_per_output_unit: 0.12
-    irrigation_days_per_ha: 0.0
-    terrain_days_per_ha: 0.0
+  labor: {fixed_days_per_ha: 120.0, harvest_days_per_output_unit: 2.0, irrigation_days_per_ha: 0.0, terrain_days_per_ha: 0.0}
   calibration_status: provisional_prior
   confidence: low
-  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+  evidence_role: Explicit low-confidence cool-temperate woad and hand-processing prior.
 - id: madder_dye
-  scientific_names:
-  - Rubia tinctorum
-  output_form: madder_root_dyestuff
+  scientific_names: [Rubia tinctorum]
+  output_form: extracted_alizarin_equivalent
   yield_provider: ecocrop
   relationship: direct
-  regimes:
-  - LRLM
+  regimes: [LRLM]
   output_conversion: 1.0
-  output_conversion_note: Custom provider output is already expressed in the good's declared merchantable-equivalent
-    unit; provisional until field-trial calibration.
-  source_ids:
-  - fao_ecocrop
-  - agera5
-  - gaez_hwsd
-  evidence_ids:
-  - ev_madder
+  output_conversion_note: Custom provider output is already kilograms of alizarin-equivalent dye capacity after root drying and grinding.
+  source_ids: [fao_ecocrop, agera5, gaez_hwsd]
+  evidence_ids: [ev_madder, dye-minor-component-priors, dye-active-output-conversion-priors, dye-operation-labor-priors, open-meteo-era5-island-gapfill]
   output_unit: kg_standard_dyestuff_equivalent
-  labor:
-    fixed_days_per_ha: 70.0
-    harvest_days_per_output_unit: 0.12
-    irrigation_days_per_ha: 0.0
-    terrain_days_per_ha: 0.0
+  labor: {fixed_days_per_ha: 90.0, harvest_days_per_output_unit: 1.5, irrigation_days_per_ha: 0.0, terrain_days_per_ha: 0.0}
   calibration_status: provisional_prior
   confidence: low
-  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+  evidence_role: EcoCrop crop-form and soil evidence with provisional climate, active-dye, and root-processing priors.
 - id: brazilwood_dye
-  scientific_names:
-  - Paubrasilia echinata
-  output_form: brazilwood_dyewood
+  scientific_names: [Paubrasilia echinata]
+  output_form: extracted_brazilin_equivalent
   yield_provider: ecocrop
   relationship: direct
-  regimes:
-  - LRLM
+  regimes: [LRLM]
   output_conversion: 1.0
-  output_conversion_note: Custom provider output is already expressed in the good's declared merchantable-equivalent
-    unit; provisional until field-trial calibration.
-  source_ids:
-  - fao_ecocrop
-  - agera5
-  - gaez_hwsd
-  evidence_ids:
-  - ev_brazilwood
+  output_conversion_note: Annualized managed-tree output is already kilograms of brazilin-equivalent dye capacity.
+  source_ids: [agera5, gaez_hwsd]
+  evidence_ids: [ev_brazilwood, dye-minor-component-priors, dye-active-output-conversion-priors, dye-operation-labor-priors, open-meteo-era5-island-gapfill]
   output_unit: kg_standard_dyestuff_equivalent
-  labor:
-    fixed_days_per_ha: 70.0
-    harvest_days_per_output_unit: 0.12
-    irrigation_days_per_ha: 0.0
-    terrain_days_per_ha: 0.0
+  labor: {fixed_days_per_ha: 40.0, harvest_days_per_output_unit: 1.2, irrigation_days_per_ha: 0.0, terrain_days_per_ha: 0.0}
   calibration_status: provisional_prior
   confidence: low
-  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+  evidence_role: Explicit low-confidence managed Atlantic-forest dyewood prior; wild extraction density is excluded.
 - id: logwood_dye
-  scientific_names:
-  - Haematoxylum campechianum
-  output_form: logwood_dyewood
+  scientific_names: [Haematoxylum campechianum]
+  output_form: extracted_hematoxylin_equivalent
   yield_provider: ecocrop
   relationship: direct
-  regimes:
-  - LRLM
+  regimes: [LRLM]
   output_conversion: 1.0
-  output_conversion_note: Custom provider output is already expressed in the good's declared merchantable-equivalent
-    unit; provisional until field-trial calibration.
-  source_ids:
-  - fao_ecocrop
-  - agera5
-  - gaez_hwsd
-  evidence_ids:
-  - ev_logwood
+  output_conversion_note: Annualized managed-tree output is already kilograms of hematoxylin-equivalent dye capacity.
+  source_ids: [agera5, gaez_hwsd]
+  evidence_ids: [ev_logwood, dye-minor-component-priors, dye-active-output-conversion-priors, dye-operation-labor-priors, open-meteo-era5-island-gapfill]
   output_unit: kg_standard_dyestuff_equivalent
-  labor:
-    fixed_days_per_ha: 70.0
-    harvest_days_per_output_unit: 0.12
-    irrigation_days_per_ha: 0.0
-    terrain_days_per_ha: 0.0
+  labor: {fixed_days_per_ha: 40.0, harvest_days_per_output_unit: 1.0, irrigation_days_per_ha: 0.0, terrain_days_per_ha: 0.0}
   calibration_status: provisional_prior
   confidence: low
-  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+  evidence_role: Explicit low-confidence managed tropical dyewood prior; wild extraction density is excluded.
 - id: annatto_dye
-  scientific_names:
-  - Bixa orellana
-  output_form: annatto_seed_dyestuff
+  scientific_names: [Bixa orellana]
+  output_form: extracted_bixin_equivalent
   yield_provider: ecocrop
   relationship: direct
-  regimes:
-  - LRLM
+  regimes: [LRLM]
   output_conversion: 1.0
-  output_conversion_note: Custom provider output is already expressed in the good's declared merchantable-equivalent
-    unit; provisional until field-trial calibration.
-  source_ids:
-  - fao_ecocrop
-  - agera5
-  - gaez_hwsd
-  evidence_ids:
-  - ev_annatto
+  output_conversion_note: Custom provider output is kilograms of bixin-equivalent dye capacity from FAO seed yield and dye recovery.
+  source_ids: [fao_ecocrop, agera5, gaez_hwsd]
+  evidence_ids: [ev_annatto, fao-ecocrop-dye-physiology-yields, dye-active-output-conversion-priors, dye-operation-labor-priors, open-meteo-era5-island-gapfill]
   output_unit: kg_standard_dyestuff_equivalent
-  labor:
-    fixed_days_per_ha: 70.0
-    harvest_days_per_output_unit: 0.12
-    irrigation_days_per_ha: 0.0
-    terrain_days_per_ha: 0.0
+  labor: {fixed_days_per_ha: 70.0, harvest_days_per_output_unit: 0.8, irrigation_days_per_ha: 0.0, terrain_days_per_ha: 0.0}
   calibration_status: provisional_prior
-  confidence: low
-  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+  confidence: medium
+  evidence_role: Direct FAO climate, seed yield, and dye-recovery calibration with provisional orchard labor.
 - id: weld_dye
-  scientific_names:
-  - Reseda luteola
-  output_form: weld_leaf_dyestuff
+  scientific_names: [Reseda luteola]
+  output_form: extracted_luteolin_equivalent
   yield_provider: ecocrop
   relationship: direct
-  regimes:
-  - LRLM
+  regimes: [LRLM]
   output_conversion: 1.0
-  output_conversion_note: Custom provider output is already expressed in the good's declared merchantable-equivalent
-    unit; provisional until field-trial calibration.
-  source_ids:
-  - fao_ecocrop
-  - agera5
-  - gaez_hwsd
-  evidence_ids:
-  - ev_weld
+  output_conversion_note: Custom provider output is already kilograms of luteolin-equivalent dye capacity after drying and extraction.
+  source_ids: [agera5, gaez_hwsd]
+  evidence_ids: [ev_weld, dye-minor-component-priors, dye-active-output-conversion-priors, dye-operation-labor-priors, open-meteo-era5-island-gapfill]
   output_unit: kg_standard_dyestuff_equivalent
-  labor:
-    fixed_days_per_ha: 70.0
-    harvest_days_per_output_unit: 0.12
-    irrigation_days_per_ha: 0.0
-    terrain_days_per_ha: 0.0
+  labor: {fixed_days_per_ha: 70.0, harvest_days_per_output_unit: 1.5, irrigation_days_per_ha: 0.0, terrain_days_per_ha: 0.0}
   calibration_status: provisional_prior
   confidence: low
-  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+  evidence_role: Explicit low-confidence Mediterranean and temperate yellow-dye prior.
 - id: safflower_dye
-  scientific_names:
-  - Carthamus tinctorius
-  output_form: safflower_flower_dyestuff
+  scientific_names: [Carthamus tinctorius]
+  output_form: extracted_carthamin_equivalent
   yield_provider: ecocrop
   relationship: direct
-  regimes:
-  - LRLM
+  regimes: [LRLM]
   output_conversion: 1.0
-  output_conversion_note: Custom provider output is already expressed in the good's declared merchantable-equivalent
-    unit; provisional until field-trial calibration.
-  source_ids:
-  - fao_ecocrop
-  - agera5
-  - gaez_hwsd
-  evidence_ids:
-  - ev_safflower
+  output_conversion_note: Custom provider output is kilograms of flower-derived carthamin-equivalent dye capacity; seed oil is excluded.
+  source_ids: [fao_ecocrop, agera5, gaez_hwsd]
+  evidence_ids: [ev_safflower, fao-ecocrop-dye-physiology-yields, dye-active-output-conversion-priors, dye-operation-labor-priors, open-meteo-era5-island-gapfill]
   output_unit: kg_standard_dyestuff_equivalent
-  labor:
-    fixed_days_per_ha: 70.0
-    harvest_days_per_output_unit: 0.12
-    irrigation_days_per_ha: 0.0
-    terrain_days_per_ha: 0.0
+  labor: {fixed_days_per_ha: 80.0, harvest_days_per_output_unit: 5.0, irrigation_days_per_ha: 0.0, terrain_days_per_ha: 0.0}
   calibration_status: provisional_prior
-  confidence: low
-  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+  confidence: medium
+  evidence_role: Direct FAO safflower climate response with hand-picked flower dye separated from oilseed output.
 - id: turmeric_dye
-  scientific_names:
-  - Curcuma longa
-  output_form: turmeric_rhizome_dyestuff
+  scientific_names: [Curcuma longa]
+  output_form: extracted_curcumin_equivalent
   yield_provider: ecocrop
   relationship: direct
-  regimes:
-  - LRLM
+  regimes: [LRLM]
   output_conversion: 1.0
-  output_conversion_note: Custom provider output is already expressed in the good's declared merchantable-equivalent
-    unit; provisional until field-trial calibration.
-  source_ids:
-  - fao_ecocrop
-  - agera5
-  - gaez_hwsd
-  evidence_ids:
-  - ev_turmeric
+  output_conversion_note: Custom provider output is kilograms of curcumin-equivalent dye capacity after rhizome drying and grinding.
+  source_ids: [fao_ecocrop, agera5, gaez_hwsd]
+  evidence_ids: [ev_turmeric, fao-ecocrop-dye-physiology-yields, dye-active-output-conversion-priors, dye-operation-labor-priors, open-meteo-era5-island-gapfill]
   output_unit: kg_standard_dyestuff_equivalent
-  labor:
-    fixed_days_per_ha: 70.0
-    harvest_days_per_output_unit: 0.12
-    irrigation_days_per_ha: 0.0
-    terrain_days_per_ha: 0.0
+  labor: {fixed_days_per_ha: 100.0, harvest_days_per_output_unit: 0.8, irrigation_days_per_ha: 0.0, terrain_days_per_ha: 0.0}
   calibration_status: provisional_prior
-  confidence: low
-  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+  confidence: medium
+  evidence_role: Direct FAO turmeric climate response with dye output separated from food and medicinal use.

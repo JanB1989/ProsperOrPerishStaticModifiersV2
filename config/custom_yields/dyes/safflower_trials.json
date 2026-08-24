@@ -1,0 +1,1 @@
+{"schema_version":1,"management":"low_input","output_unit":"kg_standard_dyestuff_equivalent","trials":[{"trial_id":"safflower_carthamin_equivalent_prior","yield_per_ha":8,"mean_temperature_c":26,"annual_precipitation_mm":800,"soil_response":1.0,"evidence_id":"dye-active-output-conversion-priors","validation_region":"western_and_central_asia"}]}

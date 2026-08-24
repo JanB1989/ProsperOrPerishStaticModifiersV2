@@ -1,0 +1,1 @@
+{"schema_version":1,"management":"low_input","output_unit":"kg_standard_dyestuff_equivalent","trials":[{"trial_id":"madder_alizarin_equivalent_prior","yield_per_ha":40,"mean_temperature_c":18,"annual_precipitation_mm":750,"soil_response":1.0,"evidence_id":"dye-active-output-conversion-priors","validation_region":"mediterranean_and_western_asia"}]}

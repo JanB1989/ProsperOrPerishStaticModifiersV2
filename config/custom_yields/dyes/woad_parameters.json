@@ -1,0 +1,1 @@
+{"schema_version":1,"temperature_c":{"minimum":3,"lower_optimum":10,"upper_optimum":18,"maximum":28},"annual_precipitation_mm":{"minimum":300,"lower_optimum":500,"upper_optimum":1000,"maximum":1800},"calibration_quantile":0.5,"evidence_ids":["dye-minor-component-priors"]}

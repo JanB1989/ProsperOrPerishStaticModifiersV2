@@ -1,0 +1,1 @@
+{"schema_version":1,"management":"low_input","output_unit":"kg_standard_dyestuff_equivalent","trials":[{"trial_id":"indigo_active_extract_conservative","yield_per_ha":50,"mean_temperature_c":25,"annual_precipitation_mm":1100,"soil_response":1.0,"evidence_id":"dye-active-output-conversion-priors","validation_region":"south_asia_and_southeast_asia"}]}

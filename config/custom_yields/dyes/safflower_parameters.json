@@ -1,0 +1,1 @@
+{"schema_version":1,"temperature_c":{"minimum":5,"lower_optimum":20,"upper_optimum":32,"maximum":45},"annual_precipitation_mm":{"minimum":300,"lower_optimum":600,"upper_optimum":1000,"maximum":1400},"calibration_quantile":0.5,"evidence_ids":["fao-ecocrop-dye-physiology-yields"]}

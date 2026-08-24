@@ -993,6 +993,69 @@ jobs:
     output_unit: kg_retted_fiber_equivalent
     sources: {temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif, precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif, soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif, soil_role: gaez_soil_response, ecocrop_parameters: custom_yields/fiber_crops/kapok_parameters.json, low_input_trials: custom_yields/fiber_crops/kapok_trials.json}
     validation: {status: pending, regions: [west_africa, maritime_southeast_asia, tropical_americas], evidence_ids: [fiber-minor-component-priors, fiber-operation-labor-priors, open-meteo-era5-island-gapfill], notes: Low-confidence floss-yield prior; current production and occurrence density are excluded.}
+  - id: dyes-indigo-lrlm
+    provider: ecocrop
+    output: ../data/input_data/custom_yields/dyes/indigo_dye.LRLM.tif
+    output_unit: kg_standard_dyestuff_equivalent
+    sources: {temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif, precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif, soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif, soil_role: gaez_soil_response, ecocrop_parameters: custom_yields/dyes/indigo_parameters.json, low_input_trials: custom_yields/dyes/indigo_trials.json}
+    validation: {status: partial, regions: [south_asia, southeast_asia, tropical_africa], evidence_ids: [ev_indigo, fao-ecocrop-dye-physiology-yields, dye-active-output-conversion-priors, dye-operation-labor-priors, open-meteo-era5-island-gapfill], notes: Dye-active extract is calibrated independently of present indigo production geography.}
+
+  - id: dyes-woad-lrlm
+    provider: ecocrop
+    output: ../data/input_data/custom_yields/dyes/woad_dye.LRLM.tif
+    output_unit: kg_standard_dyestuff_equivalent
+    sources: {temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif, precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif, soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif, soil_role: gaez_soil_response, ecocrop_parameters: custom_yields/dyes/woad_parameters.json, low_input_trials: custom_yields/dyes/woad_trials.json}
+    validation: {status: pending, regions: [western_europe, central_europe, anatolia], evidence_ids: [ev_woad, dye-minor-component-priors, dye-active-output-conversion-priors, dye-operation-labor-priors, open-meteo-era5-island-gapfill], notes: Low-confidence cool-temperate indigotin-equivalent prior.}
+
+  - id: dyes-madder-lrlm
+    provider: ecocrop
+    output: ../data/input_data/custom_yields/dyes/madder_dye.LRLM.tif
+    output_unit: kg_standard_dyestuff_equivalent
+    sources: {temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif, precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif, soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif, soil_role: gaez_soil_response, ecocrop_parameters: custom_yields/dyes/madder_parameters.json, low_input_trials: custom_yields/dyes/madder_trials.json}
+    validation: {status: pending, regions: [mediterranean, western_asia, central_asia], evidence_ids: [ev_madder, dye-minor-component-priors, dye-active-output-conversion-priors, dye-operation-labor-priors, open-meteo-era5-island-gapfill], notes: EcoCrop confirms crop form and soils but lacks numeric climate bounds; tracked climate values remain provisional.}
+
+  - id: dyes-brazilwood-lrlm
+    provider: ecocrop
+    output: ../data/input_data/custom_yields/dyes/brazilwood_dye.LRLM.tif
+    output_unit: kg_standard_dyestuff_equivalent
+    sources: {temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif, precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif, soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif, soil_role: gaez_soil_response, ecocrop_parameters: custom_yields/dyes/brazilwood_parameters.json, low_input_trials: custom_yields/dyes/brazilwood_trials.json}
+    validation: {status: pending, regions: [atlantic_forest_brazil], evidence_ids: [ev_brazilwood, dye-minor-component-priors, dye-active-output-conversion-priors, dye-operation-labor-priors, open-meteo-era5-island-gapfill], notes: Managed-tree annualized brazilin-equivalent output remains low-confidence.}
+
+  - id: dyes-logwood-lrlm
+    provider: ecocrop
+    output: ../data/input_data/custom_yields/dyes/logwood_dye.LRLM.tif
+    output_unit: kg_standard_dyestuff_equivalent
+    sources: {temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif, precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif, soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif, soil_role: gaez_soil_response, ecocrop_parameters: custom_yields/dyes/logwood_parameters.json, low_input_trials: custom_yields/dyes/logwood_trials.json}
+    validation: {status: pending, regions: [yucatan, central_america, caribbean], evidence_ids: [ev_logwood, dye-minor-component-priors, dye-active-output-conversion-priors, dye-operation-labor-priors, open-meteo-era5-island-gapfill], notes: Managed-tree annualized hematoxylin-equivalent output remains low-confidence.}
+
+  - id: dyes-annatto-lrlm
+    provider: ecocrop
+    output: ../data/input_data/custom_yields/dyes/annatto_dye.LRLM.tif
+    output_unit: kg_standard_dyestuff_equivalent
+    sources: {temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif, precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif, soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif, soil_role: gaez_soil_response, ecocrop_parameters: custom_yields/dyes/annatto_parameters.json, low_input_trials: custom_yields/dyes/annatto_trials.json}
+    validation: {status: partial, regions: [tropical_americas, caribbean, maritime_southeast_asia], evidence_ids: [ev_annatto, fao-ecocrop-dye-physiology-yields, dye-active-output-conversion-priors, dye-operation-labor-priors, open-meteo-era5-island-gapfill], notes: FAO seed yield and dye recovery directly bound the bixin-equivalent ceiling.}
+
+  - id: dyes-weld-lrlm
+    provider: ecocrop
+    output: ../data/input_data/custom_yields/dyes/weld_dye.LRLM.tif
+    output_unit: kg_standard_dyestuff_equivalent
+    sources: {temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif, precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif, soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif, soil_role: gaez_soil_response, ecocrop_parameters: custom_yields/dyes/weld_parameters.json, low_input_trials: custom_yields/dyes/weld_trials.json}
+    validation: {status: pending, regions: [mediterranean, western_europe], evidence_ids: [ev_weld, dye-minor-component-priors, dye-active-output-conversion-priors, dye-operation-labor-priors, open-meteo-era5-island-gapfill], notes: Low-confidence luteolin-equivalent prior.}
+
+  - id: dyes-safflower-lrlm
+    provider: ecocrop
+    output: ../data/input_data/custom_yields/dyes/safflower_dye.LRLM.tif
+    output_unit: kg_standard_dyestuff_equivalent
+    sources: {temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif, precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif, soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif, soil_role: gaez_soil_response, ecocrop_parameters: custom_yields/dyes/safflower_parameters.json, low_input_trials: custom_yields/dyes/safflower_trials.json}
+    validation: {status: partial, regions: [western_asia, central_asia, north_africa], evidence_ids: [ev_safflower, fao-ecocrop-dye-physiology-yields, dye-active-output-conversion-priors, dye-operation-labor-priors, open-meteo-era5-island-gapfill], notes: Flower dye is modeled separately from prohibited GAEZ oilseed yield.}
+
+  - id: dyes-turmeric-lrlm
+    provider: ecocrop
+    output: ../data/input_data/custom_yields/dyes/turmeric_dye.LRLM.tif
+    output_unit: kg_standard_dyestuff_equivalent
+    sources: {temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif, precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif, soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif, soil_role: gaez_soil_response, ecocrop_parameters: custom_yields/dyes/turmeric_parameters.json, low_input_trials: custom_yields/dyes/turmeric_trials.json}
+    validation: {status: partial, regions: [south_asia, southeast_asia], evidence_ids: [ev_turmeric, fao-ecocrop-dye-physiology-yields, dye-active-output-conversion-priors, dye-operation-labor-priors, open-meteo-era5-island-gapfill], notes: Curcumin-equivalent output excludes turmeric used as food or medicine.}
+
 irrigation_jobs:
   - id: fruit-date-irrigation-demand
     provider: custom_crop_water_balance

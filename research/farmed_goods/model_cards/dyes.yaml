@@ -1,54 +1,55 @@
 schema_version: 1
+model_card_contract_version: 2
 good: dyes
-canonical_question: If this good were deliberately produced here using the declared low-technology regime,
-  how much merchantable output could be obtained per worker-day?
+evidence_catalog: research/farmed_goods/evidence_catalog.yaml
+canonical_question: If dye plants were deliberately farmed here using low technology, how much dye-active extract-equivalent
+  output could be obtained per worker-day?
 normalization:
   method: log1p_quantile
   anchors: config/normalization_anchors.yaml
   anchor_fields:
   - log_q05
   - log_q95
-aggregation: Maximum component/regime efficiency, then geodesic-area-weighted P75 across positive viable
-  cells.
+aggregation: Maximum component efficiency, then geodesic-area-weighted P75 across positive viable cells.
 calibration_status: provisional
-coefficient_provenance: Numeric labor and conversion values are explicit modeling priors. They are not
-  attributed to the taxonomy sources and must be replaced or accepted through documented calibration.
+coefficient_provenance: Numeric response, dye-active conversion, and labor coefficients are explicit provisional priors; they
+  are not attributed to taxonomy sources and require regional balance acceptance.
 historical_access_role: audit_only
 extent_role: separate_diagnostic_only
 component_cards:
 - id: indigo_dye
   scientific_names:
   - Indigofera tinctoria
-  output_form: natural_indigo_dyestuff
+  output_form: extracted_indigotin_equivalent
+  output_unit: kg_standard_dyestuff_equivalent
   yield_provider: ecocrop
   regimes:
   - LRLM
   output_conversion: 1.0
-  labor:
-    fixed_days_per_ha: 70.0
-    harvest_days_per_output_unit: 0.12
+  labor: &id001
+    fixed_days_per_ha: 100.0
+    harvest_days_per_output_unit: 1.5
     irrigation_days_per_ha: 0.0
     terrain_days_per_ha: 0.0
-  confidence: low
-  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
-    analysis.
+  confidence: medium
+  uncertainty: FAO indigo ecology and output magnitude with explicit extraction and fermentation labor.
   evidence_ids:
   - ev_indigo
-  output_unit: kg_standard_dyestuff_equivalent
+  - fao-ecocrop-dye-physiology-yields
+  - dye-active-output-conversion-priors
+  - dye-operation-labor-priors
+  - open-meteo-era5-island-gapfill
   management_branches:
   - regime: LRLM
+    yield_provider: ecocrop
     dynamic_irrigation_labor: false
     status: provisional
-  labor_coefficients:
-    fixed_days_per_ha: 70.0
-    harvest_days_per_output_unit: 0.12
-    irrigation_days_per_ha: 0.0
-    terrain_days_per_ha: 0.0
+  labor_coefficients: *id001
   labor_evidence_status: provisional_prior_not_empirically_calibrated
   conversion_factors:
     yield_to_declared_output: 1.0
-    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
-      provisional until field-trial calibration.
+    note: Custom provider output is already kilograms of dye-active extract equivalent, after leaf fermentation and precipitation
+      losses.
     status: provisional_prior_not_empirically_calibrated
   evidence_resolution: resolved
   unresolved_evidence_ids: []
@@ -56,64 +57,57 @@ component_cards:
   evidence_citations:
   - id: ev_indigo
     citation: Royal Botanic Gardens, Kew, Plants of the World Online, Indigofera tinctoria L.
-    locator: 'POWO General information and Uses entries: native range from the Indian Subcontinent to
-      Indo-China and tropical Africa; Economic Botany Collection common name indigo'
-    url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A500111-1/general-information
-    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-  - id: fao_ecocrop_database
-    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
-    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
-    url: https://gaez.fao.org/pages/ecocrop
-    evidence_role: ecological_provider_method_only
-  - id: fao_farm_business_school_method
-    citation: Food and Agriculture Organization, Farm Business School Handbook
-    locator: Operation-level farm labor and enterprise accounting method
-    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
-    evidence_role: labor_accounting_method_only
-  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
-    none is claimed to validate the provisional labor or conversion values.
-  validation_regions: []
-  validation_status: provisional_tbd
-  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
-    geographies are not relabeled as physical validation regions.
+  - id: fao-ecocrop-dye-physiology-yields
+    citation: Food and Agriculture Organization, EcoCrop dye-plant profiles
+  - id: dye-active-output-conversion-priors
+    citation: Explicit V2 dye-active extract-equivalent conversion priors
+  - id: dye-operation-labor-priors
+    citation: Explicit V2 low-technology dye-crop operation priors
+  - id: open-meteo-era5-island-gapfill
+    citation: Open-Meteo Historical Weather API, ECMWF ERA5 model
+  validation_regions:
+  - south_asia
+  - southeast_asia
+  - tropical_africa
+  validation_status: partial
+  validation_note: Regional ecological positives and incompatible climates are qualitative holdouts; production geography
+    is audit-only.
   exclusion_notes:
   - synthetic indigo
-  - woad
-  - indigo pigment manufacture
+  - raw green biomass
   - dyed cloth
 - id: woad_dye
   scientific_names:
   - Isatis tinctoria
-  output_form: woad_dyestuff
+  output_form: extracted_indigotin_equivalent
+  output_unit: kg_standard_dyestuff_equivalent
   yield_provider: ecocrop
   regimes:
   - LRLM
   output_conversion: 1.0
-  labor:
-    fixed_days_per_ha: 70.0
-    harvest_days_per_output_unit: 0.12
+  labor: &id002
+    fixed_days_per_ha: 120.0
+    harvest_days_per_output_unit: 2.0
     irrigation_days_per_ha: 0.0
     terrain_days_per_ha: 0.0
   confidence: low
-  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
-    analysis.
+  uncertainty: Explicit low-confidence cool-temperate woad and hand-processing prior.
   evidence_ids:
   - ev_woad
-  output_unit: kg_standard_dyestuff_equivalent
+  - dye-minor-component-priors
+  - dye-active-output-conversion-priors
+  - dye-operation-labor-priors
+  - open-meteo-era5-island-gapfill
   management_branches:
   - regime: LRLM
+    yield_provider: ecocrop
     dynamic_irrigation_labor: false
     status: provisional
-  labor_coefficients:
-    fixed_days_per_ha: 70.0
-    harvest_days_per_output_unit: 0.12
-    irrigation_days_per_ha: 0.0
-    terrain_days_per_ha: 0.0
+  labor_coefficients: *id002
   labor_evidence_status: provisional_prior_not_empirically_calibrated
   conversion_factors:
     yield_to_declared_output: 1.0
-    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
-      provisional until field-trial calibration.
+    note: Custom provider output is already kilograms of indigo-equivalent dye capacity after woad-ball processing losses.
     status: provisional_prior_not_empirically_calibrated
   evidence_resolution: resolved
   unresolved_evidence_ids: []
@@ -121,64 +115,57 @@ component_cards:
   evidence_citations:
   - id: ev_woad
     citation: Royal Botanic Gardens, Kew, Plants of the World Online, Isatis tinctoria L.
-    locator: 'POWO General information and Distribution entries: native southeastern/eastern Europe to
-      Türkiye; Economic Botany Collection woad common-name record'
-    url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A285873-1/general-information
-    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-  - id: fao_ecocrop_database
-    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
-    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
-    url: https://gaez.fao.org/pages/ecocrop
-    evidence_role: ecological_provider_method_only
-  - id: fao_farm_business_school_method
-    citation: Food and Agriculture Organization, Farm Business School Handbook
-    locator: Operation-level farm labor and enterprise accounting method
-    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
-    evidence_role: labor_accounting_method_only
-  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
-    none is claimed to validate the provisional labor or conversion values.
-  validation_regions: []
-  validation_status: provisional_tbd
-  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
-    geographies are not relabeled as physical validation regions.
+  - id: dye-minor-component-priors
+    citation: Explicit V2 minor dye-plant ecological and annualized-output priors
+  - id: dye-active-output-conversion-priors
+    citation: Explicit V2 dye-active extract-equivalent conversion priors
+  - id: dye-operation-labor-priors
+    citation: Explicit V2 low-technology dye-crop operation priors
+  - id: open-meteo-era5-island-gapfill
+    citation: Open-Meteo Historical Weather API, ECMWF ERA5 model
+  validation_regions:
+  - western_europe
+  - central_europe
+  - anatolia
+  validation_status: provisional
+  validation_note: Regional ecological positives and incompatible climates are qualitative holdouts; production geography
+    is audit-only.
   exclusion_notes:
-  - indigo
   - synthetic indigo
-  - dyed cloth
   - woad seed oil
+  - dyed cloth
 - id: madder_dye
   scientific_names:
   - Rubia tinctorum
-  output_form: madder_root_dyestuff
+  output_form: extracted_alizarin_equivalent
+  output_unit: kg_standard_dyestuff_equivalent
   yield_provider: ecocrop
   regimes:
   - LRLM
   output_conversion: 1.0
-  labor:
-    fixed_days_per_ha: 70.0
-    harvest_days_per_output_unit: 0.12
+  labor: &id003
+    fixed_days_per_ha: 90.0
+    harvest_days_per_output_unit: 1.5
     irrigation_days_per_ha: 0.0
     terrain_days_per_ha: 0.0
   confidence: low
-  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
-    analysis.
+  uncertainty: EcoCrop crop-form and soil evidence with provisional climate, active-dye, and root-processing priors.
   evidence_ids:
   - ev_madder
-  output_unit: kg_standard_dyestuff_equivalent
+  - dye-minor-component-priors
+  - dye-active-output-conversion-priors
+  - dye-operation-labor-priors
+  - open-meteo-era5-island-gapfill
   management_branches:
   - regime: LRLM
+    yield_provider: ecocrop
     dynamic_irrigation_labor: false
     status: provisional
-  labor_coefficients:
-    fixed_days_per_ha: 70.0
-    harvest_days_per_output_unit: 0.12
-    irrigation_days_per_ha: 0.0
-    terrain_days_per_ha: 0.0
+  labor_coefficients: *id003
   labor_evidence_status: provisional_prior_not_empirically_calibrated
   conversion_factors:
     yield_to_declared_output: 1.0
-    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
-      provisional until field-trial calibration.
+    note: Custom provider output is already kilograms of alizarin-equivalent dye capacity after root drying and grinding.
     status: provisional_prior_not_empirically_calibrated
   evidence_resolution: resolved
   unresolved_evidence_ids: []
@@ -186,64 +173,57 @@ component_cards:
   evidence_citations:
   - id: ev_madder
     citation: Royal Botanic Gardens, Kew, Plants of the World Online, Rubia tinctorum L.
-    locator: 'POWO General information, Distribution, and Economic Botany Collection common-name entries:
-      native southeastern Europe to Xinjiang and western Himalaya; madder root'
-    url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A765369-1/general-information
-    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-  - id: fao_ecocrop_database
-    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
-    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
-    url: https://gaez.fao.org/pages/ecocrop
-    evidence_role: ecological_provider_method_only
-  - id: fao_farm_business_school_method
-    citation: Food and Agriculture Organization, Farm Business School Handbook
-    locator: Operation-level farm labor and enterprise accounting method
-    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
-    evidence_role: labor_accounting_method_only
-  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
-    none is claimed to validate the provisional labor or conversion values.
-  validation_regions: []
-  validation_status: provisional_tbd
-  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
-    geographies are not relabeled as physical validation regions.
+  - id: dye-minor-component-priors
+    citation: Explicit V2 minor dye-plant ecological and annualized-output priors
+  - id: dye-active-output-conversion-priors
+    citation: Explicit V2 dye-active extract-equivalent conversion priors
+  - id: dye-operation-labor-priors
+    citation: Explicit V2 low-technology dye-crop operation priors
+  - id: open-meteo-era5-island-gapfill
+    citation: Open-Meteo Historical Weather API, ECMWF ERA5 model
+  validation_regions:
+  - mediterranean
+  - western_asia
+  - central_asia
+  validation_status: provisional
+  validation_note: Regional ecological positives and incompatible climates are qualitative holdouts; production geography
+    is audit-only.
   exclusion_notes:
   - synthetic alizarin
-  - brazilwood
-  - cochineal
+  - raw undried roots
   - dyed cloth
 - id: brazilwood_dye
   scientific_names:
   - Paubrasilia echinata
-  output_form: brazilwood_dyewood
+  output_form: extracted_brazilin_equivalent
+  output_unit: kg_standard_dyestuff_equivalent
   yield_provider: ecocrop
   regimes:
   - LRLM
   output_conversion: 1.0
-  labor:
-    fixed_days_per_ha: 70.0
-    harvest_days_per_output_unit: 0.12
+  labor: &id004
+    fixed_days_per_ha: 40.0
+    harvest_days_per_output_unit: 1.2
     irrigation_days_per_ha: 0.0
     terrain_days_per_ha: 0.0
   confidence: low
-  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
-    analysis.
+  uncertainty: Explicit low-confidence managed Atlantic-forest dyewood prior; wild extraction density is excluded.
   evidence_ids:
   - ev_brazilwood
-  output_unit: kg_standard_dyestuff_equivalent
+  - dye-minor-component-priors
+  - dye-active-output-conversion-priors
+  - dye-operation-labor-priors
+  - open-meteo-era5-island-gapfill
   management_branches:
   - regime: LRLM
+    yield_provider: ecocrop
     dynamic_irrigation_labor: false
     status: provisional
-  labor_coefficients:
-    fixed_days_per_ha: 70.0
-    harvest_days_per_output_unit: 0.12
-    irrigation_days_per_ha: 0.0
-    terrain_days_per_ha: 0.0
+  labor_coefficients: *id004
   labor_evidence_status: provisional_prior_not_empirically_calibrated
   conversion_factors:
     yield_to_declared_output: 1.0
-    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
-      provisional until field-trial calibration.
+    note: Annualized managed-tree output is already kilograms of brazilin-equivalent dye capacity.
     status: provisional_prior_not_empirically_calibrated
   evidence_resolution: resolved
   unresolved_evidence_ids: []
@@ -251,64 +231,55 @@ component_cards:
   evidence_citations:
   - id: ev_brazilwood
     citation: Royal Botanic Gardens, Kew, Plants of the World Online, Paubrasilia echinata
-    locator: 'POWO Distribution and General information entries: native eastern Brazil (Brazil Northeast
-      and Southeast)'
-    url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A77158012-1
-    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-  - id: fao_ecocrop_database
-    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
-    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
-    url: https://gaez.fao.org/pages/ecocrop
-    evidence_role: ecological_provider_method_only
-  - id: fao_farm_business_school_method
-    citation: Food and Agriculture Organization, Farm Business School Handbook
-    locator: Operation-level farm labor and enterprise accounting method
-    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
-    evidence_role: labor_accounting_method_only
-  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
-    none is claimed to validate the provisional labor or conversion values.
-  validation_regions: []
-  validation_status: provisional_tbd
-  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
-    geographies are not relabeled as physical validation regions.
+  - id: dye-minor-component-priors
+    citation: Explicit V2 minor dye-plant ecological and annualized-output priors
+  - id: dye-active-output-conversion-priors
+    citation: Explicit V2 dye-active extract-equivalent conversion priors
+  - id: dye-operation-labor-priors
+    citation: Explicit V2 low-technology dye-crop operation priors
+  - id: open-meteo-era5-island-gapfill
+    citation: Open-Meteo Historical Weather API, ECMWF ERA5 model
+  validation_regions:
+  - atlantic_forest_brazil
+  validation_status: provisional
+  validation_note: Regional ecological positives and incompatible climates are qualitative holdouts; production geography
+    is audit-only.
   exclusion_notes:
-  - logwood
-  - sappan wood
-  - timber
-  - charcoal
+  - wild occurrence density
+  - timber output
+  - dyed cloth
 - id: logwood_dye
   scientific_names:
   - Haematoxylum campechianum
-  output_form: logwood_dyewood
+  output_form: extracted_hematoxylin_equivalent
+  output_unit: kg_standard_dyestuff_equivalent
   yield_provider: ecocrop
   regimes:
   - LRLM
   output_conversion: 1.0
-  labor:
-    fixed_days_per_ha: 70.0
-    harvest_days_per_output_unit: 0.12
+  labor: &id005
+    fixed_days_per_ha: 40.0
+    harvest_days_per_output_unit: 1.0
     irrigation_days_per_ha: 0.0
     terrain_days_per_ha: 0.0
   confidence: low
-  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
-    analysis.
+  uncertainty: Explicit low-confidence managed tropical dyewood prior; wild extraction density is excluded.
   evidence_ids:
   - ev_logwood
-  output_unit: kg_standard_dyestuff_equivalent
+  - dye-minor-component-priors
+  - dye-active-output-conversion-priors
+  - dye-operation-labor-priors
+  - open-meteo-era5-island-gapfill
   management_branches:
   - regime: LRLM
+    yield_provider: ecocrop
     dynamic_irrigation_labor: false
     status: provisional
-  labor_coefficients:
-    fixed_days_per_ha: 70.0
-    harvest_days_per_output_unit: 0.12
-    irrigation_days_per_ha: 0.0
-    terrain_days_per_ha: 0.0
+  labor_coefficients: *id005
   labor_evidence_status: provisional_prior_not_empirically_calibrated
   conversion_factors:
     yield_to_declared_output: 1.0
-    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
-      provisional until field-trial calibration.
+    note: Annualized managed-tree output is already kilograms of hematoxylin-equivalent dye capacity.
     status: provisional_prior_not_empirically_calibrated
   evidence_resolution: resolved
   unresolved_evidence_ids: []
@@ -316,64 +287,57 @@ component_cards:
   evidence_citations:
   - id: ev_logwood
     citation: Royal Botanic Gardens, Kew, Plants of the World Online, Haematoxylum campechianum L.
-    locator: 'POWO General information and Uses entries: native southern Mexico to Honduras and heartwood
-      haematoxylin dye'
-    url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A316401-2/general-information
-    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-  - id: fao_ecocrop_database
-    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
-    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
-    url: https://gaez.fao.org/pages/ecocrop
-    evidence_role: ecological_provider_method_only
-  - id: fao_farm_business_school_method
-    citation: Food and Agriculture Organization, Farm Business School Handbook
-    locator: Operation-level farm labor and enterprise accounting method
-    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
-    evidence_role: labor_accounting_method_only
-  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
-    none is claimed to validate the provisional labor or conversion values.
-  validation_regions: []
-  validation_status: provisional_tbd
-  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
-    geographies are not relabeled as physical validation regions.
+  - id: dye-minor-component-priors
+    citation: Explicit V2 minor dye-plant ecological and annualized-output priors
+  - id: dye-active-output-conversion-priors
+    citation: Explicit V2 dye-active extract-equivalent conversion priors
+  - id: dye-operation-labor-priors
+    citation: Explicit V2 low-technology dye-crop operation priors
+  - id: open-meteo-era5-island-gapfill
+    citation: Open-Meteo Historical Weather API, ECMWF ERA5 model
+  validation_regions:
+  - yucatan
+  - central_america
+  - caribbean
+  validation_status: provisional
+  validation_note: Regional ecological positives and incompatible climates are qualitative holdouts; production geography
+    is audit-only.
   exclusion_notes:
-  - brazilwood
-  - timber
-  - fuelwood
-  - haematoxylin laboratory stain
+  - wild occurrence density
+  - timber output
+  - dyed cloth
 - id: annatto_dye
   scientific_names:
   - Bixa orellana
-  output_form: annatto_seed_dyestuff
+  output_form: extracted_bixin_equivalent
+  output_unit: kg_standard_dyestuff_equivalent
   yield_provider: ecocrop
   regimes:
   - LRLM
   output_conversion: 1.0
-  labor:
+  labor: &id006
     fixed_days_per_ha: 70.0
-    harvest_days_per_output_unit: 0.12
+    harvest_days_per_output_unit: 0.8
     irrigation_days_per_ha: 0.0
     terrain_days_per_ha: 0.0
-  confidence: low
-  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
-    analysis.
+  confidence: medium
+  uncertainty: Direct FAO climate, seed yield, and dye-recovery calibration with provisional orchard labor.
   evidence_ids:
   - ev_annatto
-  output_unit: kg_standard_dyestuff_equivalent
+  - fao-ecocrop-dye-physiology-yields
+  - dye-active-output-conversion-priors
+  - dye-operation-labor-priors
+  - open-meteo-era5-island-gapfill
   management_branches:
   - regime: LRLM
+    yield_provider: ecocrop
     dynamic_irrigation_labor: false
     status: provisional
-  labor_coefficients:
-    fixed_days_per_ha: 70.0
-    harvest_days_per_output_unit: 0.12
-    irrigation_days_per_ha: 0.0
-    terrain_days_per_ha: 0.0
+  labor_coefficients: *id006
   labor_evidence_status: provisional_prior_not_empirically_calibrated
   conversion_factors:
     yield_to_declared_output: 1.0
-    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
-      provisional until field-trial calibration.
+    note: Custom provider output is kilograms of bixin-equivalent dye capacity from FAO seed yield and dye recovery.
     status: provisional_prior_not_empirically_calibrated
   evidence_resolution: resolved
   unresolved_evidence_ids: []
@@ -381,130 +345,115 @@ component_cards:
   evidence_citations:
   - id: ev_annatto
     citation: Royal Botanic Gardens, Kew, Plants of the World Online, Bixa orellana L.
-    locator: 'POWO General information, Distribution, and Uses entries: native Mexico to tropical South
-      America and seed colorant use'
-    url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A33335-2/general-information
-    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-  - id: fao_ecocrop_database
-    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
-    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
-    url: https://gaez.fao.org/pages/ecocrop
-    evidence_role: ecological_provider_method_only
-  - id: fao_farm_business_school_method
-    citation: Food and Agriculture Organization, Farm Business School Handbook
-    locator: Operation-level farm labor and enterprise accounting method
-    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
-    evidence_role: labor_accounting_method_only
-  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
-    none is claimed to validate the provisional labor or conversion values.
-  validation_regions: []
-  validation_status: provisional_tbd
-  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
-    geographies are not relabeled as physical validation regions.
+  - id: fao-ecocrop-dye-physiology-yields
+    citation: Food and Agriculture Organization, EcoCrop dye-plant profiles
+  - id: dye-active-output-conversion-priors
+    citation: Explicit V2 dye-active extract-equivalent conversion priors
+  - id: dye-operation-labor-priors
+    citation: Explicit V2 low-technology dye-crop operation priors
+  - id: open-meteo-era5-island-gapfill
+    citation: Open-Meteo Historical Weather API, ECMWF ERA5 model
+  validation_regions:
+  - tropical_americas
+  - caribbean
+  - maritime_southeast_asia
+  validation_status: partial
+  validation_note: Regional ecological positives and incompatible climates are qualitative holdouts; production geography
+    is audit-only.
   exclusion_notes:
-  - food seasoning
-  - seed oil
-  - synthetic carotenoid
-  - dyed cloth
+  - food colorant counted outside dye use
+  - raw seed mass
+  - finished cosmetics
 - id: weld_dye
   scientific_names:
   - Reseda luteola
-  output_form: weld_leaf_dyestuff
+  output_form: extracted_luteolin_equivalent
+  output_unit: kg_standard_dyestuff_equivalent
   yield_provider: ecocrop
   regimes:
   - LRLM
   output_conversion: 1.0
-  labor:
+  labor: &id007
     fixed_days_per_ha: 70.0
-    harvest_days_per_output_unit: 0.12
+    harvest_days_per_output_unit: 1.5
     irrigation_days_per_ha: 0.0
     terrain_days_per_ha: 0.0
   confidence: low
-  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
-    analysis.
+  uncertainty: Explicit low-confidence Mediterranean and temperate yellow-dye prior.
   evidence_ids:
   - ev_weld
-  output_unit: kg_standard_dyestuff_equivalent
+  - dye-minor-component-priors
+  - dye-active-output-conversion-priors
+  - dye-operation-labor-priors
+  - open-meteo-era5-island-gapfill
   management_branches:
   - regime: LRLM
+    yield_provider: ecocrop
     dynamic_irrigation_labor: false
     status: provisional
-  labor_coefficients:
-    fixed_days_per_ha: 70.0
-    harvest_days_per_output_unit: 0.12
-    irrigation_days_per_ha: 0.0
-    terrain_days_per_ha: 0.0
+  labor_coefficients: *id007
   labor_evidence_status: provisional_prior_not_empirically_calibrated
   conversion_factors:
     yield_to_declared_output: 1.0
-    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
-      provisional until field-trial calibration.
+    note: Custom provider output is already kilograms of luteolin-equivalent dye capacity after drying and extraction.
     status: provisional_prior_not_empirically_calibrated
   evidence_resolution: resolved
   unresolved_evidence_ids: []
   evidence_resolution_reason: All component and provider evidence IDs resolve in the tracked catalog.
   evidence_citations:
   - id: ev_weld
-    citation: Christian Stevens, Thomas Bechtold, Avinash Manian, and Tung Pham (eds.), Handbook of Natural
-      Colorants, 2nd ed.
-    locator: Wiley regional natural-colorant survey, DOI 10.1002/9781119811749, plant yellow colorants
-      and weld source discussion
-    doi: 10.1002/9781119811749
-    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-  - id: fao_ecocrop_database
-    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
-    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
-    url: https://gaez.fao.org/pages/ecocrop
-    evidence_role: ecological_provider_method_only
-  - id: fao_farm_business_school_method
-    citation: Food and Agriculture Organization, Farm Business School Handbook
-    locator: Operation-level farm labor and enterprise accounting method
-    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
-    evidence_role: labor_accounting_method_only
-  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
-    none is claimed to validate the provisional labor or conversion values.
-  validation_regions: []
-  validation_status: provisional_tbd
-  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
-    geographies are not relabeled as physical validation regions.
+    citation: Christian Stevens, Thomas Bechtold, Avinash Manian, and Tung Pham (eds.), Handbook of Natural Colorants, 2nd
+      ed.
+  - id: dye-minor-component-priors
+    citation: Explicit V2 minor dye-plant ecological and annualized-output priors
+  - id: dye-active-output-conversion-priors
+    citation: Explicit V2 dye-active extract-equivalent conversion priors
+  - id: dye-operation-labor-priors
+    citation: Explicit V2 low-technology dye-crop operation priors
+  - id: open-meteo-era5-island-gapfill
+    citation: Open-Meteo Historical Weather API, ECMWF ERA5 model
+  validation_regions:
+  - mediterranean
+  - western_europe
+  validation_status: provisional
+  validation_note: Regional ecological positives and incompatible climates are qualitative holdouts; production geography
+    is audit-only.
   exclusion_notes:
-  - safflower
-  - turmeric
-  - ornamental Reseda
+  - raw biomass
+  - finished lake pigment
   - dyed cloth
 - id: safflower_dye
   scientific_names:
   - Carthamus tinctorius
-  output_form: safflower_flower_dyestuff
+  output_form: extracted_carthamin_equivalent
+  output_unit: kg_standard_dyestuff_equivalent
   yield_provider: ecocrop
   regimes:
   - LRLM
   output_conversion: 1.0
-  labor:
-    fixed_days_per_ha: 70.0
-    harvest_days_per_output_unit: 0.12
+  labor: &id008
+    fixed_days_per_ha: 80.0
+    harvest_days_per_output_unit: 5.0
     irrigation_days_per_ha: 0.0
     terrain_days_per_ha: 0.0
-  confidence: low
-  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
-    analysis.
+  confidence: medium
+  uncertainty: Direct FAO safflower climate response with hand-picked flower dye separated from oilseed output.
   evidence_ids:
   - ev_safflower
-  output_unit: kg_standard_dyestuff_equivalent
+  - fao-ecocrop-dye-physiology-yields
+  - dye-active-output-conversion-priors
+  - dye-operation-labor-priors
+  - open-meteo-era5-island-gapfill
   management_branches:
   - regime: LRLM
+    yield_provider: ecocrop
     dynamic_irrigation_labor: false
     status: provisional
-  labor_coefficients:
-    fixed_days_per_ha: 70.0
-    harvest_days_per_output_unit: 0.12
-    irrigation_days_per_ha: 0.0
-    terrain_days_per_ha: 0.0
+  labor_coefficients: *id008
   labor_evidence_status: provisional_prior_not_empirically_calibrated
   conversion_factors:
     yield_to_declared_output: 1.0
-    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
-      provisional until field-trial calibration.
+    note: Custom provider output is kilograms of flower-derived carthamin-equivalent dye capacity; seed oil is excluded.
     status: provisional_prior_not_empirically_calibrated
   evidence_resolution: resolved
   unresolved_evidence_ids: []
@@ -512,64 +461,57 @@ component_cards:
   evidence_citations:
   - id: ev_safflower
     citation: 'Metropolitan Museum of Art, Indian Textiles: Trade and Production'
-    locator: Heilbrunn Timeline of Art History essay, sections on indigo, madder, turmeric, and safflower
-      colorants in Indian textile production
-    url: https://www.metmuseum.org/de/essays/indian-textiles-trade-and-production
-    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-  - id: fao_ecocrop_database
-    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
-    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
-    url: https://gaez.fao.org/pages/ecocrop
-    evidence_role: ecological_provider_method_only
-  - id: fao_farm_business_school_method
-    citation: Food and Agriculture Organization, Farm Business School Handbook
-    locator: Operation-level farm labor and enterprise accounting method
-    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
-    evidence_role: labor_accounting_method_only
-  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
-    none is claimed to validate the provisional labor or conversion values.
-  validation_regions: []
-  validation_status: provisional_tbd
-  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
-    geographies are not relabeled as physical validation regions.
+  - id: fao-ecocrop-dye-physiology-yields
+    citation: Food and Agriculture Organization, EcoCrop dye-plant profiles
+  - id: dye-active-output-conversion-priors
+    citation: Explicit V2 dye-active extract-equivalent conversion priors
+  - id: dye-operation-labor-priors
+    citation: Explicit V2 low-technology dye-crop operation priors
+  - id: open-meteo-era5-island-gapfill
+    citation: Open-Meteo Historical Weather API, ECMWF ERA5 model
+  validation_regions:
+  - western_asia
+  - central_asia
+  - north_africa
+  validation_status: partial
+  validation_note: Regional ecological positives and incompatible climates are qualitative holdouts; production geography
+    is audit-only.
   exclusion_notes:
-  - safflower oil
-  - food seed
-  - turmeric
-  - synthetic yellow
+  - safflower seed oil
+  - food use
+  - false saffron substitution
 - id: turmeric_dye
   scientific_names:
   - Curcuma longa
-  output_form: turmeric_rhizome_dyestuff
+  output_form: extracted_curcumin_equivalent
+  output_unit: kg_standard_dyestuff_equivalent
   yield_provider: ecocrop
   regimes:
   - LRLM
   output_conversion: 1.0
-  labor:
-    fixed_days_per_ha: 70.0
-    harvest_days_per_output_unit: 0.12
+  labor: &id009
+    fixed_days_per_ha: 100.0
+    harvest_days_per_output_unit: 0.8
     irrigation_days_per_ha: 0.0
     terrain_days_per_ha: 0.0
-  confidence: low
-  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
-    analysis.
+  confidence: medium
+  uncertainty: Direct FAO turmeric climate response with dye output separated from food and medicinal use.
   evidence_ids:
   - ev_turmeric
-  output_unit: kg_standard_dyestuff_equivalent
+  - fao-ecocrop-dye-physiology-yields
+  - dye-active-output-conversion-priors
+  - dye-operation-labor-priors
+  - open-meteo-era5-island-gapfill
   management_branches:
   - regime: LRLM
+    yield_provider: ecocrop
     dynamic_irrigation_labor: false
     status: provisional
-  labor_coefficients:
-    fixed_days_per_ha: 70.0
-    harvest_days_per_output_unit: 0.12
-    irrigation_days_per_ha: 0.0
-    terrain_days_per_ha: 0.0
+  labor_coefficients: *id009
   labor_evidence_status: provisional_prior_not_empirically_calibrated
   conversion_factors:
     yield_to_declared_output: 1.0
-    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
-      provisional until field-trial calibration.
+    note: Custom provider output is kilograms of curcumin-equivalent dye capacity after rhizome drying and grinding.
     status: provisional_prior_not_empirically_calibrated
   evidence_resolution: resolved
   unresolved_evidence_ids: []
@@ -577,109 +519,21 @@ component_cards:
   evidence_citations:
   - id: ev_turmeric
     citation: 'Metropolitan Museum of Art, Indian Textiles: Trade and Production'
-    locator: Heilbrunn Timeline of Art History essay, passage identifying turmeric as a yellow textile
-      dye
-    url: https://www.metmuseum.org/de/essays/indian-textiles-trade-and-production
-    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-  - id: fao_ecocrop_database
-    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
-    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
-    url: https://gaez.fao.org/pages/ecocrop
-    evidence_role: ecological_provider_method_only
-  - id: fao_farm_business_school_method
-    citation: Food and Agriculture Organization, Farm Business School Handbook
-    locator: Operation-level farm labor and enterprise accounting method
-    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
-    evidence_role: labor_accounting_method_only
-  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
-    none is claimed to validate the provisional labor or conversion values.
-  validation_regions: []
-  validation_status: provisional_tbd
-  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
-    geographies are not relabeled as physical validation regions.
+  - id: fao-ecocrop-dye-physiology-yields
+    citation: Food and Agriculture Organization, EcoCrop dye-plant profiles
+  - id: dye-active-output-conversion-priors
+    citation: Explicit V2 dye-active extract-equivalent conversion priors
+  - id: dye-operation-labor-priors
+    citation: Explicit V2 low-technology dye-crop operation priors
+  - id: open-meteo-era5-island-gapfill
+    citation: Open-Meteo Historical Weather API, ECMWF ERA5 model
+  validation_regions:
+  - south_asia
+  - southeast_asia
+  validation_status: partial
+  validation_note: Regional ecological positives and incompatible climates are qualitative holdouts; production geography
+    is audit-only.
   exclusion_notes:
   - food spice
-  - curcumin extract
-  - safflower
-  - dyed cloth
-taxonomy_evidence:
-- id: ev_indigo
-  citation: Royal Botanic Gardens, Kew, Plants of the World Online, Indigofera tinctoria L.
-  locator: 'POWO General information and Uses entries: native range from the Indian Subcontinent to Indo-China
-    and tropical Africa; Economic Botany Collection common name indigo'
-  claim: Indigofera tinctoria is the accepted indigo species with a source-aligned South/Southeast Asian
-    and tropical African range.
-  url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A500111-1/general-information
-  confidence: high
-  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-- id: ev_woad
-  citation: Royal Botanic Gardens, Kew, Plants of the World Online, Isatis tinctoria L.
-  locator: 'POWO General information and Distribution entries: native southeastern/eastern Europe to Türkiye;
-    Economic Botany Collection woad common-name record'
-  claim: Isatis tinctoria is the accepted woad source in the European-to-Turkish temperate belt.
-  url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A285873-1/general-information
-  confidence: high
-  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-- id: ev_madder
-  citation: Royal Botanic Gardens, Kew, Plants of the World Online, Rubia tinctorum L.
-  locator: 'POWO General information, Distribution, and Economic Botany Collection common-name entries:
-    native southeastern Europe to Xinjiang and western Himalaya; madder root'
-  claim: Rubia tinctorum is the direct madder-root source across the checked Eurasian temperate belt.
-  url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A765369-1/general-information
-  confidence: high
-  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-- id: ev_brazilwood
-  citation: Royal Botanic Gardens, Kew, Plants of the World Online, Paubrasilia echinata
-  locator: 'POWO Distribution and General information entries: native eastern Brazil (Brazil Northeast
-    and Southeast)'
-  claim: Paubrasilia echinata is the native eastern-Brazil dyewood source.
-  url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A77158012-1
-  confidence: high
-  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-- id: ev_logwood
-  citation: Royal Botanic Gardens, Kew, Plants of the World Online, Haematoxylum campechianum L.
-  locator: 'POWO General information and Uses entries: native southern Mexico to Honduras and heartwood
-    haematoxylin dye'
-  claim: Haematoxylum campechianum is the direct logwood source native to southern Mexico and Central
-    America.
-  url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A316401-2/general-information
-  confidence: high
-  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-- id: ev_annatto
-  citation: Royal Botanic Gardens, Kew, Plants of the World Online, Bixa orellana L.
-  locator: 'POWO General information, Distribution, and Uses entries: native Mexico to tropical South
-    America and seed colorant use'
-  claim: Bixa orellana is the direct annatto seed colorant native from Mexico through tropical South America.
-  url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A33335-2/general-information
-  confidence: high
-  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-- id: ev_weld
-  citation: Christian Stevens, Thomas Bechtold, Avinash Manian, and Tung Pham (eds.), Handbook of Natural
-    Colorants, 2nd ed.
-  locator: Wiley regional natural-colorant survey, DOI 10.1002/9781119811749, plant yellow colorants and
-    weld source discussion
-  claim: Weld is a premodern European and Near-Eastern plant yellow dye distinct from safflower and turmeric.
-  doi: 10.1002/9781119811749
-  confidence: medium
-  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-- id: ev_safflower
-  citation: 'Metropolitan Museum of Art, Indian Textiles: Trade and Production'
-  locator: Heilbrunn Timeline of Art History essay, sections on indigo, madder, turmeric, and safflower
-    colorants in Indian textile production
-  claim: Safflower flower pigments are a documented Asian and Mediterranean natural textile dye.
-  url: https://www.metmuseum.org/de/essays/indian-textiles-trade-and-production
-  confidence: medium
-  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-- id: ev_turmeric
-  citation: 'Metropolitan Museum of Art, Indian Textiles: Trade and Production'
-  locator: Heilbrunn Timeline of Art History essay, passage identifying turmeric as a yellow textile dye
-  claim: Turmeric rhizome is a documented South and Southeast Asian natural yellow dye.
-  url: https://www.metmuseum.org/de/essays/indian-textiles-trade-and-production
-  confidence: medium
-  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-method_sources:
-- gaez_yxx
-- fao_ecocrop
-- fao_labor_accounting
-model_card_contract_version: 2
-evidence_catalog: research/farmed_goods/evidence_catalog.yaml
+  - medicinal rhizome
+  - raw fresh rhizome mass

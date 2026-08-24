@@ -122,3 +122,27 @@ def test_fiber_crops_use_complete_physical_provider_set() -> None:
     assert fibers["jute_fiber"].labor.irrigation_days_per_ha == 0
     assert all(item.labor.fixed_days_per_ha > 0 for item in fibers.values())
     assert all(item.labor.harvest_days_per_output_unit > 0 for item in fibers.values())
+
+
+def test_dyes_use_complete_plant_dyestuff_provider_set() -> None:
+    dyes = {
+        item.id: item
+        for item in {config.eu5_good: config for config in load_good_configs()}[
+            "dyes"
+        ].components
+    }
+    assert set(dyes) == {
+        "indigo_dye", "woad_dye", "madder_dye", "brazilwood_dye",
+        "logwood_dye", "annatto_dye", "weld_dye", "safflower_dye",
+        "turmeric_dye",
+    }
+    assert all(item.yield_provider == "ecocrop" for item in dyes.values())
+    assert all(item.regimes == ("LRLM",) for item in dyes.values())
+    assert all(
+        item.output_unit == "kg_standard_dyestuff_equivalent"
+        for item in dyes.values()
+    )
+    assert all(item.labor.fixed_days_per_ha > 0 for item in dyes.values())
+    assert all(
+        item.labor.harvest_days_per_output_unit > 0 for item in dyes.values()
+    )
