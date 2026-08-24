@@ -1268,6 +1268,60 @@ evidence:
     claim: Declares provisional labor accounting transparently pending comparable operation-level historical enterprise budgets.
     confidence: low
     evidence_role: provisional_labor_priors
+  fao-incense-resin-products-tapping:
+    id: fao-incense-resin-products-tapping
+    citation: Food and Agriculture Organization, Non-Wood Forest Products harvesting and aromatic resin profiles
+    locator: Commercial mastic, benzoin, storax, dragon's blood, frankincense, and myrrh products and traditional tapping systems
+    url: https://www.fao.org/4/y4496e/y4496e29.htm
+    claim: Establishes the relevant merchantable product forms and recurring low-technology resin-harvest systems.
+    confidence: medium
+    evidence_role: commodity_scope_and_harvest_method
+  fao-incense-tree-ecology:
+    id: fao-incense-tree-ecology
+    citation: Food and Agriculture Organization, EcoCrop profiles for Aquilaria malaccensis and Santalum album
+    locator: Aquilaria profile 3302 and Santalum profile 9546, including temperature response and perennial crop-cycle context
+    url: https://ecocrop.apps.fao.org/ecocrop/srv/en/dataSheet?id=3302
+    claim: Supplies reviewed tropical-tree physiology while leaving missing precipitation and output values as explicit V2 priors.
+    confidence: medium
+    evidence_role: ecological_response
+  fao-benzoin-tapping-yields:
+    id: fao-benzoin-tapping-yields
+    citation: Food and Agriculture Organization, benzoin tapping and yield trials
+    locator: First tapping at six to seven years, harvest timing, tapping treatments, and measured resin grams per tree
+    url: https://www.fao.org/4/ac776e/ac776e0b.htm
+    claim: Constrains benzoin establishment time, tapping labor, and recurring resin-yield magnitude.
+    confidence: medium
+    evidence_role: output_and_operation_calibration
+  fao-sandalwood-heartwood-annualization:
+    id: fao-sandalwood-heartwood-annualization
+    citation: Food and Agriculture Organization, Sandalwood seed, nursery, plantation and heartwood proceedings
+    locator: Approximately 500 trees per hectare, 15 to 20 kilograms scented heartwood per tree after 13 years, mortality-adjusted plantation output
+    url: https://www.fao.org/4/ap001e/ap001e15.pdf
+    claim: Supports annualizing destructive sandalwood heartwood output over establishment and harvest cycles.
+    confidence: medium
+    evidence_role: output_cycle_calibration
+  incense-minor-ecology-output-priors:
+    id: incense-minor-ecology-output-priors
+    citation: Explicit V2 minor incense-tree ecological and merchantable-output priors
+    locator: Tracked response envelopes and conservative annualized resin-equivalent ceilings for frankincense, myrrh, agarwood, storax, mastic, copal, and dragon's blood
+    claim: Makes sparse-evidence assumptions visible; current production and occurrence density do not train these responses.
+    confidence: low
+    evidence_role: provisional_ecological_and_yield_priors
+  incense-aromatic-output-conversions:
+    id: incense-aromatic-output-conversions
+    citation: Explicit V2 aromatic-resin-equivalent conversion rules
+    locator: Direct resin kilograms for tapped exudates, annualized resinous-heartwood for agarwood, and sandalwood heartwood converted through approximate six-percent oil recovery
+    url: https://www.fao.org/4/ap421e/ap421e00.pdf
+    claim: Prevents bulk ordinary wood from dominating components whose merchantable incense product is aromatic resin, oil, or resinous heartwood.
+    confidence: low
+    evidence_role: provisional_output_conversion
+  incense-operation-labor-priors:
+    id: incense-operation-labor-priors
+    citation: Explicit V2 low-technology incense operation priors
+    locator: Component-specific establishment, host-tree care, tapping, repeated collection, sorting, drying, heartwood harvest, and annualized cycle person-days
+    claim: Declares provisional labor accounting transparently pending comparable operation-level historical enterprise budgets.
+    confidence: low
+    evidence_role: provisional_labor_priors
   gaez-v5-hwsd-sq0-low-input:
     id: gaez-v5-hwsd-sq0-low-input
     citation: FAO/IIASA, Global Agro-Ecological Zones v5, soil-quality evaluation

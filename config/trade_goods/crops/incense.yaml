@@ -3,257 +3,158 @@ eu5_good: incense
 category: crops
 output_dir: data/output_data/trade_goods/crops/incense
 metric: labor_output_efficiency
-output_unit: kg_aromatic_resin_or_wood
+output_unit: kg_aromatic_resin_equivalent
 aggregation: maximum_component_efficiency
 location_statistic: geodesic_area_weighted_p75_positive
 normalization:
   method: log1p_quantile
   anchors: config/normalization_anchors.yaml
-  anchor_fields:
-  - log_q05
-  - log_q95
+  anchor_fields: [log_q05, log_q95]
   log_lower_quantile: 0.05
   log_upper_quantile: 0.95
-modifier_preview:
-  minimum: -0.3
-  maximum: 0.3
-diagnostics:
-- gaez_sxx
-- gaez_sx3
-- hyde_1300_for_1337_audit
-- historical_availability_audit
+modifier_preview: {minimum: -0.3, maximum: 0.3}
+diagnostics: [gaez_sxx, gaez_sx3, hyde_1300_for_1337_audit, historical_availability_audit]
 components:
-- id: frankincense_direct
-  scientific_names:
-  - Boswellia sacra
-  output_form: frankincense_oleogum_resin
-  yield_provider: ecocrop
-  relationship: direct
-  regimes:
-  - LRLM
-  output_conversion: 1.0
-  output_conversion_note: Custom provider output is already expressed in the good's declared merchantable-equivalent
-    unit; provisional until field-trial calibration.
-  source_ids:
-  - fao_ecocrop
-  - agera5
-  - gaez_hwsd
-  evidence_ids:
-  - ev_frankincense
-  output_unit: kg_aromatic_resin_or_wood
-  labor:
-    fixed_days_per_ha: 55.0
-    harvest_days_per_output_unit: 0.16
-    irrigation_days_per_ha: 0.0
-    terrain_days_per_ha: 0.0
-  calibration_status: provisional_prior
-  confidence: low
-  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
-- id: myrrh_resin_proxy
-  scientific_names:
-  - Commiphora myrrha
-  output_form: myrrh_resin
-  yield_provider: ecocrop
-  relationship: proxy
-  regimes:
-  - LRLM
-  output_conversion: 1.0
-  output_conversion_note: Custom provider output is already expressed in the good's declared merchantable-equivalent
-    unit; provisional until field-trial calibration.
-  source_ids:
-  - fao_ecocrop
-  - agera5
-  - gaez_hwsd
-  evidence_ids:
-  - ev_myrrh
-  output_unit: kg_aromatic_resin_or_wood
-  labor:
-    fixed_days_per_ha: 55.0
-    harvest_days_per_output_unit: 0.16
-    irrigation_days_per_ha: 0.0
-    terrain_days_per_ha: 0.0
-  calibration_status: provisional_prior
-  confidence: low
-  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
-- id: agarwood_resinous_wood_proxy
-  scientific_names:
-  - Aquilaria malaccensis
-  output_form: agarwood_resinous_heartwood
-  yield_provider: ecocrop
-  relationship: proxy
-  regimes:
-  - LRLM
-  output_conversion: 1.0
-  output_conversion_note: Custom provider output is already expressed in the good's declared merchantable-equivalent
-    unit; provisional until field-trial calibration.
-  source_ids:
-  - fao_ecocrop
-  - agera5
-  - gaez_hwsd
-  evidence_ids:
-  - ev_agarwood
-  output_unit: kg_aromatic_resin_or_wood
-  labor:
-    fixed_days_per_ha: 55.0
-    harvest_days_per_output_unit: 0.16
-    irrigation_days_per_ha: 0.0
-    terrain_days_per_ha: 0.0
-  calibration_status: provisional_prior
-  confidence: low
-  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
-- id: sandalwood_heartwood_proxy
-  scientific_names:
-  - Santalum album
-  output_form: sandalwood_aromatic_heartwood
-  yield_provider: ecocrop
-  relationship: proxy
-  regimes:
-  - LRLM
-  output_conversion: 1.0
-  output_conversion_note: Custom provider output is already expressed in the good's declared merchantable-equivalent
-    unit; provisional until field-trial calibration.
-  source_ids:
-  - fao_ecocrop
-  - agera5
-  - gaez_hwsd
-  evidence_ids:
-  - ev_sandalwood
-  output_unit: kg_aromatic_resin_or_wood
-  labor:
-    fixed_days_per_ha: 55.0
-    harvest_days_per_output_unit: 0.16
-    irrigation_days_per_ha: 0.0
-    terrain_days_per_ha: 0.0
-  calibration_status: provisional_prior
-  confidence: low
-  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
-- id: benzoin_resin_proxy
-  scientific_names:
-  - Styrax benzoin
-  output_form: benzoin_gum_resin
-  yield_provider: ecocrop
-  relationship: proxy
-  regimes:
-  - LRLM
-  output_conversion: 1.0
-  output_conversion_note: Custom provider output is already expressed in the good's declared merchantable-equivalent
-    unit; provisional until field-trial calibration.
-  source_ids:
-  - fao_ecocrop
-  - agera5
-  - gaez_hwsd
-  evidence_ids:
-  - ev_benzoin
-  output_unit: kg_aromatic_resin_or_wood
-  labor:
-    fixed_days_per_ha: 55.0
-    harvest_days_per_output_unit: 0.16
-    irrigation_days_per_ha: 0.0
-    terrain_days_per_ha: 0.0
-  calibration_status: provisional_prior
-  confidence: low
-  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
-- id: storax_balsam_proxy
-  scientific_names:
-  - Liquidambar orientalis
-  output_form: storax_balsam_resin
-  yield_provider: ecocrop
-  relationship: proxy
-  regimes:
-  - LRLM
-  output_conversion: 1.0
-  output_conversion_note: Custom provider output is already expressed in the good's declared merchantable-equivalent
-    unit; provisional until field-trial calibration.
-  source_ids:
-  - fao_ecocrop
-  - agera5
-  - gaez_hwsd
-  evidence_ids:
-  - ev_storax
-  output_unit: kg_aromatic_resin_or_wood
-  labor:
-    fixed_days_per_ha: 55.0
-    harvest_days_per_output_unit: 0.16
-    irrigation_days_per_ha: 0.0
-    terrain_days_per_ha: 0.0
-  calibration_status: provisional_prior
-  confidence: low
-  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
-- id: mastic_resin_proxy
-  scientific_names:
-  - Pistacia lentiscus
-  output_form: mastic_resin
-  yield_provider: ecocrop
-  relationship: proxy
-  regimes:
-  - LRLM
-  output_conversion: 1.0
-  output_conversion_note: Custom provider output is already expressed in the good's declared merchantable-equivalent
-    unit; provisional until field-trial calibration.
-  source_ids:
-  - fao_ecocrop
-  - agera5
-  - gaez_hwsd
-  evidence_ids:
-  - ev_mastic
-  output_unit: kg_aromatic_resin_or_wood
-  labor:
-    fixed_days_per_ha: 55.0
-    harvest_days_per_output_unit: 0.16
-    irrigation_days_per_ha: 0.0
-    terrain_days_per_ha: 0.0
-  calibration_status: provisional_prior
-  confidence: low
-  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
-- id: copal_resin_proxy
-  scientific_names:
-  - Bursera copallifera
-  output_form: copal_dammar_resin
-  yield_provider: ecocrop
-  relationship: proxy
-  regimes:
-  - LRLM
-  output_conversion: 1.0
-  output_conversion_note: Custom provider output is already expressed in the good's declared merchantable-equivalent
-    unit; provisional until field-trial calibration.
-  source_ids:
-  - fao_ecocrop
-  - agera5
-  - gaez_hwsd
-  evidence_ids:
-  - ev_copal
-  output_unit: kg_aromatic_resin_or_wood
-  labor:
-    fixed_days_per_ha: 55.0
-    harvest_days_per_output_unit: 0.16
-    irrigation_days_per_ha: 0.0
-    terrain_days_per_ha: 0.0
-  calibration_status: provisional_prior
-  confidence: low
-  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
-- id: dragons_blood_resin_proxy
-  scientific_names:
-  - Dracaena cinnabari
-  output_form: dragons_blood_resin
-  yield_provider: ecocrop
-  relationship: proxy
-  regimes:
-  - LRLM
-  output_conversion: 1.0
-  output_conversion_note: Custom provider output is already expressed in the good's declared merchantable-equivalent
-    unit; provisional until field-trial calibration.
-  source_ids:
-  - fao_ecocrop
-  - agera5
-  - gaez_hwsd
-  evidence_ids:
-  - ev_dragons_blood
-  output_unit: kg_aromatic_resin_or_wood
-  labor:
-    fixed_days_per_ha: 55.0
-    harvest_days_per_output_unit: 0.16
-    irrigation_days_per_ha: 0.0
-    terrain_days_per_ha: 0.0
-  calibration_status: provisional_prior
-  confidence: low
-  evidence_role: taxonomy_and_physiology_only; labor and conversion require calibration
+  - id: frankincense_direct
+    scientific_names: [Boswellia sacra]
+    output_form: frankincense_oleogum_resin
+    output_unit: kg_aromatic_resin_equivalent
+    yield_provider: ecocrop
+    relationship: direct
+    regimes: [LRLM]
+    output_conversion: 1.0
+    output_conversion_note: Custom provider output is already kilograms of recurring aromatic-resin equivalent.
+    source_ids: [fao_ecocrop, agera5, gaez_hwsd]
+    evidence_ids: [ev_frankincense, fao-incense-resin-products-tapping, incense-minor-ecology-output-priors, incense-aromatic-output-conversions, incense-operation-labor-priors, open-meteo-era5-island-gapfill]
+    labor: {fixed_days_per_ha: 30.0, harvest_days_per_output_unit: 0.5, irrigation_days_per_ha: 0.0, terrain_days_per_ha: 0.0}
+    calibration_status: provisional_prior
+    confidence: medium
+    evidence_role: FAO product scope with explicit dryland response, yield, and operation priors
+
+  - id: myrrh_resin_proxy
+    scientific_names: [Commiphora myrrha]
+    output_form: myrrh_resin
+    output_unit: kg_aromatic_resin_equivalent
+    yield_provider: ecocrop
+    relationship: proxy
+    regimes: [LRLM]
+    output_conversion: 1.0
+    output_conversion_note: Custom provider output is already kilograms of recurring aromatic-resin equivalent.
+    source_ids: [fao_ecocrop, agera5, gaez_hwsd]
+    evidence_ids: [ev_myrrh, fao-incense-resin-products-tapping, incense-minor-ecology-output-priors, incense-aromatic-output-conversions, incense-operation-labor-priors, open-meteo-era5-island-gapfill]
+    labor: {fixed_days_per_ha: 30.0, harvest_days_per_output_unit: 0.5, irrigation_days_per_ha: 0.0, terrain_days_per_ha: 0.0}
+    calibration_status: provisional_prior
+    confidence: medium
+    evidence_role: FAO product scope with explicit dryland response, yield, and operation priors
+
+  - id: agarwood_resinous_wood_proxy
+    scientific_names: [Aquilaria malaccensis]
+    output_form: agarwood_resinous_heartwood
+    output_unit: kg_aromatic_resin_equivalent
+    yield_provider: ecocrop
+    relationship: proxy
+    regimes: [LRLM]
+    output_conversion: 1.0
+    output_conversion_note: Custom provider annualizes only resinous heartwood, not ordinary wood biomass.
+    source_ids: [fao_ecocrop, agera5, gaez_hwsd]
+    evidence_ids: [ev_agarwood, fao-incense-tree-ecology, incense-minor-ecology-output-priors, incense-aromatic-output-conversions, incense-operation-labor-priors, open-meteo-era5-island-gapfill]
+    labor: {fixed_days_per_ha: 60.0, harvest_days_per_output_unit: 1.5, irrigation_days_per_ha: 0.0, terrain_days_per_ha: 0.0}
+    calibration_status: provisional_prior
+    confidence: low
+    evidence_role: FAO tree ecology with explicit long-cycle resinous-heartwood and labor priors
+
+  - id: sandalwood_heartwood_proxy
+    scientific_names: [Santalum album]
+    output_form: sandalwood_oil_equivalent
+    output_unit: kg_aromatic_resin_equivalent
+    yield_provider: ecocrop
+    relationship: proxy
+    regimes: [LRLM]
+    output_conversion: 1.0
+    output_conversion_note: Custom provider annualizes plantation heartwood and converts it to aromatic-oil equivalent.
+    source_ids: [fao_ecocrop, agera5, gaez_hwsd]
+    evidence_ids: [ev_sandalwood, fao-incense-tree-ecology, fao-sandalwood-heartwood-annualization, incense-aromatic-output-conversions, incense-operation-labor-priors, open-meteo-era5-island-gapfill]
+    labor: {fixed_days_per_ha: 70.0, harvest_days_per_output_unit: 0.5, irrigation_days_per_ha: 0.0, terrain_days_per_ha: 0.0}
+    calibration_status: provisional_prior
+    confidence: medium
+    evidence_role: FAO plantation cycle and heartwood evidence with explicit oil conversion and labor priors
+
+  - id: benzoin_resin_proxy
+    scientific_names: [Styrax benzoin]
+    output_form: benzoin_gum_resin
+    output_unit: kg_aromatic_resin_equivalent
+    yield_provider: ecocrop
+    relationship: proxy
+    regimes: [LRLM]
+    output_conversion: 1.0
+    output_conversion_note: Custom provider output is already kilograms of recurring aromatic-resin equivalent.
+    source_ids: [fao_ecocrop, agera5, gaez_hwsd]
+    evidence_ids: [ev_benzoin, fao-incense-resin-products-tapping, fao-benzoin-tapping-yields, incense-aromatic-output-conversions, incense-operation-labor-priors, open-meteo-era5-island-gapfill]
+    labor: {fixed_days_per_ha: 50.0, harvest_days_per_output_unit: 1.5, irrigation_days_per_ha: 0.0, terrain_days_per_ha: 0.0}
+    calibration_status: provisional_prior
+    confidence: medium
+    evidence_role: FAO tapping trials with explicit per-hectare ceiling and operation priors
+
+  - id: storax_balsam_proxy
+    scientific_names: [Liquidambar orientalis]
+    output_form: storax_balsam_resin
+    output_unit: kg_aromatic_resin_equivalent
+    yield_provider: ecocrop
+    relationship: proxy
+    regimes: [LRLM]
+    output_conversion: 1.0
+    output_conversion_note: Custom provider output is already kilograms of recurring aromatic-resin equivalent.
+    source_ids: [fao_ecocrop, agera5, gaez_hwsd]
+    evidence_ids: [ev_storax, fao-incense-resin-products-tapping, incense-minor-ecology-output-priors, incense-aromatic-output-conversions, incense-operation-labor-priors, open-meteo-era5-island-gapfill]
+    labor: {fixed_days_per_ha: 40.0, harvest_days_per_output_unit: 1.0, irrigation_days_per_ha: 0.0, terrain_days_per_ha: 0.0}
+    calibration_status: provisional_prior
+    confidence: low
+    evidence_role: explicit Mediterranean balsam response, output, and operation priors
+
+  - id: mastic_resin_proxy
+    scientific_names: [Pistacia lentiscus]
+    output_form: mastic_resin
+    output_unit: kg_aromatic_resin_equivalent
+    yield_provider: ecocrop
+    relationship: proxy
+    regimes: [LRLM]
+    output_conversion: 1.0
+    output_conversion_note: Custom provider output is already kilograms of recurring aromatic-resin equivalent.
+    source_ids: [fao_ecocrop, agera5, gaez_hwsd]
+    evidence_ids: [ev_mastic, fao-incense-resin-products-tapping, incense-minor-ecology-output-priors, incense-aromatic-output-conversions, incense-operation-labor-priors, open-meteo-era5-island-gapfill]
+    labor: {fixed_days_per_ha: 50.0, harvest_days_per_output_unit: 1.2, irrigation_days_per_ha: 0.0, terrain_days_per_ha: 0.0}
+    calibration_status: provisional_prior
+    confidence: low
+    evidence_role: explicit Mediterranean shrub response, output, and hand-tapping priors
+
+  - id: copal_resin_proxy
+    scientific_names: [Bursera copallifera]
+    output_form: copal_resin
+    output_unit: kg_aromatic_resin_equivalent
+    yield_provider: ecocrop
+    relationship: proxy
+    regimes: [LRLM]
+    output_conversion: 1.0
+    output_conversion_note: Custom provider output is already kilograms of recurring aromatic-resin equivalent.
+    source_ids: [fao_ecocrop, agera5, gaez_hwsd]
+    evidence_ids: [ev_copal, fao-incense-resin-products-tapping, incense-minor-ecology-output-priors, incense-aromatic-output-conversions, incense-operation-labor-priors, open-meteo-era5-island-gapfill]
+    labor: {fixed_days_per_ha: 35.0, harvest_days_per_output_unit: 0.8, irrigation_days_per_ha: 0.0, terrain_days_per_ha: 0.0}
+    calibration_status: provisional_prior
+    confidence: low
+    evidence_role: explicit seasonally dry tropical response, output, and tapping priors
+
+  - id: dragons_blood_resin_proxy
+    scientific_names: [Dracaena cinnabari]
+    output_form: dragons_blood_resin
+    output_unit: kg_aromatic_resin_equivalent
+    yield_provider: ecocrop
+    relationship: proxy
+    regimes: [LRLM]
+    output_conversion: 1.0
+    output_conversion_note: Custom provider output is already kilograms of recurring aromatic-resin equivalent.
+    source_ids: [fao_ecocrop, agera5, gaez_hwsd]
+    evidence_ids: [ev_dragons_blood, fao-incense-resin-products-tapping, incense-minor-ecology-output-priors, incense-aromatic-output-conversions, incense-operation-labor-priors, open-meteo-era5-island-gapfill]
+    labor: {fixed_days_per_ha: 50.0, harvest_days_per_output_unit: 2.0, irrigation_days_per_ha: 0.0, terrain_days_per_ha: 0.0}
+    calibration_status: provisional_prior
+    confidence: low
+    evidence_role: explicit Socotran dryland-tree response, output, and collection priors

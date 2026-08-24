@@ -1,0 +1,1 @@
+{"schema_version":1,"temperature_c":{"minimum":15,"lower_optimum":20,"upper_optimum":28,"maximum":35},"annual_precipitation_mm":{"minimum":1200,"lower_optimum":1600,"upper_optimum":3000,"maximum":4500},"calibration_quantile":0.5,"evidence_ids":["fao-benzoin-tapping-yields"]}

@@ -1056,6 +1056,69 @@ jobs:
     sources: {temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif, precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif, soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif, soil_role: gaez_soil_response, ecocrop_parameters: custom_yields/dyes/turmeric_parameters.json, low_input_trials: custom_yields/dyes/turmeric_trials.json}
     validation: {status: partial, regions: [south_asia, southeast_asia], evidence_ids: [ev_turmeric, fao-ecocrop-dye-physiology-yields, dye-active-output-conversion-priors, dye-operation-labor-priors, open-meteo-era5-island-gapfill], notes: Curcumin-equivalent output excludes turmeric used as food or medicine.}
 
+  - id: incense-frankincense-lrlm
+    provider: ecocrop
+    output: ../data/input_data/custom_yields/incense/frankincense_direct.LRLM.tif
+    output_unit: kg_aromatic_resin_equivalent
+    sources: {temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif, precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif, soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif, soil_role: gaez_soil_response, ecocrop_parameters: custom_yields/incense/frankincense_parameters.json, low_input_trials: custom_yields/incense/frankincense_trials.json}
+    validation: {status: partial, regions: [southern_arabia, horn_of_africa], evidence_ids: [ev_frankincense, fao-incense-resin-products-tapping, incense-minor-ecology-output-priors, incense-aromatic-output-conversions, incense-operation-labor-priors, open-meteo-era5-island-gapfill], notes: Managed recurring Boswellia tapping prior; wild occurrence and present trade do not train the response.}
+
+  - id: incense-myrrh-lrlm
+    provider: ecocrop
+    output: ../data/input_data/custom_yields/incense/myrrh_resin_proxy.LRLM.tif
+    output_unit: kg_aromatic_resin_equivalent
+    sources: {temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif, precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif, soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif, soil_role: gaez_soil_response, ecocrop_parameters: custom_yields/incense/myrrh_parameters.json, low_input_trials: custom_yields/incense/myrrh_trials.json}
+    validation: {status: partial, regions: [horn_of_africa, southern_arabia], evidence_ids: [ev_myrrh, fao-incense-resin-products-tapping, incense-minor-ecology-output-priors, incense-aromatic-output-conversions, incense-operation-labor-priors, open-meteo-era5-island-gapfill], notes: Managed recurring Commiphora tapping prior.}
+
+  - id: incense-agarwood-lrlm
+    provider: ecocrop
+    output: ../data/input_data/custom_yields/incense/agarwood_resinous_wood_proxy.LRLM.tif
+    output_unit: kg_aromatic_resin_equivalent
+    sources: {temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif, precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif, soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif, soil_role: gaez_soil_response, ecocrop_parameters: custom_yields/incense/agarwood_parameters.json, low_input_trials: custom_yields/incense/agarwood_trials.json}
+    validation: {status: pending, regions: [maritime_southeast_asia, northeast_india], evidence_ids: [ev_agarwood, fao-incense-tree-ecology, incense-minor-ecology-output-priors, incense-aromatic-output-conversions, incense-operation-labor-priors, open-meteo-era5-island-gapfill], notes: Resinous-heartwood formation and destructive harvest are annualized; inoculation technology is excluded.}
+
+  - id: incense-sandalwood-lrlm
+    provider: ecocrop
+    output: ../data/input_data/custom_yields/incense/sandalwood_heartwood_proxy.LRLM.tif
+    output_unit: kg_aromatic_resin_equivalent
+    sources: {temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif, precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif, soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif, soil_role: gaez_soil_response, ecocrop_parameters: custom_yields/incense/sandalwood_parameters.json, low_input_trials: custom_yields/incense/sandalwood_trials.json}
+    validation: {status: partial, regions: [southern_india, maritime_southeast_asia], evidence_ids: [ev_sandalwood, fao-incense-tree-ecology, fao-sandalwood-heartwood-annualization, incense-aromatic-output-conversions, incense-operation-labor-priors, open-meteo-era5-island-gapfill], notes: Heartwood is converted to oil-equivalent and annualized over plantation establishment and harvest.}
+
+  - id: incense-benzoin-lrlm
+    provider: ecocrop
+    output: ../data/input_data/custom_yields/incense/benzoin_resin_proxy.LRLM.tif
+    output_unit: kg_aromatic_resin_equivalent
+    sources: {temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif, precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif, soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif, soil_role: gaez_soil_response, ecocrop_parameters: custom_yields/incense/benzoin_parameters.json, low_input_trials: custom_yields/incense/benzoin_trials.json}
+    validation: {status: partial, regions: [sumatra, mainland_southeast_asia], evidence_ids: [ev_benzoin, fao-incense-resin-products-tapping, fao-benzoin-tapping-yields, incense-aromatic-output-conversions, incense-operation-labor-priors, open-meteo-era5-island-gapfill], notes: FAO tapping observations bound the recurring resin system; the per-hectare ceiling remains conservative.}
+
+  - id: incense-storax-lrlm
+    provider: ecocrop
+    output: ../data/input_data/custom_yields/incense/storax_balsam_proxy.LRLM.tif
+    output_unit: kg_aromatic_resin_equivalent
+    sources: {temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif, precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif, soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif, soil_role: gaez_soil_response, ecocrop_parameters: custom_yields/incense/storax_parameters.json, low_input_trials: custom_yields/incense/storax_trials.json}
+    validation: {status: pending, regions: [southwest_anatolia, eastern_mediterranean], evidence_ids: [ev_storax, fao-incense-resin-products-tapping, incense-minor-ecology-output-priors, incense-aromatic-output-conversions, incense-operation-labor-priors, open-meteo-era5-island-gapfill], notes: Low-confidence balsam extraction prior retained for complete V1 plant coverage.}
+
+  - id: incense-mastic-lrlm
+    provider: ecocrop
+    output: ../data/input_data/custom_yields/incense/mastic_resin_proxy.LRLM.tif
+    output_unit: kg_aromatic_resin_equivalent
+    sources: {temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif, precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif, soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif, soil_role: gaez_soil_response, ecocrop_parameters: custom_yields/incense/mastic_parameters.json, low_input_trials: custom_yields/incense/mastic_trials.json}
+    validation: {status: pending, regions: [aegean, mediterranean_coasts], evidence_ids: [ev_mastic, fao-incense-resin-products-tapping, incense-minor-ecology-output-priors, incense-aromatic-output-conversions, incense-operation-labor-priors, open-meteo-era5-island-gapfill], notes: Low-confidence hand-tapped Mediterranean shrub prior.}
+
+  - id: incense-copal-lrlm
+    provider: ecocrop
+    output: ../data/input_data/custom_yields/incense/copal_resin_proxy.LRLM.tif
+    output_unit: kg_aromatic_resin_equivalent
+    sources: {temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif, precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif, soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif, soil_role: gaez_soil_response, ecocrop_parameters: custom_yields/incense/copal_parameters.json, low_input_trials: custom_yields/incense/copal_trials.json}
+    validation: {status: pending, regions: [mexico, central_america], evidence_ids: [ev_copal, fao-incense-resin-products-tapping, incense-minor-ecology-output-priors, incense-aromatic-output-conversions, incense-operation-labor-priors, open-meteo-era5-island-gapfill], notes: Low-confidence managed copal tapping prior.}
+
+  - id: incense-dragons-blood-lrlm
+    provider: ecocrop
+    output: ../data/input_data/custom_yields/incense/dragons_blood_resin_proxy.LRLM.tif
+    output_unit: kg_aromatic_resin_equivalent
+    sources: {temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif, precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif, soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif, soil_role: gaez_soil_response, ecocrop_parameters: custom_yields/incense/dragons_blood_parameters.json, low_input_trials: custom_yields/incense/dragons_blood_trials.json}
+    validation: {status: pending, regions: [socotra_highlands], evidence_ids: [ev_dragons_blood, fao-incense-resin-products-tapping, incense-minor-ecology-output-priors, incense-aromatic-output-conversions, incense-operation-labor-priors, open-meteo-era5-island-gapfill], notes: Narrow-island managed-tree prior; reviewed island climate gapfill is required.}
+
 irrigation_jobs:
   - id: fruit-date-irrigation-demand
     provider: custom_crop_water_balance

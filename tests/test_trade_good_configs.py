@@ -146,3 +146,30 @@ def test_dyes_use_complete_plant_dyestuff_provider_set() -> None:
     assert all(
         item.labor.harvest_days_per_output_unit > 0 for item in dyes.values()
     )
+
+
+def test_incense_uses_complete_aromatic_resin_provider_set() -> None:
+    incense = {
+        item.id: item
+        for item in {config.eu5_good: config for config in load_good_configs()}[
+            "incense"
+        ].components
+    }
+    assert set(incense) == {
+        "frankincense_direct", "myrrh_resin_proxy",
+        "agarwood_resinous_wood_proxy", "sandalwood_heartwood_proxy",
+        "benzoin_resin_proxy", "storax_balsam_proxy",
+        "mastic_resin_proxy", "copal_resin_proxy",
+        "dragons_blood_resin_proxy",
+    }
+    assert all(item.yield_provider == "ecocrop" for item in incense.values())
+    assert all(item.regimes == ("LRLM",) for item in incense.values())
+    assert all(
+        item.output_unit == "kg_aromatic_resin_equivalent"
+        for item in incense.values()
+    )
+    assert all(item.labor.fixed_days_per_ha > 0 for item in incense.values())
+    assert all(
+        item.labor.harvest_days_per_output_unit > 0
+        for item in incense.values()
+    )

@@ -1,0 +1,1 @@
+{"schema_version":1,"temperature_c":{"minimum":15,"lower_optimum":22,"upper_optimum":30,"maximum":38},"annual_precipitation_mm":{"minimum":400,"lower_optimum":700,"upper_optimum":1400,"maximum":2500},"calibration_quantile":0.5,"evidence_ids":["incense-minor-ecology-output-priors"]}

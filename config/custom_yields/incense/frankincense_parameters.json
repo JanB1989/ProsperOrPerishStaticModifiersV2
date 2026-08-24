@@ -1,0 +1,1 @@
+{"schema_version":1,"temperature_c":{"minimum":18,"lower_optimum":22,"upper_optimum":32,"maximum":40},"annual_precipitation_mm":{"minimum":100,"lower_optimum":200,"upper_optimum":600,"maximum":1000},"calibration_quantile":0.5,"evidence_ids":["fao-incense-resin-products-tapping"]}
