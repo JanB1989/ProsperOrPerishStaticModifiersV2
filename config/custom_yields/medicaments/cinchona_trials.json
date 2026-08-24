@@ -1,0 +1,1 @@
+{"schema_version":1,"management":"low_input","output_unit":"kg_standard_medicinal_product","trials":[{"trial_id":"cinchona_low_input_annualized_bark","yield_per_ha":900,"mean_temperature_c":18,"annual_precipitation_mm":3000,"soil_response":1,"evidence_id":"fao-ecocrop-medicinal-physiology-yields","validation_region":"andean_cloud_forest"}]}

@@ -1,0 +1,1 @@
+{"schema_version":1,"temperature_c":{"minimum":7,"lower_optimum":14,"upper_optimum":23,"maximum":27},"annual_precipitation_mm":{"minimum":1400,"lower_optimum":2500,"upper_optimum":3500,"maximum":4000},"calibration_quantile":0.5,"evidence_ids":["fao-ecocrop-medicinal-physiology-yields"]}

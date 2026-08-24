@@ -1,0 +1,1 @@
+{"schema_version":1,"management":"low_input","output_unit":"kg_standard_medicinal_product","trials":[{"trial_id":"aloe_dried_latex_prior","yield_per_ha":200,"mean_temperature_c":24,"annual_precipitation_mm":500,"soil_response":1,"evidence_id":"medicament-minor-component-priors","validation_region":"cape_and_east_african_drylands"}]}

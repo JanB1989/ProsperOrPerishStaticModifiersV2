@@ -1,0 +1,1 @@
+{"schema_version":1,"management":"low_input","output_unit":"kg_standard_medicinal_product","trials":[{"trial_id":"fao_coca_dried_leaf","yield_per_ha":1200,"mean_temperature_c":20,"annual_precipitation_mm":1500,"soil_response":1,"evidence_id":"fao-ecocrop-medicinal-physiology-yields","validation_region":"andean_eastern_slopes"}]}

@@ -1,0 +1,1 @@
+{"schema_version":1,"management":"low_input","output_unit":"kg_standard_medicinal_product","trials":[{"trial_id":"fao_betel_dried_leaf_equivalent","yield_per_ha":2500,"mean_temperature_c":25,"annual_precipitation_mm":3300,"soil_response":1,"evidence_id":"fao-ecocrop-medicinal-physiology-yields","validation_region":"south_and_southeast_asia"}]}

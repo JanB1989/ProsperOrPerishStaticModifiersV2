@@ -1,0 +1,1 @@
+{"schema_version":1,"management":"low_input","output_unit":"kg_standard_medicinal_product","trials":[{"trial_id":"camphor_annualized_crystalline_product_prior","yield_per_ha":250,"mean_temperature_c":20,"annual_precipitation_mm":1600,"soil_response":1,"evidence_id":"medicament-minor-component-priors","validation_region":"subtropical_east_asia"}]}

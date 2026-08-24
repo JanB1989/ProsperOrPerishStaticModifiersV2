@@ -1,0 +1,1 @@
+{"schema_version":1,"temperature_c":{"minimum":5,"lower_optimum":16,"upper_optimum":26,"maximum":35},"annual_precipitation_mm":{"minimum":800,"lower_optimum":1200,"upper_optimum":2500,"maximum":3500},"calibration_quantile":0.5,"evidence_ids":["medicament-minor-component-priors"]}

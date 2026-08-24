@@ -1119,6 +1119,112 @@ jobs:
     sources: {temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif, precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif, soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response.tif, soil_role: gaez_soil_response, ecocrop_parameters: custom_yields/incense/dragons_blood_parameters.json, low_input_trials: custom_yields/incense/dragons_blood_trials.json}
     validation: {status: pending, regions: [socotra_highlands], evidence_ids: [ev_dragons_blood, fao-incense-resin-products-tapping, incense-minor-ecology-output-priors, incense-aromatic-output-conversions, incense-operation-labor-priors, open-meteo-era5-island-gapfill], notes: Narrow-island managed-tree prior; reviewed island climate gapfill is required.}
 
+  - id: medicaments-cinchona-lrlm
+    provider: ecocrop
+    output: ../data/input_data/custom_yields/medicaments/cinchona_bark_direct.LRLM.tif
+    output_unit: kg_standard_medicinal_product
+    sources: {temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_medicament_boreal_gaps.tif, precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_medicament_boreal_gaps.tif, soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response_with_reviewed_medicament_boreal_gaps.tif, soil_role: gaez_soil_response, ecocrop_parameters: custom_yields/medicaments/cinchona_parameters.json, low_input_trials: custom_yields/medicaments/cinchona_trials.json}
+    validation: {status: partial, regions: [andean_cloud_forest], evidence_ids: [ev_cinchona, fao-ecocrop-medicinal-physiology-yields, fao-medicinal-plant-product-scope, medicament-output-conversion-priors, medicament-operation-labor-priors, open-meteo-era5-island-gapfill, open-meteo-era5-medicament-boreal-gapfill], notes: Merchantable medicinal output is calibrated independently of present production and occurrence density.}
+
+  - id: medicaments-opium-lrlm
+    provider: ecocrop
+    output: ../data/input_data/custom_yields/medicaments/opium_poppy_direct.LRLM.tif
+    output_unit: kg_standard_medicinal_product
+    sources: {temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_medicament_boreal_gaps.tif, precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_medicament_boreal_gaps.tif, soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response_with_reviewed_medicament_boreal_gaps.tif, soil_role: gaez_soil_response, ecocrop_parameters: custom_yields/medicaments/opium_parameters.json, low_input_trials: custom_yields/medicaments/opium_trials.json}
+    validation: {status: partial, regions: [western_and_central_asia], evidence_ids: [ev_opium, fao-ecocrop-medicinal-physiology-yields, unodc-opium-yield-calibration, medicament-output-conversion-priors, medicament-operation-labor-priors, medicament-component-water-requirements, open-meteo-era5-island-gapfill, open-meteo-era5-medicament-boreal-gapfill], notes: Merchantable medicinal output is calibrated independently of present production and occurrence density.}
+
+  - id: medicaments-opium-lilm
+    provider: ecocrop_irrigated
+    output: ../data/input_data/custom_yields/medicaments/opium_poppy_direct.LILM.tif
+    output_unit: kg_standard_medicinal_product
+    sources: {temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_medicament_boreal_gaps.tif, precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_medicament_boreal_gaps.tif, soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response_with_reviewed_medicament_boreal_gaps.tif, soil_role: gaez_soil_response, ecocrop_parameters: custom_yields/medicaments/opium_parameters.json, low_input_trials: custom_yields/medicaments/opium_irrigated_trials.json}
+    validation: {status: partial, regions: [western_and_central_asia], evidence_ids: [ev_opium, fao-ecocrop-medicinal-physiology-yields, unodc-opium-yield-calibration, medicament-output-conversion-priors, medicament-operation-labor-priors, medicament-component-water-requirements, open-meteo-era5-island-gapfill, open-meteo-era5-medicament-boreal-gapfill], notes: Merchantable medicinal output is calibrated independently of present production and occurrence density; irrigation removes drought limitation only and is dynamically costed.}
+
+  - id: medicaments-coca-lrlm
+    provider: ecocrop
+    output: ../data/input_data/custom_yields/medicaments/coca_leaf_direct.LRLM.tif
+    output_unit: kg_standard_medicinal_product
+    sources: {temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_medicament_boreal_gaps.tif, precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_medicament_boreal_gaps.tif, soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response_with_reviewed_medicament_boreal_gaps.tif, soil_role: gaez_soil_response, ecocrop_parameters: custom_yields/medicaments/coca_parameters.json, low_input_trials: custom_yields/medicaments/coca_trials.json}
+    validation: {status: partial, regions: [andean_eastern_slopes], evidence_ids: [ev_coca, fao-ecocrop-medicinal-physiology-yields, medicament-output-conversion-priors, medicament-operation-labor-priors, open-meteo-era5-island-gapfill, open-meteo-era5-medicament-boreal-gapfill], notes: Merchantable medicinal output is calibrated independently of present production and occurrence density.}
+
+  - id: medicaments-ginseng-lrlm
+    provider: ecocrop
+    output: ../data/input_data/custom_yields/medicaments/ginseng_root_proxy.LRLM.tif
+    output_unit: kg_standard_medicinal_product
+    sources: {temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_medicament_boreal_gaps.tif, precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_medicament_boreal_gaps.tif, soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response_with_reviewed_medicament_boreal_gaps.tif, soil_role: gaez_soil_response, ecocrop_parameters: custom_yields/medicaments/ginseng_parameters.json, low_input_trials: custom_yields/medicaments/ginseng_trials.json}
+    validation: {status: pending, regions: [northeast_asia], evidence_ids: [ev_ginseng, medicament-minor-component-priors, medicament-output-conversion-priors, medicament-operation-labor-priors, open-meteo-era5-island-gapfill, open-meteo-era5-medicament-boreal-gapfill], notes: Merchantable medicinal output is calibrated independently of present production and occurrence density.}
+
+  - id: medicaments-rhubarb-lrlm
+    provider: ecocrop
+    output: ../data/input_data/custom_yields/medicaments/rhubarb_root_proxy.LRLM.tif
+    output_unit: kg_standard_medicinal_product
+    sources: {temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_medicament_boreal_gaps.tif, precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_medicament_boreal_gaps.tif, soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response_with_reviewed_medicament_boreal_gaps.tif, soil_role: gaez_soil_response, ecocrop_parameters: custom_yields/medicaments/rhubarb_parameters.json, low_input_trials: custom_yields/medicaments/rhubarb_trials.json}
+    validation: {status: pending, regions: [tibetan_and_chinese_highlands], evidence_ids: [ev_rhubarb, medicament-minor-component-priors, medicament-output-conversion-priors, medicament-operation-labor-priors, open-meteo-era5-island-gapfill, open-meteo-era5-medicament-boreal-gapfill], notes: Merchantable medicinal output is calibrated independently of present production and occurrence density.}
+
+  - id: medicaments-senna-lrlm
+    provider: ecocrop
+    output: ../data/input_data/custom_yields/medicaments/senna_leaf_proxy.LRLM.tif
+    output_unit: kg_standard_medicinal_product
+    sources: {temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_medicament_boreal_gaps.tif, precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_medicament_boreal_gaps.tif, soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response_with_reviewed_medicament_boreal_gaps.tif, soil_role: gaez_soil_response, ecocrop_parameters: custom_yields/medicaments/senna_parameters.json, low_input_trials: custom_yields/medicaments/senna_trials.json}
+    validation: {status: pending, regions: [nile_valley, northwest_india], evidence_ids: [ev_senna, medicament-minor-component-priors, medicament-output-conversion-priors, medicament-operation-labor-priors, medicament-component-water-requirements, open-meteo-era5-island-gapfill, open-meteo-era5-medicament-boreal-gapfill], notes: Merchantable medicinal output is calibrated independently of present production and occurrence density.}
+
+  - id: medicaments-senna-lilm
+    provider: ecocrop_irrigated
+    output: ../data/input_data/custom_yields/medicaments/senna_leaf_proxy.LILM.tif
+    output_unit: kg_standard_medicinal_product
+    sources: {temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_medicament_boreal_gaps.tif, precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_medicament_boreal_gaps.tif, soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response_with_reviewed_medicament_boreal_gaps.tif, soil_role: gaez_soil_response, ecocrop_parameters: custom_yields/medicaments/senna_parameters.json, low_input_trials: custom_yields/medicaments/senna_irrigated_trials.json}
+    validation: {status: pending, regions: [nile_valley, northwest_india], evidence_ids: [ev_senna, medicament-minor-component-priors, medicament-output-conversion-priors, medicament-operation-labor-priors, medicament-component-water-requirements, open-meteo-era5-island-gapfill, open-meteo-era5-medicament-boreal-gapfill], notes: Merchantable medicinal output is calibrated independently of present production and occurrence density; irrigation removes drought limitation only and is dynamically costed.}
+
+  - id: medicaments-aloe-lrlm
+    provider: ecocrop
+    output: ../data/input_data/custom_yields/medicaments/aloe_resin_proxy.LRLM.tif
+    output_unit: kg_standard_medicinal_product
+    sources: {temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_medicament_boreal_gaps.tif, precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_medicament_boreal_gaps.tif, soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response_with_reviewed_medicament_boreal_gaps.tif, soil_role: gaez_soil_response, ecocrop_parameters: custom_yields/medicaments/aloe_parameters.json, low_input_trials: custom_yields/medicaments/aloe_trials.json}
+    validation: {status: pending, regions: [cape_region, east_african_drylands], evidence_ids: [ev_aloe, medicament-minor-component-priors, medicament-output-conversion-priors, medicament-operation-labor-priors, open-meteo-era5-island-gapfill, open-meteo-era5-medicament-boreal-gapfill], notes: Merchantable medicinal output is calibrated independently of present production and occurrence density.}
+
+  - id: medicaments-camphor-lrlm
+    provider: ecocrop
+    output: ../data/input_data/custom_yields/medicaments/camphor_wood_proxy.LRLM.tif
+    output_unit: kg_standard_medicinal_product
+    sources: {temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_medicament_boreal_gaps.tif, precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_medicament_boreal_gaps.tif, soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response_with_reviewed_medicament_boreal_gaps.tif, soil_role: gaez_soil_response, ecocrop_parameters: custom_yields/medicaments/camphor_parameters.json, low_input_trials: custom_yields/medicaments/camphor_trials.json}
+    validation: {status: pending, regions: [subtropical_east_asia], evidence_ids: [ev_camphor, fao-medicinal-plant-product-scope, medicament-minor-component-priors, medicament-output-conversion-priors, medicament-operation-labor-priors, open-meteo-era5-island-gapfill, open-meteo-era5-medicament-boreal-gapfill], notes: Merchantable medicinal output is calibrated independently of present production and occurrence density.}
+
+  - id: medicaments-liquorice-lrlm
+    provider: ecocrop
+    output: ../data/input_data/custom_yields/medicaments/liquorice_root_proxy.LRLM.tif
+    output_unit: kg_standard_medicinal_product
+    sources: {temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_medicament_boreal_gaps.tif, precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_medicament_boreal_gaps.tif, soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response_with_reviewed_medicament_boreal_gaps.tif, soil_role: gaez_soil_response, ecocrop_parameters: custom_yields/medicaments/liquorice_parameters.json, low_input_trials: custom_yields/medicaments/liquorice_trials.json}
+    validation: {status: partial, regions: [mediterranean, central_asia], evidence_ids: [ev_liquorice, fao-ecocrop-medicinal-physiology-yields, fao-medicinal-plant-product-scope, medicament-output-conversion-priors, medicament-operation-labor-priors, medicament-component-water-requirements, open-meteo-era5-island-gapfill, open-meteo-era5-medicament-boreal-gapfill], notes: Merchantable medicinal output is calibrated independently of present production and occurrence density.}
+
+  - id: medicaments-liquorice-lilm
+    provider: ecocrop_irrigated
+    output: ../data/input_data/custom_yields/medicaments/liquorice_root_proxy.LILM.tif
+    output_unit: kg_standard_medicinal_product
+    sources: {temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_medicament_boreal_gaps.tif, precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_medicament_boreal_gaps.tif, soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response_with_reviewed_medicament_boreal_gaps.tif, soil_role: gaez_soil_response, ecocrop_parameters: custom_yields/medicaments/liquorice_parameters.json, low_input_trials: custom_yields/medicaments/liquorice_irrigated_trials.json}
+    validation: {status: partial, regions: [mediterranean, central_asia], evidence_ids: [ev_liquorice, fao-ecocrop-medicinal-physiology-yields, fao-medicinal-plant-product-scope, medicament-output-conversion-priors, medicament-operation-labor-priors, medicament-component-water-requirements, open-meteo-era5-island-gapfill, open-meteo-era5-medicament-boreal-gapfill], notes: Merchantable medicinal output is calibrated independently of present production and occurrence density; irrigation removes drought limitation only and is dynamically costed.}
+
+  - id: medicaments-betel-lrlm
+    provider: ecocrop
+    output: ../data/input_data/custom_yields/medicaments/betel_leaf_proxy.LRLM.tif
+    output_unit: kg_standard_medicinal_product
+    sources: {temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_medicament_boreal_gaps.tif, precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_medicament_boreal_gaps.tif, soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response_with_reviewed_medicament_boreal_gaps.tif, soil_role: gaez_soil_response, ecocrop_parameters: custom_yields/medicaments/betel_parameters.json, low_input_trials: custom_yields/medicaments/betel_trials.json}
+    validation: {status: partial, regions: [south_asia, southeast_asia], evidence_ids: [ev_betel, fao-ecocrop-medicinal-physiology-yields, medicament-output-conversion-priors, medicament-operation-labor-priors, medicament-component-water-requirements, open-meteo-era5-island-gapfill, open-meteo-era5-medicament-boreal-gapfill], notes: Merchantable medicinal output is calibrated independently of present production and occurrence density.}
+
+  - id: medicaments-betel-lilm
+    provider: ecocrop_irrigated
+    output: ../data/input_data/custom_yields/medicaments/betel_leaf_proxy.LILM.tif
+    output_unit: kg_standard_medicinal_product
+    sources: {temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_medicament_boreal_gaps.tif, precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_medicament_boreal_gaps.tif, soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response_with_reviewed_medicament_boreal_gaps.tif, soil_role: gaez_soil_response, ecocrop_parameters: custom_yields/medicaments/betel_parameters.json, low_input_trials: custom_yields/medicaments/betel_irrigated_trials.json}
+    validation: {status: partial, regions: [south_asia, southeast_asia], evidence_ids: [ev_betel, fao-ecocrop-medicinal-physiology-yields, medicament-output-conversion-priors, medicament-operation-labor-priors, medicament-component-water-requirements, open-meteo-era5-island-gapfill, open-meteo-era5-medicament-boreal-gapfill], notes: Merchantable medicinal output is calibrated independently of present production and occurrence density; irrigation removes drought limitation only and is dynamically costed.}
+
+  - id: medicaments-kola-lrlm
+    provider: ecocrop
+    output: ../data/input_data/custom_yields/medicaments/kola_nut_proxy.LRLM.tif
+    output_unit: kg_standard_medicinal_product
+    sources: {temperature: ../data/input_data/custom_environment/agera5_temperature_with_reviewed_medicament_boreal_gaps.tif, precipitation: ../data/input_data/custom_environment/agera5_precipitation_with_reviewed_medicament_boreal_gaps.tif, soil_response: ../data/input_data/custom_environment/gaez_hwsd_soil_response_with_reviewed_medicament_boreal_gaps.tif, soil_role: gaez_soil_response, ecocrop_parameters: custom_yields/medicaments/kola_parameters.json, low_input_trials: custom_yields/medicaments/kola_trials.json}
+    validation: {status: partial, regions: [west_african_forest_zone], evidence_ids: [ev_kola, fao-ecocrop-medicinal-physiology-yields, medicament-output-conversion-priors, medicament-operation-labor-priors, open-meteo-era5-island-gapfill, open-meteo-era5-medicament-boreal-gapfill], notes: Merchantable medicinal output is calibrated independently of present production and occurrence density.}
+
+
 irrigation_jobs:
   - id: fruit-date-irrigation-demand
     provider: custom_crop_water_balance
@@ -1438,3 +1544,43 @@ irrigation_jobs:
       crop_water_requirement: {path: ../data/input_data/custom_environment/jute_water_requirement_mm_growing_period.tif, evidence_ids: [fao-jute-water-requirement]}
       effective_precipitation: {path: ../data/input_data/custom_environment/effective_precipitation_mm_year.tif, evidence_ids: [fao-irrigation-water-needs-effective-rainfall]}
     validation: {status: partial, regions: [south_asia_irrigated], evidence_ids: [ev_jute, fao-ecocrop-fiber-physiology-yields, fao-jute-water-requirement, fiber-operation-labor-priors, open-meteo-era5-island-gapfill, fao-irrigation-water-needs-effective-rainfall], notes: Dynamic delivery labor and manual source distance/lift feasibility are costed downstream.}
+
+  - id: medicaments-opium-irrigation-demand
+    provider: custom_crop_water_balance
+    output: ../data/input_data/custom_yields/medicaments/opium_poppy_direct.LILM.wdl_mm.tif
+    output_unit: mm_per_growing_period
+    output_semantic: irrigation_water_delivery_requirement
+    sources:
+      crop_water_requirement: {path: ../data/input_data/custom_environment/opium_poppy_water_requirement_mm_growing_period.tif, evidence_ids: [medicament-component-water-requirements]}
+      effective_precipitation: {path: ../data/input_data/custom_environment/medicament_effective_precipitation_mm_year.tif, evidence_ids: [fao-irrigation-water-needs-effective-rainfall, open-meteo-era5-medicament-boreal-gapfill]}
+    validation: {status: partial, regions: [western_and_central_asia_irrigated], evidence_ids: [ev_opium, fao-ecocrop-medicinal-physiology-yields, unodc-opium-yield-calibration, medicament-output-conversion-priors, medicament-operation-labor-priors, medicament-component-water-requirements, open-meteo-era5-island-gapfill, open-meteo-era5-medicament-boreal-gapfill, fao-irrigation-water-needs-effective-rainfall], notes: Dynamic delivery labor and manual source distance/lift feasibility are costed downstream.}
+
+  - id: medicaments-senna-irrigation-demand
+    provider: custom_crop_water_balance
+    output: ../data/input_data/custom_yields/medicaments/senna_leaf_proxy.LILM.wdl_mm.tif
+    output_unit: mm_per_growing_period
+    output_semantic: irrigation_water_delivery_requirement
+    sources:
+      crop_water_requirement: {path: ../data/input_data/custom_environment/senna_water_requirement_mm_growing_period.tif, evidence_ids: [medicament-component-water-requirements]}
+      effective_precipitation: {path: ../data/input_data/custom_environment/medicament_effective_precipitation_mm_year.tif, evidence_ids: [fao-irrigation-water-needs-effective-rainfall, open-meteo-era5-medicament-boreal-gapfill]}
+    validation: {status: pending, regions: [north_africa_and_india_irrigated], evidence_ids: [ev_senna, medicament-minor-component-priors, medicament-output-conversion-priors, medicament-operation-labor-priors, medicament-component-water-requirements, open-meteo-era5-island-gapfill, open-meteo-era5-medicament-boreal-gapfill, fao-irrigation-water-needs-effective-rainfall], notes: Dynamic delivery labor and manual source distance/lift feasibility are costed downstream.}
+
+  - id: medicaments-liquorice-irrigation-demand
+    provider: custom_crop_water_balance
+    output: ../data/input_data/custom_yields/medicaments/liquorice_root_proxy.LILM.wdl_mm.tif
+    output_unit: mm_per_growing_period
+    output_semantic: irrigation_water_delivery_requirement
+    sources:
+      crop_water_requirement: {path: ../data/input_data/custom_environment/liquorice_water_requirement_mm_growing_period.tif, evidence_ids: [medicament-component-water-requirements]}
+      effective_precipitation: {path: ../data/input_data/custom_environment/medicament_effective_precipitation_mm_year.tif, evidence_ids: [fao-irrigation-water-needs-effective-rainfall, open-meteo-era5-medicament-boreal-gapfill]}
+    validation: {status: partial, regions: [mediterranean_and_central_asia_irrigated], evidence_ids: [ev_liquorice, fao-ecocrop-medicinal-physiology-yields, fao-medicinal-plant-product-scope, medicament-output-conversion-priors, medicament-operation-labor-priors, medicament-component-water-requirements, open-meteo-era5-island-gapfill, open-meteo-era5-medicament-boreal-gapfill, fao-irrigation-water-needs-effective-rainfall], notes: Dynamic delivery labor and manual source distance/lift feasibility are costed downstream.}
+
+  - id: medicaments-betel-irrigation-demand
+    provider: custom_crop_water_balance
+    output: ../data/input_data/custom_yields/medicaments/betel_leaf_proxy.LILM.wdl_mm.tif
+    output_unit: mm_per_growing_period
+    output_semantic: irrigation_water_delivery_requirement
+    sources:
+      crop_water_requirement: {path: ../data/input_data/custom_environment/betel_water_requirement_mm_year.tif, evidence_ids: [medicament-component-water-requirements]}
+      effective_precipitation: {path: ../data/input_data/custom_environment/medicament_effective_precipitation_mm_year.tif, evidence_ids: [fao-irrigation-water-needs-effective-rainfall, open-meteo-era5-medicament-boreal-gapfill]}
+    validation: {status: partial, regions: [south_and_southeast_asia_irrigated], evidence_ids: [ev_betel, fao-ecocrop-medicinal-physiology-yields, medicament-output-conversion-priors, medicament-operation-labor-priors, medicament-component-water-requirements, open-meteo-era5-island-gapfill, open-meteo-era5-medicament-boreal-gapfill, fao-irrigation-water-needs-effective-rainfall], notes: Dynamic delivery labor and manual source distance/lift feasibility are costed downstream.}

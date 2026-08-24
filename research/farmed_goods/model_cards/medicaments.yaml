@@ -1,117 +1,116 @@
 schema_version: 1
+model_card_contract_version: 2
 good: medicaments
-canonical_question: If this good were deliberately produced here using the declared low-technology regime,
-  how much merchantable output could be obtained per worker-day?
+evidence_catalog: research/farmed_goods/evidence_catalog.yaml
+canonical_question: If medicinal plants were deliberately farmed here using low technology, how much dried or processed
+  standard medicinal product could be obtained per worker-day?
 normalization:
   method: log1p_quantile
   anchors: config/normalization_anchors.yaml
   anchor_fields:
   - log_q05
   - log_q95
-aggregation: Maximum component/regime efficiency, then geodesic-area-weighted P75 across positive viable
-  cells.
+  log_lower_quantile: 0.05
+  log_upper_quantile: 0.95
+aggregation: Maximum component/regime efficiency, then geodesic-area-weighted P75 across positive viable cells.
 calibration_status: provisional
-coefficient_provenance: Numeric labor and conversion values are explicit modeling priors. They are not
-  attributed to the taxonomy sources and must be replaced or accepted through documented calibration.
+coefficient_provenance: Numeric response, standard-product conversion, and labor coefficients are explicit provisional
+  priors; they are not attributed to taxonomy sources and require regional balance acceptance.
 historical_access_role: audit_only
 extent_role: separate_diagnostic_only
 component_cards:
 - id: castor_medicinal_product
   scientific_names:
   - Ricinus communis
-  output_form: medicinal_castor_product
+  output_form: expressed_castor_oil
+  output_unit: kg_standard_medicinal_product
   yield_provider: gaez_yxx
   regimes:
   - LRLM
   output_conversion: 0.45
-  labor:
+  labor: &id001
     fixed_days_per_ha: 75.0
     harvest_days_per_output_unit: 0.14
     irrigation_days_per_ha: 0.0
     terrain_days_per_ha: 0.0
   confidence: medium
-  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
-    analysis.
-  evidence_ids: []
-  output_unit: kg_standard_medicinal_product
+  uncertainty: Direct GAEZ low-input seed yield with explicit medicinal-oil conversion and hand-processing labor.
+    Sparse historical operation evidence remains visible in confidence.
+  evidence_ids:
+  - fao-ecocrop-medicinal-physiology-yields
+  - fao-medicinal-plant-product-scope
+  - medicament-output-conversion-priors
+  - medicament-operation-labor-priors
   management_branches:
   - regime: LRLM
+    yield_provider: gaez_yxx
     dynamic_irrigation_labor: false
     status: provisional
-  labor_coefficients:
-    fixed_days_per_ha: 75.0
-    harvest_days_per_output_unit: 0.14
-    irrigation_days_per_ha: 0.0
-    terrain_days_per_ha: 0.0
+  labor_coefficients: *id001
   labor_evidence_status: provisional_prior_not_empirically_calibrated
   conversion_factors:
     yield_to_declared_output: 0.45
-    note: GAEZ harvested yield to the declared merchantable output unit; provisional pending crop-specific
-      trial calibration.
+    note: GAEZ castor-seed yield is converted to expressed castor oil; seed cake and industrial non-medicinal uses
+      are excluded.
     status: provisional_prior_not_empirically_calibrated
-  evidence_resolution: provider_method_only
+  evidence_resolution: resolved
   unresolved_evidence_ids: []
-  evidence_resolution_reason: No component-specific citation is claimed; only provider and accounting
-    methods are cited while coefficients remain provisional.
+  evidence_resolution_reason: All component and provider evidence IDs resolve in the tracked catalog.
   evidence_citations:
-  - id: gaez_v5_module_v
-    citation: FAO/IIASA, Global Agro-Ecological Zones v5, Module V (integration of climatic and edaphic
-      evaluation)
-    locator: RES05-YXX, SXX, and SX3 variable definitions and suitability-class integration
-    url: https://github.com/un-fao/gaezv5/wiki/07.-Module-V-%28Integration-of-climatic-and-edaphic-evaluation%29
-    evidence_role: yield_provider_method_only
-  - id: fao_farm_business_school_method
-    citation: Food and Agriculture Organization, Farm Business School Handbook
-    locator: Operation-level farm labor and enterprise accounting method
-    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
-    evidence_role: labor_accounting_method_only
-  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
-    none is claimed to validate the provisional labor or conversion values.
-  validation_regions: []
-  validation_status: provisional_tbd
-  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
-    geographies are not relabeled as physical validation regions.
+  - id: fao-ecocrop-medicinal-physiology-yields
+    citation: Food and Agriculture Organization, EcoCrop medicinal-plant profiles
+  - id: fao-medicinal-plant-product-scope
+    citation: Food and Agriculture Organization, International trade in non-wood forest products, medicinal plants
+  - id: medicament-output-conversion-priors
+    citation: Explicit V2 standard medicinal-product conversion rules
+  - id: medicament-operation-labor-priors
+    citation: Explicit V2 low-technology medicinal-crop operation priors
+  validation_regions:
+  - mediterranean
+  - east_africa
+  - south_asia
+  validation_status: partial
+  validation_note: Regional ecological positives and incompatible climates are qualitative holdouts; production
+    geography is audit-only.
   exclusion_notes:
-  - Only the declared output form is counted; other products of the same taxon are excluded.
-  - Historical access, present production, viable extent, prices, and existing RGOs are audit or diagnostic
-    inputs only.
+  - whole toxic seed
+  - seed cake
+  - industrial lubricating oil
 - id: cinchona_bark_direct
   scientific_names:
   - Cinchona officinalis
-  output_form: cinchona_medicinal_bark
+  output_form: dried_cinchona_bark
+  output_unit: kg_standard_medicinal_product
   yield_provider: ecocrop
   regimes:
   - LRLM
-  - LILM
   output_conversion: 1.0
-  labor:
-    fixed_days_per_ha: 75.0
-    harvest_days_per_output_unit: 0.14
-    irrigation_days_per_ha: 15.0
+  labor: &id002
+    fixed_days_per_ha: 70.0
+    harvest_days_per_output_unit: 0.25
+    irrigation_days_per_ha: 0.0
     terrain_days_per_ha: 0.0
-  confidence: low
-  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
-    analysis.
+  confidence: medium
+  uncertainty: Reviewed medicinal crop ecology with explicit merchantable-output conversion and low-technology operation
+    priors. Sparse historical operation evidence remains visible in confidence.
   evidence_ids:
   - ev_cinchona
-  output_unit: kg_standard_medicinal_product
+  - fao-ecocrop-medicinal-physiology-yields
+  - fao-medicinal-plant-product-scope
+  - medicament-output-conversion-priors
+  - medicament-operation-labor-priors
+  - open-meteo-era5-island-gapfill
+  - open-meteo-era5-medicament-boreal-gapfill
   management_branches:
   - regime: LRLM
+    yield_provider: ecocrop
     dynamic_irrigation_labor: false
     status: provisional
-  - regime: LILM
-    dynamic_irrigation_labor: true
-    status: provisional
-  labor_coefficients:
-    fixed_days_per_ha: 75.0
-    harvest_days_per_output_unit: 0.14
-    irrigation_days_per_ha: 15.0
-    terrain_days_per_ha: 0.0
+  labor_coefficients: *id002
   labor_evidence_status: provisional_prior_not_empirically_calibrated
   conversion_factors:
     yield_to_declared_output: 1.0
-    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
-      provisional until field-trial calibration.
+    note: Custom provider output is already annualized kilograms of dried or processed standard medicinal product.
     status: provisional_prior_not_empirically_calibrated
   evidence_resolution: resolved
   unresolved_evidence_ids: []
@@ -119,66 +118,72 @@ component_cards:
   evidence_citations:
   - id: ev_cinchona
     citation: Royal Botanic Gardens Kew, Plants of the World Online, Cinchona officinalis
-    locator: POWO taxon search for Cinchona officinalis medicinal bark source range
-    url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A58723-2
-    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-  - id: fao_ecocrop_database
-    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
-    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
-    url: https://gaez.fao.org/pages/ecocrop
-    evidence_role: ecological_provider_method_only
-  - id: fao_farm_business_school_method
-    citation: Food and Agriculture Organization, Farm Business School Handbook
-    locator: Operation-level farm labor and enterprise accounting method
-    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
-    evidence_role: labor_accounting_method_only
-  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
-    none is claimed to validate the provisional labor or conversion values.
-  validation_regions: []
-  validation_status: provisional_tbd
-  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
-    geographies are not relabeled as physical validation regions.
+  - id: fao-ecocrop-medicinal-physiology-yields
+    citation: Food and Agriculture Organization, EcoCrop medicinal-plant profiles
+  - id: fao-medicinal-plant-product-scope
+    citation: Food and Agriculture Organization, International trade in non-wood forest products, medicinal plants
+  - id: medicament-output-conversion-priors
+    citation: Explicit V2 standard medicinal-product conversion rules
+  - id: medicament-operation-labor-priors
+    citation: Explicit V2 low-technology medicinal-crop operation priors
+  - id: open-meteo-era5-island-gapfill
+    citation: Open-Meteo Historical Weather API, ECMWF ERA5 model
+  - id: open-meteo-era5-medicament-boreal-gapfill
+    citation: Open-Meteo Historical Weather API, ECMWF ERA5 model
+  validation_regions:
+  - andean_cloud_forest
+  - east_african_highlands
+  validation_status: partial
+  validation_note: Regional ecological positives and incompatible climates are qualitative holdouts; production
+    geography is audit-only.
   exclusion_notes:
-  - quinine isolate
-  - timber
-  - ornamental bark
+  - ordinary timber
+  - isolated quinine
+  - present plantation density
 - id: opium_poppy_direct
   scientific_names:
   - Papaver somniferum
-  output_form: opium_poppy_latex
+  output_form: dry_opium_latex
+  output_unit: kg_standard_medicinal_product
   yield_provider: ecocrop
   regimes:
   - LRLM
   - LILM
   output_conversion: 1.0
-  labor:
-    fixed_days_per_ha: 75.0
-    harvest_days_per_output_unit: 0.14
-    irrigation_days_per_ha: 15.0
+  labor: &id003
+    fixed_days_per_ha: 110.0
+    harvest_days_per_output_unit: 4.0
+    irrigation_days_per_ha: 0.0
     terrain_days_per_ha: 0.0
-  confidence: low
-  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
-    analysis.
+  confidence: medium
+  regime_yield_providers:
+    LRLM: ecocrop
+    LILM: ecocrop_irrigated
+  uncertainty: Reviewed medicinal crop ecology with explicit merchantable-output conversion and low-technology operation
+    priors. Sparse historical operation evidence remains visible in confidence.
   evidence_ids:
   - ev_opium
-  output_unit: kg_standard_medicinal_product
+  - fao-ecocrop-medicinal-physiology-yields
+  - unodc-opium-yield-calibration
+  - medicament-output-conversion-priors
+  - medicament-operation-labor-priors
+  - medicament-component-water-requirements
+  - open-meteo-era5-island-gapfill
+  - open-meteo-era5-medicament-boreal-gapfill
   management_branches:
   - regime: LRLM
+    yield_provider: ecocrop
     dynamic_irrigation_labor: false
     status: provisional
   - regime: LILM
+    yield_provider: ecocrop_irrigated
     dynamic_irrigation_labor: true
     status: provisional
-  labor_coefficients:
-    fixed_days_per_ha: 75.0
-    harvest_days_per_output_unit: 0.14
-    irrigation_days_per_ha: 15.0
-    terrain_days_per_ha: 0.0
+  labor_coefficients: *id003
   labor_evidence_status: provisional_prior_not_empirically_calibrated
   conversion_factors:
     yield_to_declared_output: 1.0
-    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
-      provisional until field-trial calibration.
+    note: Custom provider output is already annualized kilograms of dried or processed standard medicinal product.
     status: provisional_prior_not_empirically_calibrated
   evidence_resolution: resolved
   unresolved_evidence_ids: []
@@ -186,66 +191,65 @@ component_cards:
   evidence_citations:
   - id: ev_opium
     citation: Royal Botanic Gardens Kew, Plants of the World Online, Papaver somniferum
-    locator: POWO taxon search for Papaver somniferum opium-poppy range
-    url: https://powo.science.kew.org/taxon/673724-1
-    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-  - id: fao_ecocrop_database
-    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
-    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
-    url: https://gaez.fao.org/pages/ecocrop
-    evidence_role: ecological_provider_method_only
-  - id: fao_farm_business_school_method
-    citation: Food and Agriculture Organization, Farm Business School Handbook
-    locator: Operation-level farm labor and enterprise accounting method
-    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
-    evidence_role: labor_accounting_method_only
-  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
-    none is claimed to validate the provisional labor or conversion values.
-  validation_regions: []
-  validation_status: provisional_tbd
-  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
-    geographies are not relabeled as physical validation regions.
+  - id: fao-ecocrop-medicinal-physiology-yields
+    citation: Food and Agriculture Organization, EcoCrop medicinal-plant profiles
+  - id: unodc-opium-yield-calibration
+    citation: United Nations Office on Drugs and Crime, Southeast Asia Opium Survey 2023
+  - id: medicament-output-conversion-priors
+    citation: Explicit V2 standard medicinal-product conversion rules
+  - id: medicament-operation-labor-priors
+    citation: Explicit V2 low-technology medicinal-crop operation priors
+  - id: medicament-component-water-requirements
+    citation: Explicit V2 low-technology medicinal-crop water-requirement priors
+  - id: open-meteo-era5-island-gapfill
+    citation: Open-Meteo Historical Weather API, ECMWF ERA5 model
+  - id: open-meteo-era5-medicament-boreal-gapfill
+    citation: Open-Meteo Historical Weather API, ECMWF ERA5 model
+  validation_regions:
+  - western_asia
+  - central_asia
+  - mediterranean
+  validation_status: partial
+  validation_note: Regional ecological positives and incompatible climates are qualitative holdouts; production
+    geography is audit-only.
   exclusion_notes:
   - poppy seed
   - ornamental poppy
-  - morphine isolate
+  - isolated morphine
 - id: coca_leaf_direct
   scientific_names:
   - Erythroxylum coca
-  output_form: coca_medicinal_leaf
+  output_form: dried_coca_leaf
+  output_unit: kg_standard_medicinal_product
   yield_provider: ecocrop
   regimes:
   - LRLM
-  - LILM
   output_conversion: 1.0
-  labor:
-    fixed_days_per_ha: 75.0
-    harvest_days_per_output_unit: 0.14
-    irrigation_days_per_ha: 15.0
+  labor: &id004
+    fixed_days_per_ha: 90.0
+    harvest_days_per_output_unit: 0.08
+    irrigation_days_per_ha: 0.0
     terrain_days_per_ha: 0.0
-  confidence: low
-  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
-    analysis.
+  confidence: medium
+  uncertainty: Reviewed medicinal crop ecology with explicit merchantable-output conversion and low-technology operation
+    priors. Sparse historical operation evidence remains visible in confidence.
   evidence_ids:
   - ev_coca
-  output_unit: kg_standard_medicinal_product
+  - fao-ecocrop-medicinal-physiology-yields
+  - medicament-output-conversion-priors
+  - medicament-operation-labor-priors
+  - open-meteo-era5-island-gapfill
+  - open-meteo-era5-medicament-boreal-gapfill
   management_branches:
   - regime: LRLM
+    yield_provider: ecocrop
     dynamic_irrigation_labor: false
     status: provisional
-  - regime: LILM
-    dynamic_irrigation_labor: true
-    status: provisional
-  labor_coefficients:
-    fixed_days_per_ha: 75.0
-    harvest_days_per_output_unit: 0.14
-    irrigation_days_per_ha: 15.0
-    terrain_days_per_ha: 0.0
+  labor_coefficients: *id004
   labor_evidence_status: provisional_prior_not_empirically_calibrated
   conversion_factors:
     yield_to_declared_output: 1.0
-    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
-      provisional until field-trial calibration.
+    note: Custom provider output is already annualized kilograms of dried or processed standard medicinal product.
     status: provisional_prior_not_empirically_calibrated
   evidence_resolution: resolved
   unresolved_evidence_ids: []
@@ -253,65 +257,59 @@ component_cards:
   evidence_citations:
   - id: ev_coca
     citation: Royal Botanic Gardens Kew, Plants of the World Online, Erythroxylum coca
-    locator: POWO taxon search for Erythroxylum coca Andean range
-    url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A330132-2
-    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-  - id: fao_ecocrop_database
-    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
-    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
-    url: https://gaez.fao.org/pages/ecocrop
-    evidence_role: ecological_provider_method_only
-  - id: fao_farm_business_school_method
-    citation: Food and Agriculture Organization, Farm Business School Handbook
-    locator: Operation-level farm labor and enterprise accounting method
-    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
-    evidence_role: labor_accounting_method_only
-  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
-    none is claimed to validate the provisional labor or conversion values.
-  validation_regions: []
-  validation_status: provisional_tbd
-  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
-    geographies are not relabeled as physical validation regions.
+  - id: fao-ecocrop-medicinal-physiology-yields
+    citation: Food and Agriculture Organization, EcoCrop medicinal-plant profiles
+  - id: medicament-output-conversion-priors
+    citation: Explicit V2 standard medicinal-product conversion rules
+  - id: medicament-operation-labor-priors
+    citation: Explicit V2 low-technology medicinal-crop operation priors
+  - id: open-meteo-era5-island-gapfill
+    citation: Open-Meteo Historical Weather API, ECMWF ERA5 model
+  - id: open-meteo-era5-medicament-boreal-gapfill
+    citation: Open-Meteo Historical Weather API, ECMWF ERA5 model
+  validation_regions:
+  - andean_eastern_slopes
+  validation_status: partial
+  validation_note: Regional ecological positives and incompatible climates are qualitative holdouts; production
+    geography is audit-only.
   exclusion_notes:
-  - cocaine isolate
-  - ornamental shrub
+  - isolated cocaine
+  - ordinary shrub biomass
+  - occurrence density
 - id: ginseng_root_proxy
   scientific_names:
   - Panax ginseng
-  output_form: ginseng_medicinal_root
+  output_form: annualized_dried_ginseng_root
+  output_unit: kg_standard_medicinal_product
   yield_provider: ecocrop
   regimes:
   - LRLM
-  - LILM
   output_conversion: 1.0
-  labor:
-    fixed_days_per_ha: 75.0
-    harvest_days_per_output_unit: 0.14
-    irrigation_days_per_ha: 15.0
+  labor: &id005
+    fixed_days_per_ha: 160.0
+    harvest_days_per_output_unit: 0.25
+    irrigation_days_per_ha: 0.0
     terrain_days_per_ha: 0.0
   confidence: low
-  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
-    analysis.
+  uncertainty: Reviewed medicinal crop ecology with explicit merchantable-output conversion and low-technology operation
+    priors. Sparse historical operation evidence remains visible in confidence.
   evidence_ids:
   - ev_ginseng
-  output_unit: kg_standard_medicinal_product
+  - medicament-minor-component-priors
+  - medicament-output-conversion-priors
+  - medicament-operation-labor-priors
+  - open-meteo-era5-island-gapfill
+  - open-meteo-era5-medicament-boreal-gapfill
   management_branches:
   - regime: LRLM
+    yield_provider: ecocrop
     dynamic_irrigation_labor: false
     status: provisional
-  - regime: LILM
-    dynamic_irrigation_labor: true
-    status: provisional
-  labor_coefficients:
-    fixed_days_per_ha: 75.0
-    harvest_days_per_output_unit: 0.14
-    irrigation_days_per_ha: 15.0
-    terrain_days_per_ha: 0.0
+  labor_coefficients: *id005
   labor_evidence_status: provisional_prior_not_empirically_calibrated
   conversion_factors:
     yield_to_declared_output: 1.0
-    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
-      provisional until field-trial calibration.
+    note: Custom provider output is already annualized kilograms of dried or processed standard medicinal product.
     status: provisional_prior_not_empirically_calibrated
   evidence_resolution: resolved
   unresolved_evidence_ids: []
@@ -319,66 +317,60 @@ component_cards:
   evidence_citations:
   - id: ev_ginseng
     citation: Royal Botanic Gardens Kew, Plants of the World Online, Panax ginseng
-    locator: POWO taxon search for Panax ginseng East Asian range
-    url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A91472-1
-    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-  - id: fao_ecocrop_database
-    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
-    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
-    url: https://gaez.fao.org/pages/ecocrop
-    evidence_role: ecological_provider_method_only
-  - id: fao_farm_business_school_method
-    citation: Food and Agriculture Organization, Farm Business School Handbook
-    locator: Operation-level farm labor and enterprise accounting method
-    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
-    evidence_role: labor_accounting_method_only
-  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
-    none is claimed to validate the provisional labor or conversion values.
-  validation_regions: []
-  validation_status: provisional_tbd
-  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
-    geographies are not relabeled as physical validation regions.
+  - id: medicament-minor-component-priors
+    citation: Explicit V2 minor medicinal-plant ecological and annualized-output priors
+  - id: medicament-output-conversion-priors
+    citation: Explicit V2 standard medicinal-product conversion rules
+  - id: medicament-operation-labor-priors
+    citation: Explicit V2 low-technology medicinal-crop operation priors
+  - id: open-meteo-era5-island-gapfill
+    citation: Open-Meteo Historical Weather API, ECMWF ERA5 model
+  - id: open-meteo-era5-medicament-boreal-gapfill
+    citation: Open-Meteo Historical Weather API, ECMWF ERA5 model
+  validation_regions:
+  - northeast_china
+  - korea
+  validation_status: partial
+  validation_note: Regional ecological positives and incompatible climates are qualitative holdouts; production
+    geography is audit-only.
   exclusion_notes:
-  - ornamental panax
-  - extract
-  - sugar
+  - wild occurrence density
+  - fresh undried root water
+  - modern greenhouse production
 - id: rhubarb_root_proxy
   scientific_names:
   - Rheum palmatum
-  output_form: rhubarb_medicinal_root
+  output_form: annualized_dried_medicinal_rhubarb_root
+  output_unit: kg_standard_medicinal_product
   yield_provider: ecocrop
   regimes:
   - LRLM
-  - LILM
   output_conversion: 1.0
-  labor:
-    fixed_days_per_ha: 75.0
-    harvest_days_per_output_unit: 0.14
-    irrigation_days_per_ha: 15.0
+  labor: &id006
+    fixed_days_per_ha: 100.0
+    harvest_days_per_output_unit: 0.12
+    irrigation_days_per_ha: 0.0
     terrain_days_per_ha: 0.0
   confidence: low
-  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
-    analysis.
+  uncertainty: Reviewed medicinal crop ecology with explicit merchantable-output conversion and low-technology operation
+    priors. Sparse historical operation evidence remains visible in confidence.
   evidence_ids:
   - ev_rhubarb
-  output_unit: kg_standard_medicinal_product
+  - medicament-minor-component-priors
+  - medicament-output-conversion-priors
+  - medicament-operation-labor-priors
+  - open-meteo-era5-island-gapfill
+  - open-meteo-era5-medicament-boreal-gapfill
   management_branches:
   - regime: LRLM
+    yield_provider: ecocrop
     dynamic_irrigation_labor: false
     status: provisional
-  - regime: LILM
-    dynamic_irrigation_labor: true
-    status: provisional
-  labor_coefficients:
-    fixed_days_per_ha: 75.0
-    harvest_days_per_output_unit: 0.14
-    irrigation_days_per_ha: 15.0
-    terrain_days_per_ha: 0.0
+  labor_coefficients: *id006
   labor_evidence_status: provisional_prior_not_empirically_calibrated
   conversion_factors:
     yield_to_declared_output: 1.0
-    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
-      provisional until field-trial calibration.
+    note: Custom provider output is already annualized kilograms of dried or processed standard medicinal product.
     status: provisional_prior_not_empirically_calibrated
   evidence_resolution: resolved
   unresolved_evidence_ids: []
@@ -386,66 +378,69 @@ component_cards:
   evidence_citations:
   - id: ev_rhubarb
     citation: Royal Botanic Gardens Kew, Plants of the World Online, Rheum palmatum
-    locator: POWO taxon search for Rheum palmatum highland Chinese range
-    url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A696772-1
-    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-  - id: fao_ecocrop_database
-    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
-    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
-    url: https://gaez.fao.org/pages/ecocrop
-    evidence_role: ecological_provider_method_only
-  - id: fao_farm_business_school_method
-    citation: Food and Agriculture Organization, Farm Business School Handbook
-    locator: Operation-level farm labor and enterprise accounting method
-    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
-    evidence_role: labor_accounting_method_only
-  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
-    none is claimed to validate the provisional labor or conversion values.
-  validation_regions: []
-  validation_status: provisional_tbd
-  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
-    geographies are not relabeled as physical validation regions.
+  - id: medicament-minor-component-priors
+    citation: Explicit V2 minor medicinal-plant ecological and annualized-output priors
+  - id: medicament-output-conversion-priors
+    citation: Explicit V2 standard medicinal-product conversion rules
+  - id: medicament-operation-labor-priors
+    citation: Explicit V2 low-technology medicinal-crop operation priors
+  - id: open-meteo-era5-island-gapfill
+    citation: Open-Meteo Historical Weather API, ECMWF ERA5 model
+  - id: open-meteo-era5-medicament-boreal-gapfill
+    citation: Open-Meteo Historical Weather API, ECMWF ERA5 model
+  validation_regions:
+  - tibetan_plateau
+  - western_china_highlands
+  validation_status: partial
+  validation_note: Regional ecological positives and incompatible climates are qualitative holdouts; production
+    geography is audit-only.
   exclusion_notes:
-  - culinary rhubarb stalk
-  - fruit
-  - vegetable
+  - culinary leaf stalk
+  - unannualized whole-root harvest
+  - ornamental rhubarb
 - id: senna_leaf_proxy
   scientific_names:
   - Senna alexandrina
-  output_form: senna_medicinal_leaf
+  output_form: dried_senna_leaf
+  output_unit: kg_standard_medicinal_product
   yield_provider: ecocrop
   regimes:
   - LRLM
   - LILM
   output_conversion: 1.0
-  labor:
-    fixed_days_per_ha: 75.0
-    harvest_days_per_output_unit: 0.14
-    irrigation_days_per_ha: 15.0
+  labor: &id007
+    fixed_days_per_ha: 70.0
+    harvest_days_per_output_unit: 0.08
+    irrigation_days_per_ha: 0.0
     terrain_days_per_ha: 0.0
   confidence: low
-  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
-    analysis.
+  regime_yield_providers:
+    LRLM: ecocrop
+    LILM: ecocrop_irrigated
+  uncertainty: Reviewed medicinal crop ecology with explicit merchantable-output conversion and low-technology operation
+    priors. Sparse historical operation evidence remains visible in confidence.
   evidence_ids:
   - ev_senna
-  output_unit: kg_standard_medicinal_product
+  - medicament-minor-component-priors
+  - medicament-output-conversion-priors
+  - medicament-operation-labor-priors
+  - medicament-component-water-requirements
+  - open-meteo-era5-island-gapfill
+  - open-meteo-era5-medicament-boreal-gapfill
   management_branches:
   - regime: LRLM
+    yield_provider: ecocrop
     dynamic_irrigation_labor: false
     status: provisional
   - regime: LILM
+    yield_provider: ecocrop_irrigated
     dynamic_irrigation_labor: true
     status: provisional
-  labor_coefficients:
-    fixed_days_per_ha: 75.0
-    harvest_days_per_output_unit: 0.14
-    irrigation_days_per_ha: 15.0
-    terrain_days_per_ha: 0.0
+  labor_coefficients: *id007
   labor_evidence_status: provisional_prior_not_empirically_calibrated
   conversion_factors:
     yield_to_declared_output: 1.0
-    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
-      provisional until field-trial calibration.
+    note: Custom provider output is already annualized kilograms of dried or processed standard medicinal product.
     status: provisional_prior_not_empirically_calibrated
   evidence_resolution: resolved
   unresolved_evidence_ids: []
@@ -453,66 +448,62 @@ component_cards:
   evidence_citations:
   - id: ev_senna
     citation: Royal Botanic Gardens Kew, Plants of the World Online, Senna alexandrina
-    locator: POWO taxon search for Senna alexandrina African range
-    url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A518323-1
-    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-  - id: fao_ecocrop_database
-    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
-    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
-    url: https://gaez.fao.org/pages/ecocrop
-    evidence_role: ecological_provider_method_only
-  - id: fao_farm_business_school_method
-    citation: Food and Agriculture Organization, Farm Business School Handbook
-    locator: Operation-level farm labor and enterprise accounting method
-    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
-    evidence_role: labor_accounting_method_only
-  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
-    none is claimed to validate the provisional labor or conversion values.
-  validation_regions: []
-  validation_status: provisional_tbd
-  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
-    geographies are not relabeled as physical validation regions.
+  - id: medicament-minor-component-priors
+    citation: Explicit V2 minor medicinal-plant ecological and annualized-output priors
+  - id: medicament-output-conversion-priors
+    citation: Explicit V2 standard medicinal-product conversion rules
+  - id: medicament-operation-labor-priors
+    citation: Explicit V2 low-technology medicinal-crop operation priors
+  - id: medicament-component-water-requirements
+    citation: Explicit V2 low-technology medicinal-crop water-requirement priors
+  - id: open-meteo-era5-island-gapfill
+    citation: Open-Meteo Historical Weather API, ECMWF ERA5 model
+  - id: open-meteo-era5-medicament-boreal-gapfill
+    citation: Open-Meteo Historical Weather API, ECMWF ERA5 model
+  validation_regions:
+  - nile_valley
+  - northwest_india
+  validation_status: partial
+  validation_note: Regional ecological positives and incompatible climates are qualitative holdouts; production
+    geography is audit-only.
   exclusion_notes:
-  - ornamental cassia
-  - tamarind
-  - extract
+  - ordinary legume biomass
+  - isolated sennosides
+  - present production density
 - id: aloe_resin_proxy
   scientific_names:
   - Aloe ferox
-  output_form: aloe_medicinal_latex
+  output_form: dried_aloe_medicinal_latex
+  output_unit: kg_standard_medicinal_product
   yield_provider: ecocrop
   regimes:
   - LRLM
-  - LILM
   output_conversion: 1.0
-  labor:
-    fixed_days_per_ha: 75.0
-    harvest_days_per_output_unit: 0.14
-    irrigation_days_per_ha: 15.0
+  labor: &id008
+    fixed_days_per_ha: 60.0
+    harvest_days_per_output_unit: 0.4
+    irrigation_days_per_ha: 0.0
     terrain_days_per_ha: 0.0
   confidence: low
-  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
-    analysis.
+  uncertainty: Reviewed medicinal crop ecology with explicit merchantable-output conversion and low-technology operation
+    priors. Sparse historical operation evidence remains visible in confidence.
   evidence_ids:
   - ev_aloe
-  output_unit: kg_standard_medicinal_product
+  - medicament-minor-component-priors
+  - medicament-output-conversion-priors
+  - medicament-operation-labor-priors
+  - open-meteo-era5-island-gapfill
+  - open-meteo-era5-medicament-boreal-gapfill
   management_branches:
   - regime: LRLM
+    yield_provider: ecocrop
     dynamic_irrigation_labor: false
     status: provisional
-  - regime: LILM
-    dynamic_irrigation_labor: true
-    status: provisional
-  labor_coefficients:
-    fixed_days_per_ha: 75.0
-    harvest_days_per_output_unit: 0.14
-    irrigation_days_per_ha: 15.0
-    terrain_days_per_ha: 0.0
+  labor_coefficients: *id008
   labor_evidence_status: provisional_prior_not_empirically_calibrated
   conversion_factors:
     yield_to_declared_output: 1.0
-    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
-      provisional until field-trial calibration.
+    note: Custom provider output is already annualized kilograms of dried or processed standard medicinal product.
     status: provisional_prior_not_empirically_calibrated
   evidence_resolution: resolved
   unresolved_evidence_ids: []
@@ -520,66 +511,61 @@ component_cards:
   evidence_citations:
   - id: ev_aloe
     citation: Royal Botanic Gardens Kew, Plants of the World Online, Aloe ferox
-    locator: POWO taxon search for Aloe ferox southern African range
-    url: https://powo.science.kew.org/taxon/529449-1
-    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-  - id: fao_ecocrop_database
-    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
-    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
-    url: https://gaez.fao.org/pages/ecocrop
-    evidence_role: ecological_provider_method_only
-  - id: fao_farm_business_school_method
-    citation: Food and Agriculture Organization, Farm Business School Handbook
-    locator: Operation-level farm labor and enterprise accounting method
-    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
-    evidence_role: labor_accounting_method_only
-  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
-    none is claimed to validate the provisional labor or conversion values.
-  validation_regions: []
-  validation_status: provisional_tbd
-  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
-    geographies are not relabeled as physical validation regions.
+  - id: medicament-minor-component-priors
+    citation: Explicit V2 minor medicinal-plant ecological and annualized-output priors
+  - id: medicament-output-conversion-priors
+    citation: Explicit V2 standard medicinal-product conversion rules
+  - id: medicament-operation-labor-priors
+    citation: Explicit V2 low-technology medicinal-crop operation priors
+  - id: open-meteo-era5-island-gapfill
+    citation: Open-Meteo Historical Weather API, ECMWF ERA5 model
+  - id: open-meteo-era5-medicament-boreal-gapfill
+    citation: Open-Meteo Historical Weather API, ECMWF ERA5 model
+  validation_regions:
+  - cape_region
+  - east_african_drylands
+  validation_status: partial
+  validation_note: Regional ecological positives and incompatible climates are qualitative holdouts; production
+    geography is audit-only.
   exclusion_notes:
+  - bulk watery gel
   - ornamental aloe
-  - cosmetic gel
-  - sugar
+  - cosmetic finished products
 - id: camphor_wood_proxy
   scientific_names:
   - Cinnamomum camphora
-  output_form: camphor_medicinal_wood
+  output_form: annualized_crystalline_camphor
+  output_unit: kg_standard_medicinal_product
   yield_provider: ecocrop
   regimes:
   - LRLM
-  - LILM
   output_conversion: 1.0
-  labor:
-    fixed_days_per_ha: 75.0
-    harvest_days_per_output_unit: 0.14
-    irrigation_days_per_ha: 15.0
+  labor: &id009
+    fixed_days_per_ha: 90.0
+    harvest_days_per_output_unit: 0.3
+    irrigation_days_per_ha: 0.0
     terrain_days_per_ha: 0.0
   confidence: low
-  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
-    analysis.
+  uncertainty: Reviewed medicinal crop ecology with explicit merchantable-output conversion and low-technology operation
+    priors. Sparse historical operation evidence remains visible in confidence.
   evidence_ids:
   - ev_camphor
-  output_unit: kg_standard_medicinal_product
+  - fao-medicinal-plant-product-scope
+  - medicament-minor-component-priors
+  - medicament-output-conversion-priors
+  - medicament-operation-labor-priors
+  - open-meteo-era5-island-gapfill
+  - open-meteo-era5-medicament-boreal-gapfill
   management_branches:
   - regime: LRLM
+    yield_provider: ecocrop
     dynamic_irrigation_labor: false
     status: provisional
-  - regime: LILM
-    dynamic_irrigation_labor: true
-    status: provisional
-  labor_coefficients:
-    fixed_days_per_ha: 75.0
-    harvest_days_per_output_unit: 0.14
-    irrigation_days_per_ha: 15.0
-    terrain_days_per_ha: 0.0
+  labor_coefficients: *id009
   labor_evidence_status: provisional_prior_not_empirically_calibrated
   conversion_factors:
     yield_to_declared_output: 1.0
-    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
-      provisional until field-trial calibration.
+    note: Custom provider output is already annualized kilograms of dried or processed standard medicinal product.
     status: provisional_prior_not_empirically_calibrated
   evidence_resolution: resolved
   unresolved_evidence_ids: []
@@ -587,66 +573,73 @@ component_cards:
   evidence_citations:
   - id: ev_camphor
     citation: Royal Botanic Gardens Kew, Plants of the World Online, Cinnamomum camphora
-    locator: POWO taxon search for Cinnamomum camphora East Asian range
-    url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A463336-1
-    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-  - id: fao_ecocrop_database
-    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
-    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
-    url: https://gaez.fao.org/pages/ecocrop
-    evidence_role: ecological_provider_method_only
-  - id: fao_farm_business_school_method
-    citation: Food and Agriculture Organization, Farm Business School Handbook
-    locator: Operation-level farm labor and enterprise accounting method
-    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
-    evidence_role: labor_accounting_method_only
-  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
-    none is claimed to validate the provisional labor or conversion values.
-  validation_regions: []
-  validation_status: provisional_tbd
-  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
-    geographies are not relabeled as physical validation regions.
+  - id: fao-medicinal-plant-product-scope
+    citation: Food and Agriculture Organization, International trade in non-wood forest products, medicinal plants
+  - id: medicament-minor-component-priors
+    citation: Explicit V2 minor medicinal-plant ecological and annualized-output priors
+  - id: medicament-output-conversion-priors
+    citation: Explicit V2 standard medicinal-product conversion rules
+  - id: medicament-operation-labor-priors
+    citation: Explicit V2 low-technology medicinal-crop operation priors
+  - id: open-meteo-era5-island-gapfill
+    citation: Open-Meteo Historical Weather API, ECMWF ERA5 model
+  - id: open-meteo-era5-medicament-boreal-gapfill
+    citation: Open-Meteo Historical Weather API, ECMWF ERA5 model
+  validation_regions:
+  - subtropical_china
+  - japan
+  - taiwan
+  validation_status: partial
+  validation_note: Regional ecological positives and incompatible climates are qualitative holdouts; production
+    geography is audit-only.
   exclusion_notes:
-  - synthetic camphor
-  - cinnamon bark
   - ordinary timber
+  - bulk green biomass
+  - synthetic camphor
 - id: liquorice_root_proxy
   scientific_names:
   - Glycyrrhiza glabra
-  output_form: liquorice_medicinal_root
+  output_form: annualized_dried_liquorice_root
+  output_unit: kg_standard_medicinal_product
   yield_provider: ecocrop
   regimes:
   - LRLM
   - LILM
   output_conversion: 1.0
-  labor:
-    fixed_days_per_ha: 75.0
-    harvest_days_per_output_unit: 0.14
-    irrigation_days_per_ha: 15.0
+  labor: &id010
+    fixed_days_per_ha: 120.0
+    harvest_days_per_output_unit: 0.08
+    irrigation_days_per_ha: 0.0
     terrain_days_per_ha: 0.0
-  confidence: low
-  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
-    analysis.
+  confidence: medium
+  regime_yield_providers:
+    LRLM: ecocrop
+    LILM: ecocrop_irrigated
+  uncertainty: Reviewed medicinal crop ecology with explicit merchantable-output conversion and low-technology operation
+    priors. Sparse historical operation evidence remains visible in confidence.
   evidence_ids:
   - ev_liquorice
-  output_unit: kg_standard_medicinal_product
+  - fao-ecocrop-medicinal-physiology-yields
+  - fao-medicinal-plant-product-scope
+  - medicament-output-conversion-priors
+  - medicament-operation-labor-priors
+  - medicament-component-water-requirements
+  - open-meteo-era5-island-gapfill
+  - open-meteo-era5-medicament-boreal-gapfill
   management_branches:
   - regime: LRLM
+    yield_provider: ecocrop
     dynamic_irrigation_labor: false
     status: provisional
   - regime: LILM
+    yield_provider: ecocrop_irrigated
     dynamic_irrigation_labor: true
     status: provisional
-  labor_coefficients:
-    fixed_days_per_ha: 75.0
-    harvest_days_per_output_unit: 0.14
-    irrigation_days_per_ha: 15.0
-    terrain_days_per_ha: 0.0
+  labor_coefficients: *id010
   labor_evidence_status: provisional_prior_not_empirically_calibrated
   conversion_factors:
     yield_to_declared_output: 1.0
-    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
-      provisional until field-trial calibration.
+    note: Custom provider output is already annualized kilograms of dried or processed standard medicinal product.
     status: provisional_prior_not_empirically_calibrated
   evidence_resolution: resolved
   unresolved_evidence_ids: []
@@ -654,66 +647,74 @@ component_cards:
   evidence_citations:
   - id: ev_liquorice
     citation: Royal Botanic Gardens Kew, Plants of the World Online, Glycyrrhiza glabra
-    locator: POWO taxon search for Glycyrrhiza glabra Eurasian range
-    url: https://powo.science.kew.org/taxon/496941-1
-    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-  - id: fao_ecocrop_database
-    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
-    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
-    url: https://gaez.fao.org/pages/ecocrop
-    evidence_role: ecological_provider_method_only
-  - id: fao_farm_business_school_method
-    citation: Food and Agriculture Organization, Farm Business School Handbook
-    locator: Operation-level farm labor and enterprise accounting method
-    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
-    evidence_role: labor_accounting_method_only
-  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
-    none is claimed to validate the provisional labor or conversion values.
-  validation_regions: []
-  validation_status: provisional_tbd
-  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
-    geographies are not relabeled as physical validation regions.
+  - id: fao-ecocrop-medicinal-physiology-yields
+    citation: Food and Agriculture Organization, EcoCrop medicinal-plant profiles
+  - id: fao-medicinal-plant-product-scope
+    citation: Food and Agriculture Organization, International trade in non-wood forest products, medicinal plants
+  - id: medicament-output-conversion-priors
+    citation: Explicit V2 standard medicinal-product conversion rules
+  - id: medicament-operation-labor-priors
+    citation: Explicit V2 low-technology medicinal-crop operation priors
+  - id: medicament-component-water-requirements
+    citation: Explicit V2 low-technology medicinal-crop water-requirement priors
+  - id: open-meteo-era5-island-gapfill
+    citation: Open-Meteo Historical Weather API, ECMWF ERA5 model
+  - id: open-meteo-era5-medicament-boreal-gapfill
+    citation: Open-Meteo Historical Weather API, ECMWF ERA5 model
+  validation_regions:
+  - mediterranean
+  - western_asia
+  - central_asia
+  validation_status: partial
+  validation_note: Regional ecological positives and incompatible climates are qualitative holdouts; production
+    geography is audit-only.
   exclusion_notes:
-  - sugar confectionery
-  - extract
-  - fodder
+  - fresh-root water
+  - confectionery
+  - unannualized destructive harvest
 - id: betel_leaf_proxy
   scientific_names:
   - Piper betle
-  output_form: betel_medicinal_leaf
+  output_form: dried_betel_leaf_equivalent
+  output_unit: kg_standard_medicinal_product
   yield_provider: ecocrop
   regimes:
   - LRLM
   - LILM
   output_conversion: 1.0
-  labor:
-    fixed_days_per_ha: 75.0
-    harvest_days_per_output_unit: 0.14
-    irrigation_days_per_ha: 15.0
+  labor: &id011
+    fixed_days_per_ha: 180.0
+    harvest_days_per_output_unit: 0.08
+    irrigation_days_per_ha: 0.0
     terrain_days_per_ha: 0.0
-  confidence: low
-  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
-    analysis.
+  confidence: medium
+  regime_yield_providers:
+    LRLM: ecocrop
+    LILM: ecocrop_irrigated
+  uncertainty: Reviewed medicinal crop ecology with explicit merchantable-output conversion and low-technology operation
+    priors. Sparse historical operation evidence remains visible in confidence.
   evidence_ids:
   - ev_betel
-  output_unit: kg_standard_medicinal_product
+  - fao-ecocrop-medicinal-physiology-yields
+  - medicament-output-conversion-priors
+  - medicament-operation-labor-priors
+  - medicament-component-water-requirements
+  - open-meteo-era5-island-gapfill
+  - open-meteo-era5-medicament-boreal-gapfill
   management_branches:
   - regime: LRLM
+    yield_provider: ecocrop
     dynamic_irrigation_labor: false
     status: provisional
   - regime: LILM
+    yield_provider: ecocrop_irrigated
     dynamic_irrigation_labor: true
     status: provisional
-  labor_coefficients:
-    fixed_days_per_ha: 75.0
-    harvest_days_per_output_unit: 0.14
-    irrigation_days_per_ha: 15.0
-    terrain_days_per_ha: 0.0
+  labor_coefficients: *id011
   labor_evidence_status: provisional_prior_not_empirically_calibrated
   conversion_factors:
     yield_to_declared_output: 1.0
-    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
-      provisional until field-trial calibration.
+    note: Custom provider output is already annualized kilograms of dried or processed standard medicinal product.
     status: provisional_prior_not_empirically_calibrated
   evidence_resolution: resolved
   unresolved_evidence_ids: []
@@ -721,66 +722,62 @@ component_cards:
   evidence_citations:
   - id: ev_betel
     citation: Royal Botanic Gardens Kew, Plants of the World Online, Piper betle
-    locator: POWO taxon search for Piper betle South and Southeast Asian range
-    url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A680605-1
-    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-  - id: fao_ecocrop_database
-    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
-    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
-    url: https://gaez.fao.org/pages/ecocrop
-    evidence_role: ecological_provider_method_only
-  - id: fao_farm_business_school_method
-    citation: Food and Agriculture Organization, Farm Business School Handbook
-    locator: Operation-level farm labor and enterprise accounting method
-    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
-    evidence_role: labor_accounting_method_only
-  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
-    none is claimed to validate the provisional labor or conversion values.
-  validation_regions: []
-  validation_status: provisional_tbd
-  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
-    geographies are not relabeled as physical validation regions.
+  - id: fao-ecocrop-medicinal-physiology-yields
+    citation: Food and Agriculture Organization, EcoCrop medicinal-plant profiles
+  - id: medicament-output-conversion-priors
+    citation: Explicit V2 standard medicinal-product conversion rules
+  - id: medicament-operation-labor-priors
+    citation: Explicit V2 low-technology medicinal-crop operation priors
+  - id: medicament-component-water-requirements
+    citation: Explicit V2 low-technology medicinal-crop water-requirement priors
+  - id: open-meteo-era5-island-gapfill
+    citation: Open-Meteo Historical Weather API, ECMWF ERA5 model
+  - id: open-meteo-era5-medicament-boreal-gapfill
+    citation: Open-Meteo Historical Weather API, ECMWF ERA5 model
+  validation_regions:
+  - south_asia
+  - southeast_asia
+  validation_status: partial
+  validation_note: Regional ecological positives and incompatible climates are qualitative holdouts; production
+    geography is audit-only.
   exclusion_notes:
   - areca nut
-  - pepper
-  - tobacco
+  - fresh-leaf water
+  - present production density
 - id: kola_nut_proxy
   scientific_names:
   - Cola nitida
-  output_form: kola_medicinal_nut
+  output_form: annualized_dried_kola_nut
+  output_unit: kg_standard_medicinal_product
   yield_provider: ecocrop
   regimes:
   - LRLM
-  - LILM
   output_conversion: 1.0
-  labor:
-    fixed_days_per_ha: 75.0
-    harvest_days_per_output_unit: 0.14
-    irrigation_days_per_ha: 15.0
+  labor: &id012
+    fixed_days_per_ha: 100.0
+    harvest_days_per_output_unit: 0.12
+    irrigation_days_per_ha: 0.0
     terrain_days_per_ha: 0.0
-  confidence: low
-  uncertainty: Provider response, output conversion, and labor prior require crop-specific sensitivity
-    analysis.
+  confidence: medium
+  uncertainty: Reviewed medicinal crop ecology with explicit merchantable-output conversion and low-technology operation
+    priors. Sparse historical operation evidence remains visible in confidence.
   evidence_ids:
   - ev_kola
-  output_unit: kg_standard_medicinal_product
+  - fao-ecocrop-medicinal-physiology-yields
+  - medicament-output-conversion-priors
+  - medicament-operation-labor-priors
+  - open-meteo-era5-island-gapfill
+  - open-meteo-era5-medicament-boreal-gapfill
   management_branches:
   - regime: LRLM
+    yield_provider: ecocrop
     dynamic_irrigation_labor: false
     status: provisional
-  - regime: LILM
-    dynamic_irrigation_labor: true
-    status: provisional
-  labor_coefficients:
-    fixed_days_per_ha: 75.0
-    harvest_days_per_output_unit: 0.14
-    irrigation_days_per_ha: 15.0
-    terrain_days_per_ha: 0.0
+  labor_coefficients: *id012
   labor_evidence_status: provisional_prior_not_empirically_calibrated
   conversion_factors:
     yield_to_declared_output: 1.0
-    note: Custom provider output is already expressed in the good's declared merchantable-equivalent unit;
-      provisional until field-trial calibration.
+    note: Custom provider output is already annualized kilograms of dried or processed standard medicinal product.
     status: provisional_prior_not_empirically_calibrated
   evidence_resolution: resolved
   unresolved_evidence_ids: []
@@ -788,110 +785,22 @@ component_cards:
   evidence_citations:
   - id: ev_kola
     citation: Royal Botanic Gardens Kew, Plants of the World Online, Cola nitida
-    locator: POWO taxon search for Cola nitida West African range
-    url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A822755-1
-    evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-  - id: fao_ecocrop_database
-    citation: Food and Agriculture Organization, EcoCrop crop ecological requirements database
-    locator: Crop temperature, rainfall, photoperiod, and soil requirement descriptors
-    url: https://gaez.fao.org/pages/ecocrop
-    evidence_role: ecological_provider_method_only
-  - id: fao_farm_business_school_method
-    citation: Food and Agriculture Organization, Farm Business School Handbook
-    locator: Operation-level farm labor and enterprise accounting method
-    url: https://www.fao.org/fileadmin/user_upload/nr/research-extension/FBSHandbook.pdf
-    evidence_role: labor_accounting_method_only
-  evidence_scope_note: Citations support taxonomy, ecology, provider semantics, or accounting structure;
-    none is claimed to validate the provisional labor or conversion values.
-  validation_regions: []
-  validation_status: provisional_tbd
-  validation_note: No calibrated V2 regional yield-efficiency holdouts are tracked yet; historical taxon
-    geographies are not relabeled as physical validation regions.
+  - id: fao-ecocrop-medicinal-physiology-yields
+    citation: Food and Agriculture Organization, EcoCrop medicinal-plant profiles
+  - id: medicament-output-conversion-priors
+    citation: Explicit V2 standard medicinal-product conversion rules
+  - id: medicament-operation-labor-priors
+    citation: Explicit V2 low-technology medicinal-crop operation priors
+  - id: open-meteo-era5-island-gapfill
+    citation: Open-Meteo Historical Weather API, ECMWF ERA5 model
+  - id: open-meteo-era5-medicament-boreal-gapfill
+    citation: Open-Meteo Historical Weather API, ECMWF ERA5 model
+  validation_regions:
+  - west_african_forest_zone
+  validation_status: partial
+  validation_note: Regional ecological positives and incompatible climates are qualitative holdouts; production
+    geography is audit-only.
   exclusion_notes:
-  - cocoa
-  - cola beverage
-  - sugar
-taxonomy_evidence:
-- id: ev_cinchona
-  citation: Royal Botanic Gardens Kew, Plants of the World Online, Cinchona officinalis
-  locator: POWO taxon search for Cinchona officinalis medicinal bark source range
-  claim: The checked source supports the medicinal identity and conservative source range for cinchona_bark_direct.
-  url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A58723-2
-  confidence: medium
-  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-- id: ev_opium
-  citation: Royal Botanic Gardens Kew, Plants of the World Online, Papaver somniferum
-  locator: POWO taxon search for Papaver somniferum opium-poppy range
-  claim: The checked source supports the medicinal identity and conservative source range for opium_poppy_direct.
-  url: https://powo.science.kew.org/taxon/673724-1
-  confidence: medium
-  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-- id: ev_coca
-  citation: Royal Botanic Gardens Kew, Plants of the World Online, Erythroxylum coca
-  locator: POWO taxon search for Erythroxylum coca Andean range
-  claim: The checked source supports the medicinal identity and conservative source range for coca_leaf_direct.
-  url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A330132-2
-  confidence: medium
-  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-- id: ev_ginseng
-  citation: Royal Botanic Gardens Kew, Plants of the World Online, Panax ginseng
-  locator: POWO taxon search for Panax ginseng East Asian range
-  claim: The checked source supports the medicinal identity and conservative source range for ginseng_root_proxy.
-  url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A91472-1
-  confidence: medium
-  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-- id: ev_rhubarb
-  citation: Royal Botanic Gardens Kew, Plants of the World Online, Rheum palmatum
-  locator: POWO taxon search for Rheum palmatum highland Chinese range
-  claim: The checked source supports the medicinal identity and conservative source range for rhubarb_root_proxy.
-  url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A696772-1
-  confidence: medium
-  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-- id: ev_senna
-  citation: Royal Botanic Gardens Kew, Plants of the World Online, Senna alexandrina
-  locator: POWO taxon search for Senna alexandrina African range
-  claim: The checked source supports the medicinal identity and conservative source range for senna_leaf_proxy.
-  url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A518323-1
-  confidence: medium
-  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-- id: ev_aloe
-  citation: Royal Botanic Gardens Kew, Plants of the World Online, Aloe ferox
-  locator: POWO taxon search for Aloe ferox southern African range
-  claim: The checked source supports the medicinal identity and conservative source range for aloe_resin_proxy.
-  url: https://powo.science.kew.org/taxon/529449-1
-  confidence: medium
-  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-- id: ev_camphor
-  citation: Royal Botanic Gardens Kew, Plants of the World Online, Cinnamomum camphora
-  locator: POWO taxon search for Cinnamomum camphora East Asian range
-  claim: The checked source supports the medicinal identity and conservative source range for camphor_wood_proxy.
-  url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A463336-1
-  confidence: medium
-  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-- id: ev_liquorice
-  citation: Royal Botanic Gardens Kew, Plants of the World Online, Glycyrrhiza glabra
-  locator: POWO taxon search for Glycyrrhiza glabra Eurasian range
-  claim: The checked source supports the medicinal identity and conservative source range for liquorice_root_proxy.
-  url: https://powo.science.kew.org/taxon/496941-1
-  confidence: medium
-  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-- id: ev_betel
-  citation: Royal Botanic Gardens Kew, Plants of the World Online, Piper betle
-  locator: POWO taxon search for Piper betle South and Southeast Asian range
-  claim: The checked source supports the medicinal identity and conservative source range for betel_leaf_proxy.
-  url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A680605-1
-  confidence: medium
-  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-- id: ev_kola
-  citation: Royal Botanic Gardens Kew, Plants of the World Online, Cola nitida
-  locator: POWO taxon search for Cola nitida West African range
-  claim: The checked source supports the medicinal identity and conservative source range for kola_nut_proxy.
-  url: https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A822755-1
-  confidence: medium
-  evidence_role: commodity taxonomy, physiology, or validation only; not a labor coefficient
-method_sources:
-- gaez_yxx
-- fao_ecocrop
-- fao_labor_accounting
-model_card_contract_version: 2
-evidence_catalog: research/farmed_goods/evidence_catalog.yaml
+  - ordinary fruit biomass
+  - finished beverages
+  - present production density

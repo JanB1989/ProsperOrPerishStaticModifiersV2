@@ -1,0 +1,1 @@
+{"schema_version":1,"temperature_c":{"minimum":3,"lower_optimum":15,"upper_optimum":24,"maximum":28},"annual_precipitation_mm":{"minimum":300,"lower_optimum":800,"upper_optimum":1200,"maximum":1700},"calibration_quantile":0.5,"evidence_ids":["unodc-opium-yield-calibration"]}

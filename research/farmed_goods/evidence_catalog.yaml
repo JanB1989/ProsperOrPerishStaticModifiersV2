@@ -987,6 +987,22 @@ evidence:
     claim: Fills only the two reviewed small-island gaps in the GAEZ-distributed AgERA5 land climatology; all observed source cells remain unchanged.
     confidence: medium
     evidence_role: climate_gapfill
+  open-meteo-era5-medicament-boreal-gapfill:
+    id: open-meteo-era5-medicament-boreal-gapfill
+    citation: Open-Meteo Historical Weather API, ECMWF ERA5 model
+    locator: Daily 2 m mean temperature and precipitation for 2001–2020 at sixteen reviewed Labrador-Ungava and Ob-Ural boreal GAEZ gaps, requested explicitly with models=era5
+    url: https://open-meteo.com/en/docs/historical-weather-api
+    claim: Fills only the sixteen boreal cells required by medicament ownable-location coverage; shared climate artifacts and all observed source cells remain unchanged.
+    confidence: medium
+    evidence_role: medicament_specific_climate_gapfill
+  medicament-boreal-permafrost-structural-zero:
+    id: medicament-boreal-permafrost-structural-zero
+    citation: National Snow and Ice Data Center, Circum-Arctic Map of Permafrost and Ground-Ice Conditions, Version 2
+    locator: Labrador-Ungava and western Siberian boreal/permafrost zones intersecting the sixteen reviewed GAEZ SQ0 not-evaluated gaps
+    url: https://nsidc.org/data/ggd318/versions/2
+    claim: Supports treating only these reviewed medicament-specific boreal soil gaps as explicit structural zero rather than unknown farmable soil; shared soil artifacts and evaluated source cells remain unchanged.
+    confidence: medium
+    evidence_role: medicament_specific_structural_soil_zero
   bahamas-exuma-reviewed-soil-gapfill:
     id: bahamas-exuma-reviewed-soil-gapfill
     citation: Government of The Bahamas, Backyard Farming Handbook
@@ -1322,6 +1338,58 @@ evidence:
     claim: Declares provisional labor accounting transparently pending comparable operation-level historical enterprise budgets.
     confidence: low
     evidence_role: provisional_labor_priors
+  fao-ecocrop-medicinal-physiology-yields:
+    id: fao-ecocrop-medicinal-physiology-yields
+    citation: Food and Agriculture Organization, EcoCrop medicinal-plant profiles
+    locator: Ricinus communis 1866, Cinchona officinalis 4565, Papaver somniferum 8296, Erythroxylum coca 14047, Glycyrrhiza glabra 6467, Piper betle 1710, and Cola nitida 4755
+    url: https://ecocrop.apps.fao.org/ecocrop/srv/en/home
+    claim: Supplies reviewed medicinal product forms, crop cycles, physiological envelopes, and selected merchantable-yield magnitudes.
+    confidence: medium
+    evidence_role: ecological_response_and_output_calibration
+  fao-medicinal-plant-product-scope:
+    id: fao-medicinal-plant-product-scope
+    citation: Food and Agriculture Organization, International trade in non-wood forest products, medicinal plants
+    locator: Cinchona bark, liquorice root, natural camphor oil, and the boundary between medicinal raw plants and food, spice, cosmetic, or industrial products
+    url: https://www.fao.org/4/x5326e/x5326e0e.htm
+    claim: Defines the merchantable medicinal raw-product scope without treating all biomass from a medicinal taxon as canonical output.
+    confidence: medium
+    evidence_role: commodity_scope
+  unodc-opium-yield-calibration:
+    id: unodc-opium-yield-calibration
+    citation: United Nations Office on Drugs and Crime, Southeast Asia Opium Survey 2023
+    locator: Observed dry-opium yields of approximately 12.7 kilograms per hectare in Lao PDR and wider reported low-input ranges
+    url: https://unodc.org/documents/crop-monitoring/sea/Southeast_Asia_Opium_Survey_2023.pdf
+    claim: Bounds merchantable dry latex yield magnitude; surveyed production geography is not used to train the environmental response.
+    confidence: medium
+    evidence_role: output_calibration_only
+  medicament-minor-component-priors:
+    id: medicament-minor-component-priors
+    citation: Explicit V2 minor medicinal-plant ecological and annualized-output priors
+    locator: Tracked envelopes and conservative dried-product ceilings for ginseng, medicinal rhubarb, senna, aloe latex, and camphor
+    claim: Makes sparse-evidence assumptions visible; current production and occurrence density do not train these responses.
+    confidence: low
+    evidence_role: provisional_ecological_and_yield_priors
+  medicament-output-conversion-priors:
+    id: medicament-output-conversion-priors
+    citation: Explicit V2 standard medicinal-product conversion rules
+    locator: Expressed castor oil, dried bark, dry opium latex, dried leaves and roots, dried aloe latex, crystalline camphor, and dried kola nut
+    claim: Excludes bulk seed, green leaf, ordinary wood, aloe gel water, and unannualized destructive root or tree harvest from component comparison.
+    confidence: low
+    evidence_role: provisional_output_conversion
+  medicament-operation-labor-priors:
+    id: medicament-operation-labor-priors
+    citation: Explicit V2 low-technology medicinal-crop operation priors
+    locator: Component-specific establishment, shade and trellis care, repeated leaf or latex collection, root digging, bark harvest, oil expression or distillation, drying, and annualized perennial-cycle person-days
+    claim: Declares provisional labor accounting transparently pending comparable operation-level historical enterprise budgets.
+    confidence: low
+    evidence_role: provisional_labor_priors
+  medicament-component-water-requirements:
+    id: medicament-component-water-requirements
+    citation: Explicit V2 low-technology medicinal-crop water-requirement priors
+    locator: 600 millimetres for opium poppy, 500 for senna, 700 for liquorice, and 3000 annually for betel, constrained within their reviewed EcoCrop moisture envelopes
+    claim: Supplies auditable crop-water balances without treating irrigation as free yield or allowing high-input management.
+    confidence: low
+    evidence_role: provisional_irrigation_water_requirement
   gaez-v5-hwsd-sq0-low-input:
     id: gaez-v5-hwsd-sq0-low-input
     citation: FAO/IIASA, Global Agro-Ecological Zones v5, soil-quality evaluation

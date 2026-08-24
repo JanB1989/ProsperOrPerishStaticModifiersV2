@@ -173,3 +173,38 @@ def test_incense_uses_complete_aromatic_resin_provider_set() -> None:
         item.labor.harvest_days_per_output_unit > 0
         for item in incense.values()
     )
+
+
+def test_medicaments_use_complete_processed_medicinal_provider_set() -> None:
+    medicaments = {
+        item.id: item
+        for item in {config.eu5_good: config for config in load_good_configs()}[
+            "medicaments"
+        ].components
+    }
+    assert set(medicaments) == {
+        "castor_medicinal_product", "cinchona_bark_direct",
+        "opium_poppy_direct", "coca_leaf_direct", "ginseng_root_proxy",
+        "rhubarb_root_proxy", "senna_leaf_proxy", "aloe_resin_proxy",
+        "camphor_wood_proxy", "liquorice_root_proxy",
+        "betel_leaf_proxy", "kola_nut_proxy",
+    }
+    assert medicaments["castor_medicinal_product"].yield_provider == "gaez_yxx"
+    assert medicaments["castor_medicinal_product"].gaez_crop == "CST"
+    for component_id in {
+        "opium_poppy_direct", "senna_leaf_proxy",
+        "liquorice_root_proxy", "betel_leaf_proxy",
+    }:
+        component = medicaments[component_id]
+        assert component.regimes == ("LRLM", "LILM")
+        assert component.provider_for("LILM") == "ecocrop_irrigated"
+        assert component.labor.irrigation_days_per_ha == 0
+    assert all(
+        item.output_unit == "kg_standard_medicinal_product"
+        for item in medicaments.values()
+    )
+    assert all(item.labor.fixed_days_per_ha > 0 for item in medicaments.values())
+    assert all(
+        item.labor.harvest_days_per_output_unit > 0
+        for item in medicaments.values()
+    )

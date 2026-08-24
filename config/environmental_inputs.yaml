@@ -23,6 +23,41 @@ jobs:
         source_url: https://cdn.bahamas.gov.bs/tenant/tenanttgotb/documents/All%20Documents/Firstcopyofbackyardfarmingbooklet12-20240123153044.pdf
     evidence_ids: [gaez-v5-hwsd-sq0-low-input, bahamas-exuma-reviewed-soil-gapfill]
 
+  - id: gaez-medicament-boreal-soil-response
+    kind: gaez_soil_response
+    source: data/input_data/gaez/DATA/GAEZ-V5/MAPSET/SQX/GAEZ-V5.SQX.SQ0.LIM.tif
+    output: data/input_data/custom_environment/gaez_hwsd_soil_response_with_reviewed_medicament_boreal_gaps.tif
+    parameters:
+      class_midpoints:
+        1: 0.05
+        2: 0.15
+        3: 0.25
+        4: 0.35
+        5: 0.45
+        6: 0.55
+        7: 0.65
+        8: 0.75
+        9: 0.85
+        10: 0.95
+      nodata_patches:
+      - {id: mushuau_boreal_gap, bounds: [-65.833333, 54.666667, -64.666667, 55.833333], value: 0.0, source_url: https://nsidc.org/data/ggd318/versions/2}
+      - {id: moshi_boreal_gap, bounds: [108.75, 59.166667, 110, 60.416667], value: 0.0, source_url: https://nsidc.org/data/ggd318/versions/2}
+      - {id: chipisipi_boreal_gap, bounds: [-68.75, 55.333333, -67.75, 56.083333], value: 0.0, source_url: https://nsidc.org/data/ggd318/versions/2}
+      - {id: otelnuk_boreal_gap, bounds: [-68.833333, 56, -67.916667, 56.75], value: 0.0, source_url: https://nsidc.org/data/ggd318/versions/2}
+      - {id: voikar_boreal_gap, bounds: [63.75, 64.75, 65.833333, 65.583333], value: 0.0, source_url: https://nsidc.org/data/ggd318/versions/2}
+      - {id: caniapiscau_boreal_gap, bounds: [-70.25, 54.166667, -69.166667, 55], value: 0.0, source_url: https://nsidc.org/data/ggd318/versions/2}
+      - {id: mistinatwayasu_boreal_gap, bounds: [-67.583333, 56.75, -66.333333, 57.5], value: 0.0, source_url: https://nsidc.org/data/ggd318/versions/2}
+      - {id: attikamagen_boreal_gap, bounds: [-66.75, 54.166667, -65.333333, 55.333333], value: 0.0, source_url: https://nsidc.org/data/ggd318/versions/2}
+      - {id: enchukamao_boreal_gap, bounds: [-70.833333, 53.416667, -69.666667, 54.416667], value: 0.0, source_url: https://nsidc.org/data/ggd318/versions/2}
+      - {id: kamiskayachuuch_boreal_gap, bounds: [-67.833333, 57.25, -67, 58], value: 0.0, source_url: https://nsidc.org/data/ggd318/versions/2}
+      - {id: ushkau_nipi_boreal_gap, bounds: [-64.416667, 54.083333, -62.916667, 55], value: 0.0, source_url: https://nsidc.org/data/ggd318/versions/2}
+      - {id: kaypikupau_boreal_gap, bounds: [-67.75, 56.25, -66.666667, 57.083333], value: 0.0, source_url: https://nsidc.org/data/ggd318/versions/2}
+      - {id: shuryshkar_boreal_gap, bounds: [64.75, 65.333333, 66.583333, 66.25], value: 0.0, source_url: https://nsidc.org/data/ggd318/versions/2}
+      - {id: kausseskait_boreal_gap, bounds: [-64.833333, 54.583333, -63.5, 55.666667], value: 0.0, source_url: https://nsidc.org/data/ggd318/versions/2}
+      - {id: obdorsk_boreal_gap, bounds: [65.833333, 65, 69.25, 66.166667], value: 0.0, source_url: https://nsidc.org/data/ggd318/versions/2}
+      - {id: kawachisakau_boreal_gap, bounds: [-68.416667, 55.333333, -67, 56.166667], value: 0.0, source_url: https://nsidc.org/data/ggd318/versions/2}
+    evidence_ids: [gaez-v5-hwsd-sq0-low-input, medicament-boreal-permafrost-structural-zero]
+
   - id: era5-reviewed-island-temperature-gapfill
     kind: climate_gapfill
     source: data/input_data/gaez/DATA/GAEZ-V5/MAPSET/RES01-TMP/GAEZ-V5.RES01-TMP.HP0120.AGERA5.HIST.tif
@@ -58,6 +93,189 @@ jobs:
         period: 2001-2020
         source_url: https://archive-api.open-meteo.com/v1/archive?latitude=7.0788&longitude=171.658&start_date=2001-01-01&end_date=2020-12-31&daily=temperature_2m_mean,precipitation_sum&timezone=UTC&models=era5
     evidence_ids: [open-meteo-era5-island-gapfill]
+
+  - id: era5-medicament-boreal-temperature-gapfill
+    kind: climate_gapfill
+    source: data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif
+    output: data/input_data/custom_environment/agera5_temperature_with_reviewed_medicament_boreal_gaps.tif
+    parameters:
+      patches:
+      - id: mushuau_boreal_gap
+        bounds: [-65.833333, 54.666667, -64.666667, 55.833333]
+        value: -2.990609
+        period: 2001-2020
+        source_url: https://archive-api.open-meteo.com/v1/archive?latitude=55.25&longitude=-65.25&start_date=2001-01-01&end_date=2020-12-31&daily=temperature_2m_mean%2Cprecipitation_sum&timezone=UTC&models=era5
+      - id: moshi_boreal_gap
+        bounds: [108.75, 59.166667, 110, 60.416667]
+        value: -3.6941
+        period: 2001-2020
+        source_url: https://archive-api.open-meteo.com/v1/archive?latitude=59.791667&longitude=109.375&start_date=2001-01-01&end_date=2020-12-31&daily=temperature_2m_mean%2Cprecipitation_sum&timezone=UTC&models=era5
+      - id: chipisipi_boreal_gap
+        bounds: [-68.75, 55.333333, -67.75, 56.083333]
+        value: -3.169268
+        period: 2001-2020
+        source_url: https://archive-api.open-meteo.com/v1/archive?latitude=55.708333&longitude=-68.25&start_date=2001-01-01&end_date=2020-12-31&daily=temperature_2m_mean%2Cprecipitation_sum&timezone=UTC&models=era5
+      - id: otelnuk_boreal_gap
+        bounds: [-68.833333, 56, -67.916667, 56.75]
+        value: -3.553895
+        period: 2001-2020
+        source_url: https://archive-api.open-meteo.com/v1/archive?latitude=56.375&longitude=-68.375&start_date=2001-01-01&end_date=2020-12-31&daily=temperature_2m_mean%2Cprecipitation_sum&timezone=UTC&models=era5
+      - id: voikar_boreal_gap
+        bounds: [63.75, 64.75, 65.833333, 65.583333]
+        value: -3.037892
+        period: 2001-2020
+        source_url: https://archive-api.open-meteo.com/v1/archive?latitude=65.166667&longitude=64.791667&start_date=2001-01-01&end_date=2020-12-31&daily=temperature_2m_mean%2Cprecipitation_sum&timezone=UTC&models=era5
+      - id: caniapiscau_boreal_gap
+        bounds: [-70.25, 54.166667, -69.166667, 55]
+        value: -4.742984
+        period: 2001-2020
+        source_url: https://archive-api.open-meteo.com/v1/archive?latitude=54.583333&longitude=-69.708333&start_date=2001-01-01&end_date=2020-12-31&daily=temperature_2m_mean%2Cprecipitation_sum&timezone=UTC&models=era5
+      - id: mistinatwayasu_boreal_gap
+        bounds: [-67.583333, 56.75, -66.333333, 57.5]
+        value: -4.0187
+        period: 2001-2020
+        source_url: https://archive-api.open-meteo.com/v1/archive?latitude=57.125&longitude=-66.958333&start_date=2001-01-01&end_date=2020-12-31&daily=temperature_2m_mean%2Cprecipitation_sum&timezone=UTC&models=era5
+      - id: attikamagen_boreal_gap
+        bounds: [-66.75, 54.166667, -65.333333, 55.333333]
+        value: -3.030664
+        period: 2001-2020
+        source_url: https://archive-api.open-meteo.com/v1/archive?latitude=54.75&longitude=-66.041667&start_date=2001-01-01&end_date=2020-12-31&daily=temperature_2m_mean%2Cprecipitation_sum&timezone=UTC&models=era5
+      - id: enchukamao_boreal_gap
+        bounds: [-70.833333, 53.416667, -69.666667, 54.416667]
+        value: -3.418412
+        period: 2001-2020
+        source_url: https://archive-api.open-meteo.com/v1/archive?latitude=53.916667&longitude=-70.25&start_date=2001-01-01&end_date=2020-12-31&daily=temperature_2m_mean%2Cprecipitation_sum&timezone=UTC&models=era5
+      - id: kamiskayachuuch_boreal_gap
+        bounds: [-67.833333, 57.25, -67, 58]
+        value: -3.920739
+        period: 2001-2020
+        source_url: https://archive-api.open-meteo.com/v1/archive?latitude=57.625&longitude=-67.416667&start_date=2001-01-01&end_date=2020-12-31&daily=temperature_2m_mean%2Cprecipitation_sum&timezone=UTC&models=era5
+      - id: ushkau_nipi_boreal_gap
+        bounds: [-64.416667, 54.083333, -62.916667, 55]
+        value: -3.195606
+        period: 2001-2020
+        source_url: https://archive-api.open-meteo.com/v1/archive?latitude=54.541667&longitude=-63.666667&start_date=2001-01-01&end_date=2020-12-31&daily=temperature_2m_mean%2Cprecipitation_sum&timezone=UTC&models=era5
+      - id: kaypikupau_boreal_gap
+        bounds: [-67.75, 56.25, -66.666667, 57.083333]
+        value: -3.640452
+        period: 2001-2020
+        source_url: https://archive-api.open-meteo.com/v1/archive?latitude=56.666667&longitude=-67.208333&start_date=2001-01-01&end_date=2020-12-31&daily=temperature_2m_mean%2Cprecipitation_sum&timezone=UTC&models=era5
+      - id: shuryshkar_boreal_gap
+        bounds: [64.75, 65.333333, 66.583333, 66.25]
+        value: -3.488843
+        period: 2001-2020
+        source_url: https://archive-api.open-meteo.com/v1/archive?latitude=65.791667&longitude=65.666667&start_date=2001-01-01&end_date=2020-12-31&daily=temperature_2m_mean%2Cprecipitation_sum&timezone=UTC&models=era5
+      - id: kausseskait_boreal_gap
+        bounds: [-64.833333, 54.583333, -63.5, 55.666667]
+        value: -3.192841
+        period: 2001-2020
+        source_url: https://archive-api.open-meteo.com/v1/archive?latitude=55.125&longitude=-64.166667&start_date=2001-01-01&end_date=2020-12-31&daily=temperature_2m_mean%2Cprecipitation_sum&timezone=UTC&models=era5
+      - id: obdorsk_boreal_gap
+        bounds: [65.833333, 65, 69.25, 66.166667]
+        value: -3.663901
+        period: 2001-2020
+        source_url: https://archive-api.open-meteo.com/v1/archive?latitude=65.583333&longitude=67.541667&start_date=2001-01-01&end_date=2020-12-31&daily=temperature_2m_mean%2Cprecipitation_sum&timezone=UTC&models=era5
+      - id: kawachisakau_boreal_gap
+        bounds: [-68.416667, 55.333333, -67, 56.166667]
+        value: -4.000096
+        period: 2001-2020
+        source_url: https://archive-api.open-meteo.com/v1/archive?latitude=55.75&longitude=-67.708333&start_date=2001-01-01&end_date=2020-12-31&daily=temperature_2m_mean%2Cprecipitation_sum&timezone=UTC&models=era5
+    evidence_ids: [open-meteo-era5-island-gapfill, open-meteo-era5-medicament-boreal-gapfill]
+
+  - id: era5-medicament-boreal-precipitation-gapfill
+    kind: climate_gapfill
+    source: data/input_data/custom_environment/agera5_precipitation_with_reviewed_island_gaps.tif
+    output: data/input_data/custom_environment/agera5_precipitation_with_reviewed_medicament_boreal_gaps.tif
+    parameters:
+      patches:
+      - id: mushuau_boreal_gap
+        bounds: [-65.833333, 54.666667, -64.666667, 55.833333]
+        value: 811.815
+        period: 2001-2020
+        source_url: https://archive-api.open-meteo.com/v1/archive?latitude=55.25&longitude=-65.25&start_date=2001-01-01&end_date=2020-12-31&daily=temperature_2m_mean%2Cprecipitation_sum&timezone=UTC&models=era5
+      - id: moshi_boreal_gap
+        bounds: [108.75, 59.166667, 110, 60.416667]
+        value: 349.905
+        period: 2001-2020
+        source_url: https://archive-api.open-meteo.com/v1/archive?latitude=59.791667&longitude=109.375&start_date=2001-01-01&end_date=2020-12-31&daily=temperature_2m_mean%2Cprecipitation_sum&timezone=UTC&models=era5
+      - id: chipisipi_boreal_gap
+        bounds: [-68.75, 55.333333, -67.75, 56.083333]
+        value: 784.975
+        period: 2001-2020
+        source_url: https://archive-api.open-meteo.com/v1/archive?latitude=55.708333&longitude=-68.25&start_date=2001-01-01&end_date=2020-12-31&daily=temperature_2m_mean%2Cprecipitation_sum&timezone=UTC&models=era5
+      - id: otelnuk_boreal_gap
+        bounds: [-68.833333, 56, -67.916667, 56.75]
+        value: 741.31
+        period: 2001-2020
+        source_url: https://archive-api.open-meteo.com/v1/archive?latitude=56.375&longitude=-68.375&start_date=2001-01-01&end_date=2020-12-31&daily=temperature_2m_mean%2Cprecipitation_sum&timezone=UTC&models=era5
+      - id: voikar_boreal_gap
+        bounds: [63.75, 64.75, 65.833333, 65.583333]
+        value: 467.72
+        period: 2001-2020
+        source_url: https://archive-api.open-meteo.com/v1/archive?latitude=65.166667&longitude=64.791667&start_date=2001-01-01&end_date=2020-12-31&daily=temperature_2m_mean%2Cprecipitation_sum&timezone=UTC&models=era5
+      - id: caniapiscau_boreal_gap
+        bounds: [-70.25, 54.166667, -69.166667, 55]
+        value: 914.41
+        period: 2001-2020
+        source_url: https://archive-api.open-meteo.com/v1/archive?latitude=54.583333&longitude=-69.708333&start_date=2001-01-01&end_date=2020-12-31&daily=temperature_2m_mean%2Cprecipitation_sum&timezone=UTC&models=era5
+      - id: mistinatwayasu_boreal_gap
+        bounds: [-67.583333, 56.75, -66.333333, 57.5]
+        value: 704.795
+        period: 2001-2020
+        source_url: https://archive-api.open-meteo.com/v1/archive?latitude=57.125&longitude=-66.958333&start_date=2001-01-01&end_date=2020-12-31&daily=temperature_2m_mean%2Cprecipitation_sum&timezone=UTC&models=era5
+      - id: attikamagen_boreal_gap
+        bounds: [-66.75, 54.166667, -65.333333, 55.333333]
+        value: 832.085
+        period: 2001-2020
+        source_url: https://archive-api.open-meteo.com/v1/archive?latitude=54.75&longitude=-66.041667&start_date=2001-01-01&end_date=2020-12-31&daily=temperature_2m_mean%2Cprecipitation_sum&timezone=UTC&models=era5
+      - id: enchukamao_boreal_gap
+        bounds: [-70.833333, 53.416667, -69.666667, 54.416667]
+        value: 850.95
+        period: 2001-2020
+        source_url: https://archive-api.open-meteo.com/v1/archive?latitude=53.916667&longitude=-70.25&start_date=2001-01-01&end_date=2020-12-31&daily=temperature_2m_mean%2Cprecipitation_sum&timezone=UTC&models=era5
+      - id: kamiskayachuuch_boreal_gap
+        bounds: [-67.833333, 57.25, -67, 58]
+        value: 614.545
+        period: 2001-2020
+        source_url: https://archive-api.open-meteo.com/v1/archive?latitude=57.625&longitude=-67.416667&start_date=2001-01-01&end_date=2020-12-31&daily=temperature_2m_mean%2Cprecipitation_sum&timezone=UTC&models=era5
+      - id: ushkau_nipi_boreal_gap
+        bounds: [-64.416667, 54.083333, -62.916667, 55]
+        value: 841.22
+        period: 2001-2020
+        source_url: https://archive-api.open-meteo.com/v1/archive?latitude=54.541667&longitude=-63.666667&start_date=2001-01-01&end_date=2020-12-31&daily=temperature_2m_mean%2Cprecipitation_sum&timezone=UTC&models=era5
+      - id: kaypikupau_boreal_gap
+        bounds: [-67.75, 56.25, -66.666667, 57.083333]
+        value: 723.7
+        period: 2001-2020
+        source_url: https://archive-api.open-meteo.com/v1/archive?latitude=56.666667&longitude=-67.208333&start_date=2001-01-01&end_date=2020-12-31&daily=temperature_2m_mean%2Cprecipitation_sum&timezone=UTC&models=era5
+      - id: shuryshkar_boreal_gap
+        bounds: [64.75, 65.333333, 66.583333, 66.25]
+        value: 452.26
+        period: 2001-2020
+        source_url: https://archive-api.open-meteo.com/v1/archive?latitude=65.791667&longitude=65.666667&start_date=2001-01-01&end_date=2020-12-31&daily=temperature_2m_mean%2Cprecipitation_sum&timezone=UTC&models=era5
+      - id: kausseskait_boreal_gap
+        bounds: [-64.833333, 54.583333, -63.5, 55.666667]
+        value: 812.205
+        period: 2001-2020
+        source_url: https://archive-api.open-meteo.com/v1/archive?latitude=55.125&longitude=-64.166667&start_date=2001-01-01&end_date=2020-12-31&daily=temperature_2m_mean%2Cprecipitation_sum&timezone=UTC&models=era5
+      - id: obdorsk_boreal_gap
+        bounds: [65.833333, 65, 69.25, 66.166667]
+        value: 480.355
+        period: 2001-2020
+        source_url: https://archive-api.open-meteo.com/v1/archive?latitude=65.583333&longitude=67.541667&start_date=2001-01-01&end_date=2020-12-31&daily=temperature_2m_mean%2Cprecipitation_sum&timezone=UTC&models=era5
+      - id: kawachisakau_boreal_gap
+        bounds: [-68.416667, 55.333333, -67, 56.166667]
+        value: 822.185
+        period: 2001-2020
+        source_url: https://archive-api.open-meteo.com/v1/archive?latitude=55.75&longitude=-67.708333&start_date=2001-01-01&end_date=2020-12-31&daily=temperature_2m_mean%2Cprecipitation_sum&timezone=UTC&models=era5
+    evidence_ids: [open-meteo-era5-island-gapfill, open-meteo-era5-medicament-boreal-gapfill]
+
+  - id: medicament-effective-annual-precipitation
+    kind: effective_precipitation
+    source: data/input_data/custom_environment/agera5_precipitation_with_reviewed_medicament_boreal_gaps.tif
+    output: data/input_data/custom_environment/medicament_effective_precipitation_mm_year.tif
+    evidence_ids: [fao-irrigation-water-needs-effective-rainfall, open-meteo-era5-island-gapfill, open-meteo-era5-medicament-boreal-gapfill]
+
 
   - id: fao-effective-annual-precipitation
     kind: effective_precipitation
@@ -151,3 +369,31 @@ jobs:
     output: data/input_data/custom_environment/jute_water_requirement_mm_growing_period.tif
     parameters: {value: 600.0}
     evidence_ids: [fao-jute-water-requirement]
+
+  - id: opium-poppy-water-requirement
+    kind: constant
+    source: data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif
+    output: data/input_data/custom_environment/opium_poppy_water_requirement_mm_growing_period.tif
+    parameters: {value: 600.0}
+    evidence_ids: [medicament-component-water-requirements]
+
+  - id: senna-water-requirement
+    kind: constant
+    source: data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif
+    output: data/input_data/custom_environment/senna_water_requirement_mm_growing_period.tif
+    parameters: {value: 500.0}
+    evidence_ids: [medicament-component-water-requirements]
+
+  - id: liquorice-water-requirement
+    kind: constant
+    source: data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif
+    output: data/input_data/custom_environment/liquorice_water_requirement_mm_growing_period.tif
+    parameters: {value: 700.0}
+    evidence_ids: [medicament-component-water-requirements]
+
+  - id: betel-water-requirement
+    kind: constant
+    source: data/input_data/custom_environment/agera5_temperature_with_reviewed_island_gaps.tif
+    output: data/input_data/custom_environment/betel_water_requirement_mm_year.tif
+    parameters: {value: 3000.0}
+    evidence_ids: [medicament-component-water-requirements]
